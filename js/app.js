@@ -387,6 +387,7 @@
   let aleatorio = guarda.ler('aleatorio', false), repetir = guarda.ler('repetir', false), volume = guarda.ler('volume', 80), mudo = false;
   if (location.protocol === 'file:') $('#aviso-arquivo').hidden = false;
   const canal = (c) => String(c || '').replace(/ - Topic$/, ' (oficial)');
+  const PULA = new Set((window.PULAR || []).map((x) => x[0]));
   const info = {}; /* id -> {t, a} vindo do oEmbed do YouTube */
   LOUVORES.forEach((m) => { info[m[0]] = { t: m[1], a: m[3], art: m[2] }; });
   function buscarInfo(id) {
@@ -421,7 +422,7 @@
       lista.innerHTML = '<p class="pl-vazio">Carregando a playlist do YouTube...</p>';
     } else {
       $('#pl-conta').textContent = idsGospel.length + ' por vez, de mais de 1.800';
-      lista.innerHTML = idsGospel.map((id, i) => itemHtml(i, id, 'Carregando...', '', '')).join('');
+      lista.innerHTML = idsGospel.map((id, i) => PULA.has(id) ? '' : itemHtml(i, id, 'Carregando...', '', '')).join('');
       if (olhoLista) lista.querySelectorAll('.faixa').forEach((b) => olhoLista.observe(b));
     }
     marcarAtual();
@@ -486,9 +487,9 @@
     pendente = acao;
     if (player) return;
     $('#yt-host').innerHTML = '<div id="yt"></div>';
-    player = new YT.Player('yt', {
-      host: 'https://www.youtube-nocookie.com',
-      videoId: inicial.video, playerVars: Object.assign({}, VARS, inicial.vars || {}),
+    const opcoes = { host: 'https://www.youtube-nocookie.com', playerVars: Object.assign({}, VARS, inicial.vars || {}) };
+    if (inicial.video) opcoes.videoId = inicial.video;
+    player = new YT.Player('yt', Object.assign(opcoes, {
       events: {
         onReady: (e) => {
           pronto = true;
@@ -507,6 +508,7 @@
             const l = player.getPlaylist() || [];
             if (l.length && l.join() !== idsGospel.join()) { idsGospel = l; montarLista(); }
             const id = (player.getVideoData() || {}).video_id;
+            if (id && PULA.has(id)) { player.nextVideo(); return; }
             if (id && id !== idAtual) mostrarCreditos(id);
           }
           if (e.data === 0) {
@@ -515,7 +517,7 @@
           }
         }
       }
-    });
+    }));
   }
   function falhaApi(inicial) {
     const q = Object.entries(Object.assign({}, VARS, inicial.vars || {})).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
@@ -534,7 +536,8 @@
   function tocarGospel(i) {
     abrirTela();
     const vars = { listType: 'playlist', list: PLAYLIST_GOSPEL, index: i || 0 };
-    comPlayer((p) => { p.loadPlaylist({ list: PLAYLIST_GOSPEL, listType: 'playlist', index: i || 0 }); setTimeout(() => p.setShuffle(aleatorio), 1500); }, { vars: vars });
+    const novo = !player;
+    comPlayer((p) => { if (!novo) p.loadPlaylist({ list: PLAYLIST_GOSPEL, listType: 'playlist', index: i || 0 }); setTimeout(() => p.setShuffle(aleatorio), 1500); }, { vars: vars });
   }
   function proxima(passo) {
     if (modo === 'gospel') { if (player && pronto) passo > 0 ? player.nextVideo() : player.previousVideo(); else tocarGospel(0); return; }
