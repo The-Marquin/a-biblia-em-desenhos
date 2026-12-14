@@ -1,0 +1,37 @@
+// gera js/i18n/<l>.js e <l>-biblia.js a partir de tr.json e das Bíblias
+const fs = require('fs'), path = require('path');
+const S = process.argv[2], P = process.cwd();
+global.window = global;
+const tr = JSON.parse(fs.readFileSync(path.join(S, 'tr.json'), 'utf8'));
+eval(fs.readFileSync('js/livros.js', 'utf8').replace(/^var LIVROS/m, 'global.LIVROS').replace(/^var GRUPOS/m, 'global.GRUPOS'));
+eval(fs.readFileSync('js/desenhos.js', 'utf8') + ';global.D=D');
+eval(fs.readFileSync('js/historia.js', 'utf8').replace(/^(var|const|let) PARTES/m, 'global.PARTES'));
+eval(fs.readFileSync('js/versiculo-dia.js', 'utf8').replace(/^var VERSICULOS_DIA/m, 'global.VERSICULOS_DIA'));
+const NOMES_PT = LIVROS.map((l) => l[0]);
+const NOMEBIB = { en: 'World English Bible', es: 'Reina-Valera 1909', fr: 'Louis Segond 1910' };
+const IDX = { en: [0, 1], es: [2, 3], fr: [4, 5] };
+const COL = { en: 1, es: 2, fr: 3 };
+function parse(r) {
+  const m = String(r).match(/^(.+?)\s+(\d+):(\d+)(?:-(\d+))?/);
+  if (!m) return null;
+  const l = NOMES_PT.indexOf(m[1]);
+  return l < 0 ? null : { l, c: +m[2], v1: +m[3], v2: +(m[4] || m[3]) };
+}
+const limpa = (t) => t.replace(/\[([^\]]*)\]/g, '$1').replace(/\s+/g, ' ').trim();
+for (const lg of ['en', 'es', 'fr']) {
+  const B = (() => { eval(fs.readFileSync('js/biblia-' + lg + '.js', 'utf8').replace(/^var BIBLIA/m, 'global.BB')); return BB; })();
+  const nome = (l) => tr.nomes[l][IDX[lg][0]];
+  const ref = (r) => { const p = parse(r); return p ? nome(p.l) + ' ' + p.c + ':' + p.v1 + (p.v2 !== p.v1 ? '-' + p.v2 : '') : r; };
+  const texto = (r) => { const p = parse(r); if (!p) return null; const vs = []; for (let v = p.v1; v <= p.v2; v++) { const t = (B[p.l][p.c - 1] || [])[v - 1]; if (t) vs.push(limpa(t)); } return vs.join(' ') || null; };
+  const textos = {};
+  tr.ui.forEach((row) => { textos[row[0].replace(/\s+/g, ' ').trim()] = row[COL[lg]]; });
+  const livros = LIVROS.map((l, i) => [nome(i), tr.nomes[i][IDX[lg][1]], tr[lg][i], '']);
+  let js = '/* ' + { en: 'English', es: 'Español', fr: 'Français' }[lg] + ': textos do site. Gerado; a chave é o texto em português. */\nwindow.TRAD = window.TRAD || {};\nTRAD.' + lg + ' = TRAD.' + lg + ' || {};\nObject.assign(TRAD.' + lg + ', ' + JSON.stringify({ textos, padroes: tr.padroes[lg], grupos: tr.grupos[lg], livros, exemplosBusca: tr.exemplos[lg] }, null, 1) + ');\n';
+  fs.writeFileSync('js/i18n/' + lg + '.js', js);
+  // Bíblia: versos das cenas e versículo do dia
+  const versos = {}; let falta = [];
+  PARTES.forEach((p) => p.cenas.forEach((c) => { const t = texto(c.vr); if (t) versos[c.vr] = t; else falta.push(c.vr); }));
+  const vd = VERSICULOS_DIA.map(([r]) => { const t = texto(r); if (!t) falta.push(r); return [ref(r), t || '']; }).filter((x) => x[1]);
+  fs.writeFileSync('js/i18n/' + lg + '-biblia.js', '/* ' + NOMEBIB[lg] + ' (domínio público): versículos das cenas e do dia. Gerado. */\nwindow.TRAD = window.TRAD || {};\nTRAD.' + lg + ' = TRAD.' + lg + ' || {};\nObject.assign(TRAD.' + lg + ', ' + JSON.stringify({ biblia: NOMEBIB[lg], versos, versiculosDia: vd }) + ');\n');
+  console.log(lg, Object.keys(textos).length, 'textos;', Object.keys(versos).length, 'versos;', vd.length, 'do dia; sem texto:', falta.join(', ') || 'nenhum');
+}
