@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Bíblia em desenhos</title>
+<meta name="claude:search" content="Site gratuito que conta a Bíblia inteira com desenhos animados, de Gênesis ao Apocalipse, em 63 cenas ilustradas com texto e versículo. Tem a Bíblia completa para ler e buscar versículos, os 66 livros resumidos, a vinda e a volta de Jesus, uma playlist de louvores e uma seção sobre o amor de Deus. Visual de livro infantil ilustrado, colorido, com botões animados.">
+<meta name="description" content="A Bíblia inteira contada em desenhos animados, com a Bíblia completa para ler e buscar, louvores e a mensagem do amor de Deus. Gratuito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=4">
+</head>
+<body>
+
+<!-- cores e padrões usados por todos os desenhos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cb8ec"/><stop offset="1" stop-color="#d4f0fb"/></linearGradient>
+    <linearGradient id="g-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a7a"/><stop offset="1" stop-color="#ffe6ae"/></linearGradient>
+    <linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a40"/><stop offset="1" stop-color="#2e4180"/></linearGradient>
+    <linearGradient id="g-desert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b86e"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+    <linearGradient id="g-storm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36435a"/><stop offset="1" stop-color="#7f8ea0"/></linearGradient>
+    <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9ad6"/><stop offset="1" stop-color="#18487e"/></linearGradient>
+    <linearGradient id="g-sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3664a"/><stop offset="1" stop-color="#ffcd84"/></linearGradient>
+    <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f4e"/><stop offset="1" stop-color="#c46c88"/></linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#fff8e0"/></linearGradient>
+    <pattern id="p-tunica" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="4" height="10" fill="#e8503a"/><rect x="4" width="4" height="10" fill="#f4d03f"/><rect x="8" width="4" height="10" fill="#3aa6dd"/><rect x="12" width="4" height="10" fill="#7cc36b"/></pattern>
+    <clipPath id="c-agua"><rect width="320" height="172"/></clipPath>
+  </defs>
+</svg>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="A Bíblia em desenhos, início">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12 Q14 8 24 13 Q34 8 44 12 V40 Q34 36 24 41 Q14 36 4 40Z" fill="#fff" stroke="#22303c" stroke-width="3" stroke-linejoin="round"/><path d="M24 13 V41" stroke="#22303c" stroke-width="3"/><path d="M14 18 v12 M9 23 h10" stroke="#e8503a" stroke-width="3" stroke-linecap="round"/><path d="M29 20 h10 M29 26 h10 M29 32 h7" stroke="#9fc7e0" stroke-width="2.5" stroke-linecap="round"/></svg>
+    A Bíblia em desenhos
+  </a>
+  <nav aria-label="Seções">
+    <a href="#historia">A história</a>
+    <a href="#vinda-e-volta">Vinda e volta</a>
+    <a href="#ler-a-biblia">Ler a Bíblia</a>
+    <a href="#livros">66 livros</a>
+    <a href="#louvores">Louvores</a>
+    <a href="#deus-te-ama">Deus te ama</a>
+    <a href="atividades.html">Atividades</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="band abertura">
+    <div class="in">
+      <div class="texto">
+        <h1>A Bíblia inteira, contada em desenhos</h1>
+        <p class="lead">De Gênesis ao Apocalipse: a história de Deus e do seu amor por nós, em 63 cenas animadas, com a Bíblia completa para ler e buscar.</p>
+        <div class="btns">
+          <button class="btn pulsa" type="button" id="comecar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 Q8 3 12 6 Q16 3 20 5 V19 Q16 17 12 20 Q8 17 4 19Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M12 6 V20" stroke="#22303c" stroke-width="2"/></svg>
+            Ler como livro
+          </button>
+          <a class="btn clara" href="#ler-a-biblia">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="#9fdcf5" stroke="#22303c" stroke-width="2.4"/><path d="M15 15 L21 21" stroke="#22303c" stroke-width="3" stroke-linecap="round"/></svg>
+            Buscar versículo
+          </a>
+          <a class="btn sol" href="#louvores">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18 V5 L20 3 V16" fill="none" stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="#e8503a" stroke="#22303c" stroke-width="2"/><circle cx="17.5" cy="16" r="3" fill="#e8503a" stroke="#22303c" stroke-width="2"/></svg>
+            Ouvir louvores
+          </a>
+        </div>
+      </div>
+      <div class="palco" id="arte-abertura"></div>
+    </div>
+  </section>
+  <div class="numeros">
+    <div><b>66</b><span>livros</span></div>
+    <div><b>1.189</b><span>capítulos</span></div>
+    <div><b>31.102</b><span>versículos</span></div>
+    <div><b>63</b><span>cenas desenhadas</span></div>
+  </div>
+
+  <section class="band mapa" id="historia">
+    <div class="in">
+      <h2>Uma só história, em nove partes</h2>
+      <p>A Bíblia tem 66 livros, escritos por cerca de 40 autores ao longo de uns 1.500 anos, mas conta uma única história: Deus criando, o ser humano se afastando e Deus vindo resgatar. Toque numa parte para ir até ela, ou leia tudo como um livro.</p>
+      <div class="trilha" id="trilha"></div>
+      <div class="narrador" id="narrador">
+        <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg>Narração</b>
+        <div class="grupo-chips" role="group" aria-label="Voz da narração"><span>Voz</span>
+          <button class="chip" type="button" data-voz="mulher" aria-pressed="true">Mulher</button>
+          <button class="chip" type="button" data-voz="homem" aria-pressed="false">Homem</button>
+        </div>
+        <div class="grupo-chips" role="group" aria-label="Velocidade da narração"><span>Ritmo</span>
+          <button class="chip" type="button" data-vel="0.8" aria-pressed="false">Devagar</button>
+          <button class="chip" type="button" data-vel="1" aria-pressed="true">Normal</button>
+          <button class="chip" type="button" data-vel="1.2" aria-pressed="false">Rápido</button>
+        </div>
+        <label class="interruptor"><input type="checkbox" id="sons" checked> Sons ao tocar nos desenhos</label>
+        <button class="btn sol mini" type="button" id="testar-voz">Testar a voz</button>
+        <p class="pequeno" id="sem-voz" hidden style="margin:0">Este navegador não tem voz em português. A narração funciona no Chrome, Edge e Safari.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="partes"></div>
+
+  <section class="band vindas" id="vinda-e-volta">
+    <div class="in">
+      <h2>Jesus veio, e Jesus vai voltar</h2>
+      <p>A Bíblia fala de duas vindas de Jesus. Na primeira, ele veio como um bebê, para morrer pelos nossos pecados, cumprindo profecias escritas séculos antes. Na segunda, virá em glória, como Rei, para buscar os seus e fazer novas todas as coisas. Toque em qualquer referência para ler o texto.</p>
+      <div class="duas">
+        <article class="painel">
+          <div id="arte-vinda"></div>
+          <div class="corpo">
+            <h3>A primeira vinda: profecias cumpridas</h3>
+            <div id="profecias"></div>
+          </div>
+        </article>
+        <article class="painel">
+          <div id="arte-volta"></div>
+          <div class="corpo">
+            <h3>A segunda vinda: o que a Bíblia promete</h3>
+            <div id="promessas"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band biblia" id="ler-a-biblia">
+    <div class="in">
+      <h2>Ler e buscar na Bíblia</h2>
+      <p>A Bíblia completa está aqui, livro por livro. Escreva uma referência, como <strong>João 3:16</strong> ou <strong>Salmos 23</strong>, ou uma palavra, como <strong>amor</strong> ou <strong>esperança</strong>.</p>
+      <form class="caixa-busca" id="form-busca" role="search">
+        <label class="sr" for="busca">Buscar na Bíblia</label>
+        <input id="busca" type="search" placeholder="Ex.: João 3:16, Salmos 23, perdão" autocomplete="off">
+        <button class="btn" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="#fff" stroke="#22303c" stroke-width="2.4"/><path d="M15 15 L21 21" stroke="#22303c" stroke-width="3" stroke-linecap="round"/></svg>
+          Buscar
+        </button>
+      </form>
+      <div class="sugestoes" id="sugestoes"></div>
+      <div class="leitor-biblia">
+        <div class="seletor">
+          <label for="sel-livro">Livro</label>
+          <select id="sel-livro"></select>
+          <label>Capítulo</label>
+          <div class="caps" id="caps"></div>
+        </div>
+        <div class="pagina" id="pagina" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="livros">
+    <div class="in">
+      <h2>Os 66 livros</h2>
+      <p>O Antigo Testamento tem 39 livros, escritos antes de Jesus. O Novo Testamento tem 27, escritos depois. Toque num livro para começar a ler.</p>
+      <div class="filtros" id="filtros">
+        <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-f="AT" aria-pressed="false">Antigo Testamento</button>
+        <button class="chip" type="button" data-f="NT" aria-pressed="false">Novo Testamento</button>
+      </div>
+      <div id="lista-livros"></div>
+      <p class="pequeno" style="margin-top:20px">A Bíblia católica tem 73 livros: inclui também Tobias, Judite, 1 e 2 Macabeus, Sabedoria, Eclesiástico e Baruc, além de trechos a mais em Ester e Daniel.</p>
+    </div>
+  </section>
+
+  <section class="band louvores" id="louvores">
+    <div class="notas-voando" aria-hidden="true"><span style="left:6%;animation-delay:-2s">♪</span><span style="left:30%;animation-delay:-7s">♫</span><span style="left:58%;animation-delay:-4s">♪</span><span style="left:84%;animation-delay:-10s">♫</span></div>
+    <div class="in">
+      <h2>Louvores</h2>
+      <p>Uma playlist para ouvir enquanto lê. Os vídeos tocam direto do YouTube, nos canais dos próprios artistas e gravadoras, com os direitos de cada um.</p>
+      <div class="toca">
+        <div class="player">
+          <div class="tela" id="tela">
+            <div id="yt-host"></div>
+            <div class="capa" id="capa">
+              <span class="disco" aria-hidden="true"></span>
+              <h3 id="capa-titulo">Playlist de louvores</h3>
+              <button class="btn" type="button" id="tocar-primeira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Tocar a playlist</button>
+            </div>
+            <div class="escudo" id="escudo" hidden title="Tocar ou pausar"></div>
+          </div>
+          <div class="controles">
+            <div class="tempo"><span id="t-atual">0:00</span><input type="range" id="t-barra" min="0" max="1000" value="0" aria-label="Posição da música"><span id="t-total">0:00</span></div>
+            <div class="ctl-linha">
+              <button class="ctl" type="button" id="aleatorio" aria-pressed="false" title="Ordem aleatória" aria-label="Ordem aleatória"><svg viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h3M3 17h4c1.6 0 2.8-1.6 3.8-3.4M13.2 9.4C14.2 7.6 15.4 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="ctl" type="button" id="anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M18 5 L8 12 L18 19Z M6 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+              <button class="ctl grande" type="button" id="pp" aria-label="Tocar"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" class="i-pausa"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#fff" stroke="#22303c" stroke-width="2"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#fff" stroke="#22303c" stroke-width="2"/></svg></button>
+              <button class="ctl" type="button" id="proxima" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M6 5 L16 12 L6 19Z M18 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+              <button class="ctl" type="button" id="repetir" aria-pressed="false" title="Repetir esta música" aria-label="Repetir esta música"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="14.5" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">1</text></svg></button>
+              <span class="vol"><button class="ctl" type="button" id="mudo" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="xis" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume"></span>
+            </div>
+          </div>
+          <p class="agora" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="agora">Escolha um louvor para começar</span></p>
+          <p class="direitos" id="direitos">Cada louvor pertence aos seus artistas, compositores e gravadoras. Os vídeos tocam direto do YouTube, sem cópia.</p>
+          <p class="aviso" id="aviso-arquivo" hidden>Abrindo o site direto do arquivo, o YouTube pode recusar tocar aqui dentro. Use o "Abrir o site.bat" desta pasta, ou publique no GitHub Pages, e tudo funciona.</p>
+        </div>
+        <div class="playlist">
+          <div class="pl-caixa">
+            <div class="pl-topo">
+              <div><b>Playlist</b><small id="pl-conta"></small></div>
+              <label class="pl-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input type="search" id="pl-filtro" placeholder="Procurar louvor ou artista" aria-label="Procurar louvor ou artista"></label>
+            </div>
+            <div class="lista" id="lista-louvores" role="list"></div>
+            <p class="pl-vazio" id="pl-vazio" hidden>Nenhum louvor encontrado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band amor" id="deus-te-ama">
+    <div class="in">
+      <h2>Deus te ama, e isso muda tudo</h2>
+      <p class="lead">Toda a Bíblia aponta para uma boa notícia. Ela cabe em quatro passos.</p>
+      <div class="passos" id="passos"></div>
+      <div class="oracao">
+        <div>
+          <h3>Quer começar hoje?</h3>
+          <p>Não existe uma fórmula mágica. O que importa é o coração sincero. Você pode conversar com Deus com suas próprias palavras, ou assim:</p>
+          <blockquote>Senhor Jesus, eu reconheço que pequei e preciso de ti. Creio que morreste na cruz por mim e ressuscitaste. Perdoa os meus pecados. Eu te recebo como meu Salvador e Senhor. Ensina-me a viver contigo. Amém.</blockquote>
+        </div>
+        <div>
+          <h3>Próximos passos</h3>
+          <ul>
+            <li>Leia o evangelho de <button class="btn clara mini" type="button" data-ref="Marcos 1" style="min-height:36px;padding:0 12px;font-size:15px">Marcos</button>, um capítulo por dia.</li>
+            <li>Converse com Deus todos os dias, com sinceridade.</li>
+            <li>Procure uma igreja perto de você que ensine a Bíblia.</li>
+            <li>Conte a alguém da sua decisão.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band rodape">
+  <div class="in">
+    <div>
+      <h4>A Bíblia em desenhos</h4>
+      <p>Um projeto livre e gratuito para contar a história da Bíblia a qualquer pessoa, de qualquer idade. É proibida a venda.</p>
+      <p>Os resumos e desenhos recontam a Bíblia de forma simples. Para conhecer a história completa, leia a própria Bíblia.</p>
+    </div>
+    <div>
+      <h4>Navegar</h4>
+      <ul>
+        <li><a href="#historia">A história</a></li>
+        <li><a href="#ler-a-biblia">Ler a Bíblia</a></li>
+        <li><a href="#louvores">Louvores</a></li>
+        <li><a href="#deus-te-ama">Deus te ama</a></li>
+        <li><a href="atividades.html">Atividades: quiz e cruzadinha</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sobre</h4>
+      <ul>
+        <li><a href="creditos.html">Termos de uso e créditos</a></li>
+        <li><a href="creditos.html#biblia">Texto bíblico: Bíblia Livre</a></li>
+        <li><a href="creditos.html#louvores">Créditos dos louvores</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<dialog class="livro-aberto" id="livro" aria-labelledby="dl-titulo">
+  <div class="dl-topo">
+    <b id="dl-titulo">A história da Bíblia</b>
+    <button class="btn clara mini" type="button" id="fechar" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="#22303c" stroke-width="3" stroke-linecap="round"/></svg>Fechar
+    </button>
+  </div>
+  <div class="barra"><i id="dl-barra"></i></div>
+  <div class="dl-corpo" id="dl-corpo"></div>
+  <div class="dl-baixo">
+    <button class="btn azul mini" type="button" id="dl-ant">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar
+    </button>
+    <div class="meio">
+      <button class="btn sol mini" type="button" id="dl-ouvir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg>Ouvir</button>
+      <label class="interruptor"><input type="checkbox" id="dl-auto"> Narrar tudo</label>
+      <span id="dl-pos">1 de 63</span>
+    </div>
+    <button class="btn mini" type="button" id="dl-prox">
+      Avançar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<script src="js/desenhos.js?v=4"></script>
+<script src="js/interacao.js?v=4"></script>
+<script src="js/historia.js?v=4"></script>
+<script src="js/livros.js?v=4"></script>
+<script src="js/louvores.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/biblia.js?v=4" defer></script>
+</body>
+</html>

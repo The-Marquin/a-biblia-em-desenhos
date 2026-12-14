@@ -1,0 +1,540 @@
+/* A Bíblia em desenhos — monta o site */
+{
+  const d = D;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tira = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+  const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const guarda = {
+    ler(k, p) { try { const v = localStorage.getItem('bd-' + k); return v === null ? p : JSON.parse(v); } catch (e) { return p; } },
+    por(k, v) { try { localStorage.setItem('bd-' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+
+  /* ---------- narração: utilidades ---------- */
+  const VOZ = Interacao;
+  const falavel = (r) => String(r).replace(/(\d+):(\d+)(?:-(\d+))?/g, (m, c, v, v2) => c + ', versículo ' + v + (v2 ? ' a ' + v2 : ''));
+  function emFrases(textos) {
+    let n = 0;
+    return textos.map((t) => VOZ.frases(t).filter((f) => f.trim()).map((f) => `<span class="s" data-s="${n++}">${esc(f.trim())}</span>`).join(' '));
+  }
+  const ICO_SOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg>';
+  const DEDO = '<span class="dica-toque" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 .8a2 2 0 0 1 1.6 2.3L17.6 19a3 3 0 0 1-3 2.5H11a3 3 0 0 1-2.4-1.2L5.4 16a1.8 1.8 0 0 1 2.6-2.4L9 14.6" fill="#ffe0c2" stroke="#22303c" stroke-width="1.8" stroke-linejoin="round"/></svg>Toque!</span>';
+
+  /* ---------- todas as cenas em sequência ---------- */
+  const CENAS = [];
+  PARTES.forEach((p, ip) => p.cenas.forEach((c) => CENAS.push(Object.assign({ parte: ip }, c))));
+  const total = CENAS.length;
+  document.querySelectorAll('.numeros b')[3].textContent = total;
+
+  /* ---------- animação só do que está na tela ---------- */
+  const olho = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('ativa', e.isIntersecting)), { rootMargin: '80px' }) : null;
+  const animar = (raiz) => raiz.querySelectorAll('svg.cena').forEach((s) => olho ? olho.observe(s) : s.classList.add('ativa'));
+
+  /* ---------- abertura ---------- */
+  const livroAberto = '<g>' + d.an('an-pulsa', '<ellipse cx="160" cy="178" rx="80" ry="22" fill="#fff3b0" opacity=".55"/>') +
+    '<path d="M70 196 C110 176 140 178 160 190 C180 178 210 176 250 196 L250 206 L70 206Z" fill="#8b2f2a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M76 190 C112 170 140 172 160 184 L160 200 C140 190 112 188 76 204Z" fill="#fffaf0" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M244 190 C208 170 180 172 160 184 L160 200 C180 190 208 188 244 204Z" fill="#fbf2dc" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M92 190 C116 180 138 182 152 188 M92 196 C116 186 138 188 152 194 M168 188 C182 182 204 180 228 190 M168 194 C182 188 204 186 228 196" stroke="#c9b48a" stroke-width="2" fill="none"/>' +
+    '<path d="M150 188 L156 206 L162 188" fill="#e8503a" stroke="#22303c" stroke-width="1.5"/></g>';
+  const abertura = d.ceu('dawn') + d.raios(214, 70, '#fff', .3) + d.sol(214, 70, 22) + d.nuvem(20, 40, 1) + d.nuvem(120, 24, .7) + d.nuvem(262, 46, .8) +
+    '<path d="M110 150 Q214 74 320 150Z" fill="#a9d68f" stroke="#22303c" stroke-width="2.5"/>' + d.cruz(214, 106, .55, '#8a5a33') +
+    d.morros(168, '#b7dfa0', '#7cc36b') +
+    '<path d="M150 200 C120 184 196 170 182 156 C172 146 206 132 214 112 L220 112 C216 134 188 148 196 158 C212 176 170 186 196 200Z" fill="#f2d49a" stroke="#22303c" stroke-width="2"/>' +
+    d.arvore(40, 176, .9, '#e8503a') + d.arvore(290, 172, .8) + d.palmeira(76, 168, .6) + d.ovelha(260, 186) + d.ovelha(286, 192, .9, true) +
+    d.P(196, 150, { c: '#e8503a', s: .35, m: 1, k: 1 }) + d.P(204, 146, { c: '#3aa6dd', s: .38, k: 2 }) + d.pomba(70, 80, .8) + d.pomba(110, 98, .5, true) + livroAberto;
+  $('#arte-abertura').innerHTML = d.cena(abertura, 'Uma Bíblia aberta diante de um caminho que leva a uma colina com uma cruz, sob o nascer do sol');
+
+  /* ---------- ícones das partes ---------- */
+  const IC = [
+    '<circle cx="20" cy="20" r="11" fill="#ffd54a" stroke="#22303c" stroke-width="2.5"/><path d="M20 3v4M20 33v4M3 20h4M33 20h4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+    '<path d="M20 5l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff3b0" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>',
+    '<path d="M9 34V13a5 5 0 0 1 10 0v21zM21 34V13a5 5 0 0 1 10 0v21z" fill="#e9e2d2" stroke="#22303c" stroke-width="2.5"/>',
+    '<path d="M6 34V16h4v-4h4v4h4v-4h4v4h4v-4h4v4h4v18z" fill="#f2d49a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>',
+    '<path d="M7 30V13l7 6 6-10 6 10 7-6v17z" fill="#ffc83a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>',
+    '<rect x="8" y="11" width="24" height="18" fill="#fbf0d4" stroke="#22303c" stroke-width="2.5"/><path d="M13 17h14M13 23h10" stroke="#b9a37a" stroke-width="2.5"/>',
+    '<circle cx="20" cy="20" r="13" fill="#e8a64a" stroke="#22303c" stroke-width="2.5"/><circle cx="20" cy="21" r="8" fill="#f4c66a" stroke="#22303c" stroke-width="2"/><circle cx="17" cy="19" r="1.4" fill="#22303c"/><circle cx="23" cy="19" r="1.4" fill="#22303c"/>',
+    '<rect x="17" y="5" width="6" height="30" fill="#fff" stroke="#22303c" stroke-width="2.5"/><rect x="9" y="12" width="22" height="6" fill="#fff" stroke="#22303c" stroke-width="2.5"/>',
+    '<path d="M5 22c6-8 16-8 22-1l7-3-3 8c-6 7-18 7-26-4z" fill="#fff" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>'
+  ];
+  $('#trilha').innerHTML = PARTES.map((p, i) => `<a class="parada" href="#${p.id}" style="--c:${p.cor}"><div class="bola"><svg viewBox="0 0 40 40" aria-hidden="true">${IC[i]}</svg></div><b>${esc(p.n)}</b><span>${p.cenas.length} cenas</span></a>`).join('');
+
+  /* ---------- as partes e cenas ---------- */
+  const bolhas = () => [12, 28, 47, 63, 81, 92].map((x, i) => `<i style="left:${x}%;bottom:-40px;width:${18 + i * 7}px;height:${18 + i * 7}px;animation-delay:-${i * 1.6}s"></i>`).join('');
+  let gi = 0;
+  $('#partes').innerHTML = PARTES.map((p) => {
+    const cenas = p.cenas.map((c) => {
+      const i = gi++;
+      const fr = emFrases([c.t, c.x, c.v]);
+      return `<article class="cena-bloco" id="cena-${i + 1}">
+        <div class="quadro">${d.cena(c.s, 'Desenho: ' + esc(c.t))}<span class="num">${i + 1} de ${total}</span>${DEDO}</div>
+        <div class="cena-texto">
+          <span class="ref">${esc(c.r)}</span>
+          <h3>${fr[0]}</h3>
+          <p>${fr[1]}</p>
+          <blockquote class="versiculo">${fr[2]}<cite><button class="chip" type="button" data-ref="${esc(c.vr)}" style="min-height:36px;padding:0 12px;margin-top:6px">${esc(c.vr)} · ler</button></cite></blockquote>
+          <div class="btns">
+            <button class="btn sol mini" type="button" data-ouvir="${i}">${ICO_SOM}<span>Ouvir</span></button>
+            <button class="btn azul mini" type="button" data-abrir="${i}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Tela cheia
+            </button>
+            <button class="btn clara mini" type="button" data-ref="${esc(c.r.split('·')[0].trim())}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 Q8 3 12 6 Q16 3 20 5 V19 Q16 17 12 20 Q8 17 4 19Z" fill="#fbe6b4" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M12 6 V20" stroke="#22303c" stroke-width="2"/></svg>Ler na Bíblia
+            </button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+    return `<section id="${p.id}">
+      <div class="band parte-cab" style="--c:${p.cor}"><div class="bolhas" aria-hidden="true">${bolhas()}</div>
+        <div class="in"><div><div class="livros">${esc(p.livros)}</div><h2>${esc(p.n)}</h2><p>${esc(p.resumo)}</p></div>
+        <button class="btn clara" type="button" data-abrir="${CENAS.findIndex((c) => c.t === p.cenas[0].t)}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="${p.cor}" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Ler esta parte</button></div>
+      </div>
+      <div class="band"><div class="in cenas">${cenas}</div></div>
+    </section>`;
+  }).join('');
+  animar(document);
+
+  /* ---------- narrar cenas ---------- */
+  let narrando = -1, noDialogo = false;
+  function marcar(raiz, n) {
+    raiz.querySelectorAll('.s.lendo').forEach((e) => e.classList.remove('lendo'));
+    const s = raiz.querySelector('[data-s="' + n + '"]');
+    if (s) s.classList.add('lendo');
+  }
+  function limparMarcas() {
+    document.querySelectorAll('.lendo').forEach((e) => e.classList.remove('lendo'));
+    document.querySelectorAll('.quadro.falando').forEach((e) => e.classList.remove('falando'));
+    document.querySelectorAll('.btn.ouvindo').forEach((b) => { b.classList.remove('ouvindo'); const s = b.querySelector('span'); if (s) s.textContent = b.dataset.rotulo || 'Ouvir'; });
+  }
+  function pararTudo() { VOZ.parar(); limparMarcas(); narrando = -1; noDialogo = false; }
+  function ouvirCena(i, raiz, botao, fim) {
+    VOZ.parar(); limparMarcas();
+    narrando = i;
+    const c = CENAS[i];
+    const q = raiz.querySelector('.quadro');
+    if (q) q.classList.add('falando');
+    if (botao) { botao.classList.add('ouvindo'); const s = botao.querySelector('span'); if (s) { botao.dataset.rotulo = botao.dataset.rotulo || s.textContent; s.textContent = 'Parar'; } }
+    const ok = VOZ.narrar([c.t, c.x, c.v + ' ' + falavel(c.vr)], {
+      frase: (n) => marcar(raiz, n),
+      fim: () => { limparMarcas(); narrando = -1; if (fim) fim(); }
+    });
+    if (!ok) { limparMarcas(); narrando = -1; }
+  }
+  function ouvirDialogo() {
+    noDialogo = true;
+    ouvirCena(atual, $('#dl-corpo'), $('#dl-ouvir'), () => {
+      if ($('#dl-auto').checked && atual < total - 1 && dlg.open) setTimeout(() => { if (dlg.open && noDialogo) mostrar(atual + 1, 1); }, 900);
+      else noDialogo = false;
+    });
+  }
+
+  /* ---------- leitor em tela cheia ---------- */
+  const dlg = $('#livro');
+  let atual = guarda.ler('cena', 0);
+  function mostrar(i, dir) {
+    atual = Math.max(0, Math.min(total - 1, i));
+    guarda.por('cena', atual);
+    const c = CENAS[atual], p = PARTES[c.parte];
+    const corpo = $('#dl-corpo');
+    const fr = emFrases([c.t, c.x, c.v]);
+    corpo.innerHTML = `<div class="quadro">${d.cena(c.s, 'Desenho: ' + esc(c.t))}${DEDO}</div>
+      <div class="cena-texto"><span class="ref">${esc(p.n)} · ${esc(c.r)}</span><h3>${fr[0]}</h3><p>${fr[1]}</p>
+      <blockquote class="versiculo">${fr[2]}<cite>${esc(c.vr)}</cite></blockquote></div>`;
+    corpo.querySelector('svg').classList.add('ativa');
+    corpo.classList.remove('virando', 'voltando');
+    void corpo.offsetWidth;
+    if (dir) corpo.classList.add(dir > 0 ? 'virando' : 'voltando');
+    corpo.scrollTop = 0;
+    $('#dl-titulo').textContent = p.n;
+    $('#dl-pos').textContent = (atual + 1) + ' de ' + total;
+    $('#dl-barra').style.width = ((atual + 1) / total * 100) + '%';
+    $('#dl-ant').disabled = atual === 0;
+    $('#dl-prox').disabled = atual === total - 1;
+    if (noDialogo) ouvirDialogo();
+  }
+  function abrirLivro(i) {
+    mostrar(i, 0);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  $('#comecar').addEventListener('click', () => abrirLivro(atual));
+  $('#fechar').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+  dlg.addEventListener('close', () => { if (noDialogo) pararTudo(); });
+  $('#dl-ouvir').addEventListener('click', () => { if (noDialogo && VOZ.falando()) pararTudo(); else ouvirDialogo(); });
+  $('#dl-auto').checked = guarda.ler('auto', false);
+  $('#dl-auto').addEventListener('change', (e) => { guarda.por('auto', e.target.checked); if (e.target.checked && !VOZ.falando()) ouvirDialogo(); });
+  $('#dl-ant').addEventListener('click', () => mostrar(atual - 1, -1));
+  $('#dl-prox').addEventListener('click', () => mostrar(atual + 1, 1));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowRight') mostrar(atual + 1, 1);
+    if (e.key === 'ArrowLeft') mostrar(atual - 1, -1);
+  });
+
+  /* ---------- livros: nomes e referências ---------- */
+  const CHAVES = {};
+  LIVROS.forEach((l, i) => {
+    const add = (k) => { k = norm(k).replace(/[\s.]/g, ''); if (k && !(k in CHAVES)) CHAVES[k] = i; };
+    add(l[0]); add(l[1]); l[5].split(' ').forEach(add); add(l[5]);
+  });
+  CHAVES.jo = 42; CHAVES.joao = 42;
+  const NOMES = LIVROS.map((l) => norm(l[0]).replace(/\s/g, ''));
+  function livroDe(txt, original, comNumero) {
+    if (/(^|\s)j[óÓ](\s|$|\d)/.test(original) || /^j[óÓ]$/i.test(original.trim())) return 17;
+    const k = norm(txt).replace(/[\s.]/g, '');
+    if (k in CHAVES) return CHAVES[k];
+    if (comNumero && k.length >= 2) { const i = NOMES.findIndex((n) => n.startsWith(k)); if (i >= 0) return i; }
+    return -1;
+  }
+  function lerRef(q) {
+    const o = String(q).replace(/[–—]/g, '-').trim();
+    const m = norm(o).match(/^([1-3]?\s*[a-z]+(?:\s+(?:dos|das|de|do)?\s*[a-z]+)*?)\.?\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*-\s*(\d+))?)?(?:\s*-\s*(\d+))?$/);
+    if (!m) return null;
+    const li = livroDe(m[1], o, !!m[2]);
+    if (li < 0) return null;
+    const cap = Math.min(+(m[2] || 1), LIVROS[li][2]);
+    return { l: li, c: cap, v: m[3] ? +m[3] : 0, v2: m[4] ? +m[4] : (m[3] ? +m[3] : 0) };
+  }
+
+  /* ---------- Bíblia: leitor ---------- */
+  const sel = $('#sel-livro'), caps = $('#caps'), pag = $('#pagina');
+  sel.innerHTML = '<optgroup label="Antigo Testamento">' + LIVROS.slice(0, 39).map((l, i) => `<option value="${i}">${esc(l[0])}</option>`).join('') + '</optgroup>' +
+    '<optgroup label="Novo Testamento">' + LIVROS.slice(39).map((l, i) => `<option value="${i + 39}">${esc(l[0])}</option>`).join('') + '</optgroup>';
+  let pos = guarda.ler('cap', { l: 42, c: 3 });
+  const pronta = () => typeof BIBLIA !== 'undefined';
+
+  function desenharCaps() {
+    const n = LIVROS[pos.l][2];
+    caps.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" data-cap="${i + 1}" aria-current="${i + 1 === pos.c}" aria-label="Capítulo ${i + 1}">${i + 1}</button>`).join('');
+  }
+  function abrirCap(l, c, v, v2, rolar) {
+    pos = { l: l, c: c };
+    guarda.por('cap', pos);
+    sel.value = l;
+    desenharCaps();
+    const nome = LIVROS[l][0];
+    if (!pronta()) { pag.innerHTML = `<h3>${esc(nome)} ${c}</h3><p>Carregando a Bíblia…</p>`; return; }
+    const vs = BIBLIA[l][c - 1] || [];
+    const anterior = c > 1 ? [l, c - 1] : (l > 0 ? [l - 1, LIVROS[l - 1][2]] : null);
+    const proximo = c < LIVROS[l][2] ? [l, c + 1] : (l < 65 ? [l + 1, 1] : null);
+    if (narrandoCap) { VOZ.parar(); narrandoCap = false; }
+    pag.innerHTML = `<h3>${esc(nome)} ${c} <span class="pequeno">${vs.length} versículos</span>
+        <button class="btn sol mini" type="button" data-ouvircap="1" style="margin-left:auto">${ICO_SOM}<span>Ouvir capítulo</span></button></h3>
+      <div class="texto-b">${vs.map((t, i) => `<span id="v-${i + 1}"${v && i + 1 >= v && i + 1 <= v2 ? ' class="alvo"' : ''}><sup>${i + 1}</sup>${esc(t)} </span>`).join('')}</div>
+      <div class="nav-cap">
+        ${anterior ? `<button class="btn sol mini" type="button" data-ir="${anterior[0]},${anterior[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#22303c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(LIVROS[anterior[0]][0])} ${anterior[1]}</button>` : '<span></span>'}
+        ${proximo ? `<button class="btn mini" type="button" data-ir="${proximo[0]},${proximo[1]}">${esc(LIVROS[proximo[0]][0])} ${proximo[1]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ''}
+      </div>`;
+    if (rolar) {
+      const alvo = v ? pag.querySelector('#v-' + v) : null;
+      (alvo || pag).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: alvo ? 'center' : 'start' });
+    }
+  }
+  let narrandoCap = false;
+  function ouvirCap(botao) {
+    if (narrandoCap) { pararTudo(); narrandoCap = false; return; }
+    pararTudo();
+    const vs = BIBLIA[pos.l][pos.c - 1] || [];
+    narrandoCap = true;
+    botao.classList.add('ouvindo'); botao.dataset.rotulo = 'Ouvir capítulo'; botao.querySelector('span').textContent = 'Parar';
+    VOZ.narrar([LIVROS[pos.l][0] + ', capítulo ' + pos.c + '.'].concat(vs), {
+      frase: (n, k) => {
+        pag.querySelectorAll('.texto-b .lendo').forEach((e) => e.classList.remove('lendo'));
+        const v = pag.querySelector('#v-' + k);
+        if (v) { v.classList.add('lendo'); v.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      },
+      fim: () => { narrandoCap = false; limparMarcas(); }
+    });
+  }
+  sel.addEventListener('change', () => abrirCap(+sel.value, 1, 0, 0, false));
+  caps.addEventListener('click', (e) => { const b = e.target.closest('[data-cap]'); if (b) abrirCap(pos.l, +b.dataset.cap, 0, 0, true); });
+  pag.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ir]');
+    if (b) { const [l, c] = b.dataset.ir.split(',').map(Number); abrirCap(l, c, 0, 0, true); }
+    const oc = e.target.closest('[data-ouvircap]');
+    if (oc) { ouvirCap(oc); return; }
+    const r = e.target.closest('[data-vai]');
+    if (r) { const [l, c, v] = r.dataset.vai.split(',').map(Number); abrirCap(l, c, v, v, true); }
+  });
+
+  function abrirRef(txt) {
+    const r = lerRef(txt);
+    if (!r) return false;
+    if (dlg.open) dlg.close();
+    abrirCap(r.l, r.c, r.v, r.v2, true);
+    return true;
+  }
+
+  /* ---------- Bíblia: busca ---------- */
+  let indice = null;
+  function construirIndice() {
+    indice = [];
+    BIBLIA.forEach((lv, l) => lv.forEach((cp, c) => cp.forEach((t, v) => indice.push([l, c + 1, v + 1, t, norm(t)]))));
+    return indice;
+  }
+  function buscar(q) {
+    q = q.trim();
+    if (!q) return;
+    if (abrirRef(q)) return;
+    const PEQ = new Set(['a', 'o', 'e', 'as', 'os', 'ao', 'aos', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'um', 'uma', 'que', 'se', 'por', 'para', 'com']);
+    const frase = norm(q).replace(/\s+/g, ' ');
+    let termos = [frase];
+    if (frase.includes(' ')) {
+      if (!pronta() || !(indice || construirIndice()).some((it) => it[4].includes(frase))) {
+        termos = frase.split(' ').filter((t) => t.length > 1 && !PEQ.has(t));
+      }
+    }
+    if (!termos.length) termos = [frase];
+    const casa = (s) => termos.every((t) => s.includes(t));
+    const hl = (txt) => {
+      const n = norm(txt), marcas = [];
+      termos.forEach((t) => { let i = n.indexOf(t); while (i >= 0) { marcas.push([i, i + t.length]); i = n.indexOf(t, i + t.length); } });
+      marcas.sort((a, b) => a[0] - b[0]);
+      let out = '', ult = 0;
+      marcas.forEach(([a, b]) => { if (a < ult) return; out += esc(txt.slice(ult, a)) + '<mark>' + esc(txt.slice(a, b)) + '</mark>'; ult = b; });
+      return out + esc(txt.slice(ult));
+    };
+    const naHistoria = CENAS.map((c, i) => [c, i]).filter(([c]) => casa(norm(c.t + ' ' + c.x + ' ' + c.v))).slice(0, 6);
+    let html = `<h3>Resultados para “${esc(q)}”</h3>`;
+    if (naHistoria.length) {
+      html += '<div class="res-grupo">Nas histórias desenhadas</div><div class="resultados">' +
+        naHistoria.map(([c, i]) => `<button class="res" type="button" data-abrir="${i}"><b>${esc(c.t)}</b> · ${esc(c.r)}</button>`).join('') + '</div>';
+    }
+    if (!pronta()) { pag.innerHTML = html + '<p>A Bíblia ainda está carregando. Tente de novo em um instante.</p>'; return; }
+    if (!indice) construirIndice();
+    const achados = [];
+    let n = 0;
+    for (const it of indice) { if (casa(it[4])) { n++; if (achados.length < 150) achados.push(it); } }
+    html += `<div class="res-grupo">Na Bíblia: ${n.toLocaleString('pt-BR')} versículo${n === 1 ? '' : 's'}${n > 150 ? ' (mostrando os 150 primeiros)' : ''}</div>`;
+    html += n ? '<div class="resultados">' + achados.map(([l, c, v, t]) => `<button class="res" type="button" data-vai="${l},${c},${v}"><b>${esc(LIVROS[l][0])} ${c}:${v}</b> ${hl(t)}</button>`).join('') + '</div>'
+      : '<p>Nenhum versículo encontrado. Tente outra palavra, ou uma referência como João 3:16.</p>';
+    pag.innerHTML = html;
+    pag.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('#form-busca').addEventListener('submit', (e) => { e.preventDefault(); buscar($('#busca').value); });
+  $('#sugestoes').innerHTML = ['João 3:16', 'Salmos 23', 'Romanos 8:28', '1 Coríntios 13', 'Isaías 53', 'amor', 'esperança', 'não temas'].map((s) => `<button class="chip" type="button" data-busca="${esc(s)}">${esc(s)}</button>`).join('');
+  $('#sugestoes').addEventListener('click', (e) => { const b = e.target.closest('[data-busca]'); if (b) { $('#busca').value = b.dataset.busca; buscar(b.dataset.busca); } });
+
+  /* ---------- cliques que valem para a página toda ---------- */
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-ouvir]');
+    if (o) {
+      const i = +o.dataset.ouvir;
+      if (narrando === i && !noDialogo) pararTudo(); else { noDialogo = false; ouvirCena(i, o.closest('.cena-bloco'), o); }
+      return;
+    }
+    const a = e.target.closest('[data-abrir]');
+    if (a) { pararTudo(); abrirLivro(+a.dataset.abrir); return; }
+    const r = e.target.closest('[data-ref]');
+    if (r) abrirRef(r.dataset.ref);
+  });
+
+  /* ---------- vinda e volta ---------- */
+  const achar = (t) => CENAS.find((c) => c.t === t);
+  $('#arte-vinda').innerHTML = d.cena(achar('Nasce Jesus').s, 'Jesus nasce na manjedoura sob a estrela');
+  $('#arte-volta').innerHTML = d.cena(achar('Jesus vai voltar').s, 'Jesus volta nas nuvens com os anjos');
+  const PROF = [
+    ['Miqueias 5:2', 'Nasceria em Belém', 'Mateus 2:1'],
+    ['Isaías 7:14', 'Nasceria de uma virgem', 'Mateus 1:23'],
+    ['Isaías 40:3', 'Um mensageiro prepararia o caminho', 'Mateus 3:3'],
+    ['Zacarias 9:9', 'Entraria em Jerusalém num jumentinho', 'Mateus 21:5'],
+    ['Salmos 41:9', 'Seria traído por um amigo', 'João 13:18'],
+    ['Zacarias 11:12', 'Vendido por trinta moedas de prata', 'Mateus 26:15'],
+    ['Salmos 22:18', 'Lançariam sorte sobre as suas roupas', 'João 19:24'],
+    ['Isaías 53:5', 'Ferido pelos nossos pecados', '1 Pedro 2:24'],
+    ['Salmos 16:10', 'Não ficaria no túmulo', 'Atos 2:31']
+  ];
+  $('#profecias').innerHTML = PROF.map((p) => `<div class="linha"><div><button type="button" data-ref="${p[0]}">${p[0]}</button><small>${p[1]}</small></div><span class="seta" aria-label="cumprido em">→</span><div><button type="button" data-ref="${p[2]}">${p[2]}</button><small>Cumprido</small></div></div>`).join('');
+  const PROM = [
+    ['João 14:3', 'Ele prometeu voltar para nos buscar e nos levar para estar com ele.'],
+    ['Atos 1:11', 'Voltará do mesmo modo que os discípulos o viram subir ao céu.'],
+    ['Mateus 24:14', 'Antes do fim, o evangelho será pregado a todas as nações.'],
+    ['Mateus 24:36', 'Ninguém sabe o dia nem a hora, por isso devemos estar sempre prontos.'],
+    ['Mateus 24:30', 'Todos o verão vindo sobre as nuvens, com poder e grande glória.'],
+    ['1 Tessalonicenses 4:16-17', 'Ao som da trombeta, os mortos em Cristo ressuscitarão, e os vivos serão arrebatados para encontrá-lo.'],
+    ['Apocalipse 21:4', 'Não haverá mais morte, nem choro, nem dor.'],
+    ['Apocalipse 22:20', 'As últimas palavras de Jesus na Bíblia: certamente venho em breve.']
+  ];
+  $('#promessas').innerHTML = PROM.map((p, i) => `<div class="promessa"><span class="ic">${i + 1}</span><p>${esc(p[1])} <button type="button" data-ref="${p[0]}">${p[0]}</button></p></div>`).join('');
+
+  /* ---------- os 66 livros ---------- */
+  let filtro = 'todos';
+  function desenharLivros() {
+    const html = Object.keys(GRUPOS).filter((g) => filtro === 'todos' || GRUPOS[g].t === filtro).map((g) => {
+      const G = GRUPOS[g];
+      const ls = LIVROS.map((l, i) => [l, i]).filter(([l]) => l[3] === g);
+      return `<div class="grupo-livros"><h3 style="--c:${G.cor}"><i></i>${esc(G.n)} <span class="pequeno">${ls.length} ${ls.length === 1 ? 'livro' : 'livros'}</span></h3><div class="livros">` +
+        ls.map(([l, i]) => `<button class="livro" type="button" data-ref="${esc(l[0])} 1" style="--c:${G.cor}"><span class="lombada">${esc(l[1])}</span><div><b>${esc(l[0])}</b><small>${l[2]} ${l[2] === 1 ? 'capítulo' : 'capítulos'}</small><span>${esc(l[4])}</span></div></button>`).join('') + '</div></div>';
+    }).join('');
+    $('#lista-livros').innerHTML = html;
+  }
+  $('#filtros').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    filtro = b.dataset.f;
+    document.querySelectorAll('#filtros .chip').forEach((c) => c.setAttribute('aria-pressed', c === b));
+    desenharLivros();
+  });
+  desenharLivros();
+
+  /* ---------- louvores ---------- */
+  const tela = $('#tela'), lista = $('#lista-louvores'), escudo = $('#escudo');
+  let faixa = -1, player = null, pronto = false, apiPedida = false, tocando = false, falhas = 0, ordem = LOUVORES.map((_, i) => i);
+  let aleatorio = guarda.ler('aleatorio', false), repetir = guarda.ler('repetir', false), volume = guarda.ler('volume', 80), mudo = false;
+  if (location.protocol === 'file:') $('#aviso-arquivo').hidden = false;
+  const canal = (c) => String(c || '').replace(/ - Topic$/, ' (oficial)');
+  $('#pl-conta').textContent = LOUVORES.length + ' louvores';
+  lista.innerHTML = LOUVORES.map((m, i) => `<button class="faixa" type="button" role="listitem" data-faixa="${i}" aria-current="false" data-busca="${esc(tira(m[1] + ' ' + m[2]).toLowerCase())}">
+    <span class="nr">${String(i + 1).padStart(2, '0')}</span>
+    <span class="play">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>'}</span>
+    <span class="nm"><b>${esc(m[1])}</b><small>${esc(m[2])}</small><small class="dir">© ${esc(m[2])} · canal ${esc(canal(m[3]))}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`).join('');
+  const embaralha = () => { ordem = LOUVORES.map((_, i) => i); if (aleatorio) for (let i = ordem.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; } };
+  embaralha();
+  const marcaBotoes = () => {
+    $('#aleatorio').setAttribute('aria-pressed', aleatorio);
+    $('#repetir').setAttribute('aria-pressed', repetir);
+    $('#volume').value = mudo ? 0 : volume;
+    $('#volume').style.setProperty('--p', (mudo ? 0 : volume) + '%');
+    $('#mudo').classList.toggle('sem-som', mudo || volume === 0);
+    document.querySelector('.player').classList.toggle('tocando', tocando);
+    $('#pp').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
+  };
+  marcaBotoes();
+  function rolarAte(el) {
+    lista.scrollTo({ top: el.offsetTop - lista.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' });
+  }
+  function carregarApi() {
+    if (apiPedida) return;
+    apiPedida = true;
+    window.onYouTubeIframeAPIReady = () => { if (faixa >= 0) tocar(faixa); };
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => { apiPedida = 'falhou'; if (faixa >= 0) tocar(faixa); };
+    document.head.appendChild(s);
+  }
+  /* o vídeo fica travado: sem controles do YouTube, sem tela cheia, sem links; só a imagem */
+  const VARS = { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, playsinline: 1, cc_load_policy: 0 };
+  function tocar(i) {
+    faixa = (i + LOUVORES.length) % LOUVORES.length;
+    const [id, nome, art] = LOUVORES[faixa];
+    lista.querySelectorAll('.faixa').forEach((f, j) => f.setAttribute('aria-current', j === faixa));
+    rolarAte(lista.children[faixa]);
+    $('#capa-titulo').textContent = nome + ' · ' + art;
+    $('#agora').innerHTML = `<b>${esc(nome)}</b> · ${esc(art)}`;
+    $('#direitos').textContent = `© Todos os direitos de "${nome}" pertencem a ${art}, compositores e gravadora. Vídeo publicado no YouTube pelo canal ${canal(LOUVORES[faixa][3])}.`;
+    $('#capa').hidden = true;
+    escudo.hidden = false;
+    if (window.YT && YT.Player) {
+      if (player && pronto) { player.loadVideoById(id); return; }
+      if (player) return; /* ainda carregando: o onReady toca a faixa escolhida */
+      $('#yt-host').innerHTML = '<div id="yt"></div>';
+      player = new YT.Player('yt', {
+        host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: VARS,
+        events: {
+          onReady: (e) => {
+            pronto = true;
+            e.target.setVolume(volume); if (mudo) e.target.mute();
+            if (LOUVORES[faixa][0] !== id) e.target.loadVideoById(LOUVORES[faixa][0]);
+          },
+          onError: () => {
+            /* vídeo recusou tocar aqui dentro: avisa e pula para o próximo */
+            $('#agora').innerHTML = '<b>' + esc(LOUVORES[faixa][1]) + '</b> não pôde tocar aqui. Pulando...';
+            if (++falhas < LOUVORES.length) setTimeout(() => proxima(1), 1500);
+          },
+          onStateChange: (e) => {
+            tocando = e.data === 1 || e.data === 3;
+            if (e.data === 1) falhas = 0;
+            marcaBotoes();
+            if (e.data === 0) { if (repetir) { player.seekTo(0); player.playVideo(); } else proxima(1); }
+          }
+        }
+      });
+    } else if (apiPedida === 'falhou') {
+      const q = Object.entries(VARS).map(([k, v]) => k + '=' + v).join('&');
+      $('#yt-host').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="${esc(nome)}" allow="autoplay; encrypted-media"></iframe>`;
+      escudo.hidden = true;
+    } else carregarApi();
+  }
+  function proxima(passo) {
+    if (faixa < 0) return tocar(0);
+    const k = ordem.indexOf(faixa);
+    tocar(ordem[(k + passo + ordem.length) % ordem.length]);
+  }
+  function alternar() {
+    if (!player || !player.getPlayerState) return faixa < 0 ? tocar(aleatorio ? ordem[0] : 0) : null;
+    if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
+  }
+  const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  let arrastando = false;
+  setInterval(() => {
+    if (!player || !player.getDuration || arrastando) return;
+    const d = player.getDuration() || 0, t = player.getCurrentTime() || 0;
+    $('#t-atual').textContent = mmss(t); $('#t-total').textContent = mmss(d);
+    const b = $('#t-barra');
+    b.value = d ? Math.round(t / d * 1000) : 0;
+    b.style.setProperty('--p', (b.value / 10) + '%');
+  }, 500);
+  $('#t-barra').addEventListener('input', (e) => { arrastando = true; e.target.style.setProperty('--p', (e.target.value / 10) + '%'); });
+  $('#t-barra').addEventListener('change', (e) => { arrastando = false; if (player && player.getDuration) player.seekTo(player.getDuration() * e.target.value / 1000, true); });
+  $('#volume').addEventListener('input', (e) => { volume = +e.target.value; mudo = false; guarda.por('volume', volume); if (player && player.setVolume) { player.setVolume(volume); player.unMute(); } marcaBotoes(); });
+  $('#mudo').addEventListener('click', () => { mudo = !mudo; if (player && player.mute) mudo ? player.mute() : player.unMute(); marcaBotoes(); });
+  $('#aleatorio').addEventListener('click', () => { aleatorio = !aleatorio; guarda.por('aleatorio', aleatorio); embaralha(); marcaBotoes(); });
+  $('#repetir').addEventListener('click', () => { repetir = !repetir; guarda.por('repetir', repetir); marcaBotoes(); });
+  escudo.addEventListener('click', alternar);
+  escudo.addEventListener('contextmenu', (e) => e.preventDefault());
+  $('#pp').addEventListener('click', alternar);
+  lista.addEventListener('click', (e) => { const b = e.target.closest('[data-faixa]'); if (b) tocar(+b.dataset.faixa); });
+  $('#tocar-primeira').addEventListener('click', () => tocar(aleatorio ? ordem[0] : 0));
+  $('#proxima').addEventListener('click', () => proxima(1));
+  $('#anterior').addEventListener('click', () => proxima(-1));
+  $('#pl-filtro').addEventListener('input', (e) => {
+    const q = tira(e.target.value).toLowerCase().trim();
+    let n = 0;
+    lista.querySelectorAll('.faixa').forEach((f) => { const ok = !q || f.dataset.busca.includes(q); f.hidden = !ok; if (ok) n++; });
+    $('#pl-vazio').hidden = n > 0;
+  });
+
+  /* ---------- Deus te ama ---------- */
+  const penhasco = (luz) => '<path d="M0 200 V112 Q60 104 118 114 L128 200Z" fill="#a39274" stroke="#22303c" stroke-width="2.5"/><path d="M320 200 V112 Q260 104 202 114 L192 200Z" fill="' + (luz ? '#c9b27a' : '#a39274') + '" stroke="#22303c" stroke-width="2.5"/><path d="M128 200 L118 114 Q160 140 202 114 L192 200Z" fill="#2a2230"/>';
+  const ponte = '<rect x="96" y="104" width="128" height="12" rx="3" fill="#8a5a33" stroke="#22303c" stroke-width="2.5"/><rect x="132" y="88" width="12" height="44" rx="3" fill="#8a5a33" stroke="#22303c" stroke-width="2.5"/>';
+  const PASSOS = [
+    ['Deus te ama', 'Deus te criou e te ama com um amor que não depende do que você fez. Ele quer ter um relacionamento com você.', 'Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito...', 'João 3:16',
+      d.ceu('day') + d.raios(160, 90, '#fff', .35) + d.nuvem(20, 30) + d.nuvem(240, 24, .8) + d.morros(160) +
+      d.an('an-pulsa', '<path d="M124 82 a22 22 0 0 1 36 -16 a22 22 0 0 1 36 16 q0 28 -36 50 q-36 -22 -36 -50Z" fill="#e8503a" stroke="#22303c" stroke-width="3"/>') + '<path d="M134 74 q6 -10 16 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>' +
+      d.P(70, 192, { c: '#3aa6dd', a: 'cima', k: 1 }) + d.P(250, 192, { c: '#f59b3a', m: 1, h: 2, a: 'cima', f: 1, k: 2 })],
+    ['O pecado nos separa', 'Todos nós já erramos e escolhemos nosso próprio caminho. Isso abre um abismo entre nós e Deus, que nenhum esforço nosso consegue atravessar.', 'Todos pecaram e destituídos estão da glória de Deus.', 'Romanos 3:23',
+      d.ceu('storm') + d.raios(270, 40, '#fff3b0', .3) + d.an('an-pulsa', '<circle cx="270" cy="40" r="30" fill="#ffe9a6" opacity=".7"/>') + penhasco(true) + d.P(70, 112, { c: '#8a7a6a', k: 1, o: 1, a: 'ora' })],
+    ['Jesus é a ponte', 'Jesus, o Filho de Deus, morreu na cruz em nosso lugar e ressuscitou. Ele é o único caminho de volta para Deus.', 'Eu sou o caminho, e a verdade e a vida; ninguém vem ao Pai senão por mim.', 'João 14:6',
+      d.ceu('dawn') + d.raios(250, 40, '#fff', .35) + d.sol(250, 40, 18) + penhasco(true) + d.an('an-pulsa', ponte) + d.P(60, 112, { c: '#8a7a6a', k: 1, a: 'aponta' })],
+    ['Receba pela fé', 'A salvação é um presente. Não se compra nem se merece: se recebe, crendo em Jesus e entregando a vida a ele.', 'Se com a tua boca confessares ao Senhor Jesus, e em teu coração creres... serás salvo.', 'Romanos 10:9',
+      d.ceu('gold') + d.raios(260, 60, '#fff', .45) + penhasco(true) + ponte + d.an('an-louva', d.P(150, 104, { c: '#8a7a6a', k: 1, a: 'cima', s: .9 })) + d.J(262, 112, { a: 'abertos', l: 1, f: 1 })]
+  ];
+  $('#passos').innerHTML = PASSOS.map((p) => `<article class="passo">${d.cena(p[4], 'Desenho: ' + esc(p[0]))}<div class="corpo"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><p class="citacao">${esc(p[2])} <button type="button" data-ref="${p[3]}">${p[3]}</button></p></div></article>`).join('');
+  animar($('#vinda-e-volta'));
+  animar($('#deus-te-ama'));
+  animar($('.abertura'));
+
+  /* ---------- painel de narração ---------- */
+  const marcarChips = () => {
+    document.querySelectorAll('[data-voz]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.voz === VOZ.voz()));
+    document.querySelectorAll('[data-vel]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.vel === VOZ.velocidade()));
+  };
+  marcarChips();
+  $('#narrador').addEventListener('click', (e) => {
+    const v = e.target.closest('[data-voz]'), r = e.target.closest('[data-vel]');
+    if (v) { VOZ.definirVoz(v.dataset.voz); marcarChips(); VOZ.narrar([v.dataset.voz === 'homem' ? 'Olá! Agora eu vou contar as histórias.' : 'Olá! Agora eu vou contar as histórias.']); }
+    if (r) { VOZ.definirVelocidade(+r.dataset.vel); marcarChips(); }
+  });
+  $('#testar-voz').addEventListener('click', () => VOZ.narrar(['Olá! Eu vou contar para você a história da Bíblia, do começo ao fim.']));
+  $('#sons').checked = VOZ.sons();
+  $('#sons').addEventListener('change', (e) => VOZ.definirSons(e.target.checked));
+  if (!VOZ.temVoz()) $('#sem-voz').hidden = false;
+
+  /* ---------- quando a Bíblia terminar de carregar ---------- */
+  const alvo = guarda.ler('alvo', 0);
+  guarda.por('alvo', 0);
+  const iniciar = () => abrirCap(pos.l, pos.c, alvo, alvo, location.hash === '#ler-a-biblia' && alvo > 0);
+  if (pronta()) iniciar(); else { abrirCap(pos.l, pos.c, 0, 0, false); window.addEventListener('DOMContentLoaded', iniciar); }
+}
