@@ -19,7 +19,7 @@ for r in rows:
     canal = (r['Canal'] or '').strip()
     if canal.lower() == 'não confirmado': canal = ''
     art = (r['Cantor do vídeo'] or r['Cantor da playlist']).strip()
-    saida.append([vid, L.musica(r['Música'], art), L.artista(art, canal), L.canal(canal)])
+    saida.append([vid] + (L.CORRIGIDOS.get(vid) or [L.musica(r['Música'], art), L.artista(art, canal), L.canal(canal)]))
 linhas = ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in saida)
 io.open('js/gospel.js', 'w', encoding='utf-8', newline='\n').write(
     '/* Playlist Gospel: o videoclipe (ou a gravação do canal oficial) de cada louvor da playlist do autor do site.\n'

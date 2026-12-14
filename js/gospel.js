@@ -121,7 +121,7 @@ var GOSPEL = [
   ["I5Cdq6dW7m4", "Vai Acontecer (Ao Vivo)", "Mayara Lopes", "Todah Experience Live"],
   ["cAlsYIJEIw0", "Prioridade", "Samuel Messias e Midian Lima", "MK Music"],
   ["ByHkDU67n6Y", "O Céu Te Ouviu (Ao Vivo)", "Gustavo Souza", "Todah Music"],
-  ["QJuwOGTlV6c", "Acalma o Meu Coração", "Rafael Ribeiro", ""],
+  ["QJuwOGTlV6c", "Acalma o Meu Coração", "Saulo Holz", "Raul Gil"],
   ["mTcbp6gdUlQ", "Medley (Abra os Meus Olhos / Fidelidade / Quero Descer / Advogado Fiel / Todo Poderoso / Sete Trombetas / Sou Humano / Ressuscita-me)", "Anderson Freire", "MK Music"],
   ["Tw0O8XaN7vc", "Passa Lá em Casa Jesus", "Kailane Frauches", "Todah Music"],
   ["aBl2bqY4N94", "Pra Que", "Voz da Verdade", ""],

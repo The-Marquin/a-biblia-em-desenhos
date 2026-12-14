@@ -113,6 +113,11 @@ LIXO = [r'\s*[\[(]\s*(v[íi]deo\s*clipe|videoclipe|videoclip|clipe|v[íi]deo|lyr
         r'\[\s*(cover|clipe)\s*\]', r'\(\s*cover\s*\)',
         r'\s*[\[(]\s*playback\s*[\])]']  # o vídeo é o clipe com voz; "Playback" veio só do nome na playlist
 
+# correções conferidas à mão, pelo id do vídeo: [música, intérprete, canal]
+CORRIGIDOS = {
+    'QJuwOGTlV6c': ['Acalma o Meu Coração', 'Saulo Holz', 'Raul Gil'],
+}
+
 # títulos antigos que as regras não resolvem sozinhas
 FIXOS = {
     'Foi a Tua Mão Senhor - Ao Vivo em São Paulo': 'Foi a Tua Mão, Senhor (Ao Vivo)',
