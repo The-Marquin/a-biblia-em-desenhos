@@ -36,28 +36,7 @@ var LOUVORES = [
   ["YnrN0o0lubM", "Lugar Secreto", "Gabriela Rocha", "Gabriela Rocha", "https://www.youtube.com/@GabrielaRochaOficial"]
 ];
 
-/* Playlist "Gospel" do YouTube, mantida pelo autor do site.
-   O player toca direto dela; título e canal de cada vídeo vêm do próprio YouTube. */
-var PLAYLIST_GOSPEL = 'PLc9cY0ZBAKtEMiozTuTHD9xrLWu0asVs-';
-
-/* Vídeos da playlist Gospel que o site pula.
-   Revise e apague daqui os que forem louvores cristãos, ou tire-os da playlist no YouTube.
-   [id, título, canal, motivo] */
-var PULAR = [
-  ['tTaz0Kw1sXE', 'Quase Morri', 'The music lawyer', 'revisar: canal desconhecido'],
-  ['bjFTu_T-pDg', 'QUERO QUE VALORIZE.wmv', 'Bem casado Santos', 'revisar: canal pessoal, título genérico'],
-  ['0TnvrwZx3Gw', 'Musica meu Barquinho', 'SysAdmin dos Investimentos', 'revisar: canal não é de música'],
-  ['wg60GVaNuZk', 'A Festa Começou', 'Gálbano', 'revisar: artista desconhecido'],
-  ['LX5gH6YqOCs', 'Tudo Tão Igual', 'Fred Arrais', 'revisar: artista desconhecido'],
-  ['3Ucbfd48KfE', 'Apollo 8', 'djmatheuslazaretti', 'revisar: título não indica louvor'],
-  ['xWkinkBvAKI', 'Bons Momentos', 'djmatheuslazaretti', 'revisar: título não indica louvor'],
-  ['nG5oJU56zxE', 'Bom Dia', 'djmatheuslazaretti', 'revisar: título não indica louvor'],
-  ['Zbf0UUkPD7w', 'O Que Passou, Passou', 'djmatheuslazaretti', 'revisar: título não indica louvor'],
-  ['3m5C4uFqSCM', 'Bruna Karla - Sou humano', 'karinepps', 'não toca fora do YouTube'],
-  ['b5f4wfMzIOs', 'Vou seguir - Cassiane', 'Girlsonhadora', 'não toca fora do YouTube'],
-  ['G9kKYe_Jm3c', 'Ninguém Te Ama Como Eu', 'Arménio Rodrigues', 'não toca fora do YouTube'],
-  ['wWU1Bn6wy9o', 'Kemuel - Algo Novo (Ao Vivo)', 'Kemuel', 'não toca fora do YouTube']
-];
+/* A playlist Gospel (os videoclipes de cada louvor) fica em js/gospel.js. */
 
 /* Playlists infantis, todas dos canais oficiais e conferidas (tocam fora do YouTube).
    [id da playlist, nome, canal oficial] */

@@ -560,10 +560,12 @@
       html += `<div class="res-grupo">${T('Livros da Bíblia')}</div><div class="resultados">` +
         nosLivros.map(([l, i]) => `<button class="res" type="button" data-vai="${i},1,0"><b>${esc(l[0])}</b> · ${esc(l[4] || '')}</button>`).join('') + '</div>';
     }
-    const nosLouvores = (window.LOUVORES || []).filter((m) => casa(norm(m[1] + ' ' + m[2]))).slice(0, 8);
+    const vistosL = new Set();
+    const nosLouvores = (window.LOUVORES || []).map((m) => [m, 'selecao']).concat((window.GOSPEL || []).map((m) => [m, 'gospel']))
+      .filter(([m]) => !vistosL.has(m[0]) && casa(norm(m[1] + ' ' + m[2])) && vistosL.add(m[0])).slice(0, 8);
     if (nosLouvores.length) {
       html += `<div class="res-grupo">${T('Nos louvores')}</div><div class="resultados">` +
-        nosLouvores.map((m) => `<button class="res" type="button" data-louvor="${esc(m[0])}" data-nome="${esc(m[1])}"><b>${esc(m[1])}</b> · © ${esc(m[2])}</button>`).join('') + '</div>';
+        nosLouvores.map(([m, l]) => `<button class="res" type="button" data-louvor="${esc(m[0])}" data-lista="${l}" data-nome="${esc(m[1])}"><b>${esc(m[1])}</b> · © ${esc(m[2])}</button>`).join('') + '</div>';
     }
     if (!pronta()) { pag.innerHTML = html + `<p>${T('A Bíblia ainda está carregando. Tente de novo em um instante.')}</p></div>`; return; }
     if (!indice) construirIndice();
@@ -583,6 +585,8 @@
     if (!b) return;
     const sec = $('#louvores');
     sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const aba = sec.querySelector('[data-modo="' + b.dataset.lista + '"][aria-pressed="false"]');
+    if (aba) aba.click();
     const f = $('#pl-filtro');
     if (f) { f.value = b.dataset.nome; f.dispatchEvent(new Event('input', { bubbles: true })); }
     setTimeout(() => { const it = sec.querySelector('#lista-louvores .faixa[data-id="' + b.dataset.louvor + '"]'); if (it) it.click(); }, 400);
@@ -659,7 +663,10 @@
   const canal = (c) => String(c || '').replace(/ - Topic$/, ' (oficial)');
   const PULA = new Set((window.PULAR || []).map((x) => x[0]));
   const info = {}; /* id -> {t, a} vindo do oEmbed do YouTube */
-  LOUVORES.forEach((m) => { info[m[0]] = { t: m[1], a: m[3], art: m[2] }; });
+  const GOSPEL = window.GOSPEL || [];
+  /* listas tocadas vídeo a vídeo pelo site (as playlists infantis tocam direto do YouTube) */
+  const LISTAS = { selecao: LOUVORES, gospel: GOSPEL };
+  GOSPEL.concat(LOUVORES).forEach((m) => { info[m[0]] = { t: m[1], a: m[3], art: m[2] }; });
   function buscarInfo(id) {
     if (info[id]) return Promise.resolve(info[id]);
     return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
@@ -696,10 +703,11 @@
     const raiz = q('player-raiz');
     const tela = q('tela'), lista = q('lista-louvores'), escudo = q('escudo'), caixaPlayer = q('player');
     let modo = cfg.inicial, faixa = -1, player = null, pronto = false, tocando = false, falhas = 0, pendente = null;
-    let ordem = LOUVORES.map((_, i) => i), idsLista = [], idAtual = '', listaNoPlayer = '';
+    const local = () => !!LISTAS[modo], fonte = () => LISTAS[modo] || LOUVORES;
+    let ordem = [], idsLista = [], idAtual = '', listaNoPlayer = '';
     let plSub = cfg.subs ? guarda.ler(cfg.chaveSub, cfg.subs[0][0]) : null;
     if (cfg.subs && !cfg.subs.some((x) => x[0] === plSub)) plSub = cfg.subs[0][0];
-    let plId = modo === 'gospel' ? PLAYLIST_GOSPEL : plSub;
+    let plId = plSub;
     let aleatorio = guarda.ler('aleatorio', false), repetir = guarda.ler('repetir', false), volume = guarda.ler('volume', 80), mudo = false;
     let legenda = guarda.ler('legenda', false), tamLeg = guarda.ler('legenda-tam', 1), legAplicada = '';
     /* durante uma leitura em voz alta, o louvor fica mais baixo */
@@ -732,16 +740,17 @@
 
     function montarLista() {
       q('pl-filtro').value = ''; q('pl-vazio').hidden = true;
-      if (modo === 'selecao') {
-        q('pl-conta').textContent = LOUVORES.length + ' louvores';
-        lista.innerHTML = LOUVORES.map((m, i) => itemHtml(i, m[0], m[1], m[2], '© ' + m[2] + ' · canal ' + canal(m[3]))).join('');
+      if (local()) {
+        const L = fonte();
+        q('pl-conta').textContent = T('{n} louvores', { n: L.length.toLocaleString(I18N.html()) });
+        lista.innerHTML = L.map((m, i) => itemHtml(i, m[0], m[1], m[2], '© ' + m[2] + (m[3] ? ' · canal ' + canal(m[3]) : ''))).join('');
       } else if (!idsLista.length) {
         q('pl-conta').textContent = '';
         lista.innerHTML = listaNoPlayer === plId
           ? '<p class="pl-vazio">Carregando a playlist do YouTube...</p>'
           : '<p class="pl-vazio">Toque em "Tocar a playlist" para começar.</p>';
       } else {
-        q('pl-conta').textContent = modo === 'gospel' ? idsLista.length + ' por vez, de mais de 1.800' : idsLista.length + ' vídeos';
+        q('pl-conta').textContent = idsLista.length + ' vídeos';
         lista.innerHTML = idsLista.map((id, i) => PULA.has(id) ? '' : itemHtml(i, id, 'Carregando...', '', '')).join('');
         if (olhoLista) lista.querySelectorAll('.faixa').forEach((b) => olhoLista.observe(b));
       }
@@ -749,10 +758,10 @@
     }
     function marcarAtual() {
       let atual = null;
-      lista.querySelectorAll('.faixa').forEach((f) => { const ok = modo === 'selecao' ? +f.dataset.faixa === faixa : f.dataset.id === idAtual; f.setAttribute('aria-current', ok); if (ok) atual = f; });
+      lista.querySelectorAll('.faixa').forEach((f) => { const ok = f.dataset.id === idAtual; f.setAttribute('aria-current', ok); if (ok) atual = f; });
       if (atual) lista.scrollTo({ top: atual.offsetTop - lista.clientHeight / 2 + atual.offsetHeight / 2, behavior: 'smooth' });
     }
-    const embaralha = () => { ordem = LOUVORES.map((_, i) => i); if (aleatorio) for (let i = ordem.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; } };
+    const embaralha = () => { ordem = fonte().map((_, i) => i); if (aleatorio) for (let i = ordem.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; } };
     embaralha();
     const marcaBotoes = () => {
       q('aleatorio').setAttribute('aria-pressed', aleatorio);
@@ -799,7 +808,7 @@
         q('capa-titulo').textContent = x.t;
         q('agora').innerHTML = `<b>${esc(x.t)}</b>${x.art ? ' · ' + esc(x.art) : ''}`;
         q('direitos').textContent = x.art
-          ? `© Todos os direitos de "${x.t}" pertencem a ${x.art}, compositores e gravadora. Vídeo publicado no YouTube pelo canal ${canal(x.a)}.`
+          ? `© Todos os direitos de "${x.t}" pertencem a ${x.art}, compositores e gravadora.${x.a ? ' Vídeo publicado no YouTube pelo canal ' + canal(x.a) + '.' : ''}`
           : `© Todos os direitos deste vídeo pertencem ${cfg.direitos || 'ao artista, aos compositores e à gravadora'}. Vídeo publicado no YouTube pelo canal ${canal(x.a)}.`;
       });
     }
@@ -834,7 +843,7 @@
               if (v && v !== legAplicada) aplicarLegenda();
             }
             marcaBotoes();
-            if (modo !== 'selecao') {
+            if (!local()) {
               const l = player.getPlaylist() || [];
               if (l.length && l.join() !== idsLista.join()) { idsLista = l; montarLista(); }
               const id = (player.getVideoData() || {}).video_id;
@@ -843,7 +852,7 @@
             }
             if (e.data === 0) {
               if (repetir) { player.seekTo(0); player.playVideo(); }
-              else if (modo === 'selecao') proxima(1);
+              else if (local()) proxima(1);
             }
           }
         }
@@ -857,9 +866,10 @@
     function abrirTela() { q('capa').hidden = true; escudo.hidden = false; }
     function destruir() { if (player) { try { player.destroy(); } catch (e) { } player = null; pronto = false; } }
     function tocar(i) {
-      if (modo !== 'selecao') trocarModo('selecao', true);
-      faixa = (i + LOUVORES.length) % LOUVORES.length;
-      const id = LOUVORES[faixa][0];
+      if (!local()) trocarModo('selecao', true);
+      const L = fonte();
+      faixa = (i + L.length) % L.length;
+      const id = L[faixa][0];
       abrirTela();
       mostrarCreditos(id);
       if (listaNoPlayer) destruir();
@@ -878,22 +888,23 @@
       comPlayer((p) => setTimeout(() => p.setShuffle(aleatorio), 1500), { vars: { listType: 'playlist', list: plId, index: i } });
     }
     function proxima(passo) {
-      if (modo !== 'selecao') { if (player && pronto) passo > 0 ? player.nextVideo() : player.previousVideo(); else tocarLista(0); return; }
+      if (!local()) { if (player && pronto) passo > 0 ? player.nextVideo() : player.previousVideo(); else tocarLista(0); return; }
       if (faixa < 0) return tocar(0);
       const k = ordem.indexOf(faixa);
       tocar(ordem[(k + passo + ordem.length) % ordem.length]);
     }
     function alternar() {
-      if (!player || !pronto) return modo !== 'selecao' ? tocarLista(0) : tocar(aleatorio ? ordem[0] : 0);
+      if (!player || !pronto) return !local() ? tocarLista(0) : tocar(aleatorio ? ordem[0] : 0);
       if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
     }
     function trocarModo(m, semLista) {
-      const novoId = m === 'gospel' ? PLAYLIST_GOSPEL : plSub;
-      if (m !== 'selecao' && novoId !== plId) { plId = novoId; idsLista = []; }
+      if (!LISTAS[m] && plSub !== plId) { plId = plSub; idsLista = []; }
+      if (LISTAS[m] && m !== modo) faixa = -1;
       modo = m;
+      if (LISTAS[m]) embaralha();
       marcaBotoes();
       if (!semLista) montarLista();
-      if (m !== 'selecao' && !idsLista.length) tocarLista(0);
+      if (!LISTAS[m] && !idsLista.length) tocarLista(0);
     }
     if (cfg.subs) {
       q('pl-sub').innerHTML = cfg.subs.map((x) => `<button class="chip" type="button" data-sub="${x[0]}" aria-pressed="${x[0] === plSub}">${esc(x[1])}</button>`).join('');
@@ -919,7 +930,7 @@
     q('t-barra').addEventListener('change', (e) => { arrastando = false; if (player && pronto) player.seekTo(player.getDuration() * e.target.value / 1000, true); });
     q('volume').addEventListener('input', (e) => { volume = +e.target.value; mudo = false; guarda.por('volume', volume); if (player && pronto) { player.setVolume(volEfetivo()); player.unMute(); } marcaBotoes(); });
     q('mudo').addEventListener('click', () => { mudo = !mudo; if (player && pronto) mudo ? player.mute() : player.unMute(); marcaBotoes(); });
-    q('aleatorio').addEventListener('click', () => { aleatorio = !aleatorio; guarda.por('aleatorio', aleatorio); embaralha(); if (modo !== 'selecao' && player && pronto) player.setShuffle(aleatorio); marcaBotoes(); });
+    q('aleatorio').addEventListener('click', () => { aleatorio = !aleatorio; guarda.por('aleatorio', aleatorio); embaralha(); if (!local() && player && pronto) player.setShuffle(aleatorio); marcaBotoes(); });
     /* tela cheia: a tela inteira (com o bloqueio) vai para tela cheia; no iPhone usa um modo próprio */
     function telaCheia() {
       const doc = document, el = tela;
@@ -949,9 +960,9 @@
     lista.addEventListener('click', (e) => {
       const b = e.target.closest('[data-faixa]');
       if (!b) return;
-      if (modo === 'selecao') tocar(+b.dataset.faixa); else tocarLista(+b.dataset.faixa);
+      if (local()) tocar(+b.dataset.faixa); else tocarLista(+b.dataset.faixa);
     });
-    q('tocar-primeira').addEventListener('click', () => modo !== 'selecao' ? tocarLista(0) : tocar(aleatorio ? ordem[0] : 0));
+    q('tocar-primeira').addEventListener('click', () => !local() ? tocarLista(0) : tocar(aleatorio ? ordem[0] : 0));
     q('proxima').addEventListener('click', () => proxima(1));
     q('anterior').addEventListener('click', () => proxima(-1));
     const abas = raiz.querySelector('.pl-abas');
