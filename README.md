@@ -9,7 +9,7 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **A Bíblia inteira** para ler e buscar (Bíblia Livre, 66 livros, 31.102 versículos)
 - **Quatro idiomas**: português, inglês, espanhol e francês, com escolha de idioma e país ao entrar (o site inteiro, inclusive os jogos, as leituras e os créditos)
 - **Os 66 livros** explicados
-- **Louvores**: playlist com vídeos do YouTube, que continua tocando ao abrir as Atividades ou os Créditos (com uma barrinha para pausar e trocar de música)
+- **Louvores**: playlist com vídeos do YouTube, que continua tocando ao abrir as Atividades ou os Créditos (com uma barrinha fixa embaixo para pausar, trocar de música ou fechar; o volume abaixa sozinho durante as leituras em voz alta)
 - **Atividades**: quiz ilustrado (com modo contra o relógio), Monte o versículo, Labirinto da ovelhinha, Desafio relâmpago, Quem sou eu?, Complete o versículo, Livros da Bíblia, Verdadeiro ou falso, Ligue os pares, quebra-cabeça com os desenhos, Salve os balões, cruzadinhas, jogo da memória, caça-palavras, ordem da história, desenhos para colorir (pintar na tela, salvar imagem ou imprimir) e leituras (7 planos de leitura com progresso e 20 textos para refletir), com filtro de idade (pequenos, crianças, jovens e adultos)
 - **Histórias para os pequenos**: versão curta das 63 cenas e narração mais devagar quando a idade escolhida é 3 a 6 anos
 - **Versículo do dia**: widget animado que muda com a hora do dia, para ouvir, copiar, compartilhar ou colocar em outro site

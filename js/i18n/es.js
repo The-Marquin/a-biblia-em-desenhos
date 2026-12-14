@@ -503,6 +503,7 @@ Object.assign(TRAD.es, {
   "Nada tocando": "Nada sonando",
   "Tocando agora": "Sonando ahora",
   "Voltar ao player": "Volver al reproductor",
+  "Fechar o player": "Cerrar el reproductor",
   "Monte o versículo": "Arma el versículo",
   "Coloque as peças na ordem certa e monte os versículos mais conhecidos da Bíblia.": "Pon las piezas en el orden correcto y arma los versículos más conocidos de la Biblia.",
   "Sua resposta": "Tu respuesta",

@@ -702,11 +702,15 @@
     let plId = modo === 'gospel' ? PLAYLIST_GOSPEL : plSub;
     let aleatorio = guarda.ler('aleatorio', false), repetir = guarda.ler('repetir', false), volume = guarda.ler('volume', 80), mudo = false;
     let legenda = guarda.ler('legenda', false), tamLeg = guarda.ler('legenda-tam', 1), legAplicada = '';
+    /* durante uma leitura em voz alta, o louvor fica mais baixo */
+    let abaixado = false;
+    const volEfetivo = () => abaixado ? Math.round(volume * .3) : volume;
     const eu = {
       pausar: () => { if (player && pronto && player.getPlayerState() === 1) player.pauseVideo(); },
       /* usados pela barrinha que aparece quando a pessoa vai para outra página */
       ativo: () => !!player, tocando: () => tocando, titulo: () => q('agora').textContent.trim(), raiz: () => raiz,
-      alternar: () => alternar(), proxima: () => proxima(1), anterior: () => proxima(-1)
+      alternar: () => alternar(), proxima: () => proxima(1), anterior: () => proxima(-1),
+      abaixar: (sim) => { if (sim === abaixado) return; abaixado = sim; if (player && pronto) player.setVolume(volEfetivo()); }
     };
     PLAYERS.push(eu);
 
@@ -815,7 +819,7 @@
         events: {
           onReady: (e) => {
             pronto = true;
-            e.target.setVolume(volume); if (mudo) e.target.mute();
+            e.target.setVolume(volEfetivo()); if (mudo) e.target.mute();
             const p = pendente; pendente = null; if (p) p(e.target);
           },
           onError: () => {
@@ -913,7 +917,7 @@
     }, 500);
     q('t-barra').addEventListener('input', (e) => { arrastando = true; e.target.style.setProperty('--p', (e.target.value / 10) + '%'); });
     q('t-barra').addEventListener('change', (e) => { arrastando = false; if (player && pronto) player.seekTo(player.getDuration() * e.target.value / 1000, true); });
-    q('volume').addEventListener('input', (e) => { volume = +e.target.value; mudo = false; guarda.por('volume', volume); if (player && pronto) { player.setVolume(volume); player.unMute(); } marcaBotoes(); });
+    q('volume').addEventListener('input', (e) => { volume = +e.target.value; mudo = false; guarda.por('volume', volume); if (player && pronto) { player.setVolume(volEfetivo()); player.unMute(); } marcaBotoes(); });
     q('mudo').addEventListener('click', () => { mudo = !mudo; if (player && pronto) mudo ? player.mute() : player.unMute(); marcaBotoes(); });
     q('aleatorio').addEventListener('click', () => { aleatorio = !aleatorio; guarda.por('aleatorio', aleatorio); embaralha(); if (modo !== 'selecao' && player && pronto) player.setShuffle(aleatorio); marcaBotoes(); });
     /* tela cheia: a tela inteira (com o bloqueio) vai para tela cheia; no iPhone usa um modo próprio */
@@ -973,40 +977,62 @@
     const outraPagina = (u) => u.origin === location.origin && !ehInicio(u) && /\/(atividades|creditos)(\.html)?$/.test(u.pathname);
     const ativo = () => PLAYERS.find((p) => p.ativo && p.tocando()) || PLAYERS.find((p) => p.ativo && p.ativo());
     const precisa = () => !!ativo() || VOZ.falando();
-    let caixa = null, moldura = null, barra = null, relogio = null, linguaInicial = I18N.lingua();
+    let caixa = null, moldura = null, barra = null, linguaInicial = I18N.lingua();
+    /* fechada: a pessoa tocou no X; a barrinha só volta quando algo começar a tocar de novo */
+    let fechada = false, tocavaAntes = false;
     const ICO = {
       ant: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5 L8 12 L18 19Z M6 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
       prox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 L16 12 L6 19Z M18 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
       play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor"/></svg>',
       pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/></svg>'
     };
+    const aberta = () => !!caixa && caixa.classList.contains('aberta');
+    function vozDaMoldura() { try { const w = aberta() && moldura.contentWindow; return !!(w && w.Interacao && w.Interacao.falando()); } catch (e) { return false; } }
     function atualizarBarra() {
-      if (!barra) return;
       const p = ativo();
       const falando = !p && VOZ.falando();
-      barra.querySelector('.mb-titulo').textContent = p ? p.titulo() : falando ? T('Narração da Bíblia') : T('Nada tocando');
-      const pp = barra.querySelector('[data-mb="pp"]');
       const tocando = p ? p.tocando() : falando;
+      if (tocando && !tocavaAntes) fechada = false;
+      tocavaAntes = !!tocando;
+      /* na página inicial a barrinha aparece quando o player sai da tela; por cima das outras páginas, sempre */
+      const mostrar = !fechada && (aberta() ? (!!p || falando) : (!!p && p.raiz().dataset.visivel !== '1'));
+      if (!mostrar) { if (barra && !barra.hidden) { barra.hidden = true; document.documentElement.classList.remove('com-barra'); } return; }
+      if (!barra) montarBarra();
+      if (barra.hidden) { barra.hidden = false; document.documentElement.classList.add('com-barra'); }
+      barra.querySelector('.mb-titulo').textContent = p ? p.titulo() : T('Narração da Bíblia');
+      const pp = barra.querySelector('[data-mb="pp"]');
       pp.innerHTML = tocando ? ICO.pausa : ICO.play;
       pp.setAttribute('aria-label', T(tocando ? 'Pausar' : 'Tocar'));
       barra.querySelectorAll('[data-mb="ant"],[data-mb="prox"]').forEach((b) => { b.hidden = !p; });
       barra.classList.toggle('tocando', !!tocando);
+      document.documentElement.style.setProperty('--mb-h', barra.offsetHeight + 'px');
     }
-    function montar() {
-      caixa = document.createElement('div');
-      caixa.className = 'sobre';
-      caixa.innerHTML = `<iframe title="${esc(T('Página'))}"></iframe>
-        <div class="mini-barra" role="region" aria-label="${esc(T('Tocando agora'))}">
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    /* a cada instante: abaixa o louvor enquanto alguém lê em voz alta (aqui ou dentro da moldura) e atualiza a barrinha */
+    setInterval(() => {
+      const lendo = VOZ.falando() || vozDaMoldura();
+      PLAYERS.forEach((p) => p.abaixar(lendo));
+      atualizarBarra();
+    }, 300);
+    if ('IntersectionObserver' in window) {
+      const olho = new IntersectionObserver((es) => {
+        es.forEach((e) => { e.target.dataset.visivel = e.isIntersecting ? '1' : ''; });
+      }, { threshold: .25 });
+      PLAYERS.forEach((p) => olho.observe(p.raiz()));
+    }
+    function montarBarra() {
+      barra = document.createElement('div');
+      barra.className = 'mini-barra';
+      barra.hidden = true;
+      barra.setAttribute('role', 'region');
+      barra.setAttribute('aria-label', T('Tocando agora'));
+      barra.innerHTML = `<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="mb-titulo"></span>
           <button class="ctl" type="button" data-mb="ant" aria-label="${esc(T('Anterior'))}">${ICO.ant}</button>
           <button class="ctl grande" type="button" data-mb="pp"></button>
           <button class="ctl" type="button" data-mb="prox" aria-label="${esc(T('Próxima'))}">${ICO.prox}</button>
           <button class="btn mini sol mb-voltar" type="button" data-mb="voltar">${esc(T('Voltar ao player'))}</button>
-        </div>`;
-      document.body.appendChild(caixa);
-      moldura = caixa.querySelector('iframe');
-      barra = caixa.querySelector('.mini-barra');
+          <button class="ctl mb-fechar" type="button" data-mb="fechar" aria-label="${esc(T('Fechar o player'))}" title="${esc(T('Fechar o player'))}">✕</button>`;
+      document.body.appendChild(barra);
       barra.addEventListener('click', (e) => {
         const b = e.target.closest('[data-mb]'); if (!b) return;
         const p = ativo(), acao = b.dataset.mb;
@@ -1014,8 +1040,16 @@
         else if (acao === 'ant' && p) p.anterior();
         else if (acao === 'prox' && p) p.proxima();
         else if (acao === 'voltar') { fechar(true); const r = p && p.raiz(); if (r) setTimeout(() => r.scrollIntoView({ block: 'start' }), 50); }
+        else if (acao === 'fechar') { PLAYERS.forEach((o) => o.pausar()); if (!p) VOZ.parar(); fechada = true; tocavaAntes = false; }
         setTimeout(atualizarBarra, 400);
       });
+    }
+    function montar() {
+      caixa = document.createElement('div');
+      caixa.className = 'sobre';
+      caixa.innerHTML = `<iframe title="${esc(T('Página'))}"></iframe>`;
+      document.body.appendChild(caixa);
+      moldura = caixa.querySelector('iframe');
       moldura.addEventListener('load', () => {
         let w; try { w = moldura.contentWindow; w.document; } catch (e) { return; }
         const u = new URL(w.location.href);
@@ -1039,7 +1073,7 @@
       if (moldura.dataset.url !== url) { moldura.dataset.url = url; moldura.contentWindow ? moldura.contentWindow.location.replace(url) : (moldura.src = url); }
       caixa.classList.add('aberta');
       document.documentElement.classList.add('com-sobre');
-      atualizarBarra(); clearInterval(relogio); relogio = setInterval(atualizarBarra, 1000);
+      atualizarBarra();
       moldura.focus();
     }
     function fechar(comHistorico) {
@@ -1047,7 +1081,7 @@
       if (caixa.dataset.lingua) { location.href = aqui; return; }
       caixa.classList.remove('aberta');
       document.documentElement.classList.remove('com-sobre');
-      clearInterval(relogio);
+      atualizarBarra();
       document.title = TITULO;
       if (comHistorico) history.pushState(null, '', aqui + location.hash);
     }

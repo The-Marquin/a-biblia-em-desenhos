@@ -503,6 +503,7 @@ Object.assign(TRAD.fr, {
   "Nada tocando": "Rien en lecture",
   "Tocando agora": "En cours de lecture",
   "Voltar ao player": "Retour au lecteur",
+  "Fechar o player": "Fermer le lecteur",
   "Monte o versículo": "Reconstitue le verset",
   "Coloque as peças na ordem certa e monte os versículos mais conhecidos da Bíblia.": "Remettez les morceaux dans le bon ordre et reconstituez les versets les plus connus de la Bible.",
   "Sua resposta": "Votre réponse",

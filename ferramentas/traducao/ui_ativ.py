@@ -261,6 +261,7 @@ UI = [
 ('Página', 'Page', 'Página', 'Page'),
 ('Tocando agora', 'Now playing', 'Sonando ahora', 'En cours de lecture'),
 ('Voltar ao player', 'Back to the player', 'Volver al reproductor', 'Retour au lecteur'),
+('Fechar o player', 'Close the player', 'Cerrar el reproductor', 'Fermer le lecteur'),
 # ---------- novos jogos ----------
 ('Monte o versículo', 'Build the verse', 'Arma el versículo', 'Reconstitue le verset'),
 ('Coloque as peças na ordem certa e monte os versículos mais conhecidos da Bíblia.', 'Put the pieces in the right order and build the best-known verses of the Bible.', 'Pon las piezas en el orden correcto y arma los versículos más conocidos de la Biblia.', 'Remettez les morceaux dans le bon ordre et reconstituez les versets les plus connus de la Bible.'),
