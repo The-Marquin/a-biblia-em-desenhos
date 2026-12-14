@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=11">
+<link rel="stylesheet" href="css/estilo.css?v=15">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
     <a href="#vinda-e-volta">Vinda e volta</a>
     <a href="#ler-a-biblia">Ler a Bíblia</a>
     <a href="#livros">66 livros</a>
+    <a href="#criancas">Crianças</a>
     <a href="#louvores">Louvores</a>
     <a href="#deus-te-ama">Deus te ama</a>
     <a href="atividades.html">Atividades</a>
@@ -164,13 +165,64 @@
     </div>
   </section>
 
+  <section class="band criancas" id="criancas">
+    <div class="baloes" aria-hidden="true"><span style="left:5%;animation-delay:-3s">🎈</span><span style="left:28%;animation-delay:-9s">⭐</span><span style="left:55%;animation-delay:-5s">🎈</span><span style="left:80%;animation-delay:-12s">⭐</span></div>
+    <div class="in" id="k-player-raiz">
+      <h2>Para as crianças</h2>
+      <p>Músicas, desenhos e histórias da Bíblia para os pequenos, direto dos canais oficiais: 3 Palavrinhas, Crianças Diante do Trono, Smilingüido e Superbook. Separado dos louvores dos adultos.</p>
+      <div class="toca">
+        <div class="player" id="k-player">
+          <div class="tela" id="k-tela">
+            <div id="k-yt-host"></div>
+            <div class="capa" id="k-capa">
+              <span class="disco" aria-hidden="true"></span>
+              <h3 id="k-capa-titulo">Vídeos para as crianças</h3>
+              <button class="btn" type="button" id="k-tocar-primeira"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Tocar a playlist</button>
+            </div>
+            <div class="escudo" id="k-escudo" hidden title="Tocar ou pausar"></div>
+          </div>
+          <div class="controles">
+            <div class="tempo"><span id="k-t-atual">0:00</span><input type="range" id="k-t-barra" min="0" max="1000" value="0" aria-label="Posição da música"><span id="k-t-total">0:00</span></div>
+            <div class="ctl-linha">
+              <button class="ctl" type="button" id="k-aleatorio" aria-pressed="false" title="Ordem aleatória" aria-label="Ordem aleatória"><svg viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h3M3 17h4c1.6 0 2.8-1.6 3.8-3.4M13.2 9.4C14.2 7.6 15.4 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="ctl" type="button" id="k-anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M18 5 L8 12 L18 19Z M6 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+              <button class="ctl grande" type="button" id="k-pp" aria-label="Tocar"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" class="i-pausa"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#fff" stroke="#22303c" stroke-width="2"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#fff" stroke="#22303c" stroke-width="2"/></svg></button>
+              <button class="ctl" type="button" id="k-proxima" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M6 5 L16 12 L6 19Z M18 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+              <button class="ctl" type="button" id="k-repetir" aria-pressed="false" title="Repetir esta música" aria-label="Repetir esta música"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="14.5" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">1</text></svg></button>
+              <button class="ctl" type="button" id="k-cc" aria-pressed="false" title="Legenda" aria-label="Legenda"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17.5 10.2a2.4 2.4 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+              <span class="leg-tam" id="k-leg-tam" hidden><button class="ctl pequeno-ctl" type="button" id="k-leg-menos" aria-label="Legenda menor">A−</button><button class="ctl pequeno-ctl" type="button" id="k-leg-mais" aria-label="Legenda maior">A+</button></span>
+              <span class="vol"><button class="ctl" type="button" id="k-mudo" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="xis" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input type="range" id="k-volume" min="0" max="100" value="80" aria-label="Volume"></span>
+            </div>
+          </div>
+          <p class="agora" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="k-agora">Escolha um louvor para começar</span></p>
+          <p class="leg-info" id="k-leg-info" aria-live="polite"></p>
+          <p class="direitos" id="k-direitos">Cada vídeo pertence ao seu canal oficial, autores e produtora. Os vídeos tocam direto do YouTube, sem cópia.</p>
+          <p class="aviso-video"><a class="btn clara mini" id="k-avisar" href="https://github.com/The-Marquin/a-biblia-em-desenhos/issues/new?labels=louvor" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Não gostou deste vídeo? Avise</a><small>Abre um aviso no GitHub do projeto, e o vídeo é revisado.</small></p>
+          <p class="aviso aviso-arquivo" hidden>Abrindo o site direto do arquivo, o YouTube pode recusar tocar aqui dentro. Use o "Abrir o site.bat" desta pasta, ou publique no GitHub Pages, e tudo funciona.</p>
+        </div>
+        <div class="playlist">
+          <div class="pl-caixa">
+            <div class="pl-topo">
+              <div class="pl-sub" id="k-pl-sub" role="group" aria-label="Escolher playlist infantil"></div>
+              <div><b>Playlist</b><small id="k-pl-conta"></small></div>
+              <label class="pl-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input type="search" id="k-pl-filtro" placeholder="Procurar vídeo" aria-label="Procurar vídeo"></label>
+            </div>
+            <div class="lista" id="k-lista-louvores" role="list"></div>
+            <p class="pl-vazio" id="k-pl-vazio" hidden>Nenhum louvor encontrado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band louvores" id="louvores">
+    <div id="player-raiz">
     <div class="notas-voando" aria-hidden="true"><span style="left:6%;animation-delay:-2s">♪</span><span style="left:30%;animation-delay:-7s">♫</span><span style="left:58%;animation-delay:-4s">♪</span><span style="left:84%;animation-delay:-10s">♫</span></div>
     <div class="in">
       <h2>Louvores</h2>
       <p>Uma playlist para ouvir enquanto lê. Os vídeos tocam direto do YouTube, nos canais dos próprios artistas e gravadoras, com os direitos de cada um.</p>
       <div class="toca">
-        <div class="player">
+        <div class="player" id="player">
           <div class="tela" id="tela">
             <div id="yt-host"></div>
             <div class="capa" id="capa">
@@ -188,13 +240,16 @@
               <button class="ctl grande" type="button" id="pp" aria-label="Tocar"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" class="i-pausa"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#fff" stroke="#22303c" stroke-width="2"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#fff" stroke="#22303c" stroke-width="2"/></svg></button>
               <button class="ctl" type="button" id="proxima" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M6 5 L16 12 L6 19Z M18 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
               <button class="ctl" type="button" id="repetir" aria-pressed="false" title="Repetir esta música" aria-label="Repetir esta música"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="14.5" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">1</text></svg></button>
+              <button class="ctl" type="button" id="cc" aria-pressed="false" title="Legenda" aria-label="Legenda"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17.5 10.2a2.4 2.4 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+              <span class="leg-tam" id="leg-tam" hidden><button class="ctl pequeno-ctl" type="button" id="leg-menos" aria-label="Legenda menor">A−</button><button class="ctl pequeno-ctl" type="button" id="leg-mais" aria-label="Legenda maior">A+</button></span>
               <span class="vol"><button class="ctl" type="button" id="mudo" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="xis" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume"></span>
             </div>
           </div>
           <p class="agora" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="agora">Escolha um louvor para começar</span></p>
+          <p class="leg-info" id="leg-info" aria-live="polite"></p>
           <p class="direitos" id="direitos">Cada louvor pertence aos seus artistas, compositores e gravadoras. Os vídeos tocam direto do YouTube, sem cópia.</p>
           <p class="aviso-video"><a class="btn clara mini" id="avisar" href="https://github.com/The-Marquin/a-biblia-em-desenhos/issues/new?labels=louvor" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Não gostou deste vídeo? Avise</a><small>Abre um aviso no GitHub do projeto, e o vídeo é revisado.</small></p>
-          <p class="aviso" id="aviso-arquivo" hidden>Abrindo o site direto do arquivo, o YouTube pode recusar tocar aqui dentro. Use o "Abrir o site.bat" desta pasta, ou publique no GitHub Pages, e tudo funciona.</p>
+          <p class="aviso aviso-arquivo" hidden>Abrindo o site direto do arquivo, o YouTube pode recusar tocar aqui dentro. Use o "Abrir o site.bat" desta pasta, ou publique no GitHub Pages, e tudo funciona.</p>
         </div>
         <div class="playlist">
           <div class="pl-caixa">
@@ -209,6 +264,7 @@
         </div>
       </div>
     </div>
+  </div>
   </section>
 
   <section class="band amor" id="deus-te-ama">
@@ -248,6 +304,7 @@
       <ul>
         <li><a href="#historia">A história</a></li>
         <li><a href="#ler-a-biblia">Ler a Bíblia</a></li>
+        <li><a href="#criancas">Para as crianças</a></li>
         <li><a href="#louvores">Louvores</a></li>
         <li><a href="#deus-te-ama">Deus te ama</a></li>
         <li><a href="atividades.html">Atividades: quiz e cruzadinha</a></li>
@@ -288,12 +345,12 @@
   </div>
 </dialog>
 
-<script src="js/desenhos.js?v=11"></script>
-<script src="js/interacao.js?v=11"></script>
-<script src="js/historia.js?v=11"></script>
-<script src="js/livros.js?v=11"></script>
-<script src="js/louvores.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
-<script src="js/biblia.js?v=11" defer></script>
+<script src="js/desenhos.js?v=15"></script>
+<script src="js/interacao.js?v=15"></script>
+<script src="js/historia.js?v=15"></script>
+<script src="js/livros.js?v=15"></script>
+<script src="js/louvores.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
+<script src="js/biblia.js?v=15" defer></script>
 </body>
 </html>

@@ -573,3 +573,24 @@ svg.cena { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-acti
 
 .aviso-video { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0 }
 .aviso-video small { font-size: 13px; opacity: .75 }
+
+.pl-sub { display: flex; gap: 6px; flex-wrap: wrap }
+.pl-sub[hidden] { display: none }
+.pl-sub .chip { font-size: 12.5px; padding: 2px 10px; min-height: 0 }
+
+/* ---------- para as crianças ---------- */
+.criancas { background: linear-gradient(#3aa6dd, #6cc3ea); color: #fff; position: relative; overflow: hidden }
+.criancas p { color: #fff }
+.criancas .pl-caixa { background: rgba(255, 255, 255, .16) }
+.criancas .pl-topo { background: #2b86c0 }
+.criancas .controles { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .45) }
+.criancas .tela .capa { background: radial-gradient(circle at 50% 40%, #ffd36e, #e8873a) }
+.criancas .faixa[aria-current=true] { background: #fff3c4 }
+.baloes { position: absolute; inset: 0; pointer-events: none; opacity: .35 }
+.baloes span { position: absolute; font-size: 38px; animation: subir 14s linear infinite }
+
+.leg-tam { display: inline-flex; gap: 2px }
+.leg-tam[hidden] { display: none }
+.ctl.pequeno-ctl { width: 34px; height: 34px; font: 800 14px "Baloo 2", sans-serif }
+.leg-info { font-size: 13.5px; margin: 4px 0 0; opacity: .85; min-height: 0 }
+.leg-info:empty { display: none }
