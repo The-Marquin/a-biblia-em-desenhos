@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import limpar_nomes as L
 rows = list(csv.DictReader(io.open(sys.argv[1], encoding='utf-8-sig'), delimiter=';'))
 vistos, saida, sem = set(), [], 0
+# vídeos que ficam fora: o dono não permite tocar fora do YouTube
+FORA = {'wWU1Bn6wy9o'}  # Algo Novo (Ao Vivo) (feat. Lukas Agustinho)
 # canal informado pelo próprio YouTube para os vídeos que a planilha deixou "Não confirmado"
 CANAIS_YT = {}
 _cy = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'canais_youtube.json')
@@ -18,7 +20,7 @@ for r in rows:
     m = re.search(r'(?:v=|youtu\.be/|shorts/)([\w-]{11})', r['Link'] or '')
     if not m: sem += 1; continue
     vid = m.group(1)
-    if vid in vistos: continue
+    if vid in vistos or vid in FORA: continue
     vistos.add(vid)
     canal = (r['Canal'] or '').strip()
     if canal.lower() == 'não confirmado': canal = CANAIS_YT.get(vid, '')

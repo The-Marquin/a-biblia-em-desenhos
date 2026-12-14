@@ -81,4 +81,4 @@ Já corrigidos pelo título do vídeo: Não Quero Ser Mais Eu (Preto no Branco e
 
 ## Não toca fora do YouTube (1)
 
-- Algo Novo (Ao Vivo) (feat. Lukas Agustinho): o dono do vídeo não permite que ele toque em outros sites, então o player do site pula esse louvor. https://www.youtube.com/watch?v=wWU1Bn6wy9o
+- Algo Novo (Ao Vivo) (feat. Lukas Agustinho): o dono do vídeo não permite que ele toque em outros sites, por isso saiu da playlist (lista FORA, em gerar_gospel.py). https://www.youtube.com/watch?v=wWU1Bn6wy9o

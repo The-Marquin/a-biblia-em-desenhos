@@ -202,7 +202,6 @@ var GOSPEL = [
   ["Hi9y53ymQO4", "Coração Valente", "Anderson Freire", "MK Music"],
   ["CE_hv7Jr0KI", "A Reforma", "Jessé Aguiar", "Todah Music"],
   ["_JAiq1uf0uk", "Advogado Fiel", "Bruna Karla", "MK News"],
-  ["wWU1Bn6wy9o", "Algo Novo (Ao Vivo) (feat. Lukas Agustinho)", "Kemuel", ""],
   ["cWA81k-7kp0", "Hino da Vitória", "Cassiane", "MK Music"],
   ["sh4SKjahvB8", "A Dracma e o Seu Dono (feat. Thalles Roberto)", "Damares", "Damares"],
   ["fqCybQSaEBk", "Hosana (feat. Love Funk)", "2metro, Shiso e Big Asher", "TRDD Records"],
