@@ -115,6 +115,7 @@ LIXO = [r'\s*[\[(]\s*(v[íi]deo\s*clipe|videoclipe|videoclip|clipe|v[íi]deo|lyr
 
 # correções conferidas à mão, pelo id do vídeo: [música, intérprete, canal]
 CORRIGIDOS = {
+    'MfYeP5Xu30g': ['Nada Além de Ti', 'Thalles Roberto e Gabriela Rocha', 'Gabriela Rocha'],
     'QJuwOGTlV6c': ['Acalma o Meu Coração', 'Saulo Holz', 'Raul Gil'],
     '8EHYu-492qc': ['Não Quero Ser Mais Eu', 'Preto no Branco e Weslei Santos', 'Preto no Branco'],
     'LJsJ9bR1-bw': ['Achei um Bom Amigo', 'Marcela Taís, Os Meireles e Samuel Antunes', 'NT Play'],

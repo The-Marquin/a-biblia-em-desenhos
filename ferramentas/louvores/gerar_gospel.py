@@ -32,6 +32,15 @@ _ex = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.json')
 if os.path.exists(_ex):
     for x in json.load(io.open(_ex, encoding='utf-8')):
         if x[0] not in vistos: vistos.add(x[0]); saida.append(x)
+# as primeiras da playlist, na ordem que o dono escolheu (2026-12-14)
+TOPO = ['LYsaKn8FRhc', 'KRck7mMsXr8', 'j3tzHJ-yvVA', 'Tqdi6BZUWr4', 'ByHkDU67n6Y', 'ldK43s9UyQI', 'lWax47zymUE',
+        'CElr1dWP1Pk', 'bAwSrpYrFJA', 'MfYeP5Xu30g', 'UOVVUfXmA_E', 'E0F9NvrSoa0', 'wSKKEAnLTDw', 'vac0iJxRVi4',
+        '1SyKb9gW_jg', 'zUOaDzTmpNA', 'FMatKW3faeg', 'Ds200TtR97o', 'axFvR3GcJC8', '0vCmIKyJPRI', 'aBl2bqY4N94',
+        'whT4fiBVM2E', 'JgLFoArntlI', 'MRocVAEADdA', 'iDrlwygKWTk', 'GnYvvMVZFgE', 'Krw3YIZI-Ps']
+_pos = {v: i for i, v in enumerate(TOPO)}
+_falta = set(TOPO) - {x[0] for x in saida}
+if _falta: print('AVISO: fora da lista:', _falta)
+saida.sort(key=lambda x: _pos.get(x[0], len(TOPO)))  # sort estável: o resto mantém a ordem
 linhas = ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in saida)
 io.open('js/gospel.js', 'w', encoding='utf-8', newline='\n').write(
     '/* Playlist Gospel: o videoclipe (ou a gravação do canal oficial) de cada louvor da playlist do autor do site.\n'
