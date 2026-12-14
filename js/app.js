@@ -268,29 +268,27 @@
     marcados = [v || 0, v2 || v || 0];
     selV = 0;
     pg = v ? pagDe(v, vs.length) : (ultimaPag ? nPags(vs.length) - 1 : 0);
-    pag.innerHTML = `<h3 id="cap-titulo" tabindex="-1">${esc(nome)} ${c} <span class="pequeno">${vs.length} versículos</span>
-        <button class="btn sol mini" type="button" data-ouvircap="1" style="margin-left:auto">${ICO_SOM}<span>Ouvir capítulo</span></button></h3>
+    pag.innerHTML = `<div class="pag-topo">
+        <h3 id="cap-titulo" tabindex="-1">${esc(nome)} ${c} <span class="pequeno">${vs.length} versículos</span></h3>
+        <button class="btn sol mini" type="button" data-ouvircap="1">${ICO_SOM}<span>Ouvir capítulo</span></button>
+      </div>
       <div class="ajustes-leitura" role="group" aria-label="Ajustes de leitura">
-        <div class="grupo-chips" role="group" aria-label="Como mostrar o texto">
-          <button class="chip" type="button" data-modo="versos" aria-pressed="${modo === 'versos'}">Por versículo</button>
-          <button class="chip" type="button" data-modo="corrido" aria-pressed="${modo === 'corrido'}">Texto corrido</button>
-        </div>
-        <div class="grupo-chips" role="group" aria-label="Tamanho da letra">
-          <button class="chip" type="button" data-fonte="-1" aria-label="Diminuir a letra">A−</button>
-          <button class="chip" type="button" data-fonte="1" aria-label="Aumentar a letra">A+</button>
-        </div>
+        <button class="chip" type="button" data-modo="versos" aria-pressed="${modo === 'versos'}"><span class="longo">Por versículo</span><span class="curto">Versos</span></button>
+        <button class="chip" type="button" data-modo="corrido" aria-pressed="${modo === 'corrido'}"><span class="longo">Texto corrido</span><span class="curto">Corrido</span></button>
+        <button class="chip" type="button" data-fonte="-1" aria-label="Diminuir a letra">A−</button>
+        <button class="chip" type="button" data-fonte="1" aria-label="Aumentar a letra">A+</button>
+        <details class="baixar-menu">
+          <summary class="chip" aria-label="Baixar o texto" title="Baixar o texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="longo">Baixar</span></summary>
+          <div class="baixar-opcoes">
+            <button type="button" data-baixar="cap">${esc(nome)} ${c}</button>
+            <button type="button" data-baixar="livro">${esc(nome)} inteiro</button>
+            <small>Arquivo de texto, para ler sem internet</small>
+          </div>
+        </details>
       </div>
-      <div id="corpo-cap"></div>
-      <p class="sr" id="pag-aviso" aria-live="polite"></p>
-      <div class="baixar-cap">
-        <span>Baixar para ler sem internet:</span>
-        <button class="chip" type="button" data-baixar="cap">${esc(nome)} ${c}</button>
-        <button class="chip" type="button" data-baixar="livro">O livro de ${esc(nome)} inteiro</button>
-      </div>
-      <div class="nav-cap">
-        ${anterior ? `<button class="btn sol mini" type="button" data-ir="${anterior[0]},${anterior[1]}">${SETA_E}${esc(LIVROS[anterior[0]][0])} ${anterior[1]}</button>` : '<span></span>'}
-        ${proximo ? `<button class="btn mini" type="button" data-ir="${proximo[0]},${proximo[1]}">${esc(LIVROS[proximo[0]][0])} ${proximo[1]}${SETA_D}</button>` : ''}
-      </div>`;
+      <div id="corpo-cap" class="corpo-cap" tabindex="-1"></div>
+      <div id="rodape-cap"></div>
+      <p class="sr" id="pag-aviso" aria-live="polite"></p>`;
     desenharPagina();
     if (rolar) {
       const alvo = v ? pag.querySelector('#v-' + v) : null;
@@ -327,20 +325,20 @@
             </div>` : ''}
           </li>`;
         }).join('') + '</ol>';
-      if (tot > 1) {
-        /* números das páginas: primeira, última e as vizinhas da atual */
-        const nums = [];
-        for (let k = 0; k < tot; k++) if (k === 0 || k === tot - 1 || Math.abs(k - pg) <= 1) nums.push(k); else if (nums[nums.length - 1] !== -1) nums.push(-1);
-        h += `<nav class="paginacao" aria-label="Páginas do capítulo">
-          ${pg > 0 ? `<button class="btn clara mini" type="button" data-pag="${pg - 1}" aria-label="Página anterior">${SETA_E}<span>Anterior</span></button>`
-            : capAnt ? `<button class="btn clara mini" type="button" data-ir="${capAnt[0]},${capAnt[1]}" data-fim="1" aria-label="Capítulo anterior: ${esc(LIVROS[capAnt[0]][0])} ${capAnt[1]}">${SETA_E}<span>${capAnt[0] === pos.l ? 'Cap. ' + capAnt[1] : esc(LIVROS[capAnt[0]][0]) + ' ' + capAnt[1]}</span></button>` : '<span></span>'}
-          <div class="pag-nums">${nums.map((k) => k < 0 ? '<span aria-hidden="true">…</span>' : `<button type="button" data-pag="${k}" ${k === pg ? 'aria-current="page"' : ''} aria-label="Página ${k + 1}, versículos ${k * POR_PAG + 1} a ${Math.min(n, (k + 1) * POR_PAG)}">${k + 1}</button>`).join('')}</div>
-          ${pg < tot - 1 ? `<button class="btn mini" type="button" data-pag="${pg + 1}" aria-label="Próxima página"><span>Próxima</span>${SETA_D}</button>`
-            : capProx ? `<button class="btn mini" type="button" data-ir="${capProx[0]},${capProx[1]}" aria-label="Próximo capítulo: ${esc(LIVROS[capProx[0]][0])} ${capProx[1]}"><span>${capProx[0] === pos.l ? 'Cap. ' + capProx[1] : esc(LIVROS[capProx[0]][0]) + ' 1'}</span>${SETA_D}</button>` : '<span></span>'}
-        </nav>
-        <p class="pag-info">Página ${pg + 1} de ${tot} · versículos ${ini + 1} a ${fim} · use as setas ← → do teclado</p>`;
-      }
     }
+    /* rodapé numa linha só: [anterior] [páginas] [próxima]; nas pontas vira capítulo anterior/próximo */
+    const nums = [];
+    for (let k = 0; k < tot; k++) if (k === 0 || k === tot - 1 || Math.abs(k - pg) <= 1) nums.push(k); else if (nums[nums.length - 1] !== -1) nums.push(-1);
+    const esq = pg > 0
+      ? `<button class="btn clara mini" type="button" data-pag="${pg - 1}" aria-label="Página anterior">${SETA_E}<span>Anterior</span></button>`
+      : capAnt ? `<button class="btn clara mini" type="button" data-ir="${capAnt[0]},${capAnt[1]}" data-fim="1" aria-label="Capítulo anterior: ${esc(LIVROS[capAnt[0]][0])} ${capAnt[1]}">${SETA_E}<span>${esc(LIVROS[capAnt[0]][1])} ${capAnt[1]}</span></button>` : '<span class="vazio"></span>';
+    const dir = pg < tot - 1
+      ? `<button class="btn mini" type="button" data-pag="${pg + 1}" aria-label="Próxima página"><span>Próxima</span>${SETA_D}</button>`
+      : capProx ? `<button class="btn mini" type="button" data-ir="${capProx[0]},${capProx[1]}" aria-label="Próximo capítulo: ${esc(LIVROS[capProx[0]][0])} ${capProx[1]}"><span>${esc(LIVROS[capProx[0]][1])} ${capProx[1]}</span>${SETA_D}</button>` : '<span class="vazio"></span>';
+    const meio = tot > 1
+      ? `<div class="pag-nums">${nums.map((k) => k < 0 ? '<span aria-hidden="true">…</span>' : `<button type="button" data-pag="${k}" ${k === pg ? 'aria-current="page"' : ''} aria-label="Página ${k + 1}, versículos ${k * POR_PAG + 1} a ${Math.min(n, (k + 1) * POR_PAG)}">${k + 1}</button>`).join('')}</div><span class="pag-curta">${pg + 1} / ${tot}</span>`
+      : `<span class="pag-curta sempre">${esc(LIVROS[l][0])} ${c}</span>`;
+    $('#rodape-cap').innerHTML = `<nav class="paginacao" aria-label="${tot > 1 ? 'Páginas do capítulo' : 'Capítulos'}" title="${tot > 1 ? 'Dica: as setas ← → do teclado mudam de página' : ''}">${esq}<div class="pag-meio">${meio}</div>${dir}</nav>`;
     corpo.innerHTML = h;
   }
   function irPagina(k, foco) {
@@ -348,6 +346,7 @@
     if (k < 0 || k >= tot) return;
     pg = k; selV = 0;
     desenharPagina();
+    $('#corpo-cap').scrollTop = 0;
     $('#pag-aviso').textContent = `Página ${pg + 1} de ${tot}`;
     if (foco) { $('#cap-titulo').focus({ preventScroll: true }); $('#cap-titulo').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   }
@@ -416,12 +415,13 @@
     const fo = e.target.closest('[data-fonte]');
     if (fo) { fonte = Math.max(15, Math.min(30, fonte + 2 * fo.dataset.fonte)); guarda.por('leitor-fonte', fonte); pag.querySelectorAll('.versos, .texto-b').forEach((x) => { x.style.fontSize = fonte + 'px'; }); return; }
     const bx = e.target.closest('[data-baixar]');
-    if (bx) { baixarTexto(bx.dataset.baixar === 'livro'); return; }
+    if (bx) { baixarTexto(bx.dataset.baixar === 'livro'); bx.closest('details').open = false; return; }
     const oc = e.target.closest('[data-ouvircap]');
     if (oc) { ouvirCap(oc); return; }
     const r = e.target.closest('[data-vai]');
     if (r) { const [l, c, v] = r.dataset.vai.split(',').map(Number); abrirCap(l, c, v, v, true); }
   });
+  document.addEventListener('click', (e) => { const m = pag.querySelector('.baixar-menu[open]'); if (m && !m.contains(e.target)) m.open = false; });
   /* setas do teclado mudam de página (quando não está digitando) */
   pag.addEventListener('keydown', (e) => {
     if (modo !== 'versos' || e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
