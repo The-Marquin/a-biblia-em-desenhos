@@ -1,5 +1,7 @@
 # Caixa de sugestões (Cloudflare Worker)
 
+Endereço do serviço: https://caixa-sugestoes-biblia.m-v-c-a.workers.dev/aviso
+
 O formulário "Sugestões, melhorias e denúncias" do site envia a mensagem para este pequeno serviço. Ele cria um aviso (issue) no repositório **privado** `The-Marquin/a-biblia-em-desenhos-avisos`.
 
 - Quem escreve não precisa de conta no GitHub.

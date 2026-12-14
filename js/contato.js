@@ -5,7 +5,7 @@
   var SITE = 'https://abibliaemdesenhos.com.br';
   var REPO = 'https://github.com/The-Marquin/a-biblia-em-desenhos';
   /* serviço que recebe a caixa de sugestões (ferramentas/caixa-sugestoes). Vazio: abre o GitHub preenchido. */
-  var API = '';
+  var API = 'https://caixa-sugestoes-biblia.m-v-c-a.workers.dev/aviso';
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ICO_WHATS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5z" fill="#25d366" stroke="#22303c" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.5.9 1.2 1.7 2.1 2.3.4.3.8.5 1.1.6.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.1-.5 1.5-.5.5-1.4.9-2.3.8-1.3-.2-2.9-.9-4.3-2.2-1.5-1.4-2.5-3-2.7-4.2-.1-.7.1-1.3.3-1.5z" fill="#fff"/></svg>';
   var ICO_CARTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#fff3a0" stroke="#22303c" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>';
