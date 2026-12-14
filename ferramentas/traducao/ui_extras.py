@@ -291,4 +291,7 @@ UI = [
 ('Voltar aos 66 livros', 'Back to the 66 books', 'Volver a los 66 libros', 'Retour aux 66 livres'),
 ('Playlist da Bíblia em Desenhos', 'The Bible in Drawings playlist', 'Playlist de La Biblia en dibujos', 'Playlist de La Bible en dessins'),
 ('parte {n}', 'part {n}', 'parte {n}', 'partie {n}'),
+('Para ouvir com a tela apagada, abra a lista no YT Music.', 'To listen with the screen off, open the list in YT Music.', 'Para escuchar con la pantalla apagada, abre la lista en YT Music.', 'Pour écouter écran éteint, ouvrez la liste dans YT Music.'),
+('Abrir no YT Music', 'Open in YT Music', 'Abrir en YT Music', 'Ouvrir dans YT Music'),
+('Não mostrar de novo', "Don't show again", 'No mostrar de nuevo', 'Ne plus afficher'),
 ]

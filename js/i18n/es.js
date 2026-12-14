@@ -801,7 +801,10 @@ Object.assign(TRAD.es, {
   "Voltar aos filmes": "Volver a las películas",
   "Voltar aos 66 livros": "Volver a los 66 libros",
   "Playlist da Bíblia em Desenhos": "Playlist de La Biblia en dibujos",
-  "parte {n}": "parte {n}"
+  "parte {n}": "parte {n}",
+  "Para ouvir com a tela apagada, abra a lista no YT Music.": "Para escuchar con la pantalla apagada, abre la lista en YT Music.",
+  "Abrir no YT Music": "Abrir en YT Music",
+  "Não mostrar de novo": "No mostrar de nuevo"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Dirección oficial del sitio: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

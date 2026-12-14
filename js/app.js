@@ -898,6 +898,7 @@
               falhas = 0; PLAYERS.forEach((o) => { if (o !== eu) o.pausar(); });
               const v = (player.getVideoData() || {}).video_id;
               if (v && v !== legAplicada) aplicarLegenda();
+              if (temaSel) avisoSegundoPlano();
             }
             marcaBotoes();
             if (!local()) {
@@ -962,6 +963,27 @@
       marcaBotoes();
       if (!semLista) montarLista();
       if (!LISTAS[m] && !idsLista.length) tocarLista(0);
+    }
+    /* no celular o YouTube pausa com a tela apagada (tocar em segundo plano é do Premium,
+       e o site não contorna isso): avisa uma vez por visita e oferece abrir no YT Music */
+    function avisoSegundoPlano() {
+      if (!matchMedia('(pointer: coarse), (max-width: 700px)').matches) return;
+      try { if (localStorage.getItem('bd-aviso-ytm') || sessionStorage.getItem('bd-aviso-ytm')) return; sessionStorage.setItem('bd-aviso-ytm', '1'); } catch (e) { return; }
+      const a = document.createElement('div');
+      a.className = 'aviso-ytm'; a.setAttribute('role', 'status');
+      a.innerHTML = `<p>${esc(T('Para ouvir com a tela apagada, abra a lista no YT Music.'))}</p>` +
+        `<button class="btn ytm-btn" type="button" data-a="abrir">${esc(T('Abrir no YT Music'))}</button>` +
+        `<button class="aviso-fecha" type="button" data-a="fechar" aria-label="${esc(T('Não mostrar de novo'))}" title="${esc(T('Não mostrar de novo'))}">×</button>`;
+      a.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-a]'); if (!b) return;
+        if (b.dataset.a === 'abrir') {
+          const L = fonte(), i = Math.max(0, L.findIndex((m) => m[0] === idAtual));
+          abrirYtm(L.slice(i, i + 50).map((m) => m[0]));
+        } else { try { localStorage.setItem('bd-aviso-ytm', '1'); } catch (er) {} }
+        a.remove();
+      });
+      document.body.appendChild(a);
+      setTimeout(() => a.remove(), 15000);
     }
     if (temaSel) {
       temaSel.addEventListener('change', () => {
