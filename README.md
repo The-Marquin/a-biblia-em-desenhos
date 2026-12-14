@@ -7,7 +7,7 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **A Bíblia inteira** para ler e buscar (Bíblia Livre, 66 livros, 31.102 versículos)
 - **Os 66 livros** explicados
 - **Louvores**: playlist com vídeos do YouTube
-- **Atividades**: quiz ilustrado e cruzadinhas
+- **Atividades**: quiz ilustrado, cruzadinhas, jogo da memória, caça-palavras, ordem da história e desenhos para colorir (pintar na tela, salvar imagem ou imprimir)
 
 ## Como abrir no computador
 

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atividades bíblicas</title>
 <meta name="claude:search" content="Página de atividades bíblicas gratuitas do site A Bíblia em desenhos. Tem um quiz ilustrado com perguntas sobre a Bíblia, desenhos animados que reagem ao toque e narração, e cruzadinhas bíblicas com dicas e versículos. Visual colorido de livro infantil, com botões animados e confete ao acertar.">
-<meta name="description" content="Quiz e cruzadinhas bíblicas ilustradas, gratuitas, para todas as idades.">
+<meta name="description" content="Quiz, cruzadinha, jogo da memória, caça-palavras, ordem da história e desenhos bíblicos para colorir. Tudo gratuito, para todas as idades.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=18">
+<link rel="stylesheet" href="css/estilo.css?v=20">
 </head>
 <body>
 
@@ -47,7 +47,7 @@
   <section class="band ativ-topo">
     <div class="in">
       <h1>Atividades</h1>
-      <p class="lead">Aprenda brincando: responda ao quiz ilustrado ou resolva uma cruzadinha. Toque nos desenhos, eles reagem!</p>
+      <p class="lead">Aprenda brincando: quiz ilustrado, cruzadinha, jogo da memória, caça-palavras, a ordem da história e desenhos para colorir e imprimir.</p>
       <div class="abas" role="tablist">
         <a class="btn aba" href="#quiz" role="tab" id="aba-quiz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#3aa6dd" stroke="#22303c" stroke-width="2"/><path d="M9 9.5a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#fff"/></svg>Quiz
@@ -55,12 +55,23 @@
         <a class="btn aba" href="#cruzadinha" role="tab" id="aba-cruz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M2 9h20M2 15h20M9 2v20M15 2v20" stroke="#22303c" stroke-width="1.6"/><rect x="9" y="9" width="6" height="6" fill="#e8503a"/></svg>Cruzadinha
         </a>
+        <a class="btn aba" href="#memoria" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="9" height="13" rx="2" fill="#ffc83a" stroke="#22303c" stroke-width="2" transform="rotate(-8 6 10)"/><rect x="12" y="6" width="9" height="13" rx="2" fill="#fff" stroke="#22303c" stroke-width="2" transform="rotate(8 16 12)"/><path d="M16.5 10.5l1 2 2 .2-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.2z" fill="#e8503a"/></svg>Memória
+        </a>
+        <a class="btn aba" href="#caca" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#fff" stroke="#22303c" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#22303c" stroke-width="3" stroke-linecap="round"/><path d="M7 10h6" stroke="#3aa6dd" stroke-width="3" stroke-linecap="round"/></svg>Caça-palavras
+        </a>
+        <a class="btn aba" href="#ordem" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18" stroke="#22303c" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="18" r="2.6" fill="#e8503a" stroke="#22303c" stroke-width="1.8"/><circle cx="12" cy="18" r="2.6" fill="#ffc83a" stroke="#22303c" stroke-width="1.8"/><circle cx="18" cy="18" r="2.6" fill="#7cc36b" stroke="#22303c" stroke-width="1.8"/><path d="M5 11h12l-3-3M17 11l-3 3" fill="none" stroke="#22303c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ordem da história
+        </a>
+        <a class="btn aba" href="#colorir" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.5-1.3.4-2.4 1.7-2.4H18a3 3 0 0 0 3-3C21 7.6 17 3 12 3z" fill="#fff" stroke="#22303c" stroke-width="2"/><circle cx="7.5" cy="11" r="1.8" fill="#e8503a"/><circle cx="10.5" cy="7" r="1.8" fill="#ffc83a"/><circle cx="15" cy="7.5" r="1.8" fill="#3aa6dd"/><circle cx="17.5" cy="11.5" r="1.8" fill="#7cc36b"/></svg>Colorir
+        </a>
       </div>
-      <div class="em-breve">
-        <div><em>Em breve</em><b>Jogos educativos</b><span>Memória, caça-palavras e aventuras bíblicas.</span></div>
+      <div class="em-breve um">
         <div><em>Em breve</em><b>Leituras</b><span>Planos de leitura e textos para refletir.</span></div>
-        <div><em>Em breve</em><b>Desenhos para colorir</b><span>Cenas da Bíblia para pintar e imprimir.</span></div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -89,6 +100,37 @@
       </div>
     </div>
   </section>
+
+  <section class="band" id="memoria" hidden>
+    <div class="in">
+      <h2 style="text-align:center">Jogo da memória</h2>
+      <p style="text-align:center;margin-inline:auto">Vire duas cartas por vez e encontre as cenas iguais da Bíblia.</p>
+      <div id="memoria-app"></div>
+    </div>
+  </section>
+
+  <section class="band" id="caca" hidden>
+    <div class="in">
+      <h2 style="text-align:center">Caça-palavras bíblico</h2>
+      <div id="caca-app"></div>
+    </div>
+  </section>
+
+  <section class="band" id="ordem" hidden>
+    <div class="in">
+      <h2 style="text-align:center">Ordem da história</h2>
+      <p style="text-align:center;margin-inline:auto">O que aconteceu primeiro? Monte a linha do tempo da Bíblia.</p>
+      <div id="ordem-app"></div>
+    </div>
+  </section>
+
+  <section class="band" id="colorir" hidden>
+    <div class="in">
+      <h2 style="text-align:center">Desenhos para colorir</h2>
+      <p style="text-align:center;margin-inline:auto">Pinte na tela, salve a imagem ou imprima para colorir com lápis.</p>
+      <div id="colorir-app"></div>
+    </div>
+  </section>
 </main>
 
 <footer class="band rodape">
@@ -114,11 +156,13 @@
   </div>
 </footer>
 
-<script src="js/desenhos.js?v=18"></script>
-<script src="js/interacao.js?v=18"></script>
-<script src="js/historia.js?v=18"></script>
-<script src="js/livros.js?v=18"></script>
-<script src="js/atividades-dados.js?v=18"></script>
-<script src="js/atividades.js?v=18"></script>
+<script src="js/desenhos.js?v=20"></script>
+<script src="js/interacao.js?v=20"></script>
+<script src="js/historia.js?v=20"></script>
+<script src="js/livros.js?v=20"></script>
+<script src="js/atividades-dados.js?v=20"></script>
+<script src="js/atividades.js?v=20"></script>
+<script src="js/colorir-dados.js?v=20"></script>
+<script src="js/jogos.js?v=20"></script>
 </body>
 </html>

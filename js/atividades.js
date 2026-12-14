@@ -32,13 +32,16 @@
   });
 
   /* ---------- abas ---------- */
+  const ABAS = ['quiz', 'cruzadinha', 'memoria', 'caca', 'ordem', 'colorir'];
   function aba() {
-    const cruz = location.hash === '#cruzadinha';
-    $('#quiz').hidden = cruz;
-    $('#cruzadinha').hidden = !cruz;
-    $('#aba-quiz').setAttribute('aria-current', !cruz);
-    $('#aba-cruz').setAttribute('aria-current', cruz);
+    const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'quiz';
+    ABAS.forEach((k) => {
+      $('#' + k).hidden = k !== atual;
+      const b = document.querySelector(`.aba[href="#${k}"]`);
+      if (b) b.setAttribute('aria-current', k === atual);
+    });
     VOZ.parar();
+    window.dispatchEvent(new CustomEvent('abaAtividade', { detail: atual }));
   }
   window.addEventListener('hashchange', aba);
   aba();
