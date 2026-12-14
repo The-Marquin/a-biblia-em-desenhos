@@ -381,15 +381,56 @@
 
   /* ---------- louvores ---------- */
   const tela = $('#tela'), lista = $('#lista-louvores'), escudo = $('#escudo');
-  let faixa = -1, player = null, pronto = false, apiPedida = false, tocando = false, falhas = 0, ordem = LOUVORES.map((_, i) => i);
+  const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>';
+  let modo = 'selecao', faixa = -1, player = null, pronto = false, apiPedida = false, tocando = false, falhas = 0, pendente = null;
+  let ordem = LOUVORES.map((_, i) => i), idsGospel = [], idAtual = '';
   let aleatorio = guarda.ler('aleatorio', false), repetir = guarda.ler('repetir', false), volume = guarda.ler('volume', 80), mudo = false;
   if (location.protocol === 'file:') $('#aviso-arquivo').hidden = false;
   const canal = (c) => String(c || '').replace(/ - Topic$/, ' (oficial)');
-  $('#pl-conta').textContent = LOUVORES.length + ' louvores';
-  lista.innerHTML = LOUVORES.map((m, i) => `<button class="faixa" type="button" role="listitem" data-faixa="${i}" aria-current="false" data-busca="${esc(tira(m[1] + ' ' + m[2]).toLowerCase())}">
-    <span class="nr">${String(i + 1).padStart(2, '0')}</span>
-    <span class="play">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>'}</span>
-    <span class="nm"><b>${esc(m[1])}</b><small>${esc(m[2])}</small><small class="dir">© ${esc(m[2])} · canal ${esc(canal(m[3]))}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`).join('');
+  const info = {}; /* id -> {t, a} vindo do oEmbed do YouTube */
+  LOUVORES.forEach((m) => { info[m[0]] = { t: m[1], a: m[3], art: m[2] }; });
+  function buscarInfo(id) {
+    if (info[id]) return Promise.resolve(info[id]);
+    return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+      .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+      .then((j) => (info[id] = { t: j.title, a: j.author_name }))
+      .catch(() => (info[id] = { t: 'Vídeo indisponível', a: '', off: true }));
+  }
+  const itemHtml = (i, id, nome, art, dir) => `<button class="faixa" type="button" role="listitem" data-faixa="${i}" data-id="${id}" aria-current="false" data-busca="${esc(tira(nome + ' ' + art).toLowerCase())}">
+    <span class="nr">${String(i + 1).padStart(2, '0')}</span><span class="play">${PLAY_SVG}</span>
+    <span class="nm"><b>${esc(nome)}</b><small>${esc(art)}</small><small class="dir">${esc(dir)}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
+  const olhoLista = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    olhoLista.unobserve(e.target);
+    const b = e.target;
+    buscarInfo(b.dataset.id).then((x) => {
+      b.querySelector('b').textContent = x.t;
+      b.querySelector('small').textContent = x.a ? 'canal ' + canal(x.a) : '';
+      b.querySelector('.dir').textContent = x.a ? '© artista, compositores e gravadora' : '';
+      b.dataset.busca = tira(x.t + ' ' + x.a).toLowerCase();
+      b.classList.toggle('fora', !!x.off);
+    });
+  }), { root: lista, rootMargin: '200px' }) : null;
+  function montarLista() {
+    $('#pl-filtro').value = ''; $('#pl-vazio').hidden = true;
+    if (modo === 'selecao') {
+      $('#pl-conta').textContent = LOUVORES.length + ' louvores';
+      lista.innerHTML = LOUVORES.map((m, i) => itemHtml(i, m[0], m[1], m[2], '© ' + m[2] + ' · canal ' + canal(m[3]))).join('');
+    } else if (!idsGospel.length) {
+      $('#pl-conta').textContent = 'carregando...';
+      lista.innerHTML = '<p class="pl-vazio">Carregando a playlist do YouTube...</p>';
+    } else {
+      $('#pl-conta').textContent = idsGospel.length + ' por vez, de mais de 1.800';
+      lista.innerHTML = idsGospel.map((id, i) => itemHtml(i, id, 'Carregando...', '', '')).join('');
+      if (olhoLista) lista.querySelectorAll('.faixa').forEach((b) => olhoLista.observe(b));
+    }
+    marcarAtual();
+  }
+  function marcarAtual() {
+    let atual = null;
+    lista.querySelectorAll('.faixa').forEach((f) => { const ok = modo === 'selecao' ? +f.dataset.faixa === faixa : f.dataset.id === idAtual; f.setAttribute('aria-current', ok); if (ok) atual = f; });
+    if (atual) lista.scrollTo({ top: atual.offsetTop - lista.clientHeight / 2 + atual.offsetHeight / 2, behavior: 'smooth' });
+  }
   const embaralha = () => { ordem = LOUVORES.map((_, i) => i); if (aleatorio) for (let i = ordem.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; } };
   embaralha();
   const marcaBotoes = () => {
@@ -400,76 +441,113 @@
     $('#mudo').classList.toggle('sem-som', mudo || volume === 0);
     document.querySelector('.player').classList.toggle('tocando', tocando);
     $('#pp').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
+    document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === modo));
   };
-  marcaBotoes();
-  function rolarAte(el) {
-    lista.scrollTo({ top: el.offsetTop - lista.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' });
+  function mostrarCreditos(id) {
+    idAtual = id;
+    marcarAtual();
+    buscarInfo(id).then((x) => {
+      if (idAtual !== id) return;
+      const art = x.art || canal(x.a);
+      $('#capa-titulo').textContent = x.t;
+      $('#agora').innerHTML = `<b>${esc(x.t)}</b>${x.art ? ' · ' + esc(x.art) : ''}`;
+      $('#direitos').textContent = x.art
+        ? `© Todos os direitos de "${x.t}" pertencem a ${x.art}, compositores e gravadora. Vídeo publicado no YouTube pelo canal ${canal(x.a)}.`
+        : `© Todos os direitos deste louvor pertencem ao artista, compositores e gravadora. Vídeo publicado no YouTube pelo canal ${art}.`;
+    });
   }
   function carregarApi() {
     if (apiPedida) return;
     apiPedida = true;
-    window.onYouTubeIframeAPIReady = () => { if (faixa >= 0) tocar(faixa); };
+    window.onYouTubeIframeAPIReady = () => { if (pendente) { const p = pendente; pendente = null; p(); } };
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => { apiPedida = 'falhou'; if (faixa >= 0) tocar(faixa); };
+    s.onerror = () => { apiPedida = 'falhou'; if (pendente) { const p = pendente; pendente = null; p(); } };
     document.head.appendChild(s);
   }
   /* o vídeo fica travado: sem controles do YouTube, sem tela cheia, sem links; só a imagem */
   const VARS = { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, playsinline: 1, cc_load_policy: 0 };
-  function tocar(i) {
-    faixa = (i + LOUVORES.length) % LOUVORES.length;
-    const [id, nome, art] = LOUVORES[faixa];
-    lista.querySelectorAll('.faixa').forEach((f, j) => f.setAttribute('aria-current', j === faixa));
-    rolarAte(lista.children[faixa]);
-    $('#capa-titulo').textContent = nome + ' · ' + art;
-    $('#agora').innerHTML = `<b>${esc(nome)}</b> · ${esc(art)}`;
-    $('#direitos').textContent = `© Todos os direitos de "${nome}" pertencem a ${art}, compositores e gravadora. Vídeo publicado no YouTube pelo canal ${canal(LOUVORES[faixa][3])}.`;
-    $('#capa').hidden = true;
-    escudo.hidden = false;
-    if (window.YT && YT.Player) {
-      if (player && pronto) { player.loadVideoById(id); return; }
-      if (player) return; /* ainda carregando: o onReady toca a faixa escolhida */
-      $('#yt-host').innerHTML = '<div id="yt"></div>';
-      player = new YT.Player('yt', {
-        host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: VARS,
-        events: {
-          onReady: (e) => {
-            pronto = true;
-            e.target.setVolume(volume); if (mudo) e.target.mute();
-            if (LOUVORES[faixa][0] !== id) e.target.loadVideoById(LOUVORES[faixa][0]);
-          },
-          onError: () => {
-            /* vídeo recusou tocar aqui dentro: avisa e pula para o próximo */
-            $('#agora').innerHTML = '<b>' + esc(LOUVORES[faixa][1]) + '</b> não pôde tocar aqui. Pulando...';
-            if (++falhas < LOUVORES.length) setTimeout(() => proxima(1), 1500);
-          },
-          onStateChange: (e) => {
-            tocando = e.data === 1 || e.data === 3;
-            if (e.data === 1) falhas = 0;
-            marcaBotoes();
-            if (e.data === 0) { if (repetir) { player.seekTo(0); player.playVideo(); } else proxima(1); }
+  /* garante o player e executa a ação quando ele estiver pronto */
+  function comPlayer(acao, inicial) {
+    if (player && pronto) return acao(player);
+    if (!(window.YT && YT.Player)) {
+      pendente = () => comPlayer(acao, inicial);
+      if (apiPedida === 'falhou') return falhaApi(inicial);
+      return carregarApi();
+    }
+    pendente = acao;
+    if (player) return;
+    $('#yt-host').innerHTML = '<div id="yt"></div>';
+    player = new YT.Player('yt', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: inicial.video, playerVars: Object.assign({}, VARS, inicial.vars || {}),
+      events: {
+        onReady: (e) => {
+          pronto = true;
+          e.target.setVolume(volume); if (mudo) e.target.mute();
+          const p = pendente; pendente = null; if (p) p(e.target);
+        },
+        onError: () => {
+          $('#agora').innerHTML = 'Este vídeo não pôde tocar aqui. Pulando...';
+          if (++falhas < 25) setTimeout(() => proxima(1), 1200);
+        },
+        onStateChange: (e) => {
+          tocando = e.data === 1 || e.data === 3;
+          if (e.data === 1) falhas = 0;
+          marcaBotoes();
+          if (modo === 'gospel') {
+            const l = player.getPlaylist() || [];
+            if (l.length && l.join() !== idsGospel.join()) { idsGospel = l; montarLista(); }
+            const id = (player.getVideoData() || {}).video_id;
+            if (id && id !== idAtual) mostrarCreditos(id);
+          }
+          if (e.data === 0) {
+            if (repetir) { player.seekTo(0); player.playVideo(); }
+            else if (modo === 'selecao') proxima(1);
           }
         }
-      });
-    } else if (apiPedida === 'falhou') {
-      const q = Object.entries(VARS).map(([k, v]) => k + '=' + v).join('&');
-      $('#yt-host').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" title="${esc(nome)}" allow="autoplay; encrypted-media"></iframe>`;
-      escudo.hidden = true;
-    } else carregarApi();
+      }
+    });
+  }
+  function falhaApi(inicial) {
+    const q = Object.entries(Object.assign({}, VARS, inicial.vars || {})).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+    $('#yt-host').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${inicial.video || 'videoseries'}?${q}" title="Louvor" allow="autoplay; encrypted-media"></iframe>`;
+    escudo.hidden = true;
+  }
+  function abrirTela() { $('#capa').hidden = true; escudo.hidden = false; }
+  function tocar(i) {
+    modo === 'selecao' || trocarModo('selecao', true);
+    faixa = (i + LOUVORES.length) % LOUVORES.length;
+    const id = LOUVORES[faixa][0];
+    abrirTela();
+    mostrarCreditos(id);
+    comPlayer((p) => p.loadVideoById(id), { video: id });
+  }
+  function tocarGospel(i) {
+    abrirTela();
+    const vars = { listType: 'playlist', list: PLAYLIST_GOSPEL, index: i || 0 };
+    comPlayer((p) => { p.loadPlaylist({ list: PLAYLIST_GOSPEL, listType: 'playlist', index: i || 0 }); setTimeout(() => p.setShuffle(aleatorio), 1500); }, { vars: vars });
   }
   function proxima(passo) {
+    if (modo === 'gospel') { if (player && pronto) passo > 0 ? player.nextVideo() : player.previousVideo(); else tocarGospel(0); return; }
     if (faixa < 0) return tocar(0);
     const k = ordem.indexOf(faixa);
     tocar(ordem[(k + passo + ordem.length) % ordem.length]);
   }
   function alternar() {
-    if (!player || !player.getPlayerState) return faixa < 0 ? tocar(aleatorio ? ordem[0] : 0) : null;
+    if (!player || !pronto) return modo === 'gospel' ? tocarGospel(0) : tocar(aleatorio ? ordem[0] : 0);
     if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
+  }
+  function trocarModo(m, semLista) {
+    modo = m;
+    marcaBotoes();
+    if (!semLista) montarLista();
+    if (m === 'gospel' && !idsGospel.length) tocarGospel(0);
   }
   const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   let arrastando = false;
   setInterval(() => {
-    if (!player || !player.getDuration || arrastando) return;
+    if (!player || !pronto || arrastando) return;
     const d = player.getDuration() || 0, t = player.getCurrentTime() || 0;
     $('#t-atual').textContent = mmss(t); $('#t-total').textContent = mmss(d);
     const b = $('#t-barra');
@@ -477,24 +555,31 @@
     b.style.setProperty('--p', (b.value / 10) + '%');
   }, 500);
   $('#t-barra').addEventListener('input', (e) => { arrastando = true; e.target.style.setProperty('--p', (e.target.value / 10) + '%'); });
-  $('#t-barra').addEventListener('change', (e) => { arrastando = false; if (player && player.getDuration) player.seekTo(player.getDuration() * e.target.value / 1000, true); });
-  $('#volume').addEventListener('input', (e) => { volume = +e.target.value; mudo = false; guarda.por('volume', volume); if (player && player.setVolume) { player.setVolume(volume); player.unMute(); } marcaBotoes(); });
-  $('#mudo').addEventListener('click', () => { mudo = !mudo; if (player && player.mute) mudo ? player.mute() : player.unMute(); marcaBotoes(); });
-  $('#aleatorio').addEventListener('click', () => { aleatorio = !aleatorio; guarda.por('aleatorio', aleatorio); embaralha(); marcaBotoes(); });
+  $('#t-barra').addEventListener('change', (e) => { arrastando = false; if (player && pronto) player.seekTo(player.getDuration() * e.target.value / 1000, true); });
+  $('#volume').addEventListener('input', (e) => { volume = +e.target.value; mudo = false; guarda.por('volume', volume); if (player && pronto) { player.setVolume(volume); player.unMute(); } marcaBotoes(); });
+  $('#mudo').addEventListener('click', () => { mudo = !mudo; if (player && pronto) mudo ? player.mute() : player.unMute(); marcaBotoes(); });
+  $('#aleatorio').addEventListener('click', () => { aleatorio = !aleatorio; guarda.por('aleatorio', aleatorio); embaralha(); if (modo === 'gospel' && player && pronto) player.setShuffle(aleatorio); marcaBotoes(); });
   $('#repetir').addEventListener('click', () => { repetir = !repetir; guarda.por('repetir', repetir); marcaBotoes(); });
   escudo.addEventListener('click', alternar);
   escudo.addEventListener('contextmenu', (e) => e.preventDefault());
   $('#pp').addEventListener('click', alternar);
-  lista.addEventListener('click', (e) => { const b = e.target.closest('[data-faixa]'); if (b) tocar(+b.dataset.faixa); });
-  $('#tocar-primeira').addEventListener('click', () => tocar(aleatorio ? ordem[0] : 0));
+  lista.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-faixa]');
+    if (!b) return;
+    if (modo === 'selecao') tocar(+b.dataset.faixa); else tocarGospel(+b.dataset.faixa);
+  });
+  $('#tocar-primeira').addEventListener('click', () => modo === 'gospel' ? tocarGospel(0) : tocar(aleatorio ? ordem[0] : 0));
   $('#proxima').addEventListener('click', () => proxima(1));
   $('#anterior').addEventListener('click', () => proxima(-1));
+  document.querySelector('.pl-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-modo]'); if (b && b.dataset.modo !== modo) trocarModo(b.dataset.modo); });
   $('#pl-filtro').addEventListener('input', (e) => {
     const q = tira(e.target.value).toLowerCase().trim();
     let n = 0;
     lista.querySelectorAll('.faixa').forEach((f) => { const ok = !q || f.dataset.busca.includes(q); f.hidden = !ok; if (ok) n++; });
     $('#pl-vazio').hidden = n > 0;
   });
+  marcaBotoes();
+  montarLista();
 
   /* ---------- Deus te ama ---------- */
   const penhasco = (luz) => '<path d="M0 200 V112 Q60 104 118 114 L128 200Z" fill="#a39274" stroke="#22303c" stroke-width="2.5"/><path d="M320 200 V112 Q260 104 202 114 L192 200Z" fill="' + (luz ? '#c9b27a' : '#a39274') + '" stroke="#22303c" stroke-width="2.5"/><path d="M128 200 L118 114 Q160 140 202 114 L192 200Z" fill="#2a2230"/>';

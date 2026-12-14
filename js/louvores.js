@@ -34,3 +34,7 @@ var LOUVORES = [
   ["gy3e3wz8ah4", "Restitui", "Toque no Altar", "Trazendo a Arca - Topic", "https://www.youtube.com/channel/UCM5l-BIKqKMHUEuKQNTZnWQ"],
   ["p6TlpzHFOIk", "Lugar Secreto", "Gabriela Rocha", "Troféu Gerando Salvação", "https://www.youtube.com/@trofeugerandosalvacao"]
 ];
+
+/* Playlist "Gospel" do YouTube, mantida pelo autor do site.
+   O player toca direto dela; título e canal de cada vídeo vêm do próprio YouTube. */
+var PLAYLIST_GOSPEL = 'PLc9cY0ZBAKtEMiozTuTHD9xrLWu0asVs-';
