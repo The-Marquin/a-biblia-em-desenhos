@@ -2,7 +2,7 @@
 
 Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse, em 63 cenas desenhadas e animadas.
 
-**Acesse:** https://the-marquin.github.io/a-biblia-em-desenhos/
+**Acesse:** https://abibliaemdesenhos.com.br
 
 - **A história completa** em 9 partes, com narração (voz feminina ou masculina) e desenhos que reagem ao toque
 - **Vinda e volta de Jesus**: profecias cumpridas e as promessas da sua volta
