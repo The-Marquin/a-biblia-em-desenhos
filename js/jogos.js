@@ -309,7 +309,7 @@
     rodape.setAttribute('x', '392'); rodape.setAttribute('y', '294'); rodape.setAttribute('text-anchor', 'end');
     rodape.setAttribute('font-family', 'Nunito, sans-serif'); rodape.setAttribute('font-size', '9'); rodape.setAttribute('fill', '#22303c');
     rodape.setAttribute('paint-order', 'stroke'); rodape.setAttribute('stroke', '#fff'); rodape.setAttribute('stroke-width', '3');
-    rodape.textContent = d.t + ' · ' + d.r + ' · A Bíblia em desenhos';
+    rodape.textContent = d.t + ' · ' + d.r + ' · A Bíblia em Desenhos';
     s.appendChild(rodape);
     return new XMLSerializer().serializeToString(s);
   }

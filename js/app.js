@@ -1,4 +1,4 @@
-/* A Bíblia em desenhos — monta o site */
+/* A Bíblia em Desenhos — monta o site */
 {
   const d = D;
   const T = I18N.t;
@@ -470,7 +470,7 @@
       if (livroTodo) linhas.push('', 'Capítulo ' + c, '');
       (BIBLIA[pos.l][c - 1] || []).forEach((t, i) => linhas.push((i + 1) + ' ' + limpa(t)));
     });
-    linhas.push('', '—', ...(I18N.lingua() === 'pt' || !I18N.temBiblia() ? ['Texto: Bíblia Livre, edição de 2018. Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles.', 'Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR): https://creativecommons.org/licenses/by/3.0/br/'] : [I18N.nomeBiblia() + ' — ' + T('domínio público')]), 'Baixado de A Bíblia em desenhos: https://abibliaemdesenhos.com.br/');
+    linhas.push('', '—', ...(I18N.lingua() === 'pt' || !I18N.temBiblia() ? ['Texto: Bíblia Livre, edição de 2018. Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles.', 'Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR): https://creativecommons.org/licenses/by/3.0/br/'] : [I18N.nomeBiblia() + ' — ' + T('domínio público')]), 'Baixado de A Bíblia em Desenhos: https://abibliaemdesenhos.com.br/');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
     a.download = (livroTodo ? nome : nome + ' ' + pos.c) + '.txt';

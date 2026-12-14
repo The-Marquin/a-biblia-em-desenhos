@@ -1,4 +1,4 @@
-# A Bíblia em desenhos
+# A Bíblia em Desenhos
 
 Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse, em 63 cenas desenhadas e animadas.
 
