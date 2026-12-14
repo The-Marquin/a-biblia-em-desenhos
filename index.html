@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=15">
+<link rel="stylesheet" href="css/estilo.css?v=18">
 </head>
 <body>
 
@@ -191,10 +191,12 @@
               <button class="ctl" type="button" id="k-repetir" aria-pressed="false" title="Repetir esta música" aria-label="Repetir esta música"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="14.5" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">1</text></svg></button>
               <button class="ctl" type="button" id="k-cc" aria-pressed="false" title="Legenda" aria-label="Legenda"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17.5 10.2a2.4 2.4 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
               <span class="leg-tam" id="k-leg-tam" hidden><button class="ctl pequeno-ctl" type="button" id="k-leg-menos" aria-label="Legenda menor">A−</button><button class="ctl pequeno-ctl" type="button" id="k-leg-mais" aria-label="Legenda maior">A+</button></span>
+              <button class="ctl" type="button" id="k-cheia" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a class="ctl" id="k-abrir-yt" href="https://www.youtube.com" target="_blank" rel="noopener" title="Abrir no YouTube" aria-label="Abrir no YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#ff3b30" stroke="#22303c" stroke-width="1.6"/><path d="M10 9 L15.5 12 L10 15Z" fill="#fff"/></svg></a>
               <span class="vol"><button class="ctl" type="button" id="k-mudo" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="xis" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input type="range" id="k-volume" min="0" max="100" value="80" aria-label="Volume"></span>
             </div>
           </div>
-          <p class="agora" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="k-agora">Escolha um louvor para começar</span></p>
+          <p class="agora" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="k-agora">Escolha um vídeo para começar</span></p>
           <p class="leg-info" id="k-leg-info" aria-live="polite"></p>
           <p class="direitos" id="k-direitos">Cada vídeo pertence ao seu canal oficial, autores e produtora. Os vídeos tocam direto do YouTube, sem cópia.</p>
           <p class="aviso-video"><a class="btn clara mini" id="k-avisar" href="https://github.com/The-Marquin/a-biblia-em-desenhos/issues/new?labels=louvor" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Não gostou deste vídeo? Avise</a><small>Abre um aviso no GitHub do projeto, e o vídeo é revisado.</small></p>
@@ -242,6 +244,8 @@
               <button class="ctl" type="button" id="repetir" aria-pressed="false" title="Repetir esta música" aria-label="Repetir esta música"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="14.5" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">1</text></svg></button>
               <button class="ctl" type="button" id="cc" aria-pressed="false" title="Legenda" aria-label="Legenda"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17.5 10.2a2.4 2.4 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
               <span class="leg-tam" id="leg-tam" hidden><button class="ctl pequeno-ctl" type="button" id="leg-menos" aria-label="Legenda menor">A−</button><button class="ctl pequeno-ctl" type="button" id="leg-mais" aria-label="Legenda maior">A+</button></span>
+              <button class="ctl" type="button" id="cheia" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <a class="ctl" id="abrir-yt" href="https://www.youtube.com" target="_blank" rel="noopener" title="Abrir no YouTube" aria-label="Abrir no YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="#ff3b30" stroke="#22303c" stroke-width="1.6"/><path d="M10 9 L15.5 12 L10 15Z" fill="#fff"/></svg></a>
               <span class="vol"><button class="ctl" type="button" id="mudo" aria-label="Silenciar"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondas" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="xis" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume"></span>
             </div>
           </div>
@@ -345,12 +349,12 @@
   </div>
 </dialog>
 
-<script src="js/desenhos.js?v=15"></script>
-<script src="js/interacao.js?v=15"></script>
-<script src="js/historia.js?v=15"></script>
-<script src="js/livros.js?v=15"></script>
-<script src="js/louvores.js?v=15"></script>
-<script src="js/app.js?v=15"></script>
-<script src="js/biblia.js?v=15" defer></script>
+<script src="js/desenhos.js?v=18"></script>
+<script src="js/interacao.js?v=18"></script>
+<script src="js/historia.js?v=18"></script>
+<script src="js/livros.js?v=18"></script>
+<script src="js/louvores.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
+<script src="js/biblia.js?v=18" defer></script>
 </body>
 </html>

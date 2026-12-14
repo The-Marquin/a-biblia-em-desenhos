@@ -505,6 +505,7 @@
     }
     function mostrarCreditos(id) {
       idAtual = id;
+      q('abrir-yt').href = 'https://www.youtube.com/watch?v=' + id;
       q('avisar').href = linkAviso(id, (info[id] && info[id].t) || id);
       q('avisar').hidden = false;
       marcarAtual();
@@ -635,6 +636,24 @@
     q('volume').addEventListener('input', (e) => { volume = +e.target.value; mudo = false; guarda.por('volume', volume); if (player && pronto) { player.setVolume(volume); player.unMute(); } marcaBotoes(); });
     q('mudo').addEventListener('click', () => { mudo = !mudo; if (player && pronto) mudo ? player.mute() : player.unMute(); marcaBotoes(); });
     q('aleatorio').addEventListener('click', () => { aleatorio = !aleatorio; guarda.por('aleatorio', aleatorio); embaralha(); if (modo !== 'selecao' && player && pronto) player.setShuffle(aleatorio); marcaBotoes(); });
+    /* tela cheia: a tela inteira (com o bloqueio) vai para tela cheia; no iPhone usa um modo próprio */
+    function telaCheia() {
+      const doc = document, el = tela;
+      const ativo = doc.fullscreenElement || doc.webkitFullscreenElement;
+      if (ativo) return (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+      if (el.classList.contains('tela-cheia')) { el.classList.remove('tela-cheia'); doc.body.classList.remove('sem-rolar'); return; }
+      const pedir = el.requestFullscreen || el.webkitRequestFullscreen;
+      const modoProprio = () => { el.classList.add('tela-cheia'); doc.body.classList.add('sem-rolar'); };
+      if (!pedir) return modoProprio();
+      try { const r = pedir.call(el); if (r && r.catch) r.catch(modoProprio); } catch (e) { modoProprio(); }
+    }
+    const sair = document.createElement('button');
+    sair.type = 'button'; sair.className = 'sair-cheia'; sair.setAttribute('aria-label', 'Sair da tela cheia'); sair.textContent = '✕';
+    sair.addEventListener('click', telaCheia);
+    tela.appendChild(sair);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tela.classList.contains('tela-cheia')) telaCheia(); });
+    q('cheia').addEventListener('click', telaCheia);
+    escudo.addEventListener('dblclick', (e) => { e.preventDefault(); telaCheia(); });
     q('cc').addEventListener('click', () => { legenda = !legenda; guarda.por('legenda', legenda); marcaBotoes(); if (player && pronto) aplicarLegenda(); else q('leg-info').textContent = legenda ? 'A legenda aparece quando o vídeo tiver.' : ''; });
     const mudaTam = (d) => { tamLeg = Math.max(-1, Math.min(3, tamLeg + d)); guarda.por('legenda-tam', tamLeg); try { if (player && pronto) player.setOption('captions', 'fontSize', tamLeg); } catch (e) { } };
     q('leg-menos').addEventListener('click', () => mudaTam(-1));

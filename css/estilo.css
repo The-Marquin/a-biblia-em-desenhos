@@ -224,7 +224,7 @@ svg { display: block }
 .louvores p { color: #fff }
 .toca { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 26px; margin-top: 22px; align-items: stretch }
 .tela { border: 3px solid var(--line); border-radius: var(--r); overflow: hidden; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 7px 0 #0b0820; position: relative; user-select: none }
-#yt-host, #yt-host iframe, #yt-host > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block }
+.tela > [id$="yt-host"], .tela > [id$="yt-host"] iframe, .tela > [id$="yt-host"] > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block }
 /* escudo transparente: o vídeo só aparece, ninguém clica nos links do YouTube */
 /* escudo transparente: bloqueia os cliques no vídeo, menos no canto de baixo à direita,
    que fica livre para o botão "Pular anúncio" do YouTube */
@@ -246,7 +246,7 @@ svg { display: block }
 .controles input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.2) }
 .controles input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); border: 2.5px solid var(--line) }
 #volume { --p: 80%; width: 90px }
-.ctl-linha { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap }
+.ctl-linha { display: flex; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; flex-wrap: wrap }
 .ctl { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2.5px solid transparent; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), background .2s }
 .ctl svg { width: 22px; height: 22px }
 .ctl:hover { background: rgba(255, 255, 255, .14); transform: scale(1.1) }
@@ -594,3 +594,14 @@ svg.cena { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-acti
 .ctl.pequeno-ctl { width: 34px; height: 34px; font: 800 14px "Baloo 2", sans-serif }
 .leg-info { font-size: 13.5px; margin: 4px 0 0; opacity: .85; min-height: 0 }
 .leg-info:empty { display: none }
+
+[hidden] { display: none !important }
+a.ctl { text-decoration: none }
+.tela:fullscreen { aspect-ratio: auto; border: 0; border-radius: 0; width: 100%; height: 100% }
+.tela:-webkit-full-screen { aspect-ratio: auto; border: 0; border-radius: 0; width: 100%; height: 100% }
+.tela.tela-cheia { position: fixed; inset: 0; z-index: 200; aspect-ratio: auto; border: 0; border-radius: 0 }
+body.sem-rolar { overflow: hidden }
+.sair-cheia { display: none; position: absolute; top: 14px; right: 14px; z-index: 5; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid #22303c; background: #fff; color: #22303c; font: 800 20px Nunito, sans-serif; cursor: pointer }
+.tela:fullscreen .sair-cheia, .tela.tela-cheia .sair-cheia { display: grid; place-items: center }
+.tela:-webkit-full-screen .sair-cheia { display: grid; place-items: center }
+#volume, #k-volume { width: 80px }
