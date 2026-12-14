@@ -668,8 +668,8 @@ body.sem-rolar { overflow: hidden }
 @keyframes treme { 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
 .btn[disabled] { opacity: .45; pointer-events: none }
 /* colorir */
-.col-escolha { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; max-width: 980px; margin: 0 auto 22px }
-@media (max-width: 700px) { .col-escolha { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.col-escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; max-width: 1060px; margin: 0 auto 22px; padding: 6px 4px }
+@media (max-width: 700px) { .col-escolha { display: flex; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x proximity; scrollbar-width: thin } .col-escolha .col-mini { flex: 0 0 112px; scroll-snap-align: start } }
 .col-mini { border: 3px solid var(--line); border-radius: 14px; background: #fff; padding: 0; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 0 var(--sombra); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); color: #22303c }
 .col-mini:hover { transform: translateY(-3px) }
 .col-mini[aria-pressed=true] { outline: 4px solid var(--gold); outline-offset: 2px }
