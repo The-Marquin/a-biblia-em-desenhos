@@ -355,7 +355,7 @@
   /* ações de um versículo */
   const refDe = (v) => `${LIVROS[pos.l][0]} ${pos.c}:${v}`;
   const linkDe = (v) => urlBase() + 'index.html?ref=' + encodeURIComponent(refDe(v)) + '#ler-a-biblia';
-  const urlBase = () => location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://the-marquin.github.io/a-biblia-em-desenhos/';
+  const urlBase = () => location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://abibliaemdesenhos.com.br/';
   function avisoLeitor(t) {
     let a = $('#leitor-aviso');
     if (!a) { a = document.createElement('div'); a.id = 'leitor-aviso'; a.className = 'leitor-aviso'; a.setAttribute('role', 'status'); document.body.appendChild(a); }
@@ -437,7 +437,7 @@
       if (livroTodo) linhas.push('', 'Capítulo ' + c, '');
       (BIBLIA[pos.l][c - 1] || []).forEach((t, i) => linhas.push((i + 1) + ' ' + limpa(t)));
     });
-    linhas.push('', '—', 'Texto: Bíblia Livre, edição de 2018. Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles.', 'Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR): https://creativecommons.org/licenses/by/3.0/br/', 'Baixado de A Bíblia em desenhos: https://the-marquin.github.io/a-biblia-em-desenhos/');
+    linhas.push('', '—', 'Texto: Bíblia Livre, edição de 2018. Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles.', 'Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR): https://creativecommons.org/licenses/by/3.0/br/', 'Baixado de A Bíblia em desenhos: https://abibliaemdesenhos.com.br/');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
     a.download = (livroTodo ? nome : nome + ' ' + pos.c) + '.txt';
@@ -921,7 +921,7 @@
       : 'No celular: abra o menu do navegador (⋮) e toque em "Instalar app" ou "Adicionar à tela inicial". No computador: use o ícone de instalar na barra de endereço do Chrome ou do Edge.';
     ajuda.hidden = false;
   });
-  const urlSite = location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://the-marquin.github.io/a-biblia-em-desenhos/';
+  const urlSite = location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://abibliaemdesenhos.com.br/';
   $('#codigo-txt').value = `<iframe src="${urlSite}widget.html?raio=20" title="Versículo do dia" width="100%" height="340" style="border:0;border-radius:20px;max-width:760px" loading="lazy"></iframe>`;
   $('#codigo-bt').addEventListener('click', (e) => { const c = $('#codigo'); c.hidden = !c.hidden; e.currentTarget.setAttribute('aria-expanded', !c.hidden); });
   $('#codigo-copiar').addEventListener('click', (e) => {
