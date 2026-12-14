@@ -7,6 +7,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import limpar_nomes as L
 rows = list(csv.DictReader(io.open(sys.argv[1], encoding='utf-8-sig'), delimiter=';'))
 vistos, saida, sem = set(), [], 0
+# canal informado pelo próprio YouTube para os vídeos que a planilha deixou "Não confirmado"
+CANAIS_YT = {}
+_cy = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'canais_youtube.json')
+if os.path.exists(_cy): CANAIS_YT = {k: v['canal'] for k, v in json.load(io.open(_cy, encoding='utf-8')).items()}
 for r in rows:
     for a in re.split(r',\s*', (r['Cantor do vídeo'] or r['Cantor da playlist'] or '')):
         if len(a.strip()) > 3: L.CONHECIDOS.add(L.sem_acento(a.strip()))
@@ -17,7 +21,7 @@ for r in rows:
     if vid in vistos: continue
     vistos.add(vid)
     canal = (r['Canal'] or '').strip()
-    if canal.lower() == 'não confirmado': canal = ''
+    if canal.lower() == 'não confirmado': canal = CANAIS_YT.get(vid, '')
     art = (r['Cantor do vídeo'] or r['Cantor da playlist']).strip()
     saida.append([vid] + (L.CORRIGIDOS.get(vid) or [L.musica(r['Música'], art), L.artista(art, canal), L.canal(canal)]))
 linhas = ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in saida)

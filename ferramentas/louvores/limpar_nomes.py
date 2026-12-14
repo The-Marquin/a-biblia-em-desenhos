@@ -116,6 +116,9 @@ LIXO = [r'\s*[\[(]\s*(v[íi]deo\s*clipe|videoclipe|videoclip|clipe|v[íi]deo|lyr
 # correções conferidas à mão, pelo id do vídeo: [música, intérprete, canal]
 CORRIGIDOS = {
     'QJuwOGTlV6c': ['Acalma o Meu Coração', 'Saulo Holz', 'Raul Gil'],
+    '8EHYu-492qc': ['Não Quero Ser Mais Eu', 'Preto no Branco e Weslei Santos', 'Preto no Branco'],
+    'LJsJ9bR1-bw': ['Achei um Bom Amigo', 'Marcela Taís, Os Meireles e Samuel Antunes', 'NT Play'],
+    'xGBfjReXa9s': ['Me Atraiu / Jeová Vem Me Buscar / Todavia em Teus Braços', 'Marcados Pagode Gospel', 'Daniel Junior'],
 }
 
 # títulos antigos que as regras não resolvem sozinhas
