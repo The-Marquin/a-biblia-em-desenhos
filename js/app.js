@@ -561,7 +561,7 @@
         nosLivros.map(([l, i]) => `<button class="res" type="button" data-vai="${i},1,0"><b>${esc(l[0])}</b> · ${esc(l[4] || '')}</button>`).join('') + '</div>';
     }
     const vistosL = new Set();
-    const nosLouvores = (window.LOUVORES || []).map((m) => [m, 'selecao']).concat((window.GOSPEL || []).map((m) => [m, 'gospel']))
+    const nosLouvores = (window.GOSPEL || []).map((m) => [m, 'gospel'])
       .filter(([m]) => !vistosL.has(m[0]) && casa(norm(m[1] + ' ' + m[2])) && vistosL.add(m[0])).slice(0, 8);
     if (nosLouvores.length) {
       html += `<div class="res-grupo">${T('Nos louvores')}</div><div class="resultados">` +
@@ -667,8 +667,9 @@
   const info = {}; /* id -> {t, a} vindo do oEmbed do YouTube */
   const GOSPEL = window.GOSPEL || [];
   /* listas tocadas vídeo a vídeo pelo site (as playlists infantis tocam direto do YouTube) */
-  const LISTAS = { selecao: LOUVORES, gospel: GOSPEL };
-  GOSPEL.concat(LOUVORES).forEach((m) => { info[m[0]] = { t: m[1], a: m[3], art: m[2] }; });
+  /* uma lista só (a antiga Seleção foi unida a ela) */
+  const LISTAS = { gospel: GOSPEL };
+  GOSPEL.forEach((m) => { info[m[0]] = { t: m[1], a: m[3], art: m[2] }; });
   /* temas: separados pelas palavras do título (e, no pagode e samba, pelo artista) */
   const TEMAS = [
     ['adoracao', 'Adoração', /\b(adora|louv|santo|digno|aleluia|gloria|exalt|hosana|grandioso|majestade|aclam|bendit|rei\b|reina|tu es\b|soberano|altissimo|magnific|quao grande|so tu|teu nome|o nome|presenca|face)/],
@@ -729,7 +730,7 @@
     const temaSel = q('pl-tema');
     let tema = '', filtrada = null;
     const fonte = () => {
-      const L = LISTAS[modo] || LOUVORES;
+      const L = LISTAS[modo] || GOSPEL;
       if (!tema || !local()) return L;
       if (!filtrada || filtrada.k !== modo + tema) filtrada = { k: modo + tema, l: L.filter((m) => temasDe(m).includes(tema)) };
       return filtrada.l;
@@ -788,7 +789,7 @@
     }
     /* nome da lista no YouTube: "Playlist da Bíblia em Desenhos · tema (parte n)" */
     function abrirYtm(ids, parte) {
-      const t = tema && temaSel ? temaSel.selectedOptions[0].text.replace(/\s*\([\d.,\s]+\)$/, '') : (modo === 'gospel' ? 'Gospel' : '');
+      const t = tema && temaSel ? temaSel.selectedOptions[0].text.replace(/\s*\([\d.,\s]+\)$/, '') : '';
       const nome = T('Playlist da Bíblia em Desenhos') + (t ? ' · ' + t : '') + (parte ? ' (' + T('parte {n}', { n: parte }) + ')' : '');
       window.open(YTM + ids.join(',') + '&title=' + encodeURIComponent(nome), '_blank', 'noopener');
     }
@@ -922,7 +923,7 @@
     function abrirTela() { q('capa').hidden = true; escudo.hidden = false; }
     function destruir() { if (player) { try { player.destroy(); } catch (e) { } player = null; pronto = false; } }
     function tocar(i) {
-      if (!local()) trocarModo('selecao', true);
+      if (!local()) trocarModo('gospel', true);
       const L = fonte();
       faixa = (i + L.length) % L.length;
       const id = L[faixa][0];
@@ -1054,7 +1055,7 @@
     montarLista();
   }
   montarPlayer('k-', { inicial: 'infantil', subs: PLAYLISTS_INFANTIS, chaveSub: 'pl-infantil', direitos: 'ao canal oficial, aos autores e à produtora', direitosCurto: 'canal oficial, autores e produtora' });
-  montarPlayer('', { inicial: 'selecao' });
+  montarPlayer('', { inicial: 'gospel' });
 
   /* ---------- voltar para onde a pessoa estava ----------
      Do devocional (ou do versículo do dia, dos filmes, dos 66 livros) a pessoa toca numa sugestão e a página

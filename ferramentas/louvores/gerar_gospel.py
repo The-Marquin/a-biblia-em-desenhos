@@ -26,9 +26,15 @@ for r in rows:
     if canal.lower() == 'não confirmado': canal = CANAIS_YT.get(vid, '')
     art = (r['Cantor do vídeo'] or r['Cantor da playlist']).strip()
     saida.append([vid] + (L.CORRIGIDOS.get(vid) or [L.musica(r['Música'], art), L.artista(art, canal), L.canal(canal)]))
+n_planilha = len(saida)
+# louvores que vieram da antiga "Seleção" e não estão na planilha: entram no fim
+_ex = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.json')
+if os.path.exists(_ex):
+    for x in json.load(io.open(_ex, encoding='utf-8')):
+        if x[0] not in vistos: vistos.add(x[0]); saida.append(x)
 linhas = ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in saida)
 io.open('js/gospel.js', 'w', encoding='utf-8', newline='\n').write(
     '/* Playlist Gospel: o videoclipe (ou a gravação do canal oficial) de cada louvor da playlist do autor do site.\n'
     '   Gerado por ferramentas/louvores/gerar_gospel.py. Os direitos de cada música pertencem aos artistas, compositores e gravadoras.\n'
     '   [id do vídeo, música, artista, canal que publicou] */\nvar GOSPEL = [\n' + linhas + '\n];\n')
-print(len(rows), 'linhas;', len(saida), 'louvores;', sem, 'sem link;', len(rows) - sem - len(saida), 'repetidos')
+print(len(rows), 'linhas;', len(saida), 'louvores;', sem, 'sem link;', len(rows) - sem - n_planilha, 'repetidos;', len(saida) - n_planilha, 'de extras.json')

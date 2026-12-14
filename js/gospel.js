@@ -1488,5 +1488,10 @@ var GOSPEL = [
   ["WIIRmgf89K8", "Eu Só Quero Adorar (Ao Vivo)", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
   ["OmV0av4cFtY", "Quase Morri (Ao Vivo)", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Micael do Carmo"],
   ["j4ZOeASt5y0", "Pai (Ao Vivo)", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Micael do Carmo"],
-  ["2I09VAp12LY", "Deixar a Lágrima Rolar (Ao Vivo)", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Micael do Carmo"]
+  ["2I09VAp12LY", "Deixar a Lágrima Rolar (Ao Vivo)", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Micael do Carmo"],
+  ["rNA8QlQI_dI", "Oceanos", "Ana Nóbrega", "Ana Nóbrega"],
+  ["SdkWBHLHTgg", "Uma Nova História", "Fernandinho", "Fernandinho"],
+  ["U4l40DvaeGw", "Aclame ao Senhor", "Diante do Trono", "Diante do Trono"],
+  ["LQPYaPNGa38", "Ele Continua Sendo Bom", "Paulo César Baruk e Marcela Taís", "Baruk TV"],
+  ["SX6eLfd9rRk", "Cura-me", "Fernanda Brum", "MK News"]
 ];

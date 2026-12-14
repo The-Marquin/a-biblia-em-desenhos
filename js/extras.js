@@ -18,7 +18,7 @@
 
   /* ---------- devocional ---------- */
   var dv = $('#devocional-app');
-  var MUSICAS = (window.GOSPEL && GOSPEL.length ? GOSPEL.map(function (m) { return [m, 'gospel']; }) : (window.LOUVORES || []).map(function (m) { return [m, 'selecao']; }));
+  var MUSICAS = (window.GOSPEL || []).map(function (m) { return [m, 'gospel']; });
   var PARA_VER = (window.FILMES || []).filter(function (f) { return f[3] !== 'c'; });
   var extra = 0;
   function devocional() {
