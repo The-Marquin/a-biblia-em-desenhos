@@ -32,7 +32,7 @@
   });
 
   /* ---------- abas ---------- */
-  const ABAS = ['quiz', 'cruzadinha', 'memoria', 'caca', 'ordem', 'colorir'];
+  const ABAS = ['quiz', 'cruzadinha', 'memoria', 'caca', 'ordem', 'colorir', 'leituras'];
   function aba() {
     const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'quiz';
     ABAS.forEach((k) => {

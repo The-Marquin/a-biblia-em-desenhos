@@ -699,3 +699,64 @@ body.sem-rolar { overflow: hidden }
 .cor-livre input { width: 48px; height: 36px; border: 2.5px solid var(--line); border-radius: 10px; padding: 2px; background: var(--bg); cursor: pointer }
 .col-ferr .btns { gap: 8px }
 .col-dica { font-size: 14px; color: var(--soft); margin: 12px 0 0 }
+
+/* ---------- leituras ---------- */
+#leituras-app { max-width: 980px; margin: 0 auto; scroll-margin-top: 80px }
+.lei-hoje { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 20px; align-items: center; background: linear-gradient(135deg, #fff3c4, #ffe0a3); color: #22303c; border: 3px solid var(--line); border-radius: 24px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 7px 0 var(--sombra) }
+.lei-hoje em { display: inline-block; font-style: normal; font-weight: 800; font-size: 13px; background: var(--coral, #e8503a); color: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 1px 10px }
+.lei-hoje h3 { margin: 8px 0 6px; font-size: clamp(24px, 3.4vw, 32px) }
+.lei-hoje p { margin: 0 0 14px; color: #22303c }
+.lei-livro { width: 100%; animation: flutua 4s ease-in-out infinite }
+@keyframes flutua { 50% { transform: translateY(-8px) rotate(-2deg) } }
+@media (max-width: 560px) { .lei-hoje { grid-template-columns: minmax(0, 1fr) } .lei-livro { display: none } }
+.lei-continuar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; background: var(--card); border: 3px solid var(--line); border-radius: 18px; padding: 12px 18px; box-shadow: 0 5px 0 var(--sombra) }
+.lei-continuar small { display: block; font-weight: 800; color: var(--soft) }
+.lei-continuar b { font: 800 19px "Baloo 2", sans-serif; display: block }
+.lei-continuar span { font-size: 14px }
+.lei-tit { margin: 30px 0 4px; font-size: 26px }
+.lei-sub { margin: 0 0 16px; color: var(--soft) }
+.planos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px }
+.plano { position: relative; text-align: left; display: flex; flex-direction: column; gap: 6px; background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: 20px; padding: 16px 16px 14px; padding-right: 80px; cursor: pointer; box-shadow: 0 6px 0 var(--sombra); border-top: 12px solid var(--c); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); font: inherit }
+.plano:hover { transform: translateY(-4px) rotate(-.5deg) }
+.plano-dias { position: absolute; right: 14px; top: 12px; width: 56px; height: 56px; border-radius: 50%; background: var(--c); color: #fff; border: 2.5px solid var(--line); display: grid; place-content: center; text-align: center; font-size: 11px; font-weight: 800; line-height: 1 }
+.plano-dias b { font: 800 20px/1 "Baloo 2", sans-serif }
+.plano-t { font: 800 19px/1.2 "Baloo 2", sans-serif }
+.plano-d { font-size: 14.5px; color: var(--soft) }
+.plano-barra { display: block; height: 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--bg); overflow: hidden; margin-top: 6px; width: 100% }
+.plano .plano-barra { width: calc(100% + 64px) }
+.plano-barra i { display: block; height: 100%; background: var(--c); transition: width .5s }
+.plano small { font-weight: 800; font-size: 13px }
+.plano-cab { margin: 16px 0 12px; background: var(--card); border: 3px solid var(--line); border-left: 12px solid var(--c); border-radius: 18px; padding: 14px 18px; box-shadow: 0 5px 0 var(--sombra) }
+.plano-cab h3 { margin: 0 }
+.plano-cab p { margin: 2px 0 0; color: var(--soft); font-weight: 700 }
+.dias { display: flex; gap: 8px; overflow-x: auto; padding: 6px 4px 12px; scroll-behavior: smooth; scrollbar-width: thin }
+.dia { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--line); background: var(--card); color: var(--ink); font: 800 16px "Baloo 2", sans-serif; cursor: pointer; transition: transform .15s }
+.dia:hover { transform: scale(1.1) }
+.dia.lido { background: #7cc36b; color: #22303c }
+.dia[aria-current=true] { background: var(--gold); color: #22303c; transform: scale(1.14); box-shadow: 0 3px 0 var(--sombra) }
+.leitura, .reflexao { margin-top: 10px; min-height: 0 }
+.leitura-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px }
+.leitura-topo small { font-weight: 800; color: var(--soft) }
+.leitura-topo h3 { margin: 0 }
+.leitura h4 { font: 800 20px "Baloo 2", sans-serif; margin: 20px 0 6px; color: var(--sky-d) }
+.leitura .texto-b { font-size: 18px; line-height: 1.75 }
+.leitura .texto-b sup { font-weight: 800; color: var(--soft); margin-right: 3px; font-size: 11px }
+.leitura-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 18px; border-top: 2.5px dashed var(--soft) }
+.leitura-fim .btn svg { width: 22px; height: 22px }
+.parabens-plano { width: 100%; font-weight: 800; color: #2f8f4e; margin: 0 }
+.textos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px }
+.texto-card { position: relative; text-align: left; background: var(--card); color: var(--ink); border: 2.5px solid var(--line); border-radius: 16px; padding: 14px 16px; cursor: pointer; box-shadow: 0 4px 0 var(--sombra); display: flex; flex-direction: column; gap: 2px; font: inherit; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1) }
+.texto-card:hover { transform: translateY(-3px) }
+.texto-card b { font: 800 18px/1.2 "Baloo 2", sans-serif }
+.texto-card small { color: var(--soft); font-weight: 700 }
+.texto-card em { position: absolute; right: 10px; top: -10px; font-style: normal; font-weight: 800; font-size: 12px; background: var(--gold); color: #22303c; border: 2px solid var(--line); border-radius: 999px; padding: 0 8px }
+.texto-card.hoje { background: #fff3c4; color: #22303c }
+.texto-card.hoje small { color: #56636e }
+.reflexao p { font-size: 18px; line-height: 1.7 }
+.reflexao .versiculo { font-size: 19px; margin: 6px 0 18px }
+.reflexao .versiculo cite { display: block; font-style: normal; font-weight: 800; font-size: 14px; margin-top: 6px; color: var(--soft) }
+.ref-caixa { border: 2.5px solid var(--line); border-radius: 16px; padding: 12px 16px; margin-top: 14px }
+.ref-caixa b { font: 800 18px "Baloo 2", sans-serif }
+.ref-caixa p { margin: 4px 0 0 }
+.ref-caixa.pensar { background: light-dark(#e3f4fc, #16364a) }
+.ref-caixa.orar { background: light-dark(#fff3c4, #3a3320) }
