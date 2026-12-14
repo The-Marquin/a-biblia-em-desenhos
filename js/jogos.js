@@ -11,7 +11,7 @@
   /* todas as cenas da história, na ordem em que acontecem */
   const TODAS = [];
   PARTES.forEach((p) => p.cenas.forEach((c) => TODAS.push(c)));
-  const cena = (t) => TODAS.find((c) => c.t === t);
+  const cena = (t) => TODAS.find((c) => (c.tPt || c.t) === t);
   const miniatura = (c) => D.cena(c.s, c.t);
 
   /* ================= MEMÓRIA ================= */

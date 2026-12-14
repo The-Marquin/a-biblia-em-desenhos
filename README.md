@@ -7,6 +7,7 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **A história completa** em 9 partes, com narração (voz feminina ou masculina) e desenhos que reagem ao toque
 - **Vinda e volta de Jesus**: profecias cumpridas e as promessas da sua volta
 - **A Bíblia inteira** para ler e buscar (Bíblia Livre, 66 livros, 31.102 versículos)
+- **Quatro idiomas**: português, inglês, espanhol e francês, com escolha de idioma e país ao entrar (as atividades e os créditos ainda estão só em português)
 - **Os 66 livros** explicados
 - **Louvores**: playlist com vídeos do YouTube
 - **Atividades**: quiz ilustrado, Quem sou eu?, Complete o versículo, Livros da Bíblia, Verdadeiro ou falso, Ligue os pares, quebra-cabeça com os desenhos, Salve os balões, cruzadinhas, jogo da memória, caça-palavras, ordem da história, desenhos para colorir (pintar na tela, salvar imagem ou imprimir) e leituras (7 planos de leitura com progresso e 20 textos para refletir), com filtro de idade (pequenos, crianças, jovens e adultos)
@@ -23,6 +24,6 @@ Dê dois cliques em `Abrir o site.bat` (precisa do Python instalado). Abrir o `i
 ## Licença e créditos
 
 Uso livre e gratuito, **venda proibida**. Pode copiar e adaptar sem fins comerciais, citando a fonte.
-Texto bíblico: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0 BR.
+Texto bíblico: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0 BR. Nos outros idiomas: World English Bible, Reina-Valera 1909 e Louis Segond 1910, todas em domínio público (eBible.org).
 Os louvores pertencem aos seus artistas e são apenas incorporados do YouTube.
 Detalhes em [creditos.html](creditos.html).

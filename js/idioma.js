@@ -3,9 +3,9 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '31';
+  var V = '34';
   /* idiomas já traduzidos (os outros aparecem só quando o arquivo de tradução estiver pronto) */
-  var PRONTAS = ['pt'];
+  var PRONTAS = ['pt', 'en', 'es', 'fr'];
   var LINGUAS = {
     pt: { nome: 'Português', html: 'pt-BR', voz: 'pt', paises: [['BR', 'Brasil'], ['PT', 'Portugal'], ['AO', 'Angola']] },
     en: { nome: 'English', html: 'en', voz: 'en', paises: [['US', 'United States'], ['GB', 'United Kingdom'], ['NG', 'Nigeria']] },
@@ -45,7 +45,7 @@ var I18N = (function () {
   /* carrega a tradução antes dos outros scripts */
   window.TRAD = window.TRAD || {};
   if (lingua !== 'pt' && document.currentScript) {
-    document.write('<script src="js/i18n/' + lingua + '.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-biblia.js?v=' + V + '"><\/script>');
+    document.write('<script src="js/i18n/' + lingua + '.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-biblia.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-historia.js?v=' + V + '"><\/script>');
   }
   var D = function () { return (window.TRAD && TRAD[lingua]) || {}; };
 
@@ -54,8 +54,8 @@ var I18N = (function () {
   function t(pt, vars) {
     var s = pt;
     if (lingua !== 'pt') {
-      var d = D(), k = norm(pt);
-      if (d.textos && Object.prototype.hasOwnProperty.call(d.textos, k)) s = d.textos[k];
+      var d = D(), k = norm(pt), ini = String(pt).match(/^\s*/)[0], fim = String(pt).match(/\s*$/)[0];
+      if (d.textos && Object.prototype.hasOwnProperty.call(d.textos, k)) s = ini + d.textos[k] + fim;
       else if (d.padroes) for (var i = 0; i < d.padroes.length; i++) { var r = new RegExp('^' + d.padroes[i][0] + '$'); if (r.test(k)) { s = k.replace(r, d.padroes[i][1]); break; } }
     }
     if (vars) s = s.replace(/\{(\w+)\}/g, function (m, n) { return vars[n] !== undefined ? vars[n] : m; });
@@ -99,6 +99,8 @@ var I18N = (function () {
     var v = n.nodeValue, k = norm(v);
     if (!k) return;
     var novo = t(k);
+    /* referências soltas no texto: "Mateus 2:1" → "Matthew 2:1" */
+    if (novo === k && /\d+:\d+/.test(k)) novo = ref(k);
     if (novo !== k) n.nodeValue = v.replace(/^(\s*)[\s\S]*?(\s*)$/, function (m, a, b) { return a + novo + b; });
   }
   function traduzirPagina() {
@@ -147,6 +149,7 @@ var I18N = (function () {
         var verso = d.versos && d.versos[c.vr];
         var curta = d.pequenos && d.pequenos[c.t];
         if (window.HISTORIA_PEQUENOS) { if (curta) HISTORIA_PEQUENOS[tt ? tt[0] : c.t] = curta; }
+        c.tPt = c.t;
         if (tt) { c.t = tt[0]; c.x = tt[1]; }
         if (verso) c.v = verso;
         c.r = ref(c.r); c.vr = ref(c.vr);
@@ -248,6 +251,15 @@ var I18N = (function () {
   function iniciar() {
     botoesTopo();
     traduzirPagina();
+    /* páginas que ainda não foram traduzidas por inteiro */
+    var resto = lingua !== 'pt' && (document.getElementById('filtro-idade') || /creditos/.test(location.pathname));
+    var alvo = resto && document.querySelector('main h1, h1');
+    if (alvo) {
+      var av = document.createElement('p');
+      av.className = 'aviso-idioma'; av.setAttribute('data-sem-traducao', '');
+      av.textContent = /creditos/.test(location.pathname) ? t('Esta página ainda está em português. A tradução chega em breve.') : t('Os jogos desta página ainda estão em português. A tradução chega em breve.');
+      alvo.parentNode.insertBefore(av, alvo.nextSibling);
+    }
     if (!escolheu && PRONTAS.length > 1 && document.querySelector('.topo')) escolha(true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();

@@ -89,7 +89,7 @@
           <span class="ref">${esc(c.r)}</span>
           <h3>${fr[0]}</h3>
           <p>${fr[1]}</p>
-          <blockquote class="versiculo">${fr[2]}<cite><button class="chip" type="button" data-ref="${esc(c.vr)}" style="min-height:36px;padding:0 12px;margin-top:6px">${esc(c.vr)} · ler</button></cite></blockquote>
+          <blockquote class="versiculo">${fr[2]}<cite><button class="chip" type="button" data-ref="${esc(c.vr)}" style="min-height:36px;padding:0 12px;margin-top:6px">${esc(c.vr)} · ${T('ler')}</button></cite></blockquote>
           <div class="btns">
             <button class="btn sol mini" type="button" data-ouvir="${i}">${ICO_SOM}<span>Ouvir</span></button>
             <button class="btn azul mini" type="button" data-abrir="${i}">
@@ -552,10 +552,10 @@
       html += `<div class="res-grupo">${T('No site')}</div><div class="resultados">` +
         noSite.map(([h, t]) => `<a class="res" href="${h}"><b>${esc(T(t))}</b></a>`).join('') + '</div>';
     }
-    const nosLivros = LIVROS.map((l, i) => [l, i]).filter(([l]) => casa(norm(l[0] + ' ' + (l[3] || '')))).slice(0, 6);
+    const nosLivros = LIVROS.map((l, i) => [l, i]).filter(([l]) => casa(norm(l[0] + ' ' + (l[5] || '')))).slice(0, 6);
     if (nosLivros.length) {
       html += `<div class="res-grupo">${T('Livros da Bíblia')}</div><div class="resultados">` +
-        nosLivros.map(([l, i]) => `<button class="res" type="button" data-vai="${i},1,0"><b>${esc(l[0])}</b> · ${esc(l[2] || '')}</button>`).join('') + '</div>';
+        nosLivros.map(([l, i]) => `<button class="res" type="button" data-vai="${i},1,0"><b>${esc(l[0])}</b> · ${esc(l[4] || '')}</button>`).join('') + '</div>';
     }
     const nosLouvores = (window.LOUVORES || []).filter((m) => casa(norm(m[1] + ' ' + m[2]))).slice(0, 8);
     if (nosLouvores.length) {
@@ -604,7 +604,7 @@
   });
 
   /* ---------- vinda e volta ---------- */
-  const achar = (t) => CENAS.find((c) => c.t === t);
+  const achar = (t) => CENAS.find((c) => (c.tPt || c.t) === t);
   $('#arte-vinda').innerHTML = d.cena(achar('Nasce Jesus').s, 'Jesus nasce na manjedoura sob a estrela');
   $('#arte-volta').innerHTML = d.cena(achar('Jesus vai voltar').s, 'Jesus volta nas nuvens com os anjos');
   const PROF = [
