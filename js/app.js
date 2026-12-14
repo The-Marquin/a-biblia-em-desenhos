@@ -443,11 +443,19 @@
     $('#pp').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
     document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === modo));
   };
+  const REPO = 'https://github.com/The-Marquin/a-biblia-em-desenhos';
+  function linkAviso(id, titulo) {
+    const corpo = `**Vídeo:** ${titulo}\nhttps://www.youtube.com/watch?v=${id}\n\n**O que aconteceu?**\n- [ ] Não é um louvor cristão\n- [ ] Não toca ou está com problema\n- [ ] Sou dono dos direitos e quero que seja retirado\n- [ ] Outro motivo\n\n**Conte mais (opcional):**\n`;
+    return REPO + '/issues/new?labels=louvor&title=' + encodeURIComponent('Aviso sobre o louvor: ' + titulo) + '&body=' + encodeURIComponent(corpo);
+  }
   function mostrarCreditos(id) {
     idAtual = id;
+    $('#avisar').href = linkAviso(id, (info[id] && info[id].t) || id);
+    $('#avisar').hidden = false;
     marcarAtual();
     buscarInfo(id).then((x) => {
       if (idAtual !== id) return;
+      $('#avisar').href = linkAviso(id, x.t);
       const art = x.art || canal(x.a);
       $('#capa-titulo').textContent = x.t;
       $('#agora').innerHTML = `<b>${esc(x.t)}</b>${x.art ? ' · ' + esc(x.art) : ''}`;

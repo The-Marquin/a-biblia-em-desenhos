@@ -566,3 +566,6 @@ svg.cena { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-acti
 .pl-abas { display: flex; gap: 8px; flex-wrap: wrap }
 .pl-abas .chip { font-size: 14px }
 .faixa.fora { opacity: .45 }
+
+.aviso-video { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0 }
+.aviso-video small { font-size: 13px; opacity: .75 }
