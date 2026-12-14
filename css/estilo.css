@@ -1254,3 +1254,9 @@ dialog.contato::backdrop { background: rgba(20, 30, 40, .55) }
 html.com-barra .voltar-flutua { bottom: calc(var(--mb-h, 64px) + 12px) }
 html.com-sobre .voltar-flutua { display: none }
 .voltar-flutua:active { transform: translateX(-50%) translateY(2px) }
+/* barras de rolagem das partes do YT Music e do painel da playlist: douradas, como a lista */
+.ytm-partes div, .mbp-lista { scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
+.ytm-partes div::-webkit-scrollbar, .mbp-lista::-webkit-scrollbar { width: 10px; background: transparent }
+.ytm-partes div::-webkit-scrollbar-track, .mbp-lista::-webkit-scrollbar-track { background: transparent }
+.ytm-partes div::-webkit-scrollbar-thumb, .mbp-lista::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; border: 2px solid #2a2350 }
+.ytm-partes div::-webkit-scrollbar-button, .mbp-lista::-webkit-scrollbar-button { display: none }
