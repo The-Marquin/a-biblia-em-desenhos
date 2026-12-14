@@ -91,3 +91,48 @@ var CRUZADINHAS = [
     ['PAO', 'Jesus disse: eu sou o ... da vida', 'João 6:35']
   ] }
 ];
+
+/* Quem sou eu? [nome, [dicas, da mais difícil para a mais fácil], referência, título da cena desenhada] */
+var QUEM_SOU = [
+  ['Noé', ['Construí uma coisa enorme longe do mar.', 'Deus me mandou levar animais de cada espécie.', 'Choveu quarenta dias e quarenta noites.', 'Depois do dilúvio, vi um arco-íris no céu.'], 'Gênesis 6:14', 'A arca de Noé'],
+  ['Abraão', ['Saí da minha terra sem saber para onde ia.', 'Deus me pediu para olhar para o céu e contar as estrelas.', 'Fui pai quando já era bem velhinho.', 'Meu filho se chamava Isaque.'], 'Gênesis 12:1', 'A promessa a Abraão'],
+  ['José', ['Eu tinha onze irmãos.', 'Ganhei do meu pai uma túnica especial.', 'Fui vendido e levado para o Egito.', 'Expliquei os sonhos do faraó e virei governador.'], 'Gênesis 37:3', 'José e a túnica colorida'],
+  ['Moisés', ['Quando era bebê, fui colocado num cesto no rio.', 'Vi um arbusto pegando fogo que não se queimava.', 'Levantei meu cajado e o mar se abriu.', 'Recebi de Deus os Dez Mandamentos.'], 'Êxodo 14:21', 'O mar se abre'],
+  ['Samuel', ['Minha mãe orou muito para eu nascer.', 'Cresci no templo, ajudando o sacerdote Eli.', 'Ouvi Deus me chamar no meio da noite.', 'Respondi: fala, Senhor, que o teu servo ouve.'], '1 Samuel 3:10', 'O menino Samuel'],
+  ['Davi', ['Eu cuidava das ovelhas do meu pai.', 'Tocava harpa e escrevi muitos salmos.', 'Venci um gigante com uma funda e uma pedra.', 'Me tornei rei de Israel.'], '1 Samuel 17:50', 'Davi e Golias'],
+  ['Rute', ['Eu não era israelita: vim de Moabe.', 'Não quis deixar minha sogra sozinha.', 'Eu disse: o teu povo será o meu povo.', 'Colhia espigas no campo de Boaz.'], 'Rute 1:16', 'Rute, a estrangeira fiel'],
+  ['Elias', ['Fui alimentado por corvos.', 'Desafiei os profetas de Baal no monte Carmelo.', 'Orei e desceu fogo do céu.', 'Subi ao céu num carro de fogo.'], '1 Reis 18:38', 'Elias e o fogo do céu'],
+  ['Jonas', ['Deus me mandou ir a Nínive.', 'Fugi num navio na direção contrária.', 'Fui jogado no mar durante uma tempestade.', 'Fiquei três dias dentro de um grande peixe.'], 'Jonas 1:17', 'Jonas e o grande peixe'],
+  ['Daniel', ['Fui levado para a Babilônia quando era jovem.', 'Não quis comer a comida do rei.', 'Orava três vezes por dia, com a janela aberta.', 'Passei uma noite inteira com os leões.'], 'Daniel 6:22', 'Daniel na cova dos leões'],
+  ['Ester', ['Fui criada pelo meu primo Mardoqueu.', 'Me tornei rainha da Pérsia.', 'Arrisquei a vida para falar com o rei.', 'Ajudei a salvar o meu povo.'], 'Ester 4:16', 'A rainha Ester'],
+  ['Maria', ['Eu era noiva de um carpinteiro.', 'O anjo Gabriel me trouxe uma notícia.', 'Viajei até Belém e lá não havia lugar na hospedaria.', 'Sou a mãe de Jesus.'], 'Lucas 1:30', 'O anjo visita Maria'],
+  ['Pedro', ['Eu era pescador no mar da Galileia.', 'Andei sobre as águas por um momento.', 'Neguei Jesus três vezes, e depois fui perdoado.', 'Preguei no dia de Pentecostes.'], 'Mateus 4:18', 'Venham, sigam-me'],
+  ['Zaqueu', ['Eu era cobrador de impostos.', 'Era muito rico.', 'Era baixinho e não conseguia ver por cima da multidão.', 'Subi numa árvore para ver Jesus passar.'], 'Lucas 19:4', 'Zaqueu na árvore'],
+  ['Paulo', ['Eu perseguia os cristãos.', 'Uma luz forte me deixou cego no caminho de Damasco.', 'Meu nome antes era Saulo.', 'Viajei muito e escrevi várias cartas da Bíblia.'], 'Atos 9:3', 'Saulo encontra Jesus']
+];
+
+/* Complete o versículo (Bíblia Livre): [referência, texto, palavra escondida, 3 opções erradas] */
+var VERSICULOS = [
+  ['João 3:16', 'Porque Deus amou o mundo de tal maneira, que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.', 'amou', ['criou', 'chamou', 'olhou']],
+  ['Salmos 23:1', 'O SENHOR é meu pastor, nada me faltará.', 'pastor', ['rei', 'amigo', 'guarda']],
+  ['Gênesis 1:1', 'No princípio criou Deus os céus e a terra.', 'céus', ['mares', 'anjos', 'montes']],
+  ['Filipenses 4:13', 'Posso todas as coisas em Cristo que me fortalece.', 'fortalece', ['chama', 'ensina', 'escuta']],
+  ['Salmos 119:105', 'Tua palavra é lâmpada para os meus pés e luz para o meu caminho.', 'lâmpada', ['estrela', 'ponte', 'música']],
+  ['Mateus 5:14', 'Vós sois a luz do mundo; não se pode esconder uma cidade fundada sobre o monte.', 'luz', ['sal', 'flor', 'voz']],
+  ['João 14:6', 'Jesus lhe disse: Eu sou o caminho, a verdade, e a vida. Ninguém vem ao Pai, senão por mim.', 'caminho', ['pastor', 'pão', 'rei']],
+  ['Provérbios 3:5', 'Confia no SENHOR com todo o teu coração, e não te apoies no teu próprio entendimento.', 'coração', ['força', 'dinheiro', 'voz']],
+  ['1 João 4:8', 'Aquele que não ama não conhece a Deus, porque Deus é amor.', 'amor', ['luz', 'paz', 'vida']],
+  ['Isaías 41:10', 'Não temas, porque eu estou contigo; não te assombres, porque eu sou teu Deus.', 'temas', ['chores', 'corras', 'durmas']],
+  ['Mateus 11:28', 'Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar.', 'descansar', ['trabalhar', 'correr', 'esperar']],
+  ['Josué 1:9', 'Olha que te mando que te esforces e sejas valente: não temas nem desmaies, porque o SENHOR teu Deus será contigo onde quer que fores.', 'valente', ['rico', 'calado', 'sozinho']],
+  ['Salmos 46:1', 'Deus é nosso refúgio e fortaleza, um socorro bem presente na angústia.', 'refúgio', ['segredo', 'juiz', 'caminho']],
+  ['Lucas 2:11', 'Que hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.', 'Salvador', ['profeta', 'guerreiro', 'sacerdote']],
+  ['Mateus 28:6', 'Ele não está aqui, pois já ressuscitou, como disse. Vinde ver o lugar onde o Senhor jazia.', 'ressuscitou', ['dormiu', 'viajou', 'saiu']],
+  ['Hebreus 11:1', 'Ora, a fé é a certeza das coisas que se esperam, e a prova das coisas que não se veem.', 'fé', ['paz', 'alegria', 'força']],
+  ['Mateus 19:14', 'Mas Jesus disse: Deixai as crianças, e não as impeçais de vir a mim, porque delas é o Reino dos céus.', 'crianças', ['ovelhas', 'flores', 'estrelas']],
+  ['Efésios 2:8', 'Porque pela graça sois salvos, por meio da fé; e isto não vem de vós; é dom de Deus.', 'graça', ['força', 'lei', 'obra']],
+  ['1 Pedro 5:7', 'Lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós.', 'cuidado', ['pressa', 'medo', 'raiva']],
+  ['Salmos 118:24', 'Este é o dia que o SENHOR fez; jubilemos e nos alegremos nele.', 'dia', ['ano', 'céu', 'mar']],
+  ['João 8:32', 'E conhecereis a verdade, e a verdade vos libertará.', 'verdade', ['força', 'lei', 'estrada']],
+  ['Atos 16:31', 'Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa.', 'salvo', ['rico', 'sábio', 'forte']]
+];

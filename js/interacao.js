@@ -25,6 +25,43 @@ var Interacao = (function () {
       });
     } catch (e) { }
   }
+  /* sininho: cada nota tem o som principal e um harmônico de sino, que somem rápido.
+     notas = [[frequência, início em segundos, duração], ...] */
+  function sino(notas, vol) {
+    if (!sonsLigados) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = ctx.currentTime + .01;
+      notas.forEach(function (n) {
+        [[1, 1], [2.76, .28], [5.4, .08]].forEach(function (h) {
+          var o = ctx.createOscillator(), g = ctx.createGain(), ini = t + n[1];
+          o.type = 'sine';
+          o.frequency.setValueAtTime(n[0] * h[0], ini);
+          g.gain.setValueAtTime(0.0001, ini);
+          g.gain.exponentialRampToValueAtTime((vol || .1) * h[1], ini + .008);
+          g.gain.exponentialRampToValueAtTime(0.0001, ini + n[2] / (h[0] > 1 ? 2.2 : 1));
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ini); o.stop(ini + n[2] + .05);
+        });
+      });
+    } catch (e) { }
+  }
+  /* toquinho de madeira: a nota cai rápido de altura */
+  function madeira(de, ate, dur, vol) {
+    if (!sonsLigados) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = ctx.currentTime + .01, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(de, t);
+      o.frequency.exponentialRampToValueAtTime(ate, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + .006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + .05);
+    } catch (e) { }
+  }
   var SOM = {
     pessoa: function () { tom([523, 659, 784], .14, 'triangle'); },
     ovelha: function () { tom([392, 370, 392, 370], .09, 'sawtooth', .05); },
@@ -36,10 +73,10 @@ var Interacao = (function () {
     nuvem: function () { tom([300, 260], .2, 'sine', .08); },
     arvore: function () { tom([660, 587], .12, 'triangle', .07); },
     barco: function () { tom([220, 262, 220], .18, 'sine', .1); },
-    acerto: function () { tom([523, 659, 784, 1047], .13, 'triangle', .12); },
-    erro: function () { tom([311, 247], .2, 'triangle', .1); },
-    vitoria: function () { tom([523, 659, 784, 1047, 784, 1047], .15, 'triangle', .12); },
-    toque: function () { tom([740], .08, 'sine', .06); }
+    acerto: function () { sino([[698, 0, .5], [1047, .09, .7]], .11); },
+    erro: function () { madeira(330, 180, .22, .14); setTimeout(function () { madeira(260, 140, .26, .12); }, 140); },
+    vitoria: function () { sino([[587, 0, .45], [880, .13, .45], [784, .26, .4], [1175, .42, .6], [1397, .6, 1.1]], .1); },
+    toque: function () { madeira(880, 520, .07, .09); }
   };
 
   /* ---------- reações ao toque ---------- */
