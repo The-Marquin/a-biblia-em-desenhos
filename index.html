@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=42">
+<link rel="stylesheet" href="css/estilo.css?v=43">
 </head>
 <body>
 
@@ -344,6 +344,12 @@
               <div><b>Playlist</b><small id="pl-conta"></small></div>
               <label class="pl-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input type="search" id="pl-filtro" placeholder="Procurar louvor ou artista" aria-label="Procurar louvor ou artista"></label>
             </div>
+            <div class="pl-extra" id="pl-extra">
+              <label class="pl-tema"><span>Tema</span><select id="pl-tema" aria-label="Tema"><option value="">Todos os temas</option></select></label>
+              <button class="btn mini ytm-btn" type="button" id="ytm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ff0033" stroke="#22303c" stroke-width="1.6"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M10.4 9.6 L14.6 12 L10.4 14.4Z" fill="#fff"/></svg>Salvar playlist no YT Music</button>
+              <small class="ytm-dica">A lista abre no YouTube. Salve na sua conta e ela aparece também no YT Music.</small>
+              <div class="ytm-partes" id="ytm-partes" hidden></div>
+            </div>
             <div class="lista" id="lista-louvores" role="list"></div>
             <p class="pl-vazio" id="pl-vazio" hidden>Nenhum louvor encontrado.</p>
           </div>
@@ -437,17 +443,17 @@
   </div>
 </dialog>
 
-<script src="js/idioma.js?v=42"></script>
-<script src="js/desenhos.js?v=42"></script>
-<script src="js/interacao.js?v=42"></script>
-<script src="js/historia.js?v=42"></script>
-<script src="js/livros.js?v=42"></script>
-<script src="js/louvores.js?v=42"></script>
-<script src="js/gospel.js?v=42"></script>
-<script src="js/extras-dados.js?v=42"></script>
-<script src="js/historia-criancas.js?v=42"></script>
-<script src="js/app.js?v=42"></script>
-<script src="js/contato.js?v=42"></script>
-<script src="js/extras.js?v=42"></script>
+<script src="js/idioma.js?v=43"></script>
+<script src="js/desenhos.js?v=43"></script>
+<script src="js/interacao.js?v=43"></script>
+<script src="js/historia.js?v=43"></script>
+<script src="js/livros.js?v=43"></script>
+<script src="js/louvores.js?v=43"></script>
+<script src="js/gospel.js?v=43"></script>
+<script src="js/extras-dados.js?v=43"></script>
+<script src="js/historia-criancas.js?v=43"></script>
+<script src="js/app.js?v=43"></script>
+<script src="js/contato.js?v=43"></script>
+<script src="js/extras.js?v=43"></script>
 </body>
 </html>

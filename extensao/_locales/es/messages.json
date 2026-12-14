@@ -1,0 +1,41 @@
+{
+  "nome": {
+    "message": "La Biblia en dibujos"
+  },
+  "descricao": {
+    "message": "El versículo del día y accesos para leer la Biblia, el devocional, las actividades para niños y las alabanzas. Gratis, sin anuncios."
+  },
+  "versiculoDoDia": {
+    "message": "Versículo del día"
+  },
+  "procurar": {
+    "message": "Buscar"
+  },
+  "procurarDica": {
+    "message": "Juan 3:16, Salmos 23, amor..."
+  },
+  "lerBiblia": {
+    "message": "Leer la Biblia"
+  },
+  "devocional": {
+    "message": "Devocional del día"
+  },
+  "criancas": {
+    "message": "Para niños"
+  },
+  "louvores": {
+    "message": "Alabanzas"
+  },
+  "atividades": {
+    "message": "Actividades y juegos"
+  },
+  "professores": {
+    "message": "Para maestros"
+  },
+  "rodape": {
+    "message": "Gratis, sin anuncios y sin recoger ningún dato. Prohibida su venta."
+  },
+  "menuProcurar": {
+    "message": "Buscar \"%s\" en La Biblia en dibujos"
+  }
+}

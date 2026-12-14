@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_nome__",
+  "short_name": "Bíblia em Desenhos",
+  "description": "__MSG_descricao__",
+  "version": "1.0.0",
+  "default_locale": "pt_BR",
+  "homepage_url": "https://abibliaemdesenhos.com.br/",
+  "icons": {
+    "16": "icones/icone-16.png",
+    "32": "icones/icone-32.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  },
+  "action": {
+    "default_title": "__MSG_nome__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "fundo.js"
+  },
+  "permissions": ["contextMenus"]
+}

@@ -1,9 +1,15 @@
 """Gera js/gospel.js a partir do relatório da playlist Gospel (CSV separado por ;).
 Uso: python ferramentas/louvores/gerar_gospel.py caminho/do/relatorio.csv
-Pula linhas sem link e vídeos repetidos; o canal "Não confirmado" fica em branco."""
-import csv, json, re, sys, io
+Pula linhas sem link e vídeos repetidos; o canal "Não confirmado" fica em branco.
+Os nomes de música, intérprete e canal passam por limpar_nomes.py."""
+import csv, json, re, sys, io, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import limpar_nomes as L
 rows = list(csv.DictReader(io.open(sys.argv[1], encoding='utf-8-sig'), delimiter=';'))
 vistos, saida, sem = set(), [], 0
+for r in rows:
+    for a in re.split(r',\s*', (r['Cantor do vídeo'] or r['Cantor da playlist'] or '')):
+        if len(a.strip()) > 3: L.CONHECIDOS.add(L.sem_acento(a.strip()))
 for r in rows:
     m = re.search(r'(?:v=|youtu\.be/|shorts/)([\w-]{11})', r['Link'] or '')
     if not m: sem += 1; continue
@@ -12,7 +18,8 @@ for r in rows:
     vistos.add(vid)
     canal = (r['Canal'] or '').strip()
     if canal.lower() == 'não confirmado': canal = ''
-    saida.append([vid, r['Música'].strip(), (r['Cantor do vídeo'] or r['Cantor da playlist']).strip(), canal])
+    art = (r['Cantor do vídeo'] or r['Cantor da playlist']).strip()
+    saida.append([vid, L.musica(r['Música'], art), L.artista(art, canal), L.canal(canal)])
 linhas = ',\n'.join('  ' + json.dumps(x, ensure_ascii=False) for x in saida)
 io.open('js/gospel.js', 'w', encoding='utf-8', newline='\n').write(
     '/* Playlist Gospel: o videoclipe (ou a gravação do canal oficial) de cada louvor da playlist do autor do site.\n'

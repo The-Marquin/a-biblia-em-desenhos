@@ -1161,10 +1161,11 @@ dialog.contato::backdrop { background: rgba(20, 30, 40, .55) }
 .dev-verso p { margin: 0; font-size: 19px; font-style: italic }
 .dev-verso cite { display: block; margin-top: 6px; font-weight: 800; font-style: normal }
 .dev-passos { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; counter-reset: dp }
-.dev-passos li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; counter-increment: dp }
-.dev-passos li b { display: inline-flex; align-items: center; gap: 8px; min-width: 92px }
+.dev-passos li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: start; gap: 4px 10px; counter-increment: dp }
+.dev-passos li b { display: inline-flex; align-items: center; gap: 8px; padding-top: 1px }
+.dev-passos li > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0 }
+@media (max-width: 460px) { .dev-passos li { grid-template-columns: 1fr } .dev-passos li > div { padding-left: 36px } }
 .dev-passos li b::before { content: counter(dp); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--coral); color: #fff; border: 2px solid var(--line); font-size: 14px }
-.dev-passos li > span { flex: 1 1 260px }
 .dev-oracao { font-style: italic }
 .dev-cartao .btns { margin: 0 }
 
@@ -1201,3 +1202,21 @@ dialog.contato::backdrop { background: rgba(20, 30, 40, .55) }
 .ct-ok.erro { color: #c0392b }
 .ct-ok.erro a { color: inherit; font-weight: 800 }
 .ct-enviar:disabled { opacity: .6; cursor: wait }
+
+/* textos longos em chips e botões quebram a linha em vez de sair da caixa */
+.chip { white-space: normal; max-width: 100%; text-align: left; line-height: 1.25; padding-block: 6px; overflow-wrap: anywhere }
+.btn { max-width: 100%; text-align: center; line-height: 1.15; padding-block: 8px }
+.baixar-opcoes { max-width: calc(100vw - 16px) }
+
+/* temas da playlist e "Salvar playlist no YT Music" */
+.pl-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-bottom: 2px solid var(--line) }
+.pl-extra[hidden] { display: none }
+.pl-tema { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 0; font-weight: 800; font-size: 14px }
+.pl-tema select { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border-radius: 12px; border: 2.5px solid var(--line); background: var(--card); color: var(--ink); font: 700 14px Nunito, sans-serif }
+.ytm-btn { --c: #fff; --t: #22303c; font-size: 15px; gap: 8px; min-height: 40px; padding-inline: 14px }
+.ytm-btn svg { width: 22px; height: 22px; flex: none }
+.ytm-dica { flex-basis: 100%; font-size: 12.5px; opacity: .85; line-height: 1.35 }
+.ytm-partes { flex-basis: 100%; font-size: 14px }
+.ytm-partes p { margin: 0 0 8px }
+.ytm-partes div { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow: auto; padding: 2px }
+.ytm-partes .chip { min-height: 34px; font-size: 13px; padding-inline: 10px }

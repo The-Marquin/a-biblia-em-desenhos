@@ -1,0 +1,41 @@
+{
+  "nome": {
+    "message": "La Bible en dessins"
+  },
+  "descricao": {
+    "message": "Le verset du jour et des raccourcis pour lire la Bible, le moment de méditation, les activités pour enfants et les chants. Gratuit, sans publicité."
+  },
+  "versiculoDoDia": {
+    "message": "Verset du jour"
+  },
+  "procurar": {
+    "message": "Chercher"
+  },
+  "procurarDica": {
+    "message": "Jean 3:16, Psaumes 23, amour..."
+  },
+  "lerBiblia": {
+    "message": "Lire la Bible"
+  },
+  "devocional": {
+    "message": "Méditation du jour"
+  },
+  "criancas": {
+    "message": "Pour les enfants"
+  },
+  "louvores": {
+    "message": "Chants"
+  },
+  "atividades": {
+    "message": "Activités et jeux"
+  },
+  "professores": {
+    "message": "Pour les enseignants"
+  },
+  "rodape": {
+    "message": "Gratuit, sans publicité et sans collecte de données. Vente interdite."
+  },
+  "menuProcurar": {
+    "message": "Chercher « %s » dans La Bible en dessins"
+  }
+}

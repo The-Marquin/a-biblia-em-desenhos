@@ -587,6 +587,8 @@
     sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const aba = sec.querySelector('[data-modo="' + b.dataset.lista + '"][aria-pressed="false"]');
     if (aba) aba.click();
+    const tm = $('#pl-tema');
+    if (tm && tm.value) { tm.value = ''; tm.dispatchEvent(new Event('change')); }
     const f = $('#pl-filtro');
     if (f) { f.value = b.dataset.nome; f.dispatchEvent(new Event('input', { bubbles: true })); }
     setTimeout(() => { const it = sec.querySelector('#lista-louvores .faixa[data-id="' + b.dataset.louvor + '"]'); if (it) it.click(); }, 400);
@@ -667,6 +669,26 @@
   /* listas tocadas vídeo a vídeo pelo site (as playlists infantis tocam direto do YouTube) */
   const LISTAS = { selecao: LOUVORES, gospel: GOSPEL };
   GOSPEL.concat(LOUVORES).forEach((m) => { info[m[0]] = { t: m[1], a: m[3], art: m[2] }; });
+  /* temas: separados pelas palavras do título (e, no pagode e samba, pelo artista) */
+  const TEMAS = [
+    ['adoracao', 'Adoração', /\b(adora|louv|santo|digno|aleluia|gloria|exalt|hosana|grandioso|majestade|aclam|bendit|rei\b|reina|tu es\b|soberano|altissimo|magnific|quao grande|so tu|teu nome|o nome|presenca|face)/],
+    ['espirito', 'Espírito Santo', /\b(espirito|fogo|aviva|chama|uncao|derrama|azeite|inflama|abrasa|pentecost|chuva|chover|enche|sopra|vento|rio\b|aguas|mover|atos 2|brasa)/],
+    ['cruz', 'Jesus e a cruz', /\b(cruz|sangue|cordeiro|calvario|jesus|salva|graca|perdao|ressurr|ressusc|tetelestai|cristo|yeshua|galileu|getsemani|nazare|carpinteiro|vida aos)/],
+    ['fe', 'Fé e confiança', /\b(fe\b|confi|promessa|milagre|impossivel|crer\b|creio|prove|jireh|fiel|fidelidade|deus vai|detalhe|plano|processo|espera|sonho|realiza|tempo de deus|nao para|ele cumpr|escritor)/],
+    ['consolo', 'Consolo e cura', /\b(chor|lagrima|dor\b|dores|deserto|prova\b|calma|calmaria|aquieta|alivio|paz\b|descans|socorro|cura|sara\b|vai passar|sustent|abraco|colo\b|consol|desist|levanta|tranquil|respira|ferida|quebrant|cuida de mim|cuidando|nao estou so|vai ficar tudo bem|esta tudo bem)/],
+    ['vitoria', 'Vitória e força', /\b(vitori|venc|guerra|batalha|forca|forte|leao|conquist|poder|livramento|ousad|gigante|muralha|resist|campeao|trofeu|guerreiro|marcha)/],
+    ['gratidao', 'Gratidão e alegria', /\b(obrigad|agrade|gratid|alegr|feliz|celebr|danca|festa|sorri|bondade|e bom\b|deus e bom|canta)/],
+    ['historias', 'Histórias da Bíblia', /\b(daniel|jose\b|jaco|davi\b|moises|farao|joquebede|jonas|sansao|golias|rute|ester\b|elias|eliseu|lazaro|samaritano|prodigo|saulo|abraao|noe\b|isaque|jerico|jo\b|zaqueu|bartimeu|naama|dracma|gideao|josue|salomao|ezequiel|ossos|sepulcro|mar vermelho|egito|canaa|betel|rebeca|maria\b|marta|jairo|samaria|ana\b|ninive|babel|jerusalem|sadraque|fornalha|cova dos)/],
+    ['ceu', 'A volta de Jesus e o céu', /\b(maranata|volta\b|voltara|ceu\b|eternidade|trombeta|arrebat|noivo|morar|nova jerusalem|ele vem|vinda|grande dia|o dia|coroa|mansao|nuvem)/],
+    ['amor', 'Amor e família', /\b(amor|ama\b|amar\b|amo\b|te amo|familia|casa\b|lar\b|mae\b|filho|filha|amigo|amiga|amizade|irmao|coracao|abraca)/],
+    ['samba', 'Pagode e samba', /pagode|samba|marcados|pagodah|restaura|waguinho|elias mello|thiago e jessica|100 preconceito|chega mais pra cristo|\bbelo\b|ferrugem|dilsinho|xanddy|ivanzinho|dupla honra|daniel luz/]
+  ];
+  const temasCache = {};
+  const temasDe = (m) => temasCache[m[0]] || (temasCache[m[0]] = TEMAS.filter(([k, , re]) =>
+    k === 'samba' ? re.test(tira(m[2] + ' ' + m[3]).toLowerCase()) || /pagode|samba/i.test(m[1]) : re.test(tira(m[1]).toLowerCase())).map((x) => x[0]));
+  /* "Salvar playlist no YT Music": o YouTube monta uma lista com até 50 vídeos; salva na conta,
+     ela aparece também na biblioteca do YT Music */
+  const YTM = 'https://www.youtube.com/watch_videos?video_ids=';
   function buscarInfo(id) {
     if (info[id]) return Promise.resolve(info[id]);
     return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
@@ -703,7 +725,15 @@
     const raiz = q('player-raiz');
     const tela = q('tela'), lista = q('lista-louvores'), escudo = q('escudo'), caixaPlayer = q('player');
     let modo = cfg.inicial, faixa = -1, player = null, pronto = false, tocando = false, falhas = 0, pendente = null;
-    const local = () => !!LISTAS[modo], fonte = () => LISTAS[modo] || LOUVORES;
+    const local = () => !!LISTAS[modo];
+    const temaSel = q('pl-tema');
+    let tema = '', filtrada = null;
+    const fonte = () => {
+      const L = LISTAS[modo] || LOUVORES;
+      if (!tema || !local()) return L;
+      if (!filtrada || filtrada.k !== modo + tema) filtrada = { k: modo + tema, l: L.filter((m) => temasDe(m).includes(tema)) };
+      return filtrada.l;
+    };
     let ordem = [], idsLista = [], idAtual = '', listaNoPlayer = '';
     let plSub = cfg.subs ? guarda.ler(cfg.chaveSub, cfg.subs[0][0]) : null;
     if (cfg.subs && !cfg.subs.some((x) => x[0] === plSub)) plSub = cfg.subs[0][0];
@@ -738,8 +768,21 @@
       });
     }), { root: lista, rootMargin: '200px' }) : null;
 
+    function montarTemas() {
+      if (!temaSel) return;
+      q('pl-extra').hidden = !local();
+      if (!local()) return;
+      const L = LISTAS[modo], n = {};
+      L.forEach((m) => temasDe(m).forEach((k) => { n[k] = (n[k] || 0) + 1; }));
+      temaSel.innerHTML = `<option value="">${esc(T('Todos os temas'))} (${L.length.toLocaleString(I18N.html())})</option>` +
+        TEMAS.filter(([k]) => n[k]).map(([k, nome]) => `<option value="${k}"${k === tema ? ' selected' : ''}>${esc(T(nome))} (${n[k]})</option>`).join('');
+      if (tema && !n[tema]) { tema = ''; temaSel.value = ''; }
+      q('ytm-partes').hidden = true;
+    }
+    function abrirYtm(ids) { window.open(YTM + ids.join(','), '_blank', 'noopener'); }
     function montarLista() {
       q('pl-filtro').value = ''; q('pl-vazio').hidden = true;
+      montarTemas();
       if (local()) {
         const L = fonte();
         q('pl-conta').textContent = T('{n} louvores', { n: L.length.toLocaleString(I18N.html()) });
@@ -906,6 +949,27 @@
       marcaBotoes();
       if (!semLista) montarLista();
       if (!LISTAS[m] && !idsLista.length) tocarLista(0);
+    }
+    if (temaSel) {
+      temaSel.addEventListener('change', () => {
+        tema = temaSel.value;
+        faixa = fonte().findIndex((m) => m[0] === idAtual);
+        embaralha(); montarLista();
+      });
+      /* o YouTube Music recebe até 50 louvores por vez: listas maiores vão em partes */
+      q('ytm').addEventListener('click', () => {
+        const ids = fonte().map((m) => m[0]), partes = q('ytm-partes');
+        if (ids.length <= 50) return abrirYtm(ids);
+        if (!partes.hidden) { partes.hidden = true; return; }
+        const n = Math.ceil(ids.length / 50);
+        partes.innerHTML = `<p>${esc(T('O YouTube Music recebe até 50 louvores por vez. Escolha uma parte (ou escolha um tema acima):'))}</p><div>` +
+          Array.from({ length: n }, (_, i) => `<button class="chip" type="button" data-parte="${i}">${i * 50 + 1}–${Math.min(ids.length, i * 50 + 50)}</button>`).join('') + '</div>';
+        partes.hidden = false;
+      });
+      q('ytm-partes').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-parte]');
+        if (b) abrirYtm(fonte().slice(b.dataset.parte * 50, b.dataset.parte * 50 + 50).map((m) => m[0]));
+      });
     }
     if (cfg.subs) {
       q('pl-sub').innerHTML = cfg.subs.map((x) => `<button class="chip" type="button" data-sub="${x[0]}" aria-pressed="${x[0] === plSub}">${esc(x[1])}</button>`).join('');
@@ -1129,6 +1193,16 @@
     return { ir };
   })();
   window.BD_IR = NAV.ir;
+
+  /* menus que abrem (ex.: baixar o capítulo): sempre dentro da tela */
+  document.addEventListener('toggle', (e) => {
+    const m = e.target;
+    if (!m.matches || !m.matches('details.baixar-menu') || !m.open) return;
+    const o = m.querySelector('.baixar-opcoes'); if (!o) return;
+    o.style.left = '0'; o.style.right = 'auto';
+    const r = o.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    if (r.right > W - 8) { o.style.left = 'auto'; o.style.right = '0'; if (o.getBoundingClientRect().left < 8) { o.style.right = 'auto'; o.style.left = (8 - m.getBoundingClientRect().left) + 'px'; } }
+  }, true);
 
   /* ---------- Deus te ama ---------- */
   const penhasco = (luz) => '<path d="M0 200 V112 Q60 104 118 114 L128 200Z" fill="#a39274" stroke="#22303c" stroke-width="2.5"/><path d="M320 200 V112 Q260 104 202 114 L192 200Z" fill="' + (luz ? '#c9b27a' : '#a39274') + '" stroke="#22303c" stroke-width="2.5"/><path d="M128 200 L118 114 Q160 140 202 114 L192 200Z" fill="#2a2230"/>';

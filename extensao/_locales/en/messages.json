@@ -1,0 +1,41 @@
+{
+  "nome": {
+    "message": "The Bible in Drawings"
+  },
+  "descricao": {
+    "message": "The verse of the day and shortcuts to read the Bible, the devotional, kids activities and worship songs. Free, no ads."
+  },
+  "versiculoDoDia": {
+    "message": "Verse of the day"
+  },
+  "procurar": {
+    "message": "Search"
+  },
+  "procurarDica": {
+    "message": "John 3:16, Psalms 23, love..."
+  },
+  "lerBiblia": {
+    "message": "Read the Bible"
+  },
+  "devocional": {
+    "message": "Today’s devotional"
+  },
+  "criancas": {
+    "message": "For kids"
+  },
+  "louvores": {
+    "message": "Worship songs"
+  },
+  "atividades": {
+    "message": "Activities and games"
+  },
+  "professores": {
+    "message": "For teachers"
+  },
+  "rodape": {
+    "message": "Free, no ads, and no data collected. Selling is not allowed."
+  },
+  "menuProcurar": {
+    "message": "Search \"%s\" in The Bible in Drawings"
+  }
+}

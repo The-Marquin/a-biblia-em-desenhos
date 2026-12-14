@@ -34,11 +34,11 @@
       '<h3>' + esc(T(d[0])) + '</h3>' +
       '<blockquote class="dev-verso"><p id="dev-verso-txt">' + (verso ? '“' + esc(verso) + '”' : esc(T('Carregando o versículo...'))) + '</p><cite>' + esc(R(d[1])) + '</cite></blockquote>' +
       '<ol class="dev-passos">' +
-      '<li><b>' + esc(T('Leia')) + '</b><span>' + esc(T('Leia o capítulo inteiro com calma.')) + '</span><button class="chip" type="button" data-ref="' + esc(R(d[2])) + '">' + esc(R(d[2])) + '</button></li>' +
-      '<li><b>' + esc(T('Pense')) + '</b><span>' + esc(T(d[3])) + '</span></li>' +
-      (m ? '<li><b>' + esc(T('Ouça')) + '</b><span>' + esc(T('Um louvor para ouvir hoje:')) + '</span><button class="chip" type="button" data-louvor="' + esc(m[0][0]) + '" data-lista="' + m[1] + '" data-nome="' + esc(m[0][1]) + '">♪ ' + esc(m[0][1]) + ' · ' + esc(m[0][2]) + '</button></li>' : '') +
-      '<li><b>' + esc(T('Ore')) + '</b><span class="dev-oracao">' + esc(T(d[4])) + '</span></li>' +
-      (f ? '<li><b>' + esc(T('Assista')) + '</b><span>' + esc(T('Sugestão da semana:')) + '</span><a class="chip" href="#filmes" data-filme="' + esc(f[1]) + '">🎬 ' + esc(titulo(f)) + '</a></li>' : '') +
+      '<li><b>' + esc(T('Leia')) + '</b><div><span>' + esc(T('Leia o capítulo inteiro com calma.')) + '</span><button class="chip" type="button" data-ref="' + esc(R(d[2])) + '">' + esc(R(d[2])) + '</button></div></li>' +
+      '<li><b>' + esc(T('Pense')) + '</b><div><span>' + esc(T(d[3])) + '</span></div></li>' +
+      (m ? '<li><b>' + esc(T('Ouça')) + '</b><div><span>' + esc(T('Um louvor para ouvir hoje:')) + '</span><button class="chip" type="button" data-louvor="' + esc(m[0][0]) + '" data-lista="' + m[1] + '" data-nome="' + esc(m[0][1]) + '">♪ ' + esc(m[0][1]) + ' · ' + esc(m[0][2]) + '</button></div></li>' : '') +
+      '<li><b>' + esc(T('Ore')) + '</b><div><span class="dev-oracao">' + esc(T(d[4])) + '</span></div></li>' +
+      (f ? '<li><b>' + esc(T('Assista')) + '</b><div><span>' + esc(T('Sugestão da semana:')) + '</span><a class="chip" href="#filmes" data-filme="' + esc(f[1]) + '">🎬 ' + esc(titulo(f)) + '</a></div></li>' : '') +
       '</ol>' +
       '<div class="btns"><button class="btn sol mini" type="button" id="dev-ouvir">' + esc(T('Ouvir o devocional')) + '</button>' +
       '<button class="btn whats mini" type="button" id="dev-whats">' + (window.BD_CONTATO ? BD_CONTATO.ICO_WHATS : '') + esc(T('Mandar no WhatsApp')) + '</button>' +

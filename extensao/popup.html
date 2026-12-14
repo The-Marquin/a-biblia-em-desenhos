@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icones/icone-48.png" alt="" width="34" height="34">
+    <b data-msg="nome"></b>
+  </header>
+
+  <iframe id="versiculo" title="" data-msg-title="versiculoDoDia"></iframe>
+
+  <form id="busca">
+    <input type="search" id="texto" autocomplete="off" data-msg-placeholder="procurarDica" data-msg-aria-label="procurar">
+    <button type="submit" data-msg="procurar"></button>
+  </form>
+
+  <nav>
+    <button type="button" data-ir="ler-a-biblia" data-msg="lerBiblia"></button>
+    <button type="button" data-ir="devocional" data-msg="devocional"></button>
+    <button type="button" data-ir="criancas" data-msg="criancas"></button>
+    <button type="button" data-ir="louvores" data-msg="louvores"></button>
+    <button type="button" data-pagina="atividades" data-msg="atividades"></button>
+    <button type="button" data-pagina="professores" data-msg="professores"></button>
+  </nav>
+
+  <p class="rodape" data-msg="rodape"></p>
+
+  <script src="comum.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
