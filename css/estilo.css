@@ -1197,3 +1197,7 @@ dialog.contato::backdrop { background: rgba(20, 30, 40, .55) }
   body.imprimindo .aula-bts { display: none }
 }
 .dev-data::first-letter { text-transform: uppercase }
+.ct-mel { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+.ct-ok.erro { color: #c0392b }
+.ct-ok.erro a { color: inherit; font-weight: 800 }
+.ct-enviar:disabled { opacity: .6; cursor: wait }

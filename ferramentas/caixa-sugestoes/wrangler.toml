@@ -1,0 +1,14 @@
+# Caixa de sugestões de A Bíblia em Desenhos (ver LEIA.md)
+name = "caixa-sugestoes-biblia"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "The-Marquin/a-biblia-em-desenhos-avisos"
+ORIGENS = "https://abibliaemdesenhos.com.br,https://www.abibliaemdesenhos.com.br,https://the-marquin.github.io,http://localhost:8765"
+
+# no máximo 5 envios por minuto vindos do mesmo endereço
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }

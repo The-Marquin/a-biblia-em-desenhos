@@ -1,0 +1,12 @@
+{
+  "name": "caixa-sugestoes-biblia",
+  "private": true,
+  "description": "Caixa de sugestões de A Bíblia em Desenhos (Cloudflare Worker)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
