@@ -1,5 +1,6 @@
 /* Mais jogos: Quem sou eu?, Complete o versículo, Livros da Bíblia e Salve os balões */
 {
+  const T = window.I18N ? I18N.t : (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, n) => v[n]) : s;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tira = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
@@ -17,7 +18,7 @@
   function chipBiblia(ref) {
     const m = ref.match(/^(.+?)\s+(\d+):(\d+)/);
     if (!m || NOMES[m[1]] === undefined) return '';
-    return `<button class="chip" type="button" data-biblia="${NOMES[m[1]]},${m[2]},${m[3]}">${esc(ref)} · ler na Bíblia</button>`;
+    return `<button class="chip" type="button" data-biblia="${NOMES[m[1]]},${m[2]},${m[3]}">${esc(ref)} · ${T('ler na Bíblia')}</button>`;
   }
   const estrela = (on) => `<svg viewBox="0 0 40 40" class="${on ? 'on' : ''}"><path d="M20 3l5 11 12 1.4-9 8 2.6 12L20 29.5 9.4 35.4 12 23.4l-9-8L15 14z" fill="${on ? '#ffc83a' : '#d9d2c2'}" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
   /* tela final comum aos jogos com rodadas */
@@ -27,8 +28,8 @@
     if (novo) guarda.por(chave, pontos);
     app.innerHTML = `<div class="painel-jogo"><div class="corpo final">
       <div class="estrelas">${[0, 1, 2].map((i) => estrela(i < est)).join('')}</div>
-      <div class="grande">${pontos} pontos</div>
-      <p style="margin:10px auto">${est === 3 ? 'Incrível! Você foi muito bem!' : est === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.'}${extra || ''}${novo ? ' <strong>Novo recorde!</strong>' : rec ? ' Seu recorde: ' + rec + ' pontos.' : ''}</p>
+      <div class="grande">${T('{n} pontos', { n: pontos })}</div>
+      <p style="margin:10px auto">${T(est === 3 ? 'Incrível! Você foi muito bem!' : est === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.')}${extra || ''}${novo ? ' <strong>' + T('Novo recorde!') + '</strong>' : rec ? ' ' + T('Seu recorde: {n} pontos.', { n: rec }) : ''}</p>
       <div class="btns" style="justify-content:center"><button class="btn" type="button" data-de-novo="1">Jogar de novo</button></div>
     </div></div>`;
     VOZ.som.vitoria();
@@ -55,9 +56,9 @@
     quem.innerHTML = `${barra(qN, qLista.length, qPts)}
       <div class="painel-jogo quem">
         <div class="corpo">
-          <div class="quem-cab"><span class="quem-ic" aria-hidden="true">?</span><div><b>Quem sou eu?</b><small>${qFim ? '' : 'Acerte com menos dicas para ganhar mais pontos: agora vale ' + VALE[qDica] + '.'}</small></div>
+          <div class="quem-cab"><span class="quem-ic" aria-hidden="true">?</span><div><b>Quem sou eu?</b><small>${qFim ? '' : T('Acerte com menos dicas para ganhar mais pontos: agora vale {n}.', { n: VALE[qDica] })}</small></div>
             <button class="btn sol mini" type="button" id="q-ouvir-dica" aria-label="Ouvir as dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-          <ol class="dicas-quem">${q[1].map((d, i) => i <= qDica || qFim ? `<li class="mostra">${esc(d)}</li>` : `<li class="tampa">Dica ${i + 1}</li>`).join('')}</ol>
+          <ol class="dicas-quem">${q[1].map((d, i) => i <= qDica || qFim ? `<li class="mostra">${esc(d)}</li>` : `<li class="tampa">${T('Dica {n}', { n: i + 1 })}</li>`).join('')}</ol>
           ${qFim ? `<div class="quem-resp">${cena ? `<div class="quem-arte">${D.cena(cena.s, cena.t)}</div>` : ''}<div><b class="quem-nome">${esc(q[0])}</b><p>${msg || ''}</p><div class="btns">${chipBiblia(q[2])}<button class="btn verde mini" type="button" id="q-prox">${qN + 1 < qLista.length ? 'Próximo' : 'Ver resultado'}</button></div></div></div>`
           : `<div class="opcoes-quem">${qOpcoes.map((o) => `<button class="opcao-q" type="button" data-quem="${esc(o)}" ${qErradas.includes(o) ? 'disabled aria-disabled="true"' : ''}>${esc(o)}</button>`).join('')}</div>
             ${qDica < 3 ? `<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn clara mini" type="button" id="q-mais">Mais uma dica</button></div>` : ''}`}
@@ -68,7 +69,7 @@
   }
   quem.addEventListener('click', (e) => {
     if (e.target.closest('[data-de-novo]')) { quemInicio(); return; }
-    if (e.target.closest('#q-ouvir-dica')) { if (VOZ.falando()) VOZ.parar(); else VOZ.narrar(['Quem sou eu?'].concat(qLista[qN][1].slice(0, qFim ? 4 : qDica + 1))); return; }
+    if (e.target.closest('#q-ouvir-dica')) { if (VOZ.falando()) VOZ.parar(); else VOZ.narrar([T('Quem sou eu?')].concat(qLista[qN][1].slice(0, qFim ? 4 : qDica + 1))); return; }
     if (e.target.closest('#q-mais')) { qDica = Math.min(3, qDica + 1); VOZ.som.toque(); quemDesenhar(); return; }
     if (e.target.closest('#q-prox')) { VOZ.parar(); qN++; if (qN < qLista.length) quemRodada(); else telaFinal(quem, qPts, qLista.length * 40, 'quem-rec'); quem.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     const o = e.target.closest('[data-quem]');
@@ -78,11 +79,11 @@
       const ganhou = VALE[qDica];
       qPts += ganhou; qFim = true; VOZ.som.acerto();
       if (qDica === 0) VOZ.confete(30);
-      quemDesenhar(`Acertou! +${ganhou} pontos.`);
+      quemDesenhar(T('Acertou! +{n} pontos.', { n: ganhou }));
     } else {
       qErradas.push(o.dataset.quem); VOZ.som.erro();
-      if (qDica < 3) { qDica++; quemDesenhar('Não é ' + o.dataset.quem + '. Veja mais uma dica!'); }
-      else { qFim = true; quemDesenhar('Era ' + q[0] + '. Na próxima você acerta!'); }
+      if (qDica < 3) { qDica++; quemDesenhar(T('Não é {q}. Veja mais uma dica!', { q: o.dataset.quem })); }
+      else { qFim = true; quemDesenhar(T('Era {q}. Na próxima você acerta!', { q: q[0] })); }
     }
   });
 
@@ -102,9 +103,9 @@
     const texto = esc(v[1]).replace(reVers(esc(v[2])), (_, a, b) => a + (vFeito ? `<mark class="${escolha === v[2] ? 'certo' : 'revela'}">${b}</mark>` : '<span class="lacuna">______</span>'));
     vers.innerHTML = `${barra(vN, vLista.length, vPts)}
       <div class="painel-jogo"><div class="corpo">
-        <blockquote class="vers-jogo"><p>${texto}</p><cite>${esc(v[0])} · Bíblia Livre</cite></blockquote>
+        <blockquote class="vers-jogo"><p>${texto}</p><cite>${esc(v[0])} · ${esc(window.I18N ? I18N.nomeBiblia() : "Bíblia Livre")}</cite></blockquote>
         <div class="opcoes-quem">${vOps.map((o) => `<button class="opcao-q${vFeito && o === v[2] ? ' certa' : ''}${vFeito && o === escolha && o !== v[2] ? ' errada' : ''}" type="button" data-vers="${esc(o)}" ${vFeito ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-        <p class="jogo-status" aria-live="polite">${vFeito ? (escolha === v[2] ? 'Muito bem! +10 pontos.' : 'A palavra certa é "' + esc(v[2]) + '".') : 'Qual palavra completa o versículo?'}</p>
+        <p class="jogo-status" aria-live="polite">${vFeito ? (escolha === v[2] ? 'Muito bem! +10 pontos.' : T('A palavra certa é "{p}".', { p: esc(v[2]) })) : 'Qual palavra completa o versículo?'}</p>
         ${vFeito ? `<div class="btns" style="justify-content:center">${chipBiblia(v[0])}<button class="btn sol mini" type="button" id="v-ouvir">Ouvir o versículo</button><button class="btn verde mini" type="button" id="v-prox">${vN + 1 < vLista.length ? 'Próximo' : 'Ver resultado'}</button></div>` : ''}
       </div></div>`;
   }
@@ -148,12 +149,12 @@
           <button class="liv-bt at${lFeito && testamento(r[0]) === 'AT' ? ' certa' : ''}${lFeito && escolha === 'AT' && testamento(r[0]) !== 'AT' ? ' errada' : ''}" type="button" data-test="AT" ${lFeito ? 'disabled' : ''}><b>Antigo</b>Testamento</button>
           <button class="liv-bt nt${lFeito && testamento(r[0]) === 'NT' ? ' certa' : ''}${lFeito && escolha === 'NT' && testamento(r[0]) !== 'NT' ? ' errada' : ''}" type="button" data-test="NT" ${lFeito ? 'disabled' : ''}><b>Novo</b>Testamento</button>
         </div>
-        ${lFeito ? `<p class="jogo-status">${escolha === testamento(r[0]) ? 'Certo!' : 'Ops!'} ${esc(l[0])} é o ${r[0] + 1}º livro da Bíblia, do grupo ${esc(g.n)}. ${esc(l[4])}</p>` : ''}`;
+        ${lFeito ? `<p class="jogo-status">${T(escolha === testamento(r[0]) ? 'Certo!' : 'Ops!')} ${T('{l} é o {n}º livro da Bíblia, do grupo {g}.', { l: esc(l[0]), n: r[0] + 1, g: esc(g.n) })} ${esc(l[4])}</p>` : ''}`;
     } else {
       const certo = Math.min(r[0], r[1]);
       corpo = `<p class="liv-perg">Qual destes livros vem primeiro na Bíblia?</p>
-        <div class="liv-duas">${r.map((i) => `<button class="liv-bt livro${lFeito && i === certo ? ' certa' : ''}${lFeito && escolha === i && i !== certo ? ' errada' : ''}" type="button" data-primeiro="${i}" ${lFeito ? 'disabled' : ''} style="--c:${GRUPOS[LIVROS[i][3]].cor}"><b>${esc(LIVROS[i][0])}</b>${lFeito ? i + 1 + 'º livro' : '&nbsp;'}</button>`).join('')}</div>
-        ${lFeito ? `<p class="jogo-status">${escolha === certo ? 'Certo!' : 'Ops!'} ${esc(LIVROS[certo][0])} é o ${certo + 1}º e ${esc(LIVROS[Math.max(r[0], r[1])][0])} é o ${Math.max(r[0], r[1]) + 1}º livro.</p>` : ''}`;
+        <div class="liv-duas">${r.map((i) => `<button class="liv-bt livro${lFeito && i === certo ? ' certa' : ''}${lFeito && escolha === i && i !== certo ? ' errada' : ''}" type="button" data-primeiro="${i}" ${lFeito ? 'disabled' : ''} style="--c:${GRUPOS[LIVROS[i][3]].cor}"><b>${esc(LIVROS[i][0])}</b>${lFeito ? T('{n}º livro', { n: i + 1 }) : '&nbsp;'}</button>`).join('')}</div>
+        ${lFeito ? `<p class="jogo-status">${T(escolha === certo ? 'Certo!' : 'Ops!')} ${T('{a} é o {n}º e {b} é o {m}º livro.', { a: esc(LIVROS[certo][0]), n: certo + 1, b: esc(LIVROS[Math.max(r[0], r[1])][0]), m: Math.max(r[0], r[1]) + 1 })}</p>` : ''}`;
     }
     liv.innerHTML = topo + `<div class="painel-jogo"><div class="corpo liv-corpo">${corpo}
       ${lFeito ? `<div class="btns" style="justify-content:center"><button class="btn verde mini" type="button" id="l-prox">${lN + 1 < RODADAS ? 'Próximo' : 'Ver resultado'}</button></div>` : ''}</div></div>`;
@@ -162,7 +163,7 @@
     if (e.target.closest('[data-de-novo]')) { livInicio(); return; }
     const m = e.target.closest('[data-livmodo]');
     if (m) { lModo = m.dataset.livmodo; guarda.por('livros-modo', lModo); lFeito = false; livInicio(); return; }
-    if (e.target.closest('#l-prox')) { lN++; lFeito = false; if (lN < RODADAS) livDesenhar(); else telaFinal(liv, lPts, RODADAS * 10, 'livros-rec-' + lModo, ' Dica: os 39 primeiros livros são do Antigo Testamento, e os 27 últimos, do Novo.'); return; }
+    if (e.target.closest('#l-prox')) { lN++; lFeito = false; if (lN < RODADAS) livDesenhar(); else telaFinal(liv, lPts, RODADAS * 10, 'livros-rec-' + lModo, ' ' + T('Dica: os 39 primeiros livros são do Antigo Testamento, e os 27 últimos, do Novo.')); return; }
     const t = e.target.closest('[data-test]'), p = e.target.closest('[data-primeiro]');
     if ((!t && !p) || lFeito) return;
     lFeito = true;
@@ -199,7 +200,7 @@
         <p class="bal-dica"><b>Dica:</b> ${esc(bPal[1])} <small>(${esc(bPal[2])})</small></p>
         <div class="bal-palavra">${w.split('').map((c) => `<span class="${bTent.includes(c) || bFim ? 'vista' : ''}${bFim && !bTent.includes(c) ? ' faltou' : ''}">${bTent.includes(c) || bFim ? c : ''}</span>`).join('')}</div>
         <p class="jogo-status" aria-live="polite">${msg || (bFim ? '' : 'Escolha uma letra. Cada letra errada estoura um balão!')}</p>
-        ${bFim ? `<div class="btns" style="justify-content:center">${chipBiblia(bPal[2])}<button class="btn verde mini" type="button" id="b-nova">Nova palavra</button></div>`
+        ${bFim ? `<div class="btns" style="justify-content:center">${chipBiblia(bPal[2])}<button class="btn verde mini" type="button" id="b-nova">${T('Nova palavra')}</button></div>`
         : `<div class="teclado">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c) => `<button type="button" data-letra="${c}" class="${bTent.includes(c) ? (w.includes(c) ? 'tem' : 'nao') : ''}" ${bTent.includes(c) ? 'disabled' : ''}>${c}</button>`).join('')}</div>`}
       </div></div>`;
     return venceu;
@@ -214,14 +215,14 @@
         bFim = true; bSeq++;
         if (bSeq > guarda.ler('bal-rec', 0)) guarda.por('bal-rec', bSeq);
         VOZ.som.vitoria(); VOZ.confete(70);
-        balDesenhar(`Parabéns! A palavra é <b>${w}</b>. Todos os balões que sobraram foram salvos!`);
+        balDesenhar(T('Parabéns! A palavra é <b>{w}</b>. Todos os balões que sobraram foram salvos!', { w }));
         return;
       }
       balDesenhar();
     } else {
       bErros++; VOZ.som.erro();
-      if (bErros >= VIDAS) { bFim = true; bSeq = 0; balDesenhar(`Os balões acabaram! A palavra era <b>${w}</b>.`, true); return; }
-      balDesenhar(`Não tem a letra ${c}. Restam ${VIDAS - bErros} balões.`, true);
+      if (bErros >= VIDAS) { bFim = true; bSeq = 0; balDesenhar(T('Os balões acabaram! A palavra era <b>{w}</b>.', { w }), true); return; }
+      balDesenhar(T(VIDAS - bErros === 1 ? 'Não tem a letra {c}. Resta 1 balão.' : 'Não tem a letra {c}. Restam {n} balões.', { c, n: VIDAS - bErros }), true);
     }
   }
   bal.addEventListener('click', (e) => {

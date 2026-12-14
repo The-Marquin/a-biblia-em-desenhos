@@ -7,7 +7,7 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **A história completa** em 9 partes, com narração (voz feminina ou masculina) e desenhos que reagem ao toque
 - **Vinda e volta de Jesus**: profecias cumpridas e as promessas da sua volta
 - **A Bíblia inteira** para ler e buscar (Bíblia Livre, 66 livros, 31.102 versículos)
-- **Quatro idiomas**: português, inglês, espanhol e francês, com escolha de idioma e país ao entrar (as atividades e os créditos ainda estão só em português)
+- **Quatro idiomas**: português, inglês, espanhol e francês, com escolha de idioma e país ao entrar (o site inteiro, inclusive os jogos, as leituras e os créditos)
 - **Os 66 livros** explicados
 - **Louvores**: playlist com vídeos do YouTube
 - **Atividades**: quiz ilustrado, Quem sou eu?, Complete o versículo, Livros da Bíblia, Verdadeiro ou falso, Ligue os pares, quebra-cabeça com os desenhos, Salve os balões, cruzadinhas, jogo da memória, caça-palavras, ordem da história, desenhos para colorir (pintar na tela, salvar imagem ou imprimir) e leituras (7 planos de leitura com progresso e 20 textos para refletir), com filtro de idade (pequenos, crianças, jovens e adultos)

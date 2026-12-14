@@ -1,5 +1,7 @@
 /* Jogos educativos (memória, caça-palavras, ordenar a história) e desenhos para colorir */
 {
+  if (window.I18N) I18N.dados();
+  const T = window.I18N ? I18N.t : (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, n) => v[n]) : s;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const guarda = {
@@ -32,9 +34,9 @@
         <div class="temas">${NIVEIS.map((x) => `<button class="chip" type="button" data-nivel="${x[0]}" aria-pressed="${x[0] === nivel}">${x[1]}</button>`).join('')}</div>
         <div class="contador"><span>Jogadas <b id="m-jog">0</b></span><span>Pares <b id="m-par">0/${n}</b></span><span>Tempo <b id="m-tempo">0:00</b></span></div>
       </div>
-      <div class="cartas n${n}">${baralho.map((t, i) => `<button class="carta" type="button" data-carta="${esc(t)}" aria-label="Carta ${i + 1}, virada para baixo">
+      <div class="cartas n${n}">${baralho.map((t, i) => `<button class="carta" type="button" data-carta="${esc(t)}" aria-label="${T('Carta {n}, virada para baixo', { n: i + 1 })}">
         <span class="frente">${miniatura(cena(t))}<small>${esc(t)}</small></span><span class="verso" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 12 Q14 8 24 13 Q34 8 44 12 V40 Q34 36 24 41 Q14 36 4 40Z" fill="#fff" stroke="#22303c" stroke-width="3" stroke-linejoin="round"/><path d="M24 13 V41" stroke="#22303c" stroke-width="3"/><path d="M14 18 v12 M9 23 h10" stroke="#e8503a" stroke-width="3" stroke-linecap="round"/></svg></span></button>`).join('')}</div>
-      <p class="jogo-status" id="m-status" aria-live="polite">${recMem() ? 'Seu recorde neste nível: ' + recMem() + ' jogadas.' : 'Vire duas cartas e encontre os pares.'}</p>
+      <p class="jogo-status" id="m-status" aria-live="polite">${recMem() ? T('Seu recorde neste nível: {n} jogadas.', { n: recMem() }) : 'Vire duas cartas e encontre os pares.'}</p>
       <div class="btns" style="justify-content:center"><button class="btn clara mini" type="button" id="m-novo">Embaralhar de novo</button></div>`;
   }
   const mmss = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -45,7 +47,7 @@
     const c = e.target.closest('.carta');
     if (!c || travar || c.classList.contains('virada')) return;
     if (!inicioMem) { inicioMem = Date.now(); relogio = setInterval(() => { const t = $('#m-tempo'); if (t) t.textContent = mmss(Math.floor((Date.now() - inicioMem) / 1000)); }, 500); }
-    c.classList.add('virada'); c.setAttribute('aria-label', c.dataset.carta);
+    c.classList.add('virada'); c.setAttribute('aria-label', T(c.dataset.carta));
     VOZ.som.toque();
     virada.push(c);
     if (virada.length < 2) return;
@@ -60,12 +62,12 @@
         clearInterval(relogio);
         const novo = !recMem() || jogadas < recMem();
         if (novo) guarda.por('mem-rec-' + nivel, jogadas);
-        $('#m-status').innerHTML = `Parabéns! Você achou todos os pares em ${jogadas} jogadas e ${$('#m-tempo').textContent}.${novo ? ' <strong>Novo recorde!</strong>' : ''}`;
+        $('#m-status').innerHTML = T('Parabéns! Você achou todos os pares em {n} jogadas e {t}.', { n: jogadas, t: $('#m-tempo').textContent }) + (novo ? ' <strong>' + T('Novo recorde!') + '</strong>' : '');
         VOZ.som.vitoria(); VOZ.confete(90);
       }
     } else {
       travar = true;
-      setTimeout(() => { [a, b].forEach((x) => { x.classList.remove('virada'); x.setAttribute('aria-label', 'Carta virada para baixo'); }); travar = false; }, 950);
+      setTimeout(() => { [a, b].forEach((x) => { x.classList.remove('virada'); x.setAttribute('aria-label', T('Carta virada para baixo')); }); travar = false; }, 950);
     }
   });
 
@@ -230,7 +232,7 @@
         VOZ.som.vitoria(); VOZ.confete(90);
       } else {
         desenharOrdem(true);
-        $('#ord-status').innerHTML = `Você acertou ${acertos} de ${ordCartas.length}. As vermelhas estão fora do lugar: toque nelas para devolver e tente de novo.`;
+        $('#ord-status').innerHTML = T('Você acertou {n} de {t}. As vermelhas estão fora do lugar: toque nelas para devolver e tente de novo.', { n: acertos, t: ordCartas.length });
         VOZ.som.erro();
       }
     }
@@ -247,10 +249,10 @@
     pintura = guarda.ler('col-' + d.id, {}); desfazer = [];
     col.innerHTML = `<div class="col-escolha">${COLORIR.map((x) => `<button class="col-mini" type="button" data-desenho="${x.id}" aria-pressed="${x.id === d.id}" aria-label="${esc(x.t)}"><svg viewBox="0 0 400 300">${x.svg}</svg><small>${esc(x.t)}</small></button>`).join('')}</div>
       <div class="col-area">
-        <div class="col-folha"><svg viewBox="0 0 400 300" id="col-svg" role="img" aria-label="Desenho para colorir: ${esc(d.t)}">${d.svg}</svg></div>
+        <div class="col-folha"><svg viewBox="0 0 400 300" id="col-svg" role="img" aria-label="${esc(T('Desenho para colorir: {t}', { t: d.t }))}">${d.svg}</svg></div>
         <div class="col-ferr">
           <h3>${esc(d.t)}</h3><p class="col-ref">${esc(d.r)}</p>
-          <div class="paleta" role="radiogroup" aria-label="Cores">${PALETA.map((c) => `<button type="button" role="radio" class="cor" data-cor="${c}" style="--c:${c}" aria-checked="${c === cor}" aria-label="Cor ${c}"></button>`).join('')}</div>
+          <div class="paleta" role="radiogroup" aria-label="Cores">${PALETA.map((c) => `<button type="button" role="radio" class="cor" data-cor="${c}" style="--c:${c}" aria-checked="${c === cor}" aria-label="${T('Cor {c}', { c })}"></button>`).join('')}</div>
           <label class="cor-livre">Outra cor <input type="color" id="col-outra" value="#ff8800"></label>
           <div class="btns">
             <button class="btn clara mini" type="button" id="col-desfazer">Desfazer</button>

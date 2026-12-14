@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '35';
+  var V = '36';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -49,7 +49,7 @@ var I18N = (function () {
   /* carrega a tradução antes dos outros scripts */
   window.TRAD = window.TRAD || {};
   if (lingua !== 'pt' && document.currentScript) {
-    document.write('<script src="js/i18n/' + lingua + '.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-biblia.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-historia.js?v=' + V + '"><\/script>');
+    document.write('<script src="js/i18n/' + lingua + '.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-biblia.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-historia.js?v=' + V + '"><\/script>' + (/atividades/.test(location.pathname) ? '<script src="js/i18n/' + lingua + '-atividades.js?v=' + V + '"><\/script>' : ''));
   }
   var D = function () { return (window.TRAD && TRAD[lingua]) || {}; };
 
@@ -125,26 +125,28 @@ var I18N = (function () {
     /* troca os nomes dos livros numa referência: "Gênesis 1:1" → "Genesis 1:1" */
     if (lingua === 'pt' || !NOMES_PT || !window.LIVROS) return r;
     var ordem = NOMES_PT.map(function (n, i) { return [n, i]; }).sort(function (a, b) { return b[0].length - a[0].length; });
-    return String(r).replace(new RegExp('(' + ordem.map(function (x) { return x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=\\s+\\d)', 'g'), function (m) {
+    return String(r).replace(new RegExp('(' + ordem.map(function (x) { return x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=\\s+\\d|\\s*(?:·|;|$))', 'g'), function (m) {
       return LIVROS[NOMES_PT.indexOf(m)][0];
     });
   }
-  var aplicado = false;
+  /* cada parte é traduzida uma vez, quando o arquivo dela já foi carregado (dados() pode ser chamado várias vezes) */
+  var feito = {};
+  var vez = function (k, existe) { if (feito[k] || !existe) return false; feito[k] = true; return true; };
   function dados() {
-    if (aplicado || lingua === 'pt') return;
-    aplicado = true;
-    var d = D();
-    if (window.LIVROS) {
+    if (lingua === 'pt') return;
+    var d = D(), a = d.ativ || {};
+    if (vez('livros', window.LIVROS)) {
       NOMES_PT = LIVROS.map(function (l) { return l[0]; });
       if (d.livros) LIVROS.forEach(function (l, i) {
         var x = d.livros[i]; if (!x) return;
         var pt = l[0];
+        l.ptN = l[0]; l.ptA = l[1];
         l[0] = x[0]; l[1] = x[1]; l[4] = x[2];
         l[5] = (x[3] || '') + ' ' + l[5] + ' ' + pt.toLowerCase();
       });
       if (window.GRUPOS && d.grupos) Object.keys(d.grupos).forEach(function (g) { if (GRUPOS[g]) GRUPOS[g].n = d.grupos[g]; });
     }
-    if (window.PARTES) PARTES.forEach(function (p) {
+    if (vez('partes', window.PARTES)) PARTES.forEach(function (p) {
       var dp = d.partes && d.partes[p.id];
       if (dp) { p.n = dp[0]; p.resumo = dp[1]; }
       p.livros = ref(p.livros);
@@ -159,7 +161,26 @@ var I18N = (function () {
         c.r = ref(c.r); c.vr = ref(c.vr);
       });
     });
-    if (window.VERSICULOS_DIA && d.versiculosDia) VERSICULOS_DIA = d.versiculosDia;
+    if (vez('pequenos', window.HISTORIA_PEQUENOS && d.pequenos) && window.PARTES) PARTES.forEach(function (p) {
+      p.cenas.forEach(function (c) { if (d.pequenos[c.tPt || c.t]) HISTORIA_PEQUENOS[c.t] = d.pequenos[c.tPt || c.t]; });
+    });
+    if (vez('dia', window.VERSICULOS_DIA && d.versiculosDia)) VERSICULOS_DIA = d.versiculosDia;
+    /* jogos e leituras: listas inteiras no idioma; as referências ficam com o nome do livro traduzido */
+    var troca = function (nome, conv) {
+      if (!a[nome] || !vez(nome, window[nome] !== undefined)) return;
+      var lista = window[nome];
+      lista.length = 0;
+      a[nome].forEach(function (x) { lista.push(conv ? conv(x) : x); });
+    };
+    troca('QUIZ', function (q) { return [q[0], q[1], q[2], q[3], ref(q[4]), q[5], q[6]]; });
+    troca('CRUZADINHAS', function (c) { return { id: c.id, n: c.n, palavras: c.palavras.map(function (p) { return [p[0], p[1], ref(p[2])]; }) }; });
+    troca('QUEM_SOU', function (q) { return [q[0], q[1], ref(q[2]), q[3]]; });
+    troca('VERSICULOS', function (v) { return [ref(v[0]), v[1], v[2], v[3]]; });
+    troca('PARES', function (q) { return [q[0], q[1], ref(q[2])]; });
+    troca('VF', function (q) { return [q[0], q[1], q[2], ref(q[3])]; });
+    troca('REFLEXOES', function (r) { return { t: r.t, r: ref(r.r), p: r.p, q: r.q, o: r.o }; });
+    if (a.PLANOS && vez('PLANOS', window.PLANOS)) PLANOS.forEach(function (p) { var x = a.PLANOS[p.id]; if (x) { p.t = x[0]; p.d = x[1]; } });
+    if (vez('COLORIR', window.COLORIR)) COLORIR.forEach(function (c) { var tt = d.historia && d.historia[c.t]; if (tt) c.t = tt[0]; c.r = ref(c.r); });
   }
 
   /* ---------- escolha do idioma (ao entrar e pelo botão do topo) ---------- */
@@ -255,15 +276,6 @@ var I18N = (function () {
   function iniciar() {
     botoesTopo();
     traduzirPagina();
-    /* páginas que ainda não foram traduzidas por inteiro */
-    var resto = lingua !== 'pt' && (document.getElementById('filtro-idade') || /creditos/.test(location.pathname));
-    var alvo = resto && document.querySelector('main h1, h1');
-    if (alvo) {
-      var av = document.createElement('p');
-      av.className = 'aviso-idioma'; av.setAttribute('data-sem-traducao', '');
-      av.textContent = /creditos/.test(location.pathname) ? t('Esta página ainda está em português. A tradução chega em breve.') : t('Os jogos desta página ainda estão em português. A tradução chega em breve.');
-      alvo.parentNode.insertBefore(av, alvo.nextSibling);
-    }
     if (!escolheu && PRONTAS.length > 1 && document.querySelector('.topo')) escolha(true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();

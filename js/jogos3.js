@@ -1,5 +1,6 @@
 /* Quebra-cabeça, Ligue os pares, Verdadeiro ou falso e o filtro de idade das atividades */
 {
+  const T = window.I18N ? I18N.t : (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, n) => v[n]) : s;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const guarda = {
@@ -15,7 +16,7 @@
   function chipBiblia(ref) {
     const m = String(ref || '').match(/^(.+?)\s+(\d+):(\d+)/);
     if (!m || NOMES[m[1]] === undefined) return '';
-    return `<button class="chip" type="button" data-biblia="${NOMES[m[1]]},${m[2]},${m[3]}">${esc(ref)} · ler na Bíblia</button>`;
+    return `<button class="chip" type="button" data-biblia="${NOMES[m[1]]},${m[2]},${m[3]}">${esc(ref)} · ${T('ler na Bíblia')}</button>`;
   }
   const ICO_SOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg>';
   const estrela = (on) => `<svg viewBox="0 0 40 40" class="${on ? 'on' : ''}"><path d="M20 3l5 11 12 1.4-9 8 2.6 12L20 29.5 9.4 35.4 12 23.4l-9-8L15 14z" fill="${on ? '#ffc83a' : '#d9d2c2'}" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
@@ -25,8 +26,8 @@
     if (novo) guarda.por(chave, pontos);
     app.innerHTML = `<div class="painel-jogo"><div class="corpo final">
       <div class="estrelas">${[0, 1, 2].map((i) => estrela(i < est)).join('')}</div>
-      <div class="grande">${pontos} pontos</div>
-      <p style="margin:10px auto">${est === 3 ? 'Incrível! Você foi muito bem!' : est === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.'}${novo ? ' <strong>Novo recorde!</strong>' : rec ? ' Seu recorde: ' + rec + ' pontos.' : ''}</p>
+      <div class="grande">${T('{n} pontos', { n: pontos })}</div>
+      <p style="margin:10px auto">${T(est === 3 ? 'Incrível! Você foi muito bem!' : est === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.')}${novo ? ' <strong>' + T('Novo recorde!') + '</strong>' : rec ? ' ' + T('Seu recorde: {n} pontos.', { n: rec }) : ''}</p>
       <div class="btns" style="justify-content:center"><button class="btn" type="button" data-de-novo="1">Jogar de novo</button></div>
     </div></div>`;
     VOZ.som.vitoria();
@@ -52,20 +53,20 @@
   function desenharQuebra() {
     const [, , cols, lins] = TAMANHOS.find((t) => t[0] === qcTam) || TAMANHOS[1];
     qc.innerHTML = `<div class="jogo-topo">
-        <div class="temas">${TAMANHOS.map((t) => `<button class="chip" type="button" data-qtam="${t[0]}" aria-pressed="${t[0] === qcTam}">${t[1]} (${t[2] * t[3]} peças)</button>`).join('')}</div>
+        <div class="temas">${TAMANHOS.map((t) => `<button class="chip" type="button" data-qtam="${t[0]}" aria-pressed="${t[0] === qcTam}">${T('{a} ({n} peças)', { a: T(t[1]), n: t[2] * t[3] })}</button>`).join('')}</div>
         <div class="contador"><span>Trocas <b>${qcMov}</b></span></div>
       </div>
       <div class="quebra-area">
         <div class="quebra${qcFeito ? ' pronto' : ''}" style="--cols:${cols};--lins:${lins}">${qcFeito
           ? `<div class="quebra-inteiro">${D.cena(qcCena.s, qcCena.t)}</div>`
-          : qcPos.map((idx, k) => `<button type="button" class="peca${k === qcSel ? ' sel' : ''}${idx === k ? ' certa' : ''}" data-peca="${k}" aria-label="Peça ${k + 1}">${peca(idx, cols, lins)}</button>`).join('')}</div>
+          : qcPos.map((idx, k) => `<button type="button" class="peca${k === qcSel ? ' sel' : ''}${idx === k ? ' certa' : ''}" data-peca="${k}" aria-label="${T('Peça {n}', { n: k + 1 })}">${peca(idx, cols, lins)}</button>`).join('')}</div>
         <div class="quebra-lado">
           <b>${esc(qcCena.t)}</b><small>${esc(qcCena.r)}</small>
           <div class="quebra-modelo">${D.cena(qcCena.s, 'Modelo: ' + qcCena.t)}</div>
           <p class="pequeno">Toque numa peça e depois em outra para trocar as duas de lugar.</p>
         </div>
       </div>
-      <p class="jogo-status" aria-live="polite">${qcFeito ? `Parabéns! Você montou "${esc(qcCena.t)}" com ${qcMov} trocas.` : ''}</p>
+      <p class="jogo-status" aria-live="polite">${qcFeito ? T('Parabéns! Você montou "{t}" com {n} trocas.', { t: esc(qcCena.t), n: qcMov }) : ''}</p>
       <div class="btns" style="justify-content:center">${qcFeito ? '<button class="btn sol mini" type="button" id="qc-ouvir">' + ICO_SOM + '<span>Ouvir a história</span></button>' : ''}<button class="btn ${qcFeito ? 'verde' : 'clara'} mini" type="button" id="qc-novo">Outro desenho</button></div>`;
     if (qcFeito) qc.querySelector('.quebra-inteiro svg').classList.add('ativa');
   }
@@ -119,14 +120,14 @@
     if (a) { lpSel = +a.dataset.esq; VOZ.som.toque(); desenharPares(); return; }
     const b = e.target.closest('[data-dir]');
     if (!b) return;
-    if (lpSel === null) { desenharPares('Primeiro toque num personagem da coluna da esquerda.'); return; }
+    if (lpSel === null) { desenharPares(T('Primeiro toque num personagem da coluna da esquerda.')); return; }
     const l = lpLista[lpRod], i = +b.dataset.dir;
     if (i === lpSel) {
       lpFeitos.push(i);
       if (!lpErrou[i]) lpPts += 10;
       lpSel = null; VOZ.som.acerto();
       if (lpFeitos.length === POR) VOZ.confete(40);
-      desenharPares(`Isso! ${esc(l[i][0])}: ${esc(l[i][1].toLowerCase())}. ${chipBiblia(l[i][2])}`);
+      desenharPares(`${T('Isso!')} ${esc(l[i][0])}: ${esc(/^(God|Dios|Dieu|Deus)\b/.test(l[i][1]) ? l[i][1] : l[i][1].charAt(0).toLowerCase() + l[i][1].slice(1))}. ${chipBiblia(l[i][2])}`);
     } else {
       lpErrou[lpSel] = true; VOZ.som.erro();
       const errado = lp.querySelector(`[data-dir="${i}"]`);
@@ -139,7 +140,7 @@
   const vf = $('#vf-app');
   let vfLista = [], vfN = 0, vfPts = 0, vfResp = null;
   function vfInicio() { vfLista = embaralhar(VF).slice(0, 10); vfN = 0; vfPts = 0; vfRodada(); }
-  function vfRodada() { vfResp = null; desenharVf(); if (Interacao.idade() === 'pequenos') VOZ.narrar([vfLista[vfN][0], 'Verdadeiro ou falso?']); }
+  function vfRodada() { vfResp = null; desenharVf(); if (Interacao.idade() === 'pequenos') VOZ.narrar([vfLista[vfN][0], T('Verdadeiro ou falso?')]); }
   function desenharVf() {
     const q = vfLista[vfN], certo = vfResp !== null && vfResp === q[1];
     vf.innerHTML = `<div class="contador" style="justify-content:center;margin-bottom:14px"><span>Pergunta <b>${vfN + 1}/${vfLista.length}</b></span><span>Pontos <b>${vfPts}</b></span></div>
@@ -149,7 +150,7 @@
           <button type="button" class="vf-bt sim${vfResp !== null && q[1] ? ' certa' : ''}${vfResp === true && !q[1] ? ' errada' : ''}" data-vf="1" ${vfResp !== null ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Verdadeiro</button>
           <button type="button" class="vf-bt nao${vfResp !== null && !q[1] ? ' certa' : ''}${vfResp === false && q[1] ? ' errada' : ''}" data-vf="0" ${vfResp !== null ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Falso</button>
         </div>
-        ${vfResp !== null ? `<p class="jogo-status">${certo ? 'Acertou! ' : 'Não foi dessa vez. '}${esc(q[2])}</p>
+        ${vfResp !== null ? `<p class="jogo-status">${T(certo ? 'Acertou!' : 'Não foi dessa vez.')} ${esc(q[2])}</p>
           <div class="btns" style="justify-content:center">${chipBiblia(q[3])}<button class="btn verde mini" type="button" id="vf-prox">${vfN + 1 < vfLista.length ? 'Próxima' : 'Ver resultado'}</button></div>` : ''}
       </div></div>`;
   }
@@ -187,7 +188,7 @@
     });
     const nome = (Interacao.IDADES.find((x) => x[0] === id) || [])[1];
     $('#idade-nota').innerHTML = !id ? 'Escolha a idade para ver as atividades mais indicadas e começar no nível certo.'
-      : `Mostrando as atividades indicadas para <b>${esc(nome)}</b>.${fora ? ` <button class="link-bt" type="button" id="ver-todas">${verTodas ? 'Mostrar só as indicadas' : 'Ver todas as atividades (+' + fora + ')'}</button>` : ''}`;
+      : `Mostrando as atividades indicadas para <b>${esc(nome)}</b>.${fora ? ` <button class="link-bt" type="button" id="ver-todas">${verTodas ? 'Mostrar só as indicadas' : T('Ver todas as atividades (+{n})', { n: fora })}</button>` : ''}`;
   }
   if (caixa) {
     caixa.innerHTML = `<span class="idade-tit">Para quem?</span><div class="idade-chips">${Interacao.chipsIdade()}</div><p class="pequeno" id="idade-nota"></p>`;

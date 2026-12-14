@@ -1,6 +1,7 @@
 /* Atividades: quiz ilustrado e cruzadinhas */
 {
   if (window.I18N) I18N.dados();
+  const T = window.I18N ? I18N.t : (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, n) => v[n]) : s;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tira = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
@@ -10,7 +11,7 @@
   };
   const VOZ = Interacao;
   const CENAS = {};
-  PARTES.forEach((p) => p.cenas.forEach((c) => { CENAS[c.t] = c; }));
+  PARTES.forEach((p) => p.cenas.forEach((c) => { CENAS[c.t] = c; if (c.tPt) CENAS[c.tPt] = c; }));
   const olho = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('ativa', e.isIntersecting))) : null;
   const animar = (raiz) => raiz.querySelectorAll('svg.cena').forEach((s) => olho ? olho.observe(s) : s.classList.add('ativa'));
   const ICO_SOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -21,7 +22,7 @@
     if (!m) return '';
     const l = LIVROS.findIndex((x) => x[0] === m[1]);
     if (l < 0) return '';
-    return `<button class="chip" type="button" data-biblia="${l},${m[2]},${m[3] || 0}">${esc(ref)} · ler na Bíblia</button>`;
+    return `<button class="chip" type="button" data-biblia="${l},${m[2]},${m[3] || 0}">${esc(ref)} · ${T('ler na Bíblia')}</button>`;
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-biblia]');
@@ -64,7 +65,7 @@
         <p style="margin-inline:auto">Dez perguntas ilustradas. Acerte em sequência para ganhar mais pontos. Escolha um tema:</p>
         <div class="temas" style="justify-content:center">${TEMAS.map((t) => `<button class="chip" type="button" data-tema="${t[0]}" aria-pressed="${t[0] === tema}">${t[1]}</button>`).join('')}</div>
         <button class="btn pulsa" type="button" id="q-comecar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Começar</button>
-        <p class="pequeno" style="margin:16px auto 0" id="q-recorde">${recorde() ? 'Seu recorde neste tema: ' + recorde() + ' pontos' : 'Ainda sem recorde neste tema.'}</p>
+        <p class="pequeno" style="margin:16px auto 0" id="q-recorde">${recorde() ? T('Seu recorde neste tema: {n} pontos', { n: recorde() }) : 'Ainda sem recorde neste tema.'}</p>
       </div></div>`;
     animar(app);
   }
@@ -83,8 +84,8 @@
     respondeu = false;
     const q = lista[n], cena = CENAS[q.cena];
     app.innerHTML = `<div class="painel-jogo">
-      <div class="placar"><span>Pergunta ${n + 1} de ${lista.length}</span><span class="barra-q"><i style="width:${n / lista.length * 100}%"></i></span>
-        <span class="seq" title="Acertos em sequência">Sequência ${seq}</span><span class="pts">${pontos} pts</span></div>
+      <div class="placar"><span>${T('Pergunta {n} de {t}', { n: n + 1, t: lista.length })}</span><span class="barra-q"><i style="width:${n / lista.length * 100}%"></i></span>
+        <span class="seq" title="Acertos em sequência">${T('Sequência {n}', { n: seq })}</span><span class="pts">${pontos} pts</span></div>
       ${cena ? `<div class="q-arte">${D.cena(cena.s, 'Desenho: ' + esc(cena.t))}</div>` : ''}
       <div class="corpo">
         <h3 class="pergunta">${esc(q.p)}</h3>
@@ -110,14 +111,14 @@
       VOZ.som.acerto();
       if (seq >= 3) VOZ.confete(30);
       app.querySelector('.pts').textContent = pontos + ' pts';
-      app.querySelector('.seq').textContent = 'Sequência ' + seq;
-      app.querySelector('#q-explica').innerHTML = `<div class="explica"><b>Acertou! +${ganho} pontos</b><p>${esc(q.e)}</p><div class="btns" style="margin-top:10px">${linkBiblia(q.r)}</div></div>`;
+      app.querySelector('.seq').textContent = T('Sequência {n}', { n: seq });
+      app.querySelector('#q-explica').innerHTML = `<div class="explica"><b>${T('Acertou! +{n} pontos', { n: ganho })}</b><p>${esc(q.e)}</p><div class="btns" style="margin-top:10px">${linkBiblia(q.r)}</div></div>`;
     } else {
       seq = 0;
       bts[i].classList.add('errada');
       VOZ.som.erro();
-      app.querySelector('.seq').textContent = 'Sequência 0';
-      app.querySelector('#q-explica').innerHTML = `<div class="explica"><b>Quase! A resposta é: ${esc(q.o[q.c])}</b><p>${esc(q.e)}</p><div class="btns" style="margin-top:10px">${linkBiblia(q.r)}</div></div>`;
+      app.querySelector('.seq').textContent = T('Sequência {n}', { n: 0 });
+      app.querySelector('#q-explica').innerHTML = `<div class="explica"><b>${T('Quase! A resposta é: {r}', { r: esc(q.o[q.c]) })}</b><p>${esc(q.e)}</p><div class="btns" style="margin-top:10px">${linkBiblia(q.r)}</div></div>`;
     }
     const ult = n === lista.length - 1;
     app.querySelector('#q-explica .btns').insertAdjacentHTML('beforeend', `<button class="btn mini" type="button" id="q-proxima">${ult ? 'Ver resultado' : 'Próxima pergunta'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
@@ -133,11 +134,11 @@
     const estrela = (on) => `<svg viewBox="0 0 40 40" class="${on ? 'on' : ''}"><path d="M20 3l5 11 12 1.4-9 8 2.6 12L20 29.5 9.4 35.4 12 23.4l-9-8L15 14z" fill="${on ? '#ffc83a' : '#d9d2c2'}" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
     const msg = est === 3 ? 'Incrível! Você conhece muito bem a Bíblia!' : est === 2 ? 'Muito bem! Continue lendo e aprendendo.' : 'Bom começo! Leia as histórias e tente de novo.';
     app.innerHTML = `<div class="painel-jogo">
-      <div class="q-arte">${D.cena(CENAS['Tudo se fará novo'].s, 'A cidade de Deus brilhando')}</div>
+      <div class="q-arte">${D.cena(CENAS['Tudo se fará novo'].s, T('A cidade de Deus brilhando'))}</div>
       <div class="corpo final">
         <div class="estrelas">${[0, 1, 2].map((i) => estrela(i < est)).join('')}</div>
-        <div class="grande">${pontos} pontos</div>
-        <p style="margin:10px auto">${msg} Maior sequência de acertos: ${melhorSeq}.${novo ? ' <strong>Novo recorde!</strong>' : ''}</p>
+        <div class="grande">${T('{n} pontos', { n: pontos })}</div>
+        <p style="margin:10px auto">${T(msg)} ${T('Maior sequência de acertos: {n}.', { n: melhorSeq })}${novo ? ' <strong>' + T('Novo recorde!') + '</strong>' : ''}</p>
         <div class="btns" style="justify-content:center">
           <button class="btn" type="button" id="q-comecar">Jogar de novo</button>
           <button class="btn clara" type="button" id="q-temas">Escolher outro tema</button>
@@ -151,7 +152,7 @@
 
   app.addEventListener('click', (e) => {
     const t = e.target.closest('[data-tema]');
-    if (t) { tema = t.dataset.tema; guarda.por('quiz-tema', tema); app.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', b === t)); $('#q-recorde').textContent = recorde() ? 'Seu recorde neste tema: ' + recorde() + ' pontos' : 'Ainda sem recorde neste tema.'; return; }
+    if (t) { tema = t.dataset.tema; guarda.por('quiz-tema', tema); app.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', b === t)); $('#q-recorde').textContent = recorde() ? T('Seu recorde neste tema: {n} pontos', { n: recorde() }) : 'Ainda sem recorde neste tema.'; return; }
     if (e.target.closest('#q-comecar')) { comecar(); app.scrollIntoView({ block: 'start' }); return; }
     if (e.target.closest('#q-temas')) { inicio(); return; }
     const o = e.target.closest('[data-op]');
@@ -258,7 +259,7 @@
         : '<div class="casa" aria-hidden="true"></div>';
     }
     grade.innerHTML = html;
-    const lista = (dir) => cz.palavras.filter((p) => p.dir === dir).map((p) => `<li><button type="button" data-pal="${cz.palavras.indexOf(p)}"><b>${p.n}</b><span>${esc(p.d)} <span class="pequeno">(${p.r.length} letras)</span></span></button></li>`).join('');
+    const lista = (dir) => cz.palavras.filter((p) => p.dir === dir).map((p) => `<li><button type="button" data-pal="${cz.palavras.indexOf(p)}"><b>${p.n}</b><span>${esc(p.d)} <span class="pequeno">${T('({n} letras)', { n: p.r.length })}</span></span></button></li>`).join('');
     $('#cz-dicas').innerHTML = `<h3>Horizontais</h3><ol>${lista(0)}</ol><h3>Verticais</h3><ol>${lista(1)}</ol>`;
     $('#cz-status').textContent = '';
     celAtual = null;
@@ -345,7 +346,7 @@
       c.classList.add(ok ? 'ok' : 'nao');
       if (!ok) erradas++;
     });
-    $('#cz-status').textContent = erradas ? `${erradas} letra${erradas > 1 ? 's' : ''} para corrigir.` : vazias ? `Tudo certo até aqui! Faltam ${vazias} casinhas.` : '';
+    $('#cz-status').textContent = erradas ? T(erradas > 1 ? '{n} letras para corrigir.' : '{n} letra para corrigir.', { n: erradas }) : vazias ? T('Tudo certo até aqui! Faltam {n} casinhas.', { n: vazias }) : '';
     (erradas ? VOZ.som.erro : VOZ.som.acerto)();
     setTimeout(() => grade.querySelectorAll('.ok').forEach((c) => c.classList.remove('ok')), 1600);
     completo();
@@ -360,7 +361,7 @@
   });
   $('#cz-palavra').addEventListener('click', () => {
     const p = celAtual ? palavraEm(+celAtual.dataset.x, +celAtual.dataset.y, dirAtual) : null;
-    if (!p) { $('#cz-status').textContent = 'Toque numa casinha da palavra que quer revelar.'; return; }
+    if (!p) { $('#cz-status').textContent = T('Toque numa casinha da palavra que quer revelar.'); return; }
     casasDe(p).forEach((c, j) => { if (c.value !== p.r[j]) { c.value = p.r[j]; c.parentNode.classList.add('revelada'); } });
     VOZ.som.brilho(); salvar(); marcarFeitas(); completo();
     $('#cz-status').innerHTML = `${esc(p.r)}: ${esc(p.d)}. ${linkBiblia(p.ref)}`;

@@ -17,7 +17,7 @@ function parse(r) {
   const l = NOMES_PT.indexOf(m[1]);
   return l < 0 ? null : { l, c: +m[2], v1: +m[3], v2: +(m[4] || m[3]) };
 }
-const limpa = (t) => t.replace(/\[([^\]]*)\]/g, '$1').replace(/\s+/g, ' ').trim();
+const limpa = (t) => t.replace(/\[([^\]]*)\]/g, '$1').replace(/\s+/g, ' ').trim().replace(/^[A-ZÁÉÍÓÚÑ]{2,}\.\s+/, '');
 for (const lg of ['en', 'es', 'fr']) {
   const B = (() => { eval(fs.readFileSync('js/biblia-' + lg + '.js', 'utf8').replace(/^var BIBLIA/m, 'global.BB')); return BB; })();
   const nome = (l) => tr.nomes[l][IDX[lg][0]];
@@ -25,8 +25,10 @@ for (const lg of ['en', 'es', 'fr']) {
   const texto = (r) => { const p = parse(r); if (!p) return null; const vs = []; for (let v = p.v1; v <= p.v2; v++) { const t = (B[p.l][p.c - 1] || [])[v - 1]; if (t) vs.push(limpa(t)); } return vs.join(' ') || null; };
   const textos = {};
   tr.ui.forEach((row) => { textos[row[0].replace(/\s+/g, ' ').trim()] = row[COL[lg]]; });
+  const html = {};
+  (tr.html || []).forEach((row) => { html[row[0].replace(/\s+/g, ' ').trim()] = row[COL[lg]]; });
   const livros = LIVROS.map((l, i) => [nome(i), tr.nomes[i][IDX[lg][1]], tr[lg][i], '']);
-  let js = '/* ' + { en: 'English', es: 'Español', fr: 'Français' }[lg] + ': textos do site. Gerado; a chave é o texto em português. */\nwindow.TRAD = window.TRAD || {};\nTRAD.' + lg + ' = TRAD.' + lg + ' || {};\nObject.assign(TRAD.' + lg + ', ' + JSON.stringify({ textos, padroes: tr.padroes[lg], grupos: tr.grupos[lg], livros, exemplosBusca: tr.exemplos[lg] }, null, 1) + ');\n';
+  let js = '/* ' + { en: 'English', es: 'Español', fr: 'Français' }[lg] + ': textos do site. Gerado; a chave é o texto em português. */\nwindow.TRAD = window.TRAD || {};\nTRAD.' + lg + ' = TRAD.' + lg + ' || {};\nObject.assign(TRAD.' + lg + ', ' + JSON.stringify({ textos, html, padroes: tr.padroes[lg], grupos: tr.grupos[lg], livros, exemplosBusca: tr.exemplos[lg] }, null, 1) + ');\n';
   fs.writeFileSync('js/i18n/' + lg + '.js', js);
   // Bíblia: versos das cenas e versículo do dia
   const versos = {}; let falta = [];

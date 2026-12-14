@@ -1,5 +1,7 @@
 /* Leituras: planos de leitura com progresso e textos para refletir */
 {
+  if (window.I18N) I18N.dados();
+  const T = window.I18N ? I18N.t : (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, n) => v[n]) : s;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const guarda = {
@@ -26,7 +28,7 @@
 
   /* ---------- referências ---------- */
   const ABREV = {}, NOMES = {};
-  LIVROS.forEach((l, i) => { ABREV[l[1]] = i; NOMES[l[0]] = i; });
+  LIVROS.forEach((l, i) => { ABREV[l[1]] = i; NOMES[l[0]] = i; if (l.ptA) { ABREV[l.ptA] = i; NOMES[l.ptN] = i; } });
   /* "Gn 1-2" ou "Sl 119:1-48" -> {l, c1, c2, v1, v2} */
   function lerTrecho(s) {
     const m = s.trim().match(/^(\S+)\s+(\d+)(?:-(\d+))?(?::(\d+)(?:-(\d+))?)?$/);
@@ -75,7 +77,7 @@
         </div>
         <svg class="lei-livro" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 20 Q34 10 60 22 Q86 10 112 20 V80 Q86 70 60 82 Q34 70 8 80Z" fill="#fff" stroke="#22303c" stroke-width="4" stroke-linejoin="round"/><path d="M60 22 V82" stroke="#22303c" stroke-width="4"/><path d="M20 34 q16 -5 30 0 M20 46 q16 -5 30 0 M20 58 q16 -5 30 0 M70 34 q16 -5 30 0 M70 46 q16 -5 30 0 M70 58 q16 -5 22 0" fill="none" stroke="#9fc7e0" stroke-width="3.5" stroke-linecap="round"/><path d="M60 4 v10 M48 8 l5 7 M72 8 l-5 7" stroke="#ffc83a" stroke-width="4" stroke-linecap="round"/></svg>
       </div>
-      ${pa ? `<div class="lei-continuar"><div><small>Continuar lendo</small><b>${esc(pa.t)}</b><span>${feitos(pa).length} de ${pa.dias.length} dias</span></div><button class="btn verde mini" type="button" data-plano="${pa.id}">Continuar</button></div>` : ''}
+      ${pa ? `<div class="lei-continuar"><div><small>Continuar lendo</small><b>${esc(pa.t)}</b><span>${T('{n} de {t} dias', { n: feitos(pa).length, t: pa.dias.length })}</span></div><button class="btn verde mini" type="button" data-plano="${pa.id}">Continuar</button></div>` : ''}
       <h3 class="lei-tit">Planos de leitura</h3>
       <p class="lei-sub">Escolha um plano e leia um pouquinho por dia. O texto da Bíblia aparece aqui mesmo, e você pode ouvir a leitura. O progresso fica guardado neste aparelho.</p>
       <div class="planos">${PLANOS.map((p) => {
@@ -83,7 +85,7 @@
         return `<button class="plano" type="button" data-plano="${p.id}" style="--c:${p.cor}">
           <span class="plano-dias"><b>${p.dias.length}</b>dias</span>
           <b class="plano-t">${esc(p.t)}</b><span class="plano-d">${esc(p.d)}</span>
-          <span class="plano-barra"><i style="width:${pct}%"></i></span><small>${f ? (f === p.dias.length ? 'Concluído!' : f + ' de ' + p.dias.length + ' dias lidos') : 'Começar'}</small></button>`;
+          <span class="plano-barra"><i style="width:${pct}%"></i></span><small>${f ? (f === p.dias.length ? 'Concluído!' : T('{n} de {t} dias lidos', { n: f, t: p.dias.length })) : 'Começar'}</small></button>`;
       }).join('')}</div>`;
   }
 
@@ -104,13 +106,13 @@
     app.innerHTML = `
       <button class="btn clara mini" type="button" data-voltar="1">← Leituras</button>
       <div class="plano-cab" style="--c:${plano.cor}">
-        <div><h3>${esc(plano.t)}</h3><p>${f.length} de ${plano.dias.length} dias lidos</p></div>
+        <div><h3>${esc(plano.t)}</h3><p>${T('{n} de {t} dias lidos', { n: f.length, t: plano.dias.length })}</p></div>
         <span class="plano-barra"><i style="width:${Math.round(f.length / plano.dias.length * 100)}%"></i></span>
       </div>
       <div class="dias" role="list" aria-label="Dias do plano">${plano.dias.map((_, i) => `<button type="button" role="listitem" class="dia${f.includes(i) ? ' lido' : ''}" data-dia="${i}" aria-current="${i === dia}" title="${esc(resumoDia(plano.dias[i]))}">${i + 1}</button>`).join('')}</div>
       <article class="pagina leitura">
         <div class="leitura-topo">
-          <div><small>Dia ${dia + 1}</small><h3>${esc(trechos.map(nomeTrecho).join(', '))}</h3></div>
+          <div><small>${T('Dia {n}', { n: dia + 1 })}</small><h3>${esc(trechos.map(nomeTrecho).join(', '))}</h3></div>
           <button class="btn sol mini" type="button" id="lei-ouvir">${ICO_SOM}<span>${ouvindo ? 'Parar' : 'Ouvir a leitura'}</span></button>
         </div>
         <div id="lei-texto"><p class="carregando-b">Carregando o texto da Bíblia...</p></div>
@@ -139,7 +141,7 @@
     const out = [];
     trechos.forEach((t) => {
       for (let c = t.c1; c <= t.c2; c++) {
-        out.push(LIVROS[t.l][0] + ', capítulo ' + c + '.');
+        out.push(T('{l}, capítulo {n}.', { l: LIVROS[t.l][0], n: c }));
         (BIBLIA[t.l][c - 1] || []).forEach((x, i) => { if (!t.v1 || (i + 1 >= t.v1 && i + 1 <= t.v2)) out.push(limpa(x)); });
       }
     });
@@ -162,12 +164,12 @@
     app.innerHTML = `<div class="btns"><button class="btn clara mini" type="button" data-voltar="1">← Leituras</button><button class="btn clara mini" type="button" data-textos="1">Todos os textos</button></div>
       <article class="pagina reflexao">
         <div class="leitura-topo"><h3>${esc(r.t)}</h3><button class="btn sol mini" type="button" id="ref-ouvir">${ICO_SOM}<span>Ouvir</span></button></div>
-        <blockquote class="versiculo" id="ref-vers"><span class="carregando-b">Carregando o versículo...</span><cite>${esc(r.r)} · Bíblia Livre</cite></blockquote>
+        <blockquote class="versiculo" id="ref-vers"><span class="carregando-b">Carregando o versículo...</span><cite>${esc(r.r)} · ${esc(window.I18N ? I18N.nomeBiblia() : "Bíblia Livre")}</cite></blockquote>
         ${r.p.map((x) => `<p>${esc(x)}</p>`).join('')}
         <div class="ref-caixa pensar"><b>Para pensar</b><p>${esc(r.q)}</p></div>
         <div class="ref-caixa orar"><b>Oração</b><p>${esc(r.o)}</p></div>
         <div class="btns" style="margin-top:18px">
-          ${ref ? `<button class="chip" type="button" data-biblia="${ref.l},${ref.c},${ref.v1}">Ler ${esc(LIVROS[ref.l][0])} ${ref.c} na Bíblia</button>` : ''}
+          ${ref ? `<button class="chip" type="button" data-biblia="${ref.l},${ref.c},${ref.v1}">${esc(T('Ler {l} {n} na Bíblia', { l: LIVROS[ref.l][0], n: ref.c }))}</button>` : ''}
           ${i > 0 ? `<button class="btn clara mini" type="button" data-texto="${i - 1}">← Anterior</button>` : ''}
           ${i < REFLEXOES.length - 1 ? `<button class="btn clara mini" type="button" data-texto="${i + 1}">Próximo →</button>` : ''}
         </div>
@@ -176,7 +178,7 @@
       const el = $('#ref-vers');
       if (!el) return;
       const vs = (BIBLIA[ref.l][ref.c - 1] || []).slice(ref.v1 - 1, ref.v2);
-      el.innerHTML = `${esc(vs.map(limpa).join(' '))}<cite>${esc(r.r)} · Bíblia Livre</cite>`;
+      el.innerHTML = `${esc(vs.map(limpa).join(' '))}<cite>${esc(r.r)} · ${esc(window.I18N ? I18N.nomeBiblia() : "Bíblia Livre")}</cite>`;
     });
     app.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
@@ -201,7 +203,7 @@
     if (t('#lei-ouvir')) { comBiblia(() => trocarOuvir($('#lei-ouvir'), textosDoDia)); return; }
     if (t('#ref-ouvir')) {
       const r = REFLEXOES[textoAtual], ref = lerRef(r.r);
-      comBiblia(() => trocarOuvir($('#ref-ouvir'), () => [r.t + '.', ref ? (BIBLIA[ref.l][ref.c - 1] || []).slice(ref.v1 - 1, ref.v2).map(limpa).join(' ') + ' ' + r.r + '.' : ''].concat(r.p, ['Para pensar: ' + r.q, 'Oração: ' + r.o])));
+      comBiblia(() => trocarOuvir($('#ref-ouvir'), () => [r.t + '.', ref ? (BIBLIA[ref.l][ref.c - 1] || []).slice(ref.v1 - 1, ref.v2).map(limpa).join(' ') + ' ' + r.r + '.' : ''].concat(r.p, [T('Para pensar:') + ' ' + r.q, T('Oração:') + ' ' + r.o])));
       return;
     }
     if (t('#lei-lido')) {

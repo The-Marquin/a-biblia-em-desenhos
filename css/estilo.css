@@ -1026,7 +1026,6 @@ dialog.dlg-busca::backdrop, dialog.dlg-idioma::backdrop { background: rgba(15, 2
 .idioma-op[aria-pressed=true] { border-color: var(--line); background: var(--sand); color: #22303c }
 .idioma-op .bandeira { width: 30px; height: 20px; border-radius: 4px; flex: none; box-shadow: 0 0 0 1.5px #22303c }
 .idioma-fechar { position: absolute; top: 10px; right: 10px }
-.aviso-idioma { background: var(--sand2); color: var(--ink); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 15px; margin: 10px 0 }
 
 /* barras de rolagem do leitor: fundo da mesma cor do quadro */
 .corpo-cap, .caps { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent }
