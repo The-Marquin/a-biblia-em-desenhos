@@ -168,17 +168,17 @@ var I18N = (function () {
     dlg.innerHTML = '<form method="dialog" class="idioma-caixa">' +
       '<div class="idioma-ola" aria-hidden="true"><span>Olá!</span><span>Hello!</span><span>¡Hola!</span><span>Bonjour !</span></div>' +
       '<h2>Escolha seu idioma · Choose your language · Elige tu idioma · Choisissez votre langue</h2>' +
-      '<div class="idioma-grade">' + PRONTAS.map(function (l) {
-        var L = LINGUAS[l];
-        return '<fieldset><legend>' + L.nome + '</legend>' + L.paises.map(function (p) {
+      '<div class="idioma-grade">' + Object.keys(LINGUAS).map(function (l) {
+        var L = LINGUAS[l], pronta = PRONTAS.indexOf(l) >= 0;
+        return '<fieldset' + (pronta ? '' : ' disabled class="em-breve"') + '><legend>' + L.nome + (pronta ? '' : ' <small>· em breve</small>') + '</legend>' + L.paises.map(function (p) {
           var id = l + '-' + p[0];
-          return '<button type="button" class="idioma-op" data-lingua="' + l + '" data-pais="' + p[0] + '" lang="' + L.html + '" aria-pressed="' + (id === sel) + '">' + bandeira(p[0]) + '<span>' + p[1] + '</span></button>';
+          return '<button type="button" class="idioma-op"' + (pronta ? '' : ' disabled') + ' data-lingua="' + l + '" data-pais="' + p[0] + '" lang="' + L.html + '" aria-pressed="' + (id === sel) + '">' + bandeira(p[0]) + '<span>' + p[1] + '</span></button>';
         }).join('') + '</fieldset>';
       }).join('') + '</div>' +
       (primeiraVez ? '' : '<button class="btn clara mini idioma-fechar" value="x">✕</button>') +
       '</form>';
     dlg.onclick = function (e) {
-      var b = e.target.closest('[data-lingua]');
+      var b = e.target.closest('[data-lingua]:not([disabled])');
       if (!b) { if (e.target === dlg && !primeiraVez) dlg.close(); return; }
       var nl = b.getAttribute('data-lingua'), np = b.getAttribute('data-pais');
       por('lingua', nl); por('pais', np);
@@ -235,7 +235,7 @@ var I18N = (function () {
     var caixa = document.createElement('div');
     caixa.className = 'topo-acoes';
     caixa.innerHTML = '<button class="topo-bt" type="button" id="bt-busca" aria-label="' + t('Buscar na Bíblia') + '" title="' + t('Buscar na Bíblia') + ' (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15 L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>' + t('Buscar') + '</span></button>' +
-      (PRONTAS.length < 2 ? '' : '<button class="topo-bt" type="button" id="bt-idioma" aria-label="' + t('Idioma') + ': ' + LINGUAS[lingua].nome + '" title="' + t('Idioma') + '"></button>');
+      ('<button class="topo-bt" type="button" id="bt-idioma" aria-label="' + t('Idioma') + ': ' + LINGUAS[lingua].nome + '" title="' + t('Idioma') + '"></button>');
     topo.appendChild(caixa);
     atualizarBotao();
     document.getElementById('bt-busca').onclick = abrirBusca;

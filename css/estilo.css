@@ -29,7 +29,7 @@ p { margin: 0 0 1em; max-width: 66ch }
 a { color: inherit }
 img, svg { max-width: 100% }
 svg { display: block }
-.band { padding: clamp(40px, 6vw, 84px) max(5vw, 16px) }
+.band { padding: clamp(40px, 6vw, 84px) clamp(16px, 5vw, 96px) }
 .in { max-width: 1240px; margin: 0 auto }
 .lead { font-size: 19px }
 .pequeno { font-size: 14px; color: var(--soft) }
@@ -84,7 +84,7 @@ svg { display: block }
 /* ---------- topo ---------- */
 .topo {
   position: sticky; top: 0; z-index: 20; background: var(--sky); color: #fff;
-  border-bottom: 3px solid var(--line); padding: 8px max(5vw, 16px);
+  border-bottom: 3px solid var(--line); padding: 8px clamp(16px, 5vw, 96px);
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
 }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 22px "Baloo 2", sans-serif; margin-right: auto; color: #fff }
@@ -101,7 +101,7 @@ svg { display: block }
 .abertura .palco { position: absolute; inset: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; cursor: pointer }
 .abertura .palco svg.cena { width: 100%; height: 100%; display: block }
 .abertura::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(90deg, rgba(23, 52, 92, .72) 0%, rgba(23, 52, 92, .5) 34%, rgba(23, 52, 92, 0) 62%) }
-.abertura .in { position: relative; z-index: 2; width: 100%; pointer-events: none; padding-block: clamp(36px, 6vw, 80px) }
+.abertura .in { position: relative; z-index: 2; width: 100%; pointer-events: none; padding-block: clamp(36px, 6vw, 80px); padding-inline: clamp(16px, 5vw, 96px); box-sizing: border-box }
 .abertura .texto { max-width: 520px; pointer-events: auto }
 .abertura h1 { text-shadow: 0 3px 0 rgba(0, 0, 0, .25), 0 0 24px rgba(0, 0, 0, .25) }
 .abertura p { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .45) }
@@ -1037,3 +1037,19 @@ dialog.dlg-busca::backdrop, dialog.dlg-idioma::backdrop { background: rgba(15, 2
 .verso.parou { border-color: var(--coral); border-style: dashed }
 .verso.parou .num { background: var(--coral); color: #fff }
 @media (max-width: 1440px) and (min-width: 981px) { .topo nav a { padding: 10px 8px; font-size: 15px } .marca { font-size: 20px } }
+
+/* telas muito largas (TVs, monitores 4K, zoom do navegador reduzido): o site inteiro cresce junto */
+@media (min-width: 1900px) { html { zoom: 1.15 } }
+@media (min-width: 2200px) { html { zoom: 1.33 } }
+@media (min-width: 2600px) { html { zoom: 1.55 } }
+@media (min-width: 3000px) { html { zoom: 1.8 } }
+@media (min-width: 3600px) { html { zoom: 2.15 } }
+@media (min-width: 4300px) { html { zoom: 2.6 } }
+@media (min-width: 5200px) { html { zoom: 3.1 } }
+@media (min-width: 6400px) { html { zoom: 3.8 } }
+@media (min-width: 8000px) { html { zoom: 4.8 } }
+/* telas largas: o conteúdo ocupa a largura toda, até as laterais */
+@media (min-width: 1500px) { .in { max-width: none } }
+.idioma-grade fieldset.em-breve { opacity: .5 }
+.idioma-grade fieldset.em-breve .idioma-op { cursor: not-allowed }
+.idioma-grade legend small { font-weight: 700; font-size: .8em }
