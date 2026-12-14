@@ -286,4 +286,6 @@ UI = [
 ('Voltar ao versículo do dia', 'Back to the verse of the day', 'Volver al versículo del día', 'Retour au verset du jour'),
 ('Voltar aos filmes', 'Back to the movies', 'Volver a las películas', 'Retour aux films'),
 ('Voltar aos 66 livros', 'Back to the 66 books', 'Volver a los 66 libros', 'Retour aux 66 livres'),
+('Playlist da Bíblia em Desenhos', 'The Bible in Drawings playlist', 'Playlist de La Biblia en dibujos', 'Playlist de La Bible en dessins'),
+('parte {n}', 'part {n}', 'parte {n}', 'partie {n}'),
 ]

@@ -799,7 +799,9 @@ Object.assign(TRAD.fr, {
   "Voltar ao devocional": "Retour à la méditation",
   "Voltar ao versículo do dia": "Retour au verset du jour",
   "Voltar aos filmes": "Retour aux films",
-  "Voltar aos 66 livros": "Retour aux 66 livres"
+  "Voltar aos 66 livros": "Retour aux 66 livres",
+  "Playlist da Bíblia em Desenhos": "Playlist de La Bible en dessins",
+  "parte {n}": "partie {n}"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

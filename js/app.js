@@ -786,7 +786,12 @@
       if (tema && !n[tema]) { tema = ''; temaSel.value = ''; }
       q('ytm-partes').hidden = true;
     }
-    function abrirYtm(ids) { window.open(YTM + ids.join(','), '_blank', 'noopener'); }
+    /* nome da lista no YouTube: "Playlist da Bíblia em Desenhos · tema (parte n)" */
+    function abrirYtm(ids, parte) {
+      const t = tema && temaSel ? temaSel.selectedOptions[0].text.replace(/\s*\([\d.,\s]+\)$/, '') : (modo === 'gospel' ? 'Gospel' : '');
+      const nome = T('Playlist da Bíblia em Desenhos') + (t ? ' · ' + t : '') + (parte ? ' (' + T('parte {n}', { n: parte }) + ')' : '');
+      window.open(YTM + ids.join(',') + '&title=' + encodeURIComponent(nome), '_blank', 'noopener');
+    }
     function montarLista() {
       q('pl-filtro').value = ''; q('pl-vazio').hidden = true;
       montarTemas();
@@ -975,7 +980,7 @@
       });
       q('ytm-partes').addEventListener('click', (e) => {
         const b = e.target.closest('[data-parte]');
-        if (b) abrirYtm(fonte().slice(b.dataset.parte * 50, b.dataset.parte * 50 + 50).map((m) => m[0]));
+        if (b) abrirYtm(fonte().slice(b.dataset.parte * 50, b.dataset.parte * 50 + 50).map((m) => m[0]), +b.dataset.parte + 1);
       });
     }
     if (cfg.subs) {
