@@ -518,8 +518,49 @@
     const naHistoria = CENAS.map((c, i) => [c, i]).filter(([c]) => casa(norm(c.t + ' ' + c.x + ' ' + c.v))).slice(0, 6);
     let html = `<div class="pag-topo"><h3>${T('Resultados para “{q}”', { q: esc(q) })}</h3><button class="btn clara mini" type="button" data-ir="${pos.l},${pos.c}">${T('Voltar à leitura')}</button></div><div class="corpo-cap busca-res">`;
     if (naHistoria.length) {
-      html += '<div class="res-grupo">Nas histórias desenhadas</div><div class="resultados">' +
+      html += `<div class="res-grupo">${T('Nas histórias desenhadas')}</div><div class="resultados">` +
         naHistoria.map(([c, i]) => `<button class="res" type="button" data-abrir="${i}"><b>${esc(c.t)}</b> · ${esc(c.r)}</button>`).join('') + '</div>';
+    }
+    /* busca no site todo: seções, atividades, livros e louvores */
+    const SITE = [
+      ['#historia', 'A história da Bíblia', 'historia desenhos cenas criacao jesus linha do tempo'],
+      ['#vinda-e-volta', 'A vinda e a volta de Jesus', 'profecias natal cruz volta segunda vinda'],
+      ['#ler-a-biblia', 'Ler a Bíblia', 'leitor capitulo versiculo ler ouvir baixar'],
+      ['#livros', 'Os 66 livros', 'livros antigo novo testamento'],
+      ['#criancas', 'Para crianças', 'criancas infantil pequenos desenhos musicas'],
+      ['#louvores', 'Louvores', 'musicas louvor gospel hinos cancoes player'],
+      ['#deus-te-ama', 'Deus te ama', 'salvacao oracao evangelho amor de deus'],
+      ['#versiculo-do-dia', 'Versículo do dia', 'versiculo diario widget hoje instalar app'],
+      ['atividades.html#quiz', 'Quiz', 'atividades perguntas jogo'],
+      ['atividades.html#quem', 'Quem sou eu?', 'atividades personagens adivinhar jogo'],
+      ['atividades.html#versiculo', 'Complete o versículo', 'atividades memorizar jogo'],
+      ['atividades.html#livros', 'Livros da Bíblia', 'atividades ordem dos livros jogo'],
+      ['atividades.html#baloes', 'Salve os balões', 'atividades jogo baloes'],
+      ['atividades.html#vf', 'Verdadeiro ou falso', 'atividades jogo'],
+      ['atividades.html#pares', 'Ligue os pares', 'atividades jogo pares'],
+      ['atividades.html#quebra', 'Quebra-cabeça', 'atividades jogo quebra cabeca'],
+      ['atividades.html#cruzadinha', 'Cruzadinha', 'atividades palavras cruzadas jogo'],
+      ['atividades.html#memoria', 'Memória', 'atividades jogo da memoria'],
+      ['atividades.html#caca', 'Caça-palavras', 'atividades caca palavras jogo'],
+      ['atividades.html#ordem', 'Ordem da história', 'atividades sequencia jogo'],
+      ['atividades.html#colorir', 'Colorir', 'atividades pintar desenhos colorir'],
+      ['atividades.html#leituras', 'Leituras', 'atividades plano de leitura biblica'],
+      ['creditos.html', 'Créditos', 'creditos direitos autores licenca fontes']
+    ];
+    const noSite = SITE.filter(([, t, k]) => casa(norm(T(t) + ' ' + t + ' ' + k))).slice(0, 8);
+    if (noSite.length) {
+      html += `<div class="res-grupo">${T('No site')}</div><div class="resultados">` +
+        noSite.map(([h, t]) => `<a class="res" href="${h}"><b>${esc(T(t))}</b></a>`).join('') + '</div>';
+    }
+    const nosLivros = LIVROS.map((l, i) => [l, i]).filter(([l]) => casa(norm(l[0] + ' ' + (l[3] || '')))).slice(0, 6);
+    if (nosLivros.length) {
+      html += `<div class="res-grupo">${T('Livros da Bíblia')}</div><div class="resultados">` +
+        nosLivros.map(([l, i]) => `<button class="res" type="button" data-vai="${i},1,0"><b>${esc(l[0])}</b> · ${esc(l[2] || '')}</button>`).join('') + '</div>';
+    }
+    const nosLouvores = (window.LOUVORES || []).filter((m) => casa(norm(m[1] + ' ' + m[2]))).slice(0, 8);
+    if (nosLouvores.length) {
+      html += `<div class="res-grupo">${T('Nos louvores')}</div><div class="resultados">` +
+        nosLouvores.map((m) => `<button class="res" type="button" data-louvor="${esc(m[0])}" data-nome="${esc(m[1])}"><b>${esc(m[1])}</b> · © ${esc(m[2])}</button>`).join('') + '</div>';
     }
     if (!pronta()) { pag.innerHTML = html + `<p>${T('A Bíblia ainda está carregando. Tente de novo em um instante.')}</p></div>`; return; }
     if (!indice) construirIndice();
@@ -533,6 +574,16 @@
     pag.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   $('#form-busca').addEventListener('submit', (e) => { e.preventDefault(); buscar($('#busca').value); });
+  /* resultado de louvor: vai até o player, filtra a lista e toca a música */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-louvor]');
+    if (!b) return;
+    const sec = $('#louvores');
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const f = $('#pl-filtro');
+    if (f) { f.value = b.dataset.nome; f.dispatchEvent(new Event('input', { bubbles: true })); }
+    setTimeout(() => { const it = sec.querySelector('#lista-louvores .faixa[data-id="' + b.dataset.louvor + '"]'); if (it) it.click(); }, 400);
+  });
   /* busca pelo botão do topo */
   window.buscarBiblia = (txt) => { $('#busca').value = txt; buscar(txt); if (!lerRef(txt)) $('#ler-a-biblia').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('#sugestoes').innerHTML = ['João 3:16', 'Salmos 23', 'Romanos 8:28', '1 Coríntios 13', 'Isaías 53', 'amor', 'esperança', 'não temas'].map((s) => `<button class="chip" type="button" data-busca="${esc(s)}">${esc(s)}</button>`).join('');
