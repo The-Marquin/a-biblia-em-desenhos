@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Gera imagens/previa.png (1200x630), a imagem que aparece ao compartilhar o link.
+     Com o servidor local ligado: msedge --headless --screenshot=imagens/previa.png --window-size=1200,630 http://localhost:8765/ferramentas/previa.html -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; font-family: 'Nunito', sans-serif }
+  .card { position: relative; width: 1200px; height: 630px; background: linear-gradient(#5cb8ec, #d4f0fb); display: grid; grid-template-columns: 560px 1fr; align-items: center }
+  .arte { width: 600px; height: 630px; overflow: hidden; border-right: 6px solid #22303c; background: #fff }
+  .arte svg { width: 1008px; height: 630px; margin-left: -200px; display: block }
+  .txt { padding: 0 56px 0 80px; color: #22303c }
+  .marca { display: flex; align-items: center; gap: 14px; font: 800 30px 'Baloo 2', sans-serif }
+  .marca svg { width: 60px; height: 60px }
+  h1 { font: 800 66px/1.02 'Baloo 2', sans-serif; margin: 18px 0 16px }
+  p { font-size: 29px; margin: 0 0 26px; line-height: 1.25 }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px }
+  .tags span { background: #fff; border: 3px solid #22303c; border-radius: 99px; padding: 6px 16px; font-size: 22px; box-shadow: 0 4px 0 #22303c }
+  .tags span:nth-child(1) { background: #ffc83a } .tags span:nth-child(2) { background: #7cc36b } .tags span:nth-child(3) { background: #ff9a7a }
+  .site { position: absolute; right: 40px; bottom: 26px; font-size: 22px; color: #22303c; opacity: .8 }
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"></svg>
+<div class="card">
+  <div class="arte" id="arte"></div>
+  <div class="txt">
+    <div class="marca"><svg viewBox="0 0 48 48"><path d="M4 12 Q14 8 24 13 Q34 8 44 12 V40 Q34 36 24 41 Q14 36 4 40Z" fill="#fff" stroke="#22303c" stroke-width="3" stroke-linejoin="round"/><path d="M24 13 V41" stroke="#22303c" stroke-width="3"/></svg>A Bíblia em Desenhos</div>
+    <h1>A Bíblia inteira, contada em desenhos</h1>
+    <p>63 cenas animadas, a Bíblia completa, louvores e jogos para as crianças.</p>
+    <div class="tags"><span>Grátis</span><span>15 jogos</span><span>Devocional diário</span></div>
+  </div>
+  <div class="site">abibliaemdesenhos.com.br</div>
+</div>
+<script src="../js/desenhos.js"></script>
+<script src="../js/historia.js"></script>
+<script>
+  /* os gradientes dos desenhos ficam no index.html: copia de lá */
+  fetch('../index.html').then(function (r) { return r.text(); }).then(function (h) {
+    var m = h.match(/<defs>[\s\S]*?<\/defs>/); if (m) document.getElementById('defs').innerHTML = m[0];
+    var c; PARTES.forEach(function (p) { p.cenas.forEach(function (x) { if (x.t === 'A arca de Noé') c = x; }); });
+    document.getElementById('arte').innerHTML = D.cena(c.s, 'A arca de Noé');
+    document.body.dataset.pronto = '1';
+  });
+</script>
+</body></html>

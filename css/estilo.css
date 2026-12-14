@@ -1059,7 +1059,11 @@ dialog.dlg-busca::backdrop, dialog.dlg-idioma::backdrop { background: rgba(15, 2
 html.com-sobre, html.com-sobre body { overflow: hidden }
 .sobre iframe { flex: 1; width: 100%; border: 0; display: block; background: var(--bg) }
 .mini-barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2100; box-shadow: 0 -4px 18px rgba(0,0,0,.25); display: flex; align-items: center; gap: 8px; padding: 8px clamp(12px, 3vw, 28px); padding-bottom: max(8px, env(safe-area-inset-bottom)); background: #22303c; color: #fff; border-top: 3px solid var(--gold) }
-.mini-barra .mb-titulo { flex: 1; min-width: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mini-barra .mb-titulo { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2 }
+.mini-barra .mb-titulo > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mini-barra .mb-musica { font-weight: 800 }
+.mini-barra .mb-artista { font-size: 13px; font-weight: 600; opacity: .8 }
+.mini-barra .mb-artista[hidden] { display: none }
 .mini-barra .ctl { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0 }
 .mini-barra .ctl[hidden] { display: none }
 .mini-barra .ctl svg { width: 18px; height: 18px }
@@ -1113,3 +1117,83 @@ html.com-sobre, html.com-sobre body { overflow: hidden }
 html.com-barra body { padding-bottom: var(--mb-h, 64px) }
 html.com-barra .sobre { bottom: var(--mb-h, 64px) }
 .mini-barra .mb-fechar { width: 34px; height: 34px; font-size: 16px; font-weight: 800; border-color: rgba(255,255,255,.6) }
+
+/* ---------- WhatsApp e caixa de sugestões ---------- */
+.btn.whats { background: #25d366; color: #10301c }
+.btn.whats svg { width: 22px; height: 22px }
+.abertura-whats { margin: 12px 0 0 }
+.rodape-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding-top: 18px; border-top: 2px dashed rgba(255,255,255,.25) }
+dialog.contato { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); border: 3px solid var(--line); border-radius: var(--r); padding: 0; background: var(--card); color: var(--ink); box-shadow: 0 10px 0 var(--sombra) }
+dialog.contato::backdrop { background: rgba(20, 30, 40, .55) }
+.ct-form { padding: 18px clamp(16px, 4vw, 26px) 22px; display: grid; gap: 12px }
+.ct-topo { display: flex; align-items: center; gap: 10px }
+.ct-topo h2 { flex: 1; margin: 0; font-size: clamp(20px, 4vw, 26px) }
+.ct-x { all: unset; cursor: pointer; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid var(--line); font-weight: 800 }
+.ct-form label { display: grid; gap: 4px; font-weight: 800 }
+.ct-form label small { font-weight: 600; opacity: .7 }
+.ct-form input, .ct-form select, .ct-form textarea { font: inherit; font-weight: 600; padding: 10px 12px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); width: 100%; box-sizing: border-box }
+.ct-form textarea { resize: vertical }
+.ct-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+@media (max-width: 520px) { .ct-duas { grid-template-columns: 1fr } }
+.ct-aviso { font-size: 14px; margin: 0; padding: 10px 12px; border-radius: 12px; background: light-dark(#fff6d6, #3a3220) }
+.ct-ok { margin: 0; font-weight: 800; color: #2f8f4e }
+.ct-form .btns { margin: 0 }
+
+/* ---------- destaque das crianças na abertura ---------- */
+.destaque-criancas { background: linear-gradient(#fff3a0, #ffe08a); color: #22303c; border-block: 3px solid var(--line); padding-block: 34px }
+.destaque-criancas h2 { text-align: center; margin-top: 0; color: #22303c }
+.dc-cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 900px) { .dc-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 420px) { .dc-cartoes { gap: 10px } }
+.dc-cartao { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 18px 12px; border-radius: 20px; background: #fff; color: #22303c; text-decoration: none; border: 3px solid #22303c; box-shadow: 0 6px 0 var(--c); transition: transform .15s }
+.dc-cartao:hover, .dc-cartao:focus-visible { transform: translateY(-4px) }
+.dc-ico { font-size: 40px; line-height: 1.1 }
+.dc-cartao b { font-size: 18px }
+.dc-cartao small { font-size: 14px; opacity: .8 }
+.dc-prof { text-align: center; margin: 20px 0 0; font-weight: 800 }
+.dc-prof a { color: #22303c }
+
+/* ---------- devocional ---------- */
+.dev-cartao { max-width: 760px; margin: 18px auto 0; background: var(--card); border: 3px solid var(--line); border-radius: var(--r); padding: clamp(18px, 4vw, 30px); box-shadow: 0 8px 0 var(--sombra) }
+.dev-data { margin: 0; font-weight: 800; color: var(--soft) }
+.dev-cartao h3 { margin: 4px 0 10px; font-size: clamp(24px, 4vw, 32px) }
+.dev-verso { margin: 0 0 16px; padding: 14px 18px; border-left: 6px solid var(--gold); background: var(--bg); border-radius: 0 14px 14px 0 }
+.dev-verso p { margin: 0; font-size: 19px; font-style: italic }
+.dev-verso cite { display: block; margin-top: 6px; font-weight: 800; font-style: normal }
+.dev-passos { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 12px; counter-reset: dp }
+.dev-passos li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; counter-increment: dp }
+.dev-passos li b { display: inline-flex; align-items: center; gap: 8px; min-width: 92px }
+.dev-passos li b::before { content: counter(dp); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--coral); color: #fff; border: 2px solid var(--line); font-size: 14px }
+.dev-passos li > span { flex: 1 1 260px }
+.dev-oracao { font-style: italic }
+.dev-cartao .btns { margin: 0 }
+
+/* ---------- filmes e séries ---------- */
+.filmes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 16px 0 }
+.filme { display: flex; gap: 14px; background: var(--card); border: 3px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: 0 6px 0 var(--sombra); border-top: 10px solid var(--c); transition: box-shadow .3s }
+.filme.realce { box-shadow: 0 0 0 6px var(--gold) }
+.filme-ico { font-size: 34px; line-height: 1 }
+.filme-txt { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px }
+.filme h3 { margin: 0; font-size: 20px; line-height: 1.2 }
+.filme p { margin: 0 }
+.filme-info { font-size: 14px; color: var(--soft) }
+.filme-para { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--c); color: #22303c; font-weight: 800; border: 2px solid var(--line) }
+.filme .btn { margin-top: auto }
+
+/* ---------- professores ---------- */
+.prof-topo .btns { margin-top: 14px }
+.prof-idades { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px }
+.prof-idades .cartao h3 { margin-top: 0 }
+.aula { border-top: 10px solid var(--c) !important; margin-bottom: 22px }
+.aula-arte { border-radius: 14px; overflow: hidden; border: 3px solid var(--line); margin-bottom: 12px; max-height: 260px }
+.aula-arte svg { display: block; width: 100%; height: auto }
+.aula-num { margin: 0; font-weight: 800; color: var(--soft) }
+.aula h3 { margin: 2px 0 10px; font-size: 26px }
+.aula-roteiro { padding-left: 22px; display: grid; gap: 8px }
+.aula-roteiro ul { margin: 6px 0 0 }
+@media print {
+  body.imprimindo > *:not(main), body.imprimindo .mini-barra, body.imprimindo main > section:first-child, body.imprimindo .doc > :not(#aulas), body.imprimindo .aula:not(.imprimir) { display: none !important }
+  body.imprimindo .aula { box-shadow: none; border-width: 2px }
+  body.imprimindo .aula-bts { display: none }
+}
+.dev-data::first-letter { text-transform: uppercase }

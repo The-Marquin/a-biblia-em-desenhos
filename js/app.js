@@ -711,12 +711,12 @@
     let aleatorio = guarda.ler('aleatorio', false), repetir = guarda.ler('repetir', false), volume = guarda.ler('volume', 80), mudo = false;
     let legenda = guarda.ler('legenda', false), tamLeg = guarda.ler('legenda-tam', 1), legAplicada = '';
     /* durante uma leitura em voz alta, o louvor fica mais baixo */
-    let abaixado = false;
+    let abaixado = false, agoraInfo = null;
     const volEfetivo = () => abaixado ? Math.round(volume * .3) : volume;
     const eu = {
       pausar: () => { if (player && pronto && player.getPlayerState() === 1) player.pauseVideo(); },
       /* usados pela barrinha que aparece quando a pessoa vai para outra página */
-      ativo: () => !!player, tocando: () => tocando, titulo: () => q('agora').textContent.trim(), raiz: () => raiz,
+      ativo: () => !!player, tocando: () => tocando, titulo: () => agoraInfo || { t: q('agora').textContent.trim(), a: '' }, raiz: () => raiz,
       alternar: () => alternar(), proxima: () => proxima(1), anterior: () => proxima(-1),
       abaixar: (sim) => { if (sim === abaixado) return; abaixado = sim; if (player && pronto) player.setVolume(volEfetivo()); }
     };
@@ -807,6 +807,7 @@
         q('avisar').href = linkAviso(id, x.t);
         q('capa-titulo').textContent = x.t;
         q('agora').innerHTML = `<b>${esc(x.t)}</b>${x.art ? ' · ' + esc(x.art) : ''}`;
+        agoraInfo = { t: x.t, a: x.art || (x.a ? canal(x.a) : '') };
         q('direitos').textContent = x.art
           ? `© Todos os direitos de "${x.t}" pertencem a ${x.art}, compositores e gravadora.${x.a ? ' Vídeo publicado no YouTube pelo canal ' + canal(x.a) + '.' : ''}`
           : `© Todos os direitos deste vídeo pertencem ${cfg.direitos || 'ao artista, aos compositores e à gravadora'}. Vídeo publicado no YouTube pelo canal ${canal(x.a)}.`;
@@ -985,7 +986,7 @@
   const NAV = (() => {
     const aqui = location.pathname.replace(/(index\.html)?$/, '');
     const ehInicio = (u) => u.origin === location.origin && u.pathname.replace(/(index\.html)?$/, '') === aqui;
-    const outraPagina = (u) => u.origin === location.origin && !ehInicio(u) && /\/(atividades|creditos)(\.html)?$/.test(u.pathname);
+    const outraPagina = (u) => u.origin === location.origin && !ehInicio(u) && /\/(atividades|creditos|professores)(\.html)?$/.test(u.pathname);
     const ativo = () => PLAYERS.find((p) => p.ativo && p.tocando()) || PLAYERS.find((p) => p.ativo && p.ativo());
     const precisa = () => !!ativo() || VOZ.falando();
     let caixa = null, moldura = null, barra = null, linguaInicial = I18N.lingua();
@@ -1010,7 +1011,9 @@
       if (!mostrar) { if (barra && !barra.hidden) { barra.hidden = true; document.documentElement.classList.remove('com-barra'); } return; }
       if (!barra) montarBarra();
       if (barra.hidden) { barra.hidden = false; document.documentElement.classList.add('com-barra'); }
-      barra.querySelector('.mb-titulo').textContent = p ? p.titulo() : T('Narração da Bíblia');
+      const ti = p ? p.titulo() : { t: T('Narração da Bíblia'), a: '' };
+      barra.querySelector('.mb-musica').textContent = ti.t;
+      const ar = barra.querySelector('.mb-artista'); ar.textContent = ti.a; ar.hidden = !ti.a;
       const pp = barra.querySelector('[data-mb="pp"]');
       pp.innerHTML = tocando ? ICO.pausa : ICO.play;
       pp.setAttribute('aria-label', T(tocando ? 'Pausar' : 'Tocar'));
@@ -1037,7 +1040,7 @@
       barra.setAttribute('role', 'region');
       barra.setAttribute('aria-label', T('Tocando agora'));
       barra.innerHTML = `<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="mb-titulo"></span>
+          <span class="mb-titulo"><b class="mb-musica"></b><small class="mb-artista"></small></span>
           <button class="ctl" type="button" data-mb="ant" aria-label="${esc(T('Anterior'))}">${ICO.ant}</button>
           <button class="ctl grande" type="button" data-mb="pp"></button>
           <button class="ctl" type="button" data-mb="prox" aria-label="${esc(T('Próxima'))}">${ICO.prox}</button>
@@ -1199,12 +1202,15 @@
   const iniciar = () => pedido ? (abrirCap(pedido.l, pedido.c, pedido.v, pedido.v2, false), setTimeout(() => { const v = $('#v-' + pedido.v); if (v) v.scrollIntoView({ block: 'center' }); }, 700)) : abrirCap(pos.l, pos.c, alvo, alvo, location.hash === '#ler-a-biblia' && alvo > 0);
   const buscaUrl = new URLSearchParams(location.search).get('busca');
   const comecar = () => { iniciar(); if (buscaUrl) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => window.buscarBiblia(buscaUrl), 300); } };
-  if (pronta()) comecar();
+  /* texto de um versículo (usado pelo devocional) */
+  window.BD_VERSO = (ref) => { const x = lerRef(ref); if (!x || !x.v || !pronta()) return ''; const t = (BIBLIA[x.l][x.c - 1] || [])[x.v - 1]; return t ? versoTexto(t) : ''; };
+  const avisaBiblia = () => window.dispatchEvent(new Event('bd-biblia'));
+  if (pronta()) { comecar(); setTimeout(avisaBiblia); }
   else {
     abrirCap(pos.l, pos.c, 0, 0, false);
     const sb = document.createElement('script');
     sb.src = I18N.biblia();
-    sb.onload = () => { indice = null; comecar(); };
+    sb.onload = () => { indice = null; comecar(); avisaBiblia(); };
     document.body.appendChild(sb);
   }
 }

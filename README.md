@@ -11,6 +11,10 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **Os 66 livros** explicados
 - **Louvores**: playlist com vídeos do YouTube, que continua tocando ao abrir as Atividades ou os Créditos (com uma barrinha fixa embaixo para pausar, trocar de música ou fechar; o volume abaixa sozinho durante as leituras em voz alta)
 - **Atividades**: quiz ilustrado (com modo contra o relógio), Monte o versículo, Labirinto da ovelhinha, Desafio relâmpago, Quem sou eu?, Complete o versículo, Livros da Bíblia, Verdadeiro ou falso, Ligue os pares, quebra-cabeça com os desenhos, Salve os balões, cruzadinhas, jogo da memória, caça-palavras, ordem da história, desenhos para colorir (pintar na tela, salvar imagem ou imprimir) e leituras (7 planos de leitura com progresso e 20 textos para refletir), com filtro de idade (pequenos, crianças, jovens e adultos)
+- **Devocional do dia** para jovens e adultos: versículo, capítulo para ler, louvor para ouvir e oração; muda todo dia
+- **Filmes e séries cristãos** para crianças, jovens e família, com link gratuito ou para ver onde assistir
+- **Para professores**: sugestões de aulas de escola bíblica, uma para cada parte da história, para imprimir ou mandar no WhatsApp
+- **Compartilhar no WhatsApp** e **caixa de sugestões, melhorias e denúncias** (abre um aviso preenchido no GitHub)
 - **Histórias para os pequenos**: versão curta das 63 cenas e narração mais devagar quando a idade escolhida é 3 a 6 anos
 - **Versículo do dia**: widget animado que muda com a hora do dia, para ouvir, copiar, compartilhar ou colocar em outro site
 - **App**: o site pode ser instalado no celular ou no computador e abre mesmo sem internet

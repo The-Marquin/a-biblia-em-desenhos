@@ -7,6 +7,17 @@
 <link rel="canonical" href="https://abibliaemdesenhos.com.br/">
 <meta name="claude:search" content="Site gratuito que conta a Bíblia inteira com desenhos animados, de Gênesis ao Apocalipse, em 63 cenas ilustradas com texto e versículo. Tem a Bíblia completa para ler e buscar versículos, os 66 livros resumidos, a vinda e a volta de Jesus, uma playlist de louvores e uma seção sobre o amor de Deus. Visual de livro infantil ilustrado, colorido, com botões animados.">
 <meta name="description" content="A Bíblia inteira contada em desenhos animados, com a Bíblia completa para ler e buscar, louvores e a mensagem do amor de Deus. Gratuito.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Bíblia em Desenhos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://abibliaemdesenhos.com.br/">
+<meta property="og:title" content="A Bíblia em Desenhos">
+<meta property="og:description" content="A Bíblia inteira contada em desenhos animados, com a Bíblia completa para ler e buscar, louvores e a mensagem do amor de Deus. Gratuito.">
+<meta property="og:image" content="https://abibliaemdesenhos.com.br/imagens/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Bíblia inteira, contada em desenhos: a arca de Noé sob o arco-íris">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon/favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
@@ -21,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=39">
+<link rel="stylesheet" href="css/estilo.css?v=40">
 </head>
 <body>
 
@@ -81,6 +92,7 @@
           </a>
         </div>
         <p class="dica-abertura"><span aria-hidden="true">👆</span> Toque no desenho: tudo se mexe e faz som!</p>
+        <p class="abertura-whats"><button class="btn whats mini" type="button" data-whats="">Compartilhar no WhatsApp</button></p>
       </div>
     </div>
   </section>
@@ -90,6 +102,19 @@
     <div><b>31.102</b><span>versículos</span></div>
     <div><b>63</b><span>cenas desenhadas</span></div>
   </div>
+
+  <section class="band destaque-criancas" aria-labelledby="dc-titulo">
+    <div class="in">
+      <h2 id="dc-titulo">Para as crianças</h2>
+      <div class="dc-cartoes">
+        <a class="dc-cartao" href="atividades" style="--c:#3aa6dd"><span class="dc-ico" aria-hidden="true">🎮</span><b>15 jogos bíblicos</b><small>Quiz, memória, labirinto, quebra-cabeça e muito mais</small></a>
+        <a class="dc-cartao" href="atividades#colorir" style="--c:#e8503a"><span class="dc-ico" aria-hidden="true">🖍️</span><b>Desenhos para colorir</b><small>Pinte as histórias da Bíblia</small></a>
+        <a class="dc-cartao" href="#criancas" style="--c:#7cc36b"><span class="dc-ico" aria-hidden="true">🎵</span><b>Músicas e vídeos</b><small>3 Palavrinhas, Smilingüido, Superbook e mais</small></a>
+        <a class="dc-cartao" href="#filmes" style="--c:#8b5aa8"><span class="dc-ico" aria-hidden="true">🎬</span><b>Filmes e séries</b><small>Para assistir em família</small></a>
+      </div>
+      <p class="dc-prof"><a href="professores">Professor de escola bíblica? Veja as sugestões de aulas</a></p>
+    </div>
+  </section>
 
   <section class="band dia-sec" id="versiculo-do-dia">
     <div class="in dia-grade">
@@ -112,6 +137,14 @@
           <button class="chip" type="button" id="codigo-copiar">Copiar código</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band devocional" id="devocional">
+    <div class="in">
+      <h2>Devocional do dia</h2>
+      <p>Para jovens e adultos: um momento com Deus todo dia, com um versículo, um capítulo da Bíblia para ler, um louvor para ouvir e uma oração. Muda todo dia.</p>
+      <div id="devocional-app"></div>
     </div>
   </section>
 
@@ -238,7 +271,7 @@
           <p class="agora" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="k-agora">Escolha um vídeo para começar</span></p>
           <p class="leg-info" id="k-leg-info" aria-live="polite"></p>
           <p class="direitos" id="k-direitos">Cada vídeo pertence ao seu canal oficial, autores e produtora. Os vídeos tocam direto do YouTube, sem cópia.</p>
-          <p class="aviso-video"><a class="btn clara mini" id="k-avisar" href="https://github.com/The-Marquin/a-biblia-em-desenhos/issues/new?labels=louvor" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Não gostou deste vídeo? Avise</a><small>Abre um aviso no GitHub do projeto, e o vídeo é revisado.</small></p>
+          <p class="aviso-video"><button class="btn clara mini" type="button" data-contato="Crianças">Sugerir um vídeo ou avisar</button> <a class="btn clara mini" id="k-avisar" href="https://github.com/The-Marquin/a-biblia-em-desenhos/issues/new?labels=louvor" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Não gostou deste vídeo? Avise</a><small>Abre um aviso no GitHub do projeto, e o vídeo é revisado.</small></p>
           <p class="aviso aviso-arquivo" hidden>Abrindo o site direto do arquivo, o YouTube pode recusar tocar aqui dentro. Use o "Abrir o site.bat" desta pasta, ou abra pelo endereço abibliaemdesenhos.com.br, e tudo funciona.</p>
         </div>
         <div class="playlist">
@@ -253,6 +286,16 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band filmes-sec" id="filmes">
+    <div class="in">
+      <h2>Filmes e séries cristãos</h2>
+      <p>Sugestões para assistir com as crianças, os jovens e a família. Alguns são de graça; nos outros, o botão mostra em quais plataformas estão disponíveis.</p>
+      <div class="temas" id="filmes-filtro"></div>
+      <div class="filmes" id="filmes-lista"></div>
+      <p class="pequeno">Confira a classificação indicativa antes de assistir com os pequenos. A disponibilidade nas plataformas muda com o tempo.</p>
     </div>
   </section>
 
@@ -291,7 +334,7 @@
           <p class="agora" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="agora">Escolha um louvor para começar</span></p>
           <p class="leg-info" id="leg-info" aria-live="polite"></p>
           <p class="direitos" id="direitos">Cada louvor pertence aos seus artistas, compositores e gravadoras. Os vídeos tocam direto do YouTube, sem cópia.</p>
-          <p class="aviso-video"><a class="btn clara mini" id="avisar" href="https://github.com/The-Marquin/a-biblia-em-desenhos/issues/new?labels=louvor" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Não gostou deste vídeo? Avise</a><small>Abre um aviso no GitHub do projeto, e o vídeo é revisado.</small></p>
+          <p class="aviso-video"><button class="btn clara mini" type="button" data-contato="Louvores">Sugerir um louvor ou avisar</button> <a class="btn clara mini" id="avisar" href="https://github.com/The-Marquin/a-biblia-em-desenhos/issues/new?labels=louvor" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" fill="#ffc83a" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Não gostou deste vídeo? Avise</a><small>Abre um aviso no GitHub do projeto, e o vídeo é revisado.</small></p>
           <p class="aviso aviso-arquivo" hidden>Abrindo o site direto do arquivo, o YouTube pode recusar tocar aqui dentro. Use o "Abrir o site.bat" desta pasta, ou abra pelo endereço abibliaemdesenhos.com.br, e tudo funciona.</p>
         </div>
         <div class="playlist">
@@ -354,6 +397,9 @@
         <li><a href="widget">Versículo do dia</a></li>
         <li><a href="atividades#colorir">Desenhos para colorir</a></li>
         <li><a href="atividades#leituras">Planos de leitura</a></li>
+        <li><a href="#devocional">Devocional do dia</a></li>
+        <li><a href="#filmes">Filmes e séries cristãos</a></li>
+        <li><a href="professores">Para professores: sugestões de aulas</a></li>
       </ul>
     </div>
     <div>
@@ -391,14 +437,17 @@
   </div>
 </dialog>
 
-<script src="js/idioma.js?v=39"></script>
-<script src="js/desenhos.js?v=39"></script>
-<script src="js/interacao.js?v=39"></script>
-<script src="js/historia.js?v=39"></script>
-<script src="js/livros.js?v=39"></script>
-<script src="js/louvores.js?v=39"></script>
-<script src="js/gospel.js?v=39"></script>
-<script src="js/historia-criancas.js?v=39"></script>
-<script src="js/app.js?v=39"></script>
+<script src="js/idioma.js?v=40"></script>
+<script src="js/desenhos.js?v=40"></script>
+<script src="js/interacao.js?v=40"></script>
+<script src="js/historia.js?v=40"></script>
+<script src="js/livros.js?v=40"></script>
+<script src="js/louvores.js?v=40"></script>
+<script src="js/gospel.js?v=40"></script>
+<script src="js/extras-dados.js?v=40"></script>
+<script src="js/historia-criancas.js?v=40"></script>
+<script src="js/app.js?v=40"></script>
+<script src="js/contato.js?v=40"></script>
+<script src="js/extras.js?v=40"></script>
 </body>
 </html>

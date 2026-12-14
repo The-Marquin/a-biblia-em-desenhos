@@ -12,6 +12,6 @@ Os arquivos `js/i18n/<idioma>.js`, `js/i18n/<idioma>-biblia.js` e `js/i18n/<idio
 
 Para gerar de novo, na raiz do projeto:
 
-    cd ferramentas/traducao && python -c "import json, ui, ui_ativ as A, livros_tr as L; json.dump({'ui':ui.UI+A.UI,'html':A.HTML,'padroes':{k:ui.PADROES[k]+A.PADROES[k] for k in ui.PADROES},'grupos':ui.GRUPOS,'exemplos':ui.EXEMPLOS,'nomes':L.NOMES,'en':L.EN,'es':L.ES,'fr':L.FR}, open('tr.json','w',encoding='utf-8'), ensure_ascii=False)" && cd ../.. && node ferramentas/traducao/gen.js ferramentas/traducao && node ferramentas/traducao/gen_ativ.js en es fr
+    cd ferramentas/traducao && python -c "import json, ui, ui_ativ as A, ui_extras as E, livros_tr as L; json.dump({'ui':ui.UI+A.UI+E.UI,'html':A.HTML,'padroes':{k:ui.PADROES[k]+A.PADROES[k] for k in ui.PADROES},'grupos':ui.GRUPOS,'exemplos':ui.EXEMPLOS,'nomes':L.NOMES,'en':L.EN,'es':L.ES,'fr':L.FR}, open('tr.json','w',encoding='utf-8'), ensure_ascii=False)" && cd ../.. && node ferramentas/traducao/gen.js ferramentas/traducao && node ferramentas/traducao/gen_ativ.js en es fr
 
 Depois, aumente o `V` em `js/idioma.js`, o `?v=` das páginas e a `VERSAO` do `sw.js`.

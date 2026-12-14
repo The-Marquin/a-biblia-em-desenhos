@@ -1,0 +1,108 @@
+/* Devocional do dia e filmes e séries cristãos (página inicial) */
+(function () {
+  var T = window.I18N ? I18N.t : function (s, v) { return v ? s.replace(/\{(\w+)\}/g, function (m, n) { return v[n]; }) : s; };
+  var R = function (r) { return window.I18N && I18N.ref ? I18N.ref(r) : r; };
+  var L = window.I18N ? I18N.lingua() : 'pt';
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var $ = function (s) { return document.querySelector(s); };
+  var SITE = 'https://abibliaemdesenhos.com.br';
+
+  /* número "aleatório" que é o mesmo o dia inteiro e muda no dia seguinte */
+  var hoje = new Date();
+  var dia = Math.floor((hoje.getTime() - hoje.getTimezoneOffset() * 60000) / 864e5);
+  function sorteio(semente, n) {
+    var x = (semente * 2654435761) >>> 0;
+    x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13;
+    return (x >>> 0) % n;
+  }
+
+  /* ---------- devocional ---------- */
+  var dv = $('#devocional-app');
+  var MUSICAS = (window.GOSPEL && GOSPEL.length ? GOSPEL.map(function (m) { return [m, 'gospel']; }) : (window.LOUVORES || []).map(function (m) { return [m, 'selecao']; }));
+  var PARA_VER = (window.FILMES || []).filter(function (f) { return f[3] !== 'c'; });
+  var extra = 0;
+  function devocional() {
+    if (!dv || !window.DEVOCIONAL) return;
+    var s = dia * 3 + extra * 101;
+    var d = DEVOCIONAL[sorteio(s, DEVOCIONAL.length)];
+    var m = MUSICAS.length ? MUSICAS[sorteio(s + 7, MUSICAS.length)] : null;
+    var f = PARA_VER.length ? PARA_VER[sorteio(Math.floor(dia / 7) + extra, PARA_VER.length)] : null;
+    var verso = window.BD_VERSO ? BD_VERSO(R(d[1])) : '';
+    var data = hoje.toLocaleDateString(window.I18N ? I18N.html() : 'pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    dv.innerHTML = '<article class="dev-cartao">' +
+      '<p class="dev-data">' + esc(extra ? T('Outro devocional') : data) + '</p>' +
+      '<h3>' + esc(T(d[0])) + '</h3>' +
+      '<blockquote class="dev-verso"><p id="dev-verso-txt">' + (verso ? '“' + esc(verso) + '”' : esc(T('Carregando o versículo...'))) + '</p><cite>' + esc(R(d[1])) + '</cite></blockquote>' +
+      '<ol class="dev-passos">' +
+      '<li><b>' + esc(T('Leia')) + '</b><span>' + esc(T('Leia o capítulo inteiro com calma.')) + '</span><button class="chip" type="button" data-ref="' + esc(R(d[2])) + '">' + esc(R(d[2])) + '</button></li>' +
+      '<li><b>' + esc(T('Pense')) + '</b><span>' + esc(T(d[3])) + '</span></li>' +
+      (m ? '<li><b>' + esc(T('Ouça')) + '</b><span>' + esc(T('Um louvor para ouvir hoje:')) + '</span><button class="chip" type="button" data-louvor="' + esc(m[0][0]) + '" data-lista="' + m[1] + '" data-nome="' + esc(m[0][1]) + '">♪ ' + esc(m[0][1]) + ' · ' + esc(m[0][2]) + '</button></li>' : '') +
+      '<li><b>' + esc(T('Ore')) + '</b><span class="dev-oracao">' + esc(T(d[4])) + '</span></li>' +
+      (f ? '<li><b>' + esc(T('Assista')) + '</b><span>' + esc(T('Sugestão da semana:')) + '</span><a class="chip" href="#filmes" data-filme="' + esc(f[1]) + '">🎬 ' + esc(titulo(f)) + '</a></li>' : '') +
+      '</ol>' +
+      '<div class="btns"><button class="btn sol mini" type="button" id="dev-ouvir">' + esc(T('Ouvir o devocional')) + '</button>' +
+      '<button class="btn whats mini" type="button" id="dev-whats">' + (window.BD_CONTATO ? BD_CONTATO.ICO_WHATS : '') + esc(T('Mandar no WhatsApp')) + '</button>' +
+      '<button class="btn clara mini" type="button" id="dev-outro">' + esc(T('Sortear outro')) + '</button></div>' +
+      '</article>';
+    dv.dataset.verso = R(d[1]);
+    dv.dataset.i = DEVOCIONAL.indexOf(d);
+  }
+  function textoDevocional() {
+    var d = DEVOCIONAL[+dv.dataset.i];
+    var v = $('#dev-verso-txt').textContent;
+    return [T(d[0]), v + ' (' + R(d[1]) + ')', T('Leia') + ': ' + R(d[2]), T(d[3]), T(d[4])];
+  }
+  if (dv) {
+    devocional();
+    window.addEventListener('bd-biblia', function () {
+      var p = $('#dev-verso-txt'), t = window.BD_VERSO && BD_VERSO(dv.dataset.verso);
+      if (p && t) p.textContent = '“' + t + '”';
+    });
+    dv.addEventListener('click', function (e) {
+      if (e.target.closest('#dev-outro')) { extra++; Interacao.parar(); devocional(); return; }
+      if (e.target.closest('#dev-ouvir')) {
+        if (Interacao.falando()) { Interacao.parar(); return; }
+        Interacao.narrar(textoDevocional());
+        return;
+      }
+      if (e.target.closest('#dev-whats')) {
+        var x = textoDevocional();
+        window.BD_CONTATO && BD_CONTATO.whats('*' + T('Devocional do dia') + ': ' + x[0] + '*\n\n' + x[1] + '\n\n' + x[2] + '\n' + x[3] + '\n🙏 ' + x[4] + '\n\n' + SITE + '/#devocional');
+        return;
+      }
+      var fl = e.target.closest('[data-filme]');
+      if (fl) setTimeout(function () { var c = document.querySelector('.filme[data-orig="' + fl.dataset.filme + '"]'); if (c) { c.classList.add('realce'); setTimeout(function () { c.classList.remove('realce'); }, 2500); } }, 500);
+    });
+  }
+
+  /* ---------- filmes e séries ---------- */
+  function titulo(f) { return L === 'pt' ? f[0] : f[1]; }
+  var BUSCA = { pt: 'br/busca', en: 'us/search', es: 'es/buscar', fr: 'fr/recherche' };
+  var PARA = { c: 'Crianças', j: 'Jovens', f: 'Família' };
+  var fl = $('#filmes-lista'), filtro = 'todos';
+  function filmes() {
+    if (!fl || !window.FILMES) return;
+    fl.innerHTML = FILMES.filter(function (f) { return filtro === 'todos' || f[3] === filtro; }).map(function (f) {
+      var link = f[5], bt;
+      if (link.charAt(0) === '#') bt = '<a class="btn mini" href="' + link + '">' + esc(T('Assistir aqui no site')) + '</a>';
+      else if (link) bt = '<a class="btn mini verde" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(T('Assistir de graça')) + '</a>';
+      else bt = '<a class="btn mini clara" href="https://www.justwatch.com/' + BUSCA[L] + '?q=' + encodeURIComponent(L === 'pt' ? f[0] : f[1]) + '" target="_blank" rel="noopener">' + esc(T('Onde assistir')) + '</a>';
+      return '<article class="filme" data-orig="' + esc(f[1]) + '" style="--c:' + ({ c: '#ffc83a', j: '#8b5aa8', f: '#3aa6dd' }[f[3]]) + '">' +
+        '<div class="filme-ico" aria-hidden="true">' + (f[6] ? '📺' : '🎬') + '</div>' +
+        '<div class="filme-txt"><h3>' + esc(titulo(f)) + '</h3>' +
+        '<p class="filme-info"><span class="filme-para">' + esc(T(PARA[f[3]])) + '</span> ' + esc(T(f[6] ? 'Série' : 'Filme')) + ' · ' + f[2] + (L === 'pt' && f[1] !== f[0] ? ' · <i>' + esc(f[1]) + '</i>' : '') + '</p>' +
+        '<p>' + esc(T(f[4])) + '</p>' + bt + '</div></article>';
+    }).join('');
+  }
+  var ff = $('#filmes-filtro');
+  if (ff) {
+    ff.innerHTML = [['todos', 'Todos'], ['c', 'Crianças'], ['j', 'Jovens'], ['f', 'Família']].map(function (x) { return '<button class="chip" type="button" data-ff="' + x[0] + '" aria-pressed="' + (x[0] === filtro) + '">' + esc(T(x[1])) + '</button>'; }).join('');
+    ff.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ff]'); if (!b) return;
+      filtro = b.dataset.ff;
+      ff.querySelectorAll('[data-ff]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      filmes();
+    });
+  }
+  filmes();
+})();
