@@ -110,7 +110,8 @@ def canal(c):
 LIXO = [r'\s*[\[(]\s*(v[íi]deo\s*clipe|videoclipe|videoclip|clipe|v[íi]deo|lyric video|visualizer)( oficial)?( mk music)?\s*[\])]',
         r'\s*[\[(]\s*cover[^\])]*[\])]', r'\s*[|┃]\s*clipe oficial\s*$',
         r'\(\s*(com letra|legendado)\s*\)', r'\[\s*legendado\s*\].*$', r'\bcom letra\b', r'\.(wmv|mp4)$', r'#\w+', r'\(\s*oficial\s*\)',
-        r'\[\s*(cover|clipe)\s*\]', r'\(\s*cover\s*\)']
+        r'\[\s*(cover|clipe)\s*\]', r'\(\s*cover\s*\)',
+        r'\s*[\[(]\s*playback\s*[\])]']  # o vídeo é o clipe com voz; "Playback" veio só do nome na playlist
 
 # títulos antigos que as regras não resolvem sozinhas
 FIXOS = {

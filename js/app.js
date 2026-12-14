@@ -748,7 +748,14 @@
       /* usados pela barrinha que aparece quando a pessoa vai para outra página */
       ativo: () => !!player, tocando: () => tocando, titulo: () => agoraInfo || { t: q('agora').textContent.trim(), a: '' }, raiz: () => raiz,
       alternar: () => alternar(), proxima: () => proxima(1), anterior: () => proxima(-1),
-      abaixar: (sim) => { if (sim === abaixado) return; abaixado = sim; if (player && pronto) player.setVolume(volEfetivo()); }
+      abaixar: (sim) => { if (sim === abaixado) return; abaixado = sim; if (player && pronto) player.setVolume(volEfetivo()); },
+      /* usados pelo painel da playlist que abre pela barrinha */
+      faixas: () => local()
+        ? fonte().map((m, i) => ({ i, id: m[0], t: m[1], a: m[2] }))
+        : idsLista.map((id, i) => ({ i, id, t: (info[id] && info[id].t) || '...', a: (info[id] && info[id].a) ? canal(info[id].a) : '' })).filter((x) => !PULA.has(x.id)),
+      atual: () => idAtual,
+      nomeLista: () => local() ? (q('pl-tema') && q('pl-tema').value ? q('pl-tema').selectedOptions[0].text.replace(/\s*\([\d.,\s]+\)$/, '') : raiz.querySelector('[data-modo][aria-pressed="true"]')?.textContent || T('Playlist')) : (raiz.querySelector('[data-sub][aria-pressed="true"]')?.textContent || T('Playlist')),
+      escolher: (i) => local() ? tocar(i) : tocarLista(i)
     };
     PLAYERS.push(eu);
 
@@ -1044,6 +1051,59 @@
   montarPlayer('k-', { inicial: 'infantil', subs: PLAYLISTS_INFANTIS, chaveSub: 'pl-infantil', direitos: 'ao canal oficial, aos autores e à produtora', direitosCurto: 'canal oficial, autores e produtora' });
   montarPlayer('', { inicial: 'selecao' });
 
+  /* ---------- voltar para onde a pessoa estava ----------
+     Do devocional (ou do versículo do dia, dos filmes, dos 66 livros) a pessoa toca numa sugestão e a página
+     pula para outra parte. Aparece "Voltar ao devocional", e o voltar do navegador/celular também volta. */
+  (() => {
+    const ORIGENS = { 'devocional': 'Voltar ao devocional', 'versiculo-do-dia': 'Voltar ao versículo do dia', 'filmes': 'Voltar aos filmes', 'livros': 'Voltar aos 66 livros' };
+    let origem = null, botao = null;
+    function mostrar() {
+      if (!botao) {
+        botao = document.createElement('button');
+        botao.type = 'button'; botao.className = 'btn mini sol voltar-flutua';
+        botao.addEventListener('click', () => { history.state && history.state.volta ? history.back() : voltar(); });
+        document.body.appendChild(botao);
+      }
+      botao.innerHTML = '<span aria-hidden="true">←</span> ' + esc(T(ORIGENS[origem.id]));
+      botao.hidden = false;
+    }
+    function esconder() { origem = null; if (botao) botao.hidden = true; }
+    function voltar() {
+      if (!origem) return;
+      const y = origem.y;
+      esconder();
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-ref], [data-louvor], [data-livro], a[href^="#"]');
+      if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const sec = el.closest('section[id]');
+      if (!sec || !ORIGENS[sec.id]) return;
+      let alvo = '';
+      if (el.matches('a[href^="#"]')) {
+        alvo = el.getAttribute('href');
+        const d = alvo.length > 1 && document.getElementById(decodeURIComponent(alvo.slice(1)));
+        if (!d || sec.contains(d)) return;
+        e.preventDefault();
+        setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+      origem = { id: sec.id, y: scrollY };
+      history.pushState({ volta: origem }, '', alvo || (location.pathname + location.search));
+      mostrar();
+    }, true);
+    window.addEventListener('popstate', (e) => { if (origem && !(e.state && e.state.volta)) voltar(); });
+    /* chegou de novo à parte de onde saiu (rolando a página): o botão some */
+    let espera = 0;
+    window.addEventListener('scroll', () => {
+      if (!origem || espera) return;
+      espera = setTimeout(() => {
+        espera = 0;
+        const s = origem && document.getElementById(origem.id);
+        if (s && Math.abs(scrollY - origem.y) < innerHeight * .4) { const r = s.getBoundingClientRect(); if (r.top < innerHeight * .6 && r.bottom > innerHeight * .3) esconder(); }
+      }, 300);
+    }, { passive: true });
+  })();
+
   /* ---------- trocar de página sem parar o louvor ----------
      Com um louvor (ou a narração) tocando, Atividades e Créditos abrem por cima desta página,
      numa moldura do tamanho da tela. Esta página continua aberta por baixo, e o som não para. */
@@ -1072,7 +1132,7 @@
       tocavaAntes = !!tocando;
       /* na página inicial a barrinha aparece quando o player sai da tela; por cima das outras páginas, sempre */
       const mostrar = !fechada && (aberta() ? (!!p || falando) : (!!p && p.raiz().dataset.visivel !== '1'));
-      if (!mostrar) { if (barra && !barra.hidden) { barra.hidden = true; document.documentElement.classList.remove('com-barra'); } return; }
+      if (!mostrar) { fecharPainel(); if (barra && !barra.hidden) { barra.hidden = true; document.documentElement.classList.remove('com-barra'); } return; }
       if (!barra) montarBarra();
       if (barra.hidden) { barra.hidden = false; document.documentElement.classList.add('com-barra'); }
       const ti = p ? p.titulo() : { t: T('Narração da Bíblia'), a: '' };
@@ -1081,7 +1141,8 @@
       const pp = barra.querySelector('[data-mb="pp"]');
       pp.innerHTML = tocando ? ICO.pausa : ICO.play;
       pp.setAttribute('aria-label', T(tocando ? 'Pausar' : 'Tocar'));
-      barra.querySelectorAll('[data-mb="ant"],[data-mb="prox"]').forEach((b) => { b.hidden = !p; });
+      barra.querySelectorAll('[data-mb="ant"],[data-mb="prox"],[data-mb="lista"]').forEach((b) => { b.hidden = !p; });
+      if (painelAberto()) marcarPainel();
       barra.classList.toggle('tocando', !!tocando);
       document.documentElement.style.setProperty('--mb-h', barra.offsetHeight + 'px');
     }
@@ -1108,6 +1169,7 @@
           <button class="ctl" type="button" data-mb="ant" aria-label="${esc(T('Anterior'))}">${ICO.ant}</button>
           <button class="ctl grande" type="button" data-mb="pp"></button>
           <button class="ctl" type="button" data-mb="prox" aria-label="${esc(T('Próxima'))}">${ICO.prox}</button>
+          <button class="ctl mb-lista" type="button" data-mb="lista" aria-expanded="false" aria-label="${esc(T('Ver a playlist'))}" title="${esc(T('Ver a playlist'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 11h11M4 16h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M17 13.5v6.2a2 2 0 1 1-1.6-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 13.5l3.5-1.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           <button class="btn mini sol mb-voltar" type="button" data-mb="voltar">${esc(T('Voltar ao player'))}</button>
           <button class="ctl mb-fechar" type="button" data-mb="fechar" aria-label="${esc(T('Fechar o player'))}" title="${esc(T('Fechar o player'))}">✕</button>`;
       document.body.appendChild(barra);
@@ -1117,10 +1179,62 @@
         if (acao === 'pp') { if (p) p.alternar(); else if (VOZ.falando()) VOZ.parar(); }
         else if (acao === 'ant' && p) p.anterior();
         else if (acao === 'prox' && p) p.proxima();
-        else if (acao === 'voltar') { fechar(true); const r = p && p.raiz(); if (r) setTimeout(() => r.scrollIntoView({ block: 'start' }), 50); }
-        else if (acao === 'fechar') { PLAYERS.forEach((o) => o.pausar()); if (!p) VOZ.parar(); fechada = true; tocavaAntes = false; }
+        else if (acao === 'lista') { painelAberto() ? fecharPainel() : abrirPainel(); return; }
+        else if (acao === 'voltar') { fecharPainel(); fechar(true); const r = p && p.raiz(); if (r) setTimeout(() => r.scrollIntoView({ block: 'start' }), 50); }
+        else if (acao === 'fechar') { fecharPainel(); PLAYERS.forEach((o) => o.pausar()); if (!p) VOZ.parar(); fechada = true; tocavaAntes = false; }
         setTimeout(atualizarBarra, 400);
       });
+    }
+    /* painel da playlist: abre pela barrinha, na lateral, para escolher outro louvor sem sair da página */
+    let painel = null, painelDe = null, painelAtual = '';
+    const painelAberto = () => !!painel && !painel.hidden;
+    function abrirPainel() {
+      const p = ativo(); if (!p) return;
+      if (!painel) {
+        painel = document.createElement('aside');
+        painel.className = 'mb-painel';
+        painel.hidden = true;
+        painel.setAttribute('aria-label', T('Playlist'));
+        painel.innerHTML = `<div class="mbp-topo"><div><b class="mbp-nome"></b><small class="mbp-conta"></small></div>
+            <button class="ctl" type="button" data-mbp="fechar" aria-label="${esc(T('Fechar'))}" title="${esc(T('Fechar'))}">✕</button></div>
+          <input type="search" class="mbp-busca" placeholder="${esc(T('Procurar louvor ou artista'))}" aria-label="${esc(T('Procurar louvor ou artista'))}">
+          <div class="mbp-lista" role="list"></div>`;
+        document.body.appendChild(painel);
+        painel.addEventListener('click', (e) => {
+          if (e.target.closest('[data-mbp="fechar"]')) return fecharPainel();
+          const b = e.target.closest('[data-i]');
+          if (b && painelDe) { painelDe.escolher(+b.dataset.i); setTimeout(atualizarBarra, 400); }
+        });
+        painel.querySelector('.mbp-busca').addEventListener('input', (e) => {
+          const t = tira(e.target.value).toLowerCase().trim();
+          painel.querySelectorAll('[data-i]').forEach((b) => { b.hidden = !!t && !b.dataset.busca.includes(t); });
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && painelAberto()) fecharPainel(); });
+      }
+      painelDe = p; painelAtual = '';
+      const fx = p.faixas();
+      painel.querySelector('.mbp-nome').textContent = p.nomeLista();
+      painel.querySelector('.mbp-conta').textContent = T('{n} louvores', { n: fx.length.toLocaleString(I18N.html()) });
+      painel.querySelector('.mbp-busca').value = '';
+      painel.querySelector('.mbp-lista').innerHTML = fx.map((x, k) => `<button type="button" role="listitem" data-i="${x.i}" data-id="${esc(x.id)}" data-busca="${esc(tira(x.t + ' ' + x.a).toLowerCase())}"><span class="nr">${k + 1}</span><span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span></button>`).join('');
+      painel.hidden = false;
+      barra.querySelector('[data-mb="lista"]').setAttribute('aria-expanded', 'true');
+      marcarPainel(true);
+    }
+    function fecharPainel() {
+      if (!painelAberto()) return;
+      painel.hidden = true;
+      if (barra) barra.querySelector('[data-mb="lista"]').setAttribute('aria-expanded', 'false');
+    }
+    function marcarPainel(rolar) {
+      const p = ativo();
+      if (p !== painelDe) { if (p) abrirPainel(); else fecharPainel(); return; }
+      const id = p.atual();
+      if (id === painelAtual && !rolar) return;
+      painelAtual = id;
+      let b = null;
+      painel.querySelectorAll('[data-i]').forEach((x) => { const ok = x.dataset.id === id; x.setAttribute('aria-current', ok); if (ok) b = x; });
+      if (b) { const l = painel.querySelector('.mbp-lista'); l.scrollTop = b.offsetTop - l.clientHeight / 2 + b.offsetHeight / 2; }
     }
     function montar() {
       caixa = document.createElement('div');

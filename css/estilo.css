@@ -1220,3 +1220,37 @@ dialog.contato::backdrop { background: rgba(20, 30, 40, .55) }
 .ytm-partes p { margin: 0 0 8px }
 .ytm-partes div { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow: auto; padding: 2px }
 .ytm-partes .chip { min-height: 34px; font-size: 13px; padding-inline: 10px }
+
+/* painel da playlist aberto pela barrinha */
+.mini-barra .mb-lista[aria-expanded=true] { background: #fff; color: #22303c }
+.mb-painel { position: fixed; z-index: 2090; right: clamp(8px, 2vw, 20px); top: 12px; bottom: calc(var(--mb-h, 64px) + 10px);
+  width: min(400px, calc(100vw - 16px)); display: flex; flex-direction: column; gap: 10px; padding: 14px;
+  background: #2a2350; color: #fff; border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.45) }
+.mb-painel[hidden] { display: none }
+.mbp-topo { display: flex; align-items: center; gap: 10px }
+.mbp-topo > div { flex: 1; min-width: 0; display: flex; flex-direction: column }
+.mbp-nome { font: 800 19px/1.2 "Baloo 2", Nunito, sans-serif; overflow-wrap: anywhere }
+.mbp-conta { font-size: 13px; opacity: .8 }
+.mbp-topo .ctl { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); background: transparent; color: #fff; font-weight: 800; cursor: pointer }
+.mbp-busca { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2.5px solid var(--line); background: #fff; color: #22303c; font: 700 14px Nunito, sans-serif }
+.mbp-lista { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px }
+.mbp-lista button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; cursor: pointer }
+.mbp-lista button[hidden] { display: none }
+.mbp-lista button:hover, .mbp-lista button:focus-visible { background: rgba(255,255,255,.1) }
+.mbp-lista button:focus-visible { outline: 2px solid var(--gold) }
+.mbp-lista button[aria-current=true] { background: var(--gold); color: #22303c }
+.mbp-lista .nr { width: 2.6em; flex: none; text-align: right; font-size: 12px; opacity: .7 }
+.mbp-lista span:last-child { min-width: 0; display: flex; flex-direction: column; line-height: 1.25 }
+.mbp-lista b { font-size: 14px; overflow-wrap: anywhere }
+.mbp-lista small { font-size: 12px; opacity: .8 }
+.mbp-lista small:empty { display: none }
+@media (max-width: 560px) { .mb-painel { left: 8px; right: 8px; width: auto; top: 8px } }
+
+/* "Voltar ao devocional" depois de tocar numa sugestão */
+.voltar-flutua { position: fixed; z-index: 2050; left: 50%; transform: translateX(-50%); bottom: 16px; max-width: calc(100vw - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 4px 0 var(--sombra), 0 8px 22px rgba(0,0,0,.35) }
+.voltar-flutua:hover { transform: translateX(-50%) translateY(-2px) }
+.voltar-flutua[hidden] { display: none }
+html.com-barra .voltar-flutua { bottom: calc(var(--mb-h, 64px) + 12px) }
+html.com-sobre .voltar-flutua { display: none }
+.voltar-flutua:active { transform: translateX(-50%) translateY(2px) }

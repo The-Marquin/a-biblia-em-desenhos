@@ -794,7 +794,12 @@ Object.assign(TRAD.fr, {
   "Pagode e samba": "Pagode et samba",
   "Salvar playlist no YT Music": "Enregistrer la playlist sur YT Music",
   "O YouTube Music recebe até 50 louvores por vez. Escolha uma parte (ou escolha um tema acima):": "YouTube Music accepte jusqu’à 50 chants à la fois. Choisissez une partie (ou un thème ci-dessus) :",
-  "A lista abre no YouTube. Salve na sua conta e ela aparece também no YT Music.": "La liste s’ouvre sur YouTube. Enregistrez-la sur votre compte et elle apparaîtra aussi dans YT Music."
+  "A lista abre no YouTube. Salve na sua conta e ela aparece também no YT Music.": "La liste s’ouvre sur YouTube. Enregistrez-la sur votre compte et elle apparaîtra aussi dans YT Music.",
+  "Ver a playlist": "Voir la playlist",
+  "Voltar ao devocional": "Retour à la méditation",
+  "Voltar ao versículo do dia": "Retour au verset du jour",
+  "Voltar aos filmes": "Retour aux films",
+  "Voltar aos 66 livros": "Retour aux 66 livres"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

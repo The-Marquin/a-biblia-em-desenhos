@@ -281,4 +281,9 @@ UI = [
 ('Salvar playlist no YT Music', 'Save playlist on YT Music', 'Guardar playlist en YT Music', 'Enregistrer la playlist sur YT Music'),
 ('O YouTube Music recebe até 50 louvores por vez. Escolha uma parte (ou escolha um tema acima):', 'YouTube Music takes up to 50 songs at a time. Pick a part (or pick a theme above):', 'YouTube Music recibe hasta 50 canciones a la vez. Elige una parte (o elige un tema arriba):', 'YouTube Music accepte jusqu’à 50 chants à la fois. Choisissez une partie (ou un thème ci-dessus) :'),
 ('A lista abre no YouTube. Salve na sua conta e ela aparece também no YT Music.', 'The list opens on YouTube. Save it to your account and it also shows up in YT Music.', 'La lista se abre en YouTube. Guárdala en tu cuenta y aparecerá también en YT Music.', 'La liste s’ouvre sur YouTube. Enregistrez-la sur votre compte et elle apparaîtra aussi dans YT Music.'),
+('Ver a playlist', 'See the playlist', 'Ver la playlist', 'Voir la playlist'),
+('Voltar ao devocional', 'Back to the devotional', 'Volver al devocional', 'Retour à la méditation'),
+('Voltar ao versículo do dia', 'Back to the verse of the day', 'Volver al versículo del día', 'Retour au verset du jour'),
+('Voltar aos filmes', 'Back to the movies', 'Volver a las películas', 'Retour aux films'),
+('Voltar aos 66 livros', 'Back to the 66 books', 'Volver a los 66 libros', 'Retour aux 66 livres'),
 ]
