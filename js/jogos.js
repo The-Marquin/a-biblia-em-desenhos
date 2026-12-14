@@ -20,18 +20,18 @@
   const CARTAS = ['A arca de Noé', 'José e a túnica colorida', 'O bebê no cesto', 'O mar se abre', 'Davi e Golias', 'Jonas e o grande peixe',
     'Daniel na cova dos leões', 'Nasce Jesus', 'Os magos e a estrela', 'Jesus acalma a tempestade', 'Pães e peixes para todos', 'Zaqueu na árvore',
     'O bom pastor', 'Ele ressuscitou!', 'Deus cria o mundo', 'A escada de Jacó'].filter(cena);
-  const NIVEIS = [['facil', 'Fácil', 6], ['medio', 'Médio', 8], ['dificil', 'Difícil', 12]];
+  const NIVEIS = [['facil', 'Fácil', 6], ['medio', 'Médio', 8], ['dificil', 'Difícil', 12], ['desafio', 'Desafio', 16]].filter((x) => x[2] <= CARTAS.length);
   const mem = $('#memoria-app');
   let nivel = guarda.ler('mem-nivel', 'facil'), virada = [], jogadas = 0, pares = 0, total = 0, travar = false, inicioMem = 0, relogio = null;
   const recMem = () => guarda.ler('mem-rec-' + nivel, 0);
   function memoria() {
     clearInterval(relogio);
-    const n = NIVEIS.find((x) => x[0] === nivel)[2];
+    const n = (NIVEIS.find((x) => x[0] === nivel) || NIVEIS[0])[2];
     const escolhidas = embaralhar(CARTAS).slice(0, n);
     const baralho = embaralhar(escolhidas.concat(escolhidas));
     virada = []; jogadas = 0; pares = 0; total = n; travar = false; inicioMem = 0;
     mem.innerHTML = `<div class="jogo-topo">
-        <div class="temas">${NIVEIS.map((x) => `<button class="chip" type="button" data-nivel="${x[0]}" aria-pressed="${x[0] === nivel}">${x[1]}</button>`).join('')}</div>
+        <div class="temas">${NIVEIS.map((x) => `<button class="chip" type="button" data-nivel="${x[0]}" aria-pressed="${x[0] === nivel}">${T(x[1])}</button>`).join('')}</div>
         <div class="contador"><span>Jogadas <b id="m-jog">0</b></span><span>Pares <b id="m-par">0/${n}</b></span><span>Tempo <b id="m-tempo">0:00</b></span></div>
       </div>
       <div class="cartas n${n}">${baralho.map((t, i) => `<button class="carta" type="button" data-carta="${esc(t)}" aria-label="${T('Carta {n}, virada para baixo', { n: i + 1 })}">
@@ -104,15 +104,15 @@
   }
   function cacaPalavras() {
     const t = CRUZADINHAS.find((x) => x.id === ccTema) || CRUZADINHAS[0];
-    const dificil = ccDif === 'dificil';
-    const palavras = embaralhar(t.palavras.filter((p) => p[0].length <= (dificil ? 12 : 10))).slice(0, dificil ? 10 : 7);
-    const tam = dificil ? 12 : 10;
-    const dirs = dificil ? [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [1, -1]] : [[1, 0], [0, 1]];
+    const dificil = ccDif !== 'facil', desafio = ccDif === 'desafio';
+    const tam = desafio ? 14 : dificil ? 12 : 10;
+    const palavras = embaralhar(t.palavras.filter((p) => p[0].length <= tam)).slice(0, desafio ? 12 : dificil ? 10 : 7);
+    const dirs = desafio ? [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [1, -1], [-1, -1], [-1, 1]] : dificil ? [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [1, -1]] : [[1, 0], [0, 1]];
     const r = gerarCaca(palavras.map((p) => p[0]), tam, dirs);
     ccGrade = r.g; ccPal = r.pos.map((p) => Object.assign(p, { dica: palavras.find((x) => x[0] === p.w), achou: false })); ccIni = null; ccAchou = 0;
     caca.innerHTML = `<div class="jogo-topo">
         <div class="temas">${CRUZADINHAS.map((x) => `<button class="chip" type="button" data-cc-tema="${x.id}" aria-pressed="${x.id === t.id}">${esc(x.n)}</button>`).join('')}</div>
-        <div class="temas">${[['facil', 'Fácil: deitadas e em pé'], ['dificil', 'Difícil: em todas as direções']].map((x) => `<button class="chip" type="button" data-cc-dif="${x[0]}" aria-pressed="${x[0] === ccDif}">${x[1]}</button>`).join('')}</div>
+        <div class="temas">${[['facil', 'Fácil: deitadas e em pé'], ['dificil', 'Difícil: em todas as direções'], ['desafio', 'Desafio: grade grande e de trás para frente']].map((x) => `<button class="chip" type="button" data-cc-dif="${x[0]}" aria-pressed="${x[0] === ccDif}">${T(x[1])}</button>`).join('')}</div>
       </div>
       <div class="caca-area">
         <div class="caca-grade" id="cc-grade" style="--n:${tam}">${ccGrade.map((l, y) => l.map((c, x) => `<button type="button" class="cc-l" data-x="${x}" data-y="${y}" aria-label="${c}">${c}</button>`).join('')).join('')}</div>

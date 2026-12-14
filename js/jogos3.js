@@ -35,7 +35,7 @@
   }
 
   /* ================= QUEBRA-CABEÇA ================= */
-  const TAMANHOS = [['p', 'Fácil', 3, 2], ['m', 'Médio', 3, 3], ['d', 'Difícil', 4, 4]];
+  const TAMANHOS = [['p', 'Fácil', 3, 2], ['m', 'Médio', 3, 3], ['d', 'Difícil', 4, 4], ['md', 'Muito difícil', 8, 4], ['x', 'Desafio', 8, 8]];
   const qc = $('#quebra-app');
   let qcTam = guarda.ler('quebra-tam', 'm'), qcCena = null, qcPos = [], qcSel = -1, qcMov = 0, qcFeito = false;
   function quebra(novaCena) {
@@ -170,10 +170,10 @@
   /* para quem cada atividade é indicada: p = pequenos, c = crianças, t = jovens e adultos */
   const INDICADA = {
     quiz: 'ct', quem: 'ct', versiculo: 'ct', livros: 'ct', vf: 'pct', pares: 'ct', cruzadinha: 'ct', memoria: 'pct',
-    caca: 'ct', baloes: 'ct', ordem: 'ct', quebra: 'pct', colorir: 'pc', leituras: 'pct'
+    caca: 'ct', baloes: 'ct', ordem: 'ct', quebra: 'pct', colorir: 'pc', leituras: 'pct', montar: 'ct', labirinto: 'pct', relampago: 'ct'
   };
   /* nível que cada jogo começa, conforme a idade */
-  const NIVEL = { pequenos: { 'mem-nivel': 'facil', 'cc-dif': 'facil', 'quebra-tam': 'p' }, criancas: { 'mem-nivel': 'medio', 'cc-dif': 'facil', 'quebra-tam': 'm' }, todos: { 'mem-nivel': 'dificil', 'cc-dif': 'dificil', 'quebra-tam': 'd' } };
+  const NIVEL = { pequenos: { 'mem-nivel': 'facil', 'cc-dif': 'facil', 'quebra-tam': 'p', 'quiz-relogio': false, 'lab-nivel': 'facil' }, criancas: { 'mem-nivel': 'medio', 'cc-dif': 'facil', 'quebra-tam': 'm', 'quiz-relogio': false, 'lab-nivel': 'medio' }, todos: { 'mem-nivel': 'desafio', 'cc-dif': 'desafio', 'quebra-tam': 'md', 'quiz-relogio': true, 'lab-nivel': 'dificil' } };
   const caixa = $('#filtro-idade');
   let verTodas = false;
   function filtrar() {

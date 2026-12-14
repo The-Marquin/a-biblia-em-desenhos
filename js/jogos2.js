@@ -180,10 +180,11 @@
   CRUZADINHAS.forEach((c) => c.palavras.forEach((p) => { if (p[0].length >= 3 && p[0].length <= 11) PALAVRAS.push(p); }));
   const COR_BAL = ['#e8503a', '#ffc83a', '#3aa6dd', '#7cc36b', '#8b5aa8', '#f47c3c'];
   let bPal = null, bTent = [], bErros = 0, bSeq = 0, bFim = false, bPop = false;
-  const VIDAS = 6;
+  let VIDAS = 6;
   function balNova() {
     let p; do { p = PALAVRAS[Math.floor(Math.random() * PALAVRAS.length)]; } while (bPal && p[0] === bPal[0] && PALAVRAS.length > 1);
     bPal = p; bTent = []; bErros = 0; bFim = false;
+    VIDAS = Interacao.idade() === 'todos' ? 4 : 6;
     balDesenhar();
   }
   const balao = (i, estado) => `<svg class="balao${estado ? ' ' + estado : ''}" viewBox="0 0 40 70" aria-hidden="true" style="--d:${i * .3}s">

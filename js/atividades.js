@@ -30,11 +30,11 @@
     const [l, c, v] = b.dataset.biblia.split(',').map(Number);
     guarda.por('cap', { l: l, c: c });
     guarda.por('alvo', v);
-    location.href = './#ler-a-biblia';
+    I18N.ir('./#ler-a-biblia');
   });
 
   /* ---------- abas ---------- */
-  const ABAS = ['quiz','quem','versiculo','livros','vf','pares','quebra','cruzadinha','memoria','caca','baloes','ordem','colorir','leituras'];
+  const ABAS = ['quiz','quem','versiculo','livros','vf','pares','quebra','cruzadinha','memoria','caca','baloes','ordem','colorir','montar','labirinto','relampago','leituras'];
   function aba() {
     const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'quiz';
     ABAS.forEach((k) => {
@@ -51,6 +51,9 @@
   /* ================= QUIZ ================= */
   const TEMAS = [['tudo', 'Tudo misturado'], ['at', 'Antigo Testamento'], ['nt', 'Jesus e a igreja'], ['biblia', 'Conhecendo a Bíblia']];
   const app = $('#quiz-app');
+  let relogioQ = null, fimQ = 0;
+  const contraRelogio = () => guarda.ler('quiz-relogio', false);
+  const SEG = 15;
   let tema = guarda.ler('quiz-tema', 'tudo'), lista = [], n = 0, pontos = 0, seq = 0, melhorSeq = 0, respondeu = false;
   const recorde = () => guarda.ler('quiz-recorde-' + tema, 0);
 
@@ -58,12 +61,14 @@
 
   function inicio() {
     VOZ.parar();
+    clearInterval(relogioQ);
     app.innerHTML = `<div class="painel-jogo">
       <div class="q-arte">${D.cena(CENAS['Davi e Golias'].s, 'Davi enfrenta Golias')}</div>
       <div class="corpo" style="text-align:center">
         <h2>Quiz da Bíblia</h2>
         <p style="margin-inline:auto">Dez perguntas ilustradas. Acerte em sequência para ganhar mais pontos. Escolha um tema:</p>
         <div class="temas" style="justify-content:center">${TEMAS.map((t) => `<button class="chip" type="button" data-tema="${t[0]}" aria-pressed="${t[0] === tema}">${t[1]}</button>`).join('')}</div>
+        <div class="temas" style="justify-content:center"><button class="chip" type="button" id="q-relogio" aria-pressed="${contraRelogio()}">⏱ ${T('Contra o relógio ({n} segundos)', { n: SEG })}</button></div>
         <button class="btn pulsa" type="button" id="q-comecar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>Começar</button>
         <p class="pequeno" style="margin:16px auto 0" id="q-recorde">${recorde() ? T('Seu recorde neste tema: {n} pontos', { n: recorde() }) : 'Ainda sem recorde neste tema.'}</p>
       </div></div>`;
@@ -86,6 +91,7 @@
     app.innerHTML = `<div class="painel-jogo">
       <div class="placar"><span>${T('Pergunta {n} de {t}', { n: n + 1, t: lista.length })}</span><span class="barra-q"><i style="width:${n / lista.length * 100}%"></i></span>
         <span class="seq" title="Acertos em sequência">${T('Sequência {n}', { n: seq })}</span><span class="pts">${pontos} pts</span></div>
+      ${contraRelogio() ? `<div class="q-tempo" aria-hidden="true"><i></i></div><p class="q-seg" aria-live="off"><span id="q-seg">${SEG}</span> s</p>` : ''}
       ${cena ? `<div class="q-arte">${D.cena(cena.s, 'Desenho: ' + esc(cena.t))}</div>` : ''}
       <div class="corpo">
         <h3 class="pergunta">${esc(q.p)}</h3>
@@ -95,11 +101,24 @@
       </div></div>`;
     animar(app);
     requestAnimationFrame(() => app.querySelector('.barra-q i').style.width = ((n + 1) / lista.length * 100) + '%');
+    clearInterval(relogioQ);
+    if (contraRelogio()) {
+      fimQ = Date.now() + SEG * 1000;
+      const barra = app.querySelector('.q-tempo i');
+      requestAnimationFrame(() => { barra.style.transition = `width ${SEG}s linear`; barra.style.width = '0%'; });
+      relogioQ = setInterval(() => {
+        const r = Math.max(0, Math.ceil((fimQ - Date.now()) / 1000)), el = document.getElementById('q-seg');
+        if (el) el.textContent = r;
+        if (r <= 0) { clearInterval(relogioQ); responder(-1); }
+      }, 250);
+    }
   }
 
   function responder(i) {
     if (respondeu) return;
     respondeu = true;
+    clearInterval(relogioQ);
+    const barraT = app.querySelector('.q-tempo i'); if (barraT) { barraT.style.width = getComputedStyle(barraT).width; barraT.style.transition = 'none'; }
     VOZ.parar();
     const q = lista[n], certo = i === q.c;
     const bts = app.querySelectorAll('.opcao');
@@ -115,10 +134,10 @@
       app.querySelector('#q-explica').innerHTML = `<div class="explica"><b>${T('Acertou! +{n} pontos', { n: ganho })}</b><p>${esc(q.e)}</p><div class="btns" style="margin-top:10px">${linkBiblia(q.r)}</div></div>`;
     } else {
       seq = 0;
-      bts[i].classList.add('errada');
+      if (bts[i]) bts[i].classList.add('errada');
       VOZ.som.erro();
       app.querySelector('.seq').textContent = T('Sequência {n}', { n: 0 });
-      app.querySelector('#q-explica').innerHTML = `<div class="explica"><b>${T('Quase! A resposta é: {r}', { r: esc(q.o[q.c]) })}</b><p>${esc(q.e)}</p><div class="btns" style="margin-top:10px">${linkBiblia(q.r)}</div></div>`;
+      app.querySelector('#q-explica').innerHTML = `<div class="explica"><b>${T(i < 0 ? 'Acabou o tempo! A resposta é: {r}' : 'Quase! A resposta é: {r}', { r: esc(q.o[q.c]) })}</b><p>${esc(q.e)}</p><div class="btns" style="margin-top:10px">${linkBiblia(q.r)}</div></div>`;
     }
     const ult = n === lista.length - 1;
     app.querySelector('#q-explica .btns').insertAdjacentHTML('beforeend', `<button class="btn mini" type="button" id="q-proxima">${ult ? 'Ver resultado' : 'Próxima pergunta'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
@@ -127,6 +146,7 @@
 
   function final() {
     VOZ.parar();
+    clearInterval(relogioQ);
     const pct = pontos / (lista.length * 10);
     const est = pontos === 0 ? 0 : pct >= .95 ? 3 : pct >= .6 ? 2 : 1;
     const novo = pontos > recorde();
@@ -151,6 +171,8 @@
   }
 
   app.addEventListener('click', (e) => {
+    const rl = e.target.closest('#q-relogio');
+    if (rl) { guarda.por('quiz-relogio', !contraRelogio()); rl.setAttribute('aria-pressed', contraRelogio()); return; }
     const t = e.target.closest('[data-tema]');
     if (t) { tema = t.dataset.tema; guarda.por('quiz-tema', tema); app.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', b === t)); $('#q-recorde').textContent = recorde() ? T('Seu recorde neste tema: {n} pontos', { n: recorde() }) : 'Ainda sem recorde neste tema.'; return; }
     if (e.target.closest('#q-comecar')) { comecar(); app.scrollIntoView({ block: 'start' }); return; }

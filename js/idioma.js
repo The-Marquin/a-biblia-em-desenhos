@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '36';
+  var V = '37';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -245,7 +245,7 @@ var I18N = (function () {
         txt = norm(txt); if (!txt) return;
         dlg.close();
         if (typeof window.buscarBiblia === 'function') window.buscarBiblia(txt);
-        else location.href = './?busca=' + encodeURIComponent(txt) + '#ler-a-biblia';
+        else irPara('./?busca=' + encodeURIComponent(txt) + '#ler-a-biblia');
       };
       dlg.querySelector('form').onsubmit = function (e) { e.preventDefault(); ir(campo.value); };
       dlg.querySelector('.busca-fechar').onclick = function () { dlg.close(); };
@@ -273,6 +273,11 @@ var I18N = (function () {
     });
   }
 
+  /* quando a página está aberta por cima da página inicial (com o louvor tocando), volta para ela sem recarregar */
+  function irPara(url) {
+    try { if (window.parent !== window && typeof window.parent.BD_IR === 'function') { window.parent.BD_IR(new URL(url, location.href).href); return; } } catch (e) { }
+    location.href = url;
+  }
   function iniciar() {
     botoesTopo();
     traduzirPagina();
@@ -289,6 +294,7 @@ var I18N = (function () {
     temBiblia: function () { return lingua === 'pt' || !!(D().biblia); },
     biblia: function () { return lingua === 'pt' || !D().biblia ? 'js/biblia.js?v=21' : 'js/biblia-' + lingua + '.js?v=' + V; },
     nomeBiblia: function () { return lingua === 'pt' || !D().biblia ? 'Bíblia Livre' : D().biblia; },
+    ir: irPara,
     escolher: function () { escolha(false); }
   };
 })();

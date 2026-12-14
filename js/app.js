@@ -544,6 +544,9 @@
       ['atividades#caca', 'Caça-palavras', 'atividades caca palavras jogo'],
       ['atividades#ordem', 'Ordem da história', 'atividades sequencia jogo'],
       ['atividades#colorir', 'Colorir', 'atividades pintar desenhos colorir'],
+      ['atividades#montar', 'Monte o versículo', 'atividades ordem palavras versiculo jogo'],
+      ['atividades#labirinto', 'Labirinto', 'atividades labirinto ovelha jogo'],
+      ['atividades#relampago', 'Desafio relâmpago', 'atividades relogio rapido verdadeiro falso jogo'],
       ['atividades#leituras', 'Leituras', 'atividades plano de leitura biblica'],
       ['creditos', 'Créditos', 'creditos direitos autores licenca fontes']
     ];
@@ -699,7 +702,12 @@
     let plId = modo === 'gospel' ? PLAYLIST_GOSPEL : plSub;
     let aleatorio = guarda.ler('aleatorio', false), repetir = guarda.ler('repetir', false), volume = guarda.ler('volume', 80), mudo = false;
     let legenda = guarda.ler('legenda', false), tamLeg = guarda.ler('legenda-tam', 1), legAplicada = '';
-    const eu = { pausar: () => { if (player && pronto && player.getPlayerState() === 1) player.pauseVideo(); } };
+    const eu = {
+      pausar: () => { if (player && pronto && player.getPlayerState() === 1) player.pauseVideo(); },
+      /* usados pela barrinha que aparece quando a pessoa vai para outra página */
+      ativo: () => !!player, tocando: () => tocando, titulo: () => q('agora').textContent.trim(), raiz: () => raiz,
+      alternar: () => alternar(), proxima: () => proxima(1), anterior: () => proxima(-1)
+    };
     PLAYERS.push(eu);
 
     const itemHtml = (i, id, nome, art, dir) => `<button class="faixa" type="button" role="listitem" data-faixa="${i}" data-id="${id}" aria-current="false" data-busca="${esc(tira(nome + ' ' + art).toLowerCase())}">
@@ -955,6 +963,124 @@
   }
   montarPlayer('k-', { inicial: 'infantil', subs: PLAYLISTS_INFANTIS, chaveSub: 'pl-infantil', direitos: 'ao canal oficial, aos autores e à produtora', direitosCurto: 'canal oficial, autores e produtora' });
   montarPlayer('', { inicial: 'selecao' });
+
+  /* ---------- trocar de página sem parar o louvor ----------
+     Com um louvor (ou a narração) tocando, Atividades e Créditos abrem por cima desta página,
+     numa moldura do tamanho da tela. Esta página continua aberta por baixo, e o som não para. */
+  const NAV = (() => {
+    const aqui = location.pathname.replace(/(index\.html)?$/, '');
+    const ehInicio = (u) => u.origin === location.origin && u.pathname.replace(/(index\.html)?$/, '') === aqui;
+    const outraPagina = (u) => u.origin === location.origin && !ehInicio(u) && /\/(atividades|creditos)(\.html)?$/.test(u.pathname);
+    const ativo = () => PLAYERS.find((p) => p.ativo && p.tocando()) || PLAYERS.find((p) => p.ativo && p.ativo());
+    const precisa = () => !!ativo() || VOZ.falando();
+    let caixa = null, moldura = null, barra = null, relogio = null, linguaInicial = I18N.lingua();
+    const ICO = {
+      ant: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5 L8 12 L18 19Z M6 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+      prox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 L16 12 L6 19Z M18 5v14" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+      play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor"/></svg>',
+      pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/></svg>'
+    };
+    function atualizarBarra() {
+      if (!barra) return;
+      const p = ativo();
+      const falando = !p && VOZ.falando();
+      barra.querySelector('.mb-titulo').textContent = p ? p.titulo() : falando ? T('Narração da Bíblia') : T('Nada tocando');
+      const pp = barra.querySelector('[data-mb="pp"]');
+      const tocando = p ? p.tocando() : falando;
+      pp.innerHTML = tocando ? ICO.pausa : ICO.play;
+      pp.setAttribute('aria-label', T(tocando ? 'Pausar' : 'Tocar'));
+      barra.querySelectorAll('[data-mb="ant"],[data-mb="prox"]').forEach((b) => { b.hidden = !p; });
+      barra.classList.toggle('tocando', !!tocando);
+    }
+    function montar() {
+      caixa = document.createElement('div');
+      caixa.className = 'sobre';
+      caixa.innerHTML = `<iframe title="${esc(T('Página'))}"></iframe>
+        <div class="mini-barra" role="region" aria-label="${esc(T('Tocando agora'))}">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mb-titulo"></span>
+          <button class="ctl" type="button" data-mb="ant" aria-label="${esc(T('Anterior'))}">${ICO.ant}</button>
+          <button class="ctl grande" type="button" data-mb="pp"></button>
+          <button class="ctl" type="button" data-mb="prox" aria-label="${esc(T('Próxima'))}">${ICO.prox}</button>
+          <button class="btn mini sol mb-voltar" type="button" data-mb="voltar">${esc(T('Voltar ao player'))}</button>
+        </div>`;
+      document.body.appendChild(caixa);
+      moldura = caixa.querySelector('iframe');
+      barra = caixa.querySelector('.mini-barra');
+      barra.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-mb]'); if (!b) return;
+        const p = ativo(), acao = b.dataset.mb;
+        if (acao === 'pp') { if (p) p.alternar(); else if (VOZ.falando()) VOZ.parar(); }
+        else if (acao === 'ant' && p) p.anterior();
+        else if (acao === 'prox' && p) p.proxima();
+        else if (acao === 'voltar') { fechar(true); const r = p && p.raiz(); if (r) setTimeout(() => r.scrollIntoView({ block: 'start' }), 50); }
+        setTimeout(atualizarBarra, 400);
+      });
+      moldura.addEventListener('load', () => {
+        let w; try { w = moldura.contentWindow; w.document; } catch (e) { return; }
+        const u = new URL(w.location.href);
+        if (ehInicio(u)) { ir(u.href); return; }
+        document.title = w.document.title;
+        moldura.dataset.url = u.href;
+        if (history.state && history.state.sobre !== u.href) history.replaceState({ sobre: u.href }, '', u.href);
+        if (w.I18N && w.I18N.lingua() !== linguaInicial) caixa.dataset.lingua = '1';
+        /* links de dentro da moldura que voltam para esta página */
+        w.document.addEventListener('click', (e) => {
+          const a = e.target.closest && e.target.closest('a[href]');
+          if (!a || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          const d = new URL(a.href, w.location.href);
+          if (ehInicio(d)) { e.preventDefault(); ir(d.href); }
+        });
+      });
+    }
+    function abrir(url, semHistorico) {
+      if (!caixa) montar();
+      if (!semHistorico) history.pushState({ sobre: url }, '', url);
+      if (moldura.dataset.url !== url) { moldura.dataset.url = url; moldura.contentWindow ? moldura.contentWindow.location.replace(url) : (moldura.src = url); }
+      caixa.classList.add('aberta');
+      document.documentElement.classList.add('com-sobre');
+      atualizarBarra(); clearInterval(relogio); relogio = setInterval(atualizarBarra, 1000);
+      moldura.focus();
+    }
+    function fechar(comHistorico) {
+      if (!caixa || !caixa.classList.contains('aberta')) return;
+      if (caixa.dataset.lingua) { location.href = aqui; return; }
+      caixa.classList.remove('aberta');
+      document.documentElement.classList.remove('com-sobre');
+      clearInterval(relogio);
+      document.title = TITULO;
+      if (comHistorico) history.pushState(null, '', aqui + location.hash);
+    }
+    /* vai para um endereço desta página (ex.: ./#ler-a-biblia ou ./?busca=amor) */
+    function ir(href) {
+      const u = new URL(href, location.href);
+      if (!ehInicio(u)) { abrir(u.href); return; }
+      fechar(false);
+      history.pushState(null, '', aqui + u.hash);
+      const busca = u.searchParams.get('busca');
+      if (busca) { window.buscarBiblia(busca); return; }
+      if (u.hash === '#ler-a-biblia') {
+        const alvo = guarda.ler('alvo', 0), cap = guarda.ler('cap', null);
+        guarda.por('alvo', 0);
+        if (cap) { pos = { l: cap.l, c: cap.c }; abrirCap(cap.l, cap.c, alvo, alvo, true); }
+      }
+      const el = u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30);
+    }
+    const TITULO = document.title;
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      const u = new URL(a.href, location.href);
+      if (outraPagina(u) && precisa()) { e.preventDefault(); abrir(u.href); }
+    });
+    window.addEventListener('popstate', (e) => {
+      if (e.state && e.state.sobre) abrir(e.state.sobre, true);
+      else fechar(false);
+    });
+    return { ir };
+  })();
+  window.BD_IR = NAV.ir;
 
   /* ---------- Deus te ama ---------- */
   const penhasco = (luz) => '<path d="M0 200 V112 Q60 104 118 114 L128 200Z" fill="#a39274" stroke="#22303c" stroke-width="2.5"/><path d="M320 200 V112 Q260 104 202 114 L192 200Z" fill="' + (luz ? '#c9b27a' : '#a39274') + '" stroke="#22303c" stroke-width="2.5"/><path d="M128 200 L118 114 Q160 140 202 114 L192 200Z" fill="#2a2230"/>';

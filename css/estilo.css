@@ -1052,3 +1052,59 @@ dialog.dlg-busca::backdrop, dialog.dlg-idioma::backdrop { background: rgba(15, 2
 .idioma-grade fieldset.em-breve { opacity: .5 }
 .idioma-grade fieldset.em-breve .idioma-op { cursor: not-allowed }
 .idioma-grade legend small { font-weight: 700; font-size: .8em }
+
+/* página aberta por cima da inicial, com o louvor tocando por baixo */
+.sobre { display: none; position: fixed; inset: 0; z-index: 2000; background: var(--bg); flex-direction: column }
+.sobre.aberta { display: flex }
+html.com-sobre, html.com-sobre body { overflow: hidden }
+.sobre iframe { flex: 1; width: 100%; border: 0; display: block; background: var(--bg) }
+.mini-barra { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px clamp(12px, 3vw, 28px); padding-bottom: max(8px, env(safe-area-inset-bottom)); background: #22303c; color: #fff; border-top: 3px solid var(--gold) }
+.mini-barra .mb-titulo { flex: 1; min-width: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mini-barra .ctl { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0 }
+.mini-barra .ctl[hidden] { display: none }
+.mini-barra .ctl svg { width: 18px; height: 18px }
+.mini-barra .ctl.grande { width: 46px; height: 46px; background: var(--coral) }
+.mini-barra .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; flex: none }
+.mini-barra .eq i { width: 4px; height: 6px; background: var(--gold); border-radius: 2px; animation: none }
+.mini-barra.tocando .eq i { animation: mb-eq .9s ease-in-out infinite alternate }
+.mini-barra.tocando .eq i:nth-child(2) { animation-delay: -.3s } .mini-barra.tocando .eq i:nth-child(3) { animation-delay: -.6s }
+@keyframes mb-eq { to { height: 18px } }
+.mini-barra .mb-voltar { flex: none }
+@media (max-width: 560px) { .mini-barra .mb-voltar { font-size: 0; padding: 0; width: 40px; height: 40px; border-radius: 50% } .mini-barra .mb-voltar::before { content: '♪'; font-size: 20px } }
+@media (prefers-reduced-motion: reduce) { .mini-barra.tocando .eq i { animation: none; height: 14px } }
+.q-tempo { height: 10px; background: var(--sand2, #f3e3bf); border: 2px solid var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0 0 }
+.q-tempo i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--coral), var(--gold)) }
+.q-seg { text-align: right; font-weight: 800; margin: 2px 4px 0; font-size: 14px }
+.cartas.n16 { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 1100px }
+@media (max-width: 900px) { .cartas.n16 { grid-template-columns: repeat(6, minmax(0, 1fr)) } }
+@media (max-width: 560px) { .cartas.n16 { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.quebra { touch-action: manipulation }
+
+/* Monte o versículo */
+.mv-ref { text-align: center; font-weight: 800; color: var(--soft); margin: 0 0 10px }
+.mv-linha { min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; padding: 12px; border: 3px dashed var(--line); border-radius: 16px; background: var(--bg) }
+.mv-linha.pronto { border-style: solid; border-color: #2f8f4e; background: light-dark(#eaf8e3, #18301f) }
+.mv-vazio { color: var(--soft); font-weight: 700; align-self: center; margin: auto }
+.mv-pecas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px }
+.mv-peca { font: inherit; font-weight: 800; font-size: 16px; padding: 8px 12px; border-radius: 12px; border: 2.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--sombra); transition: transform .15s }
+.mv-peca:hover { transform: translateY(-2px) }
+.mv-pecas .mv-peca { background: #fff3a0; color: #22303c }
+.mv-peca.certa { background: #bfe8a8; color: #22303c }
+.mv-peca.errada { background: #ffb4a6; color: #22303c }
+.mv-peca:disabled { cursor: default; box-shadow: none; transform: none }
+
+/* Labirinto */
+.lab-area { display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 10px }
+.lab-caixa { width: min(100%, 560px); aspect-ratio: 1; touch-action: none; border-radius: 14px; outline-offset: 4px }
+.lab-svg { width: 100%; height: 100%; display: block; background: #fffaf0; border-radius: 10px; box-shadow: 0 6px 0 var(--sombra) }
+.lab-setas { display: grid; grid-template-areas: ". c ." "e . d" ". b ."; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 6px }
+.ctl-seta { all: unset; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; border-radius: 16px; background: var(--sky); border: 2.5px solid var(--line); box-shadow: 0 4px 0 var(--sombra) }
+.ctl-seta svg { width: 30px; height: 30px }
+.ctl-seta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sombra) }
+
+/* Desafio relâmpago */
+.rl-caixa.rl-certo { animation: rl-ok .35s }
+.rl-caixa.rl-errado { animation: rl-erro .35s }
+@keyframes rl-ok { 30% { box-shadow: 0 0 0 6px #7cc36b } }
+@keyframes rl-erro { 20%, 60% { transform: translateX(-6px) } 40%, 80% { transform: translateX(6px) } }
+@media (prefers-reduced-motion: reduce) { .rl-caixa.rl-certo, .rl-caixa.rl-errado { animation: none } }
