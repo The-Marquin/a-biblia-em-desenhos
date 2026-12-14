@@ -974,7 +974,7 @@
         if (ids.length <= 50) return abrirYtm(ids);
         if (!partes.hidden) { partes.hidden = true; return; }
         const n = Math.ceil(ids.length / 50);
-        partes.innerHTML = `<p>${esc(T('O YouTube Music recebe até 50 louvores por vez. Escolha uma parte (ou escolha um tema acima):'))}</p><div>` +
+        partes.innerHTML = `<p>${esc(T('O YouTube monta listas de até 50 louvores. Escolha uma parte (ou um tema acima):'))}</p><div>` +
           Array.from({ length: n }, (_, i) => `<button class="chip" type="button" data-parte="${i}">${i * 50 + 1}–${Math.min(ids.length, i * 50 + 50)}</button>`).join('') + '</div>';
         partes.hidden = false;
       });

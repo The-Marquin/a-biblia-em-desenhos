@@ -793,7 +793,7 @@ Object.assign(TRAD.es, {
   "Amor e família": "Amor y familia",
   "Pagode e samba": "Pagode y samba",
   "Salvar playlist no YT Music": "Guardar playlist en YT Music",
-  "O YouTube Music recebe até 50 louvores por vez. Escolha uma parte (ou escolha um tema acima):": "YouTube Music recibe hasta 50 canciones a la vez. Elige una parte (o elige un tema arriba):",
+  "O YouTube monta listas de até 50 louvores. Escolha uma parte (ou um tema acima):": "YouTube arma listas de hasta 50 canciones. Elige una parte (o un tema arriba):",
   "A lista abre no YouTube. Salve na sua conta e ela aparece também no YT Music.": "La lista se abre en YouTube. Guárdala en tu cuenta y aparecerá también en YT Music.",
   "Ver a playlist": "Ver la playlist",
   "Voltar ao devocional": "Volver al devocional",
