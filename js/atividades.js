@@ -1,5 +1,6 @@
 /* Atividades: quiz ilustrado e cruzadinhas */
 {
+  if (window.I18N) I18N.dados();
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tira = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();

@@ -7,7 +7,15 @@
 <meta name="description" content="Um versículo da Bíblia por dia, animado, para ver no celular, instalar como app ou colocar no seu site.">
 <meta name="theme-color" content="#2f9be0">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="img/icone-192.png">
+<link rel="icon" href="favicon/favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#2f9be0">
+<meta name="msapplication-config" content="favicon/browserconfig.xml">
+<meta name="msapplication-TileColor" content="#2f9be0">
+<meta name="apple-mobile-web-app-title" content="Bíblia em desenhos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -73,11 +81,15 @@
     </div>
   </div>
   <div class="aviso" id="aviso" role="status"></div>
-  <div class="fonte">Bíblia Livre · <a href="index.html" target="_top">A Bíblia em desenhos</a></div>
+  <div class="fonte"><span id="nome-biblia">Bíblia Livre</span> · <a href="index.html" target="_top">A Bíblia em desenhos</a></div>
 </div>
-<script src="js/versiculo-dia.js?v=30"></script>
+<script src="js/idioma.js?v=31"></script>
+<script src="js/versiculo-dia.js?v=31"></script>
 <script>
 (function () {
+  I18N.dados();
+  var T = I18N.t;
+  document.getElementById('nome-biblia').textContent = I18N.nomeBiblia();
   var q = new URLSearchParams(location.search);
   var w = document.getElementById('w');
   if (q.get('mini') === '1') w.classList.add('mini');
@@ -122,34 +134,34 @@
     ref.textContent = atual[0];
     ref.style.animationDelay = (palavras.length * .06 + .1).toFixed(2) + 's';
     ref.style.animation = 'none'; void ref.offsetWidth; ref.style.animation = '';
-    document.getElementById('quando').textContent = desvio === 0 ? 'Versículo do dia' : d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+    document.getElementById('quando').textContent = desvio === 0 ? T('Versículo do dia') : d.toLocaleDateString(I18N.html(), { day: 'numeric', month: 'long' });
     document.getElementById('amanha').hidden = desvio === 0;
     document.getElementById('abrir').href = linkRef(atual[0]);
   }
   mostrar();
 
   function aviso(t) { var a = document.getElementById('aviso'); a.textContent = t; a.classList.add('on'); setTimeout(function () { a.classList.remove('on'); }, 1800); }
-  var textoCompleto = function () { return '“' + atual[1] + '” (' + atual[0] + ', Bíblia Livre)\n' + SITE + 'widget.html'; };
+  var textoCompleto = function () { return '“' + atual[1] + '” (' + atual[0] + ', ' + I18N.nomeBiblia() + ')\n' + SITE + 'widget.html'; };
 
   var falando = false;
   document.getElementById('ouvir').onclick = function () {
     var s = window.speechSynthesis, rot = this.querySelector('span');
-    if (!s) { aviso('Este navegador não tem voz'); return; }
-    if (falando) { s.cancel(); falando = false; rot.textContent = 'Ouvir'; return; }
-    var u = new SpeechSynthesisUtterance(atual[1] + ' ' + atual[0].replace(':', ', versículo ').replace('-', ' a '));
-    u.lang = 'pt-BR'; u.rate = .95;
-    var v = s.getVoices().filter(function (x) { return /^pt(-|_)BR/i.test(x.lang); })[0];
+    if (!s) { aviso(T('Este navegador não tem voz')); return; }
+    if (falando) { s.cancel(); falando = false; rot.textContent = T('Ouvir'); return; }
+    var u = new SpeechSynthesisUtterance(atual[1] + ' ' + atual[0].replace(':', T(', versículo ')).replace('-', T(' a ')));
+    u.lang = I18N.html(); u.rate = .95;
+    var v = s.getVoices().filter(function (x) { return new RegExp('^' + I18N.voz(), 'i').test(x.lang); })[0];
     if (v) u.voice = v;
-    u.onend = function () { falando = false; rot.textContent = 'Ouvir'; };
-    falando = true; rot.textContent = 'Parar';
+    u.onend = function () { falando = false; rot.textContent = T('Ouvir'); };
+    falando = true; rot.textContent = T('Parar');
     s.cancel(); s.speak(u);
   };
   document.getElementById('copiar').onclick = function () {
     var t = textoCompleto();
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso('Versículo copiado!'); }, function () { aviso('Não deu para copiar'); });
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso(T('Versículo copiado!')); }, function () { aviso(T('Não deu para copiar')); });
   };
   document.getElementById('compartilhar').onclick = function () {
-    if (navigator.share) navigator.share({ title: 'Versículo do dia', text: '“' + atual[1] + '” (' + atual[0] + ')', url: SITE + 'widget.html' }).catch(function () { });
+    if (navigator.share) navigator.share({ title: T('Versículo do dia'), text: '“' + atual[1] + '” (' + atual[0] + ')', url: SITE + 'widget.html' }).catch(function () { });
     else window.open('https://wa.me/?text=' + encodeURIComponent(textoCompleto()), '_blank', 'noopener');
   };
   document.getElementById('ontem').onclick = function () { desvio--; mostrar(); };

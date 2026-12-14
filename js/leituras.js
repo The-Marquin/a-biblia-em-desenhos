@@ -18,7 +18,7 @@
     if (fila) return fila.push(cb);
     fila = [cb];
     const s = document.createElement('script');
-    s.src = 'js/biblia.js?v=21';
+    s.src = window.I18N ? I18N.biblia() : 'js/biblia.js?v=21';
     s.onload = () => { const f = fila; fila = null; f.forEach((x) => x()); };
     s.onerror = () => { fila = null; app.querySelectorAll('.carregando-b').forEach((e) => { e.textContent = 'Não foi possível carregar o texto da Bíblia. Verifique a internet e tente de novo.'; }); };
     document.head.appendChild(s);

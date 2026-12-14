@@ -169,12 +169,14 @@ var Interacao = (function () {
   /* ---------- narração ---------- */
   var voz = ler('voz', 'mulher'), velocidade = ler('velocidade', 1);
   var fala = window.speechSynthesis, vozes = [];
-  var RE_M = /francisca|maria|luciana|vit[oó]ria|camila|thalita|helo[ií]sa|fernanda|raquel|joana|let[ií]cia|female|feminin|brenda|giovanna|leila|yara|manuela|elza|google portugu/i;
-  var RE_H = /ant[oô]nio|daniel|felipe|ricardo|donato|f[aá]bio|julio|humberto|nicolau|valerio|male|masculin|macerio|cristiano/i;
-  function carregarVozes() { if (fala) vozes = fala.getVoices().filter(function (v) { return /^pt/i.test(v.lang); }); }
+  var RE_M = /zira|aria|jenny|samantha|karen|helena|laura|sabina|paulina|dalia|elvira|hortense|julie|denise|amelie|francisca|maria|luciana|vit[oó]ria|camila|thalita|helo[ií]sa|fernanda|raquel|joana|let[ií]cia|female|feminin|brenda|giovanna|leila|yara|manuela|elza|google portugu/i;
+  var RE_H = /david|mark|guy|ryan|alex|pablo|raul|jorge|alvaro|paul|henri|claude|remy|ant[oô]nio|daniel|felipe|ricardo|donato|f[aá]bio|julio|humberto|nicolau|valerio|male|masculin|macerio|cristiano/i;
+  var LV = window.I18N ? I18N.voz() : 'pt';
+  function carregarVozes() { if (fala) vozes = fala.getVoices().filter(function (v) { return new RegExp('^' + LV, 'i').test(v.lang); }); }
   if (fala) { carregarVozes(); fala.onvoiceschanged = carregarVozes; }
   function escolher() {
-    var br = vozes.filter(function (v) { return /pt[-_]BR/i.test(v.lang); });
+    var preferido = { pt: /pt[-_]BR/i, en: /en[-_]US/i, es: /es[-_](MX|US|419)/i, fr: /fr[-_]FR/i }[LV] || /./;
+    var br = vozes.filter(function (v) { return preferido.test(v.lang); });
     var lista = br.length ? br : vozes;
     var natural = function (v) { return /natural|online|neural/i.test(v.name) ? 0 : 1; };
     var porGenero = lista.filter(function (v) { return voz === 'homem' ? RE_H.test(v.name) && !RE_M.test(v.name) : RE_M.test(v.name); })
@@ -191,7 +193,7 @@ var Interacao = (function () {
     var u = new SpeechSynthesisUtterance(item.t);
     var e = escolher();
     if (e.v) u.voice = e.v;
-    u.lang = e.v ? e.v.lang : 'pt-BR';
+    u.lang = e.v ? e.v.lang : (window.I18N ? I18N.html() : 'pt-BR');
     u.pitch = e.tom; u.rate = velocidade;
     u.onstart = function () { if (aoFrase) aoFrase(item.i, item.k); };
     u.onend = function () { proxima(g); };

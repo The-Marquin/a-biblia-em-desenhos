@@ -90,11 +90,11 @@ svg { display: block }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 22px "Baloo 2", sans-serif; margin-right: auto; color: #fff }
 .marca svg { width: 40px; height: 40px; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1) }
 .marca:hover svg { transform: rotate(-10deg) scale(1.1) }
-.topo nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none }
+.topo nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; min-width: 0 }
 .topo nav::-webkit-scrollbar { display: none }
 .topo nav a { flex: none; color: #fff; text-decoration: none; font-weight: 800; padding: 10px 13px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; transition: background .2s, transform .2s }
 .topo nav a:hover, .topo nav a:focus-visible { background: rgba(255, 255, 255, .22); transform: translateY(-2px); outline: none }
-@media (max-width: 860px) { .marca { width: 100%; margin: 0 } }
+@media (max-width: 860px) { .marca { margin-right: auto } }
 
 /* ---------- abertura: o desenho ocupa a área toda e o texto fica dentro dele ---------- */
 .abertura { position: relative; color: #fff; padding: 0; overflow: hidden; min-height: min(80vh, 620px); display: flex; align-items: center; background: #f6b98a }
@@ -982,3 +982,58 @@ body.sem-rolar { overflow: hidden }
   .seletor .caps { flex: none; max-height: 200px }
   .corpo-cap { overflow: visible; margin: 0; padding: 0 }
 }
+
+/* ---------- topo: buscar e idioma ---------- */
+.topo-acoes { display: flex; gap: 6px; align-items: center; flex: none }
+.topo-bt { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 2.5px solid #22303c; background: #fff; color: #22303c; font: 800 14px Nunito, sans-serif; cursor: pointer; box-shadow: 0 3px 0 #22303c; transition: transform .15s }
+.topo-bt:hover { transform: translateY(-2px) }
+.topo-bt:active { transform: translateY(2px); box-shadow: 0 1px 0 #22303c }
+.topo-bt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.topo-bt svg { width: 18px; height: 18px }
+.topo-bt .bandeira { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1.5px #22303c }
+@media (min-width: 981px) { .topo { flex-wrap: nowrap } .marca { flex: none } }
+@media (max-width: 980px) {
+  .topo nav { order: 3; flex-basis: 100% }
+  .topo-acoes { order: 2 }
+}
+@media (max-width: 560px) { .topo-bt span { display: none } .topo-bt { padding: 0 10px } .marca { font-size: 19px; gap: 8px } .marca svg { width: 34px; height: 34px } .topo { gap: 8px } }
+@media (max-width: 420px) { .marca { font-size: 17px } .marca svg { width: 30px; height: 30px } .topo { padding-inline: 12px } }
+@media (max-width: 340px) { .marca { font-size: 15px } }
+
+dialog.dlg-busca, dialog.dlg-idioma { border: 3px solid var(--line); border-radius: 24px; padding: 0; background: var(--card); color: var(--ink); box-shadow: 0 10px 0 var(--sombra); max-width: min(720px, calc(100vw - 24px)); width: 100% }
+dialog.dlg-busca { margin: 72px auto auto }
+dialog.dlg-busca::backdrop, dialog.dlg-idioma::backdrop { background: rgba(15, 27, 38, .55); backdrop-filter: blur(3px) }
+.busca-topo { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 18px }
+.busca-topo > svg { width: 24px; height: 24px; flex: none; color: var(--soft) }
+.busca-topo input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: var(--ink); font: 700 18px Nunito, sans-serif; outline: none }
+.busca-dicas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 16px 16px; border-top: 2px dashed color-mix(in srgb, var(--line) 30%, transparent); font-weight: 800; font-size: 14px; color: var(--soft) }
+@media (max-width: 480px) { .busca-topo .btn[type=submit] { display: none } }
+
+.idioma-caixa { padding: clamp(18px, 4vw, 30px); text-align: center; position: relative }
+.idioma-caixa h2 { font-size: clamp(16px, 2.4vw, 20px); margin: 8px 0 18px; line-height: 1.4; color: var(--soft) }
+.idioma-ola { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; font: 800 clamp(22px, 4vw, 32px) "Baloo 2", sans-serif }
+.idioma-ola span { animation: ola-pula 2.4s ease-in-out infinite }
+.idioma-ola span:nth-child(2) { animation-delay: .3s; color: var(--coral) }
+.idioma-ola span:nth-child(3) { animation-delay: .6s; color: #2f9be0 }
+.idioma-ola span:nth-child(4) { animation-delay: .9s; color: #4fae55 }
+@keyframes ola-pula { 0%, 60%, 100% { transform: none } 30% { transform: translateY(-6px) } }
+.idioma-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; text-align: left }
+.idioma-grade fieldset { border: 2.5px solid var(--line); border-radius: 18px; padding: 8px 10px 10px; margin: 0; display: grid; gap: 6px; align-content: start }
+.idioma-grade legend { font: 800 18px "Baloo 2", sans-serif; padding: 0 6px }
+.idioma-op { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 12px; border: 2px solid transparent; background: var(--bg); color: var(--ink); font: 700 15px Nunito, sans-serif; cursor: pointer; text-align: left; transition: transform .15s, border-color .15s }
+.idioma-op:hover { transform: translateX(3px); border-color: var(--line) }
+.idioma-op:focus-visible { outline: 3px solid var(--gold) }
+.idioma-op[aria-pressed=true] { border-color: var(--line); background: var(--sand); color: #22303c }
+.idioma-op .bandeira { width: 30px; height: 20px; border-radius: 4px; flex: none; box-shadow: 0 0 0 1.5px #22303c }
+.idioma-fechar { position: absolute; top: 10px; right: 10px }
+.aviso-idioma { background: var(--sand2); color: var(--ink); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 15px; margin: 10px 0 }
+
+/* barras de rolagem do leitor: fundo da mesma cor do quadro */
+.corpo-cap, .caps { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent }
+.corpo-cap::-webkit-scrollbar, .caps::-webkit-scrollbar { width: 10px; background: transparent }
+.corpo-cap::-webkit-scrollbar-track, .caps::-webkit-scrollbar-track { background: transparent }
+.corpo-cap::-webkit-scrollbar-thumb, .caps::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box }
+.corpo-cap::-webkit-scrollbar-button, .caps::-webkit-scrollbar-button { display: none }
+.verso.parou { border-color: var(--coral); border-style: dashed }
+.verso.parou .num { background: var(--coral); color: #fff }
+@media (max-width: 1440px) and (min-width: 981px) { .topo nav a { padding: 10px 8px; font-size: 15px } .marca { font-size: 20px } }

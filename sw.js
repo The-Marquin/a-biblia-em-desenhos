@@ -1,7 +1,7 @@
 /* Guarda o site no aparelho para abrir mais rápido e funcionar sem internet.
    Mude VERSAO sempre que publicar arquivos novos. */
-var VERSAO = 'bd-30';
-var BASE = ['./', 'index.html', 'atividades.html', 'creditos.html', 'widget.html', 'manifest.webmanifest', 'img/icone-192.png'];
+var VERSAO = 'bd-31';
+var BASE = ['./', 'index.html', 'atividades.html', 'creditos.html', 'widget.html', 'manifest.webmanifest', 'favicon/favicon.svg', 'favicon/android-chrome-192x192.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));
 });

@@ -1,6 +1,8 @@
 /* A Bíblia em desenhos — monta o site */
 {
   const d = D;
+  const T = I18N.t;
+  I18N.dados();
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tira = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
@@ -12,7 +14,7 @@
 
   /* ---------- narração: utilidades ---------- */
   const VOZ = Interacao;
-  const falavel = (r) => String(r).replace(/(\d+):(\d+)(?:-(\d+))?/g, (m, c, v, v2) => c + ', versículo ' + v + (v2 ? ' a ' + v2 : ''));
+  const falavel = (r) => String(r).replace(/(\d+):(\d+)(?:-(\d+))?/g, (m, c, v, v2) => c + T(', versículo ') + v + (v2 ? T(' a ') + v2 : ''));
   function emFrases(textos) {
     let n = 0;
     return textos.map((t) => VOZ.frases(t).filter((f) => f.trim()).map((f) => `<span class="s" data-s="${n++}">${esc(f.trim())}</span>`).join(' '));
@@ -241,7 +243,8 @@
   let modo = guarda.ler('leitor-modo', 'versos');      // 'versos' = um por linha, em páginas; 'corrido' = texto corrido
   let fonte = guarda.ler('leitor-fonte', 19);
   let pg = 0, selV = 0, marcados = [0, 0];
-  const nPags = (n) => (modo === 'corrido' || n <= POR_PAG + 2) ? 1 : Math.ceil(n / POR_PAG);
+  /* sem páginas: o capítulo inteiro rola dentro do quadro (pedido do usuário) */
+  const nPags = () => 1;
   const pagDe = (v, n) => nPags(n) === 1 ? 0 : Math.min(nPags(n) - 1, Math.floor((v - 1) / POR_PAG));
   /* texto do versículo: [palavra] = palavra acrescentada pelos tradutores (itálico); [(Álefe)]: = letra hebraica do Salmo 119 */
   function versoHTML(t) {
@@ -290,6 +293,7 @@
       <div id="rodape-cap"></div>
       <p class="sr" id="pag-aviso" aria-live="polite"></p>`;
     desenharPagina();
+    rotuloOuvir();
     if (rolar) {
       const alvo = v ? pag.querySelector('#v-' + v) : null;
       (alvo || pag).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: alvo ? 'center' : 'start' });
@@ -331,14 +335,14 @@
     for (let k = 0; k < tot; k++) if (k === 0 || k === tot - 1 || Math.abs(k - pg) <= 1) nums.push(k); else if (nums[nums.length - 1] !== -1) nums.push(-1);
     const esq = pg > 0
       ? `<button class="btn clara mini" type="button" data-pag="${pg - 1}" aria-label="Página anterior">${SETA_E}<span>Anterior</span></button>`
-      : capAnt ? `<button class="btn clara mini" type="button" data-ir="${capAnt[0]},${capAnt[1]}" data-fim="1" aria-label="Capítulo anterior: ${esc(LIVROS[capAnt[0]][0])} ${capAnt[1]}">${SETA_E}<span>${esc(LIVROS[capAnt[0]][1])} ${capAnt[1]}</span></button>` : '<span class="vazio"></span>';
+      : capAnt ? `<button class="btn clara mini" type="button" data-ir="${capAnt[0]},${capAnt[1]}" data-fim="1" aria-label="Capítulo anterior: ${esc(LIVROS[capAnt[0]][0])} ${capAnt[1]}">${SETA_E}<span>${esc(LIVROS[capAnt[0]][0])} ${capAnt[1]}</span></button>` : '<span class="vazio"></span>';
     const dir = pg < tot - 1
       ? `<button class="btn mini" type="button" data-pag="${pg + 1}" aria-label="Próxima página"><span>Próxima</span>${SETA_D}</button>`
-      : capProx ? `<button class="btn mini" type="button" data-ir="${capProx[0]},${capProx[1]}" aria-label="Próximo capítulo: ${esc(LIVROS[capProx[0]][0])} ${capProx[1]}"><span>${esc(LIVROS[capProx[0]][1])} ${capProx[1]}</span>${SETA_D}</button>` : '<span class="vazio"></span>';
+      : capProx ? `<button class="btn mini" type="button" data-ir="${capProx[0]},${capProx[1]}" aria-label="Próximo capítulo: ${esc(LIVROS[capProx[0]][0])} ${capProx[1]}"><span>${esc(LIVROS[capProx[0]][0])} ${capProx[1]}</span>${SETA_D}</button>` : '<span class="vazio"></span>';
     const meio = tot > 1
       ? `<div class="pag-nums">${nums.map((k) => k < 0 ? '<span aria-hidden="true">…</span>' : `<button type="button" data-pag="${k}" ${k === pg ? 'aria-current="page"' : ''} aria-label="Página ${k + 1}, versículos ${k * POR_PAG + 1} a ${Math.min(n, (k + 1) * POR_PAG)}">${k + 1}</button>`).join('')}</div><span class="pag-curta">${pg + 1} / ${tot}</span>`
       : `<span class="pag-curta sempre">${esc(LIVROS[l][0])} ${c}</span>`;
-    $('#rodape-cap').innerHTML = `<nav class="paginacao" aria-label="${tot > 1 ? 'Páginas do capítulo' : 'Capítulos'}" title="${tot > 1 ? 'Dica: as setas ← → do teclado mudam de página' : ''}">${esq}<div class="pag-meio">${meio}</div>${dir}</nav>`;
+    $('#rodape-cap').innerHTML = `<nav class="paginacao" aria-label="${tot > 1 ? 'Páginas do capítulo' : 'Capítulos'}" >${esq}<div class="pag-meio">${meio}</div>${dir}</nav>`;
     corpo.innerHTML = h;
   }
   function irPagina(k, foco) {
@@ -365,7 +369,7 @@
   function acaoVerso(acao, v) {
     const t = versoTexto(BIBLIA[pos.l][pos.c - 1][v - 1]), ref = refDe(v);
     if (acao === 'ouvir') { pararTudo(); narrandoCap = false; VOZ.narrar([t, falavel(ref)]); }
-    if (acao === 'copiar') copiar(`“${t}” (${ref}, Bíblia Livre)`, 'Versículo copiado!');
+    if (acao === 'copiar') copiar(`“${t}” (${ref}, ${I18N.nomeBiblia()})`, T('Versículo copiado!'));
     if (acao === 'link') copiar(linkDe(v), 'Link copiado!');
     if (acao === 'compartilhar') {
       if (navigator.share) navigator.share({ title: ref, text: `“${t}” (${ref})`, url: linkDe(v) }).catch(() => {});
@@ -374,24 +378,53 @@
   }
 
   let narrandoCap = false;
+  /* onde a leitura parou: ao apertar de novo, continua do mesmo versículo (fica guardado mesmo fechando o site) */
+  let pausa = guarda.ler('pausa-cap', null);
+  const pausaAqui = () => pausa && pausa.l === pos.l && pausa.c === pos.c && pausa.v > 1 ? pausa.v : 0;
+  function rotuloOuvir() {
+    const b = pag.querySelector('[data-ouvircap]');
+    if (!b || narrandoCap) return;
+    const v = pausaAqui();
+    b.querySelector('span').textContent = v ? T('Continuar do versículo {v}', { v: v }) : T('Ouvir capítulo');
+    b.dataset.rotulo = b.querySelector('span').textContent;
+    pag.querySelectorAll('.verso.parou').forEach((e) => e.classList.remove('parou'));
+    const el = v && pag.querySelector('#v-' + v);
+    if (el) el.classList.add('parou');
+  }
   function ouvirCap(botao) {
-    if (narrandoCap) { pararTudo(); narrandoCap = false; pag.dataset.lendo = 0; return; }
+    if (narrandoCap) {
+      const lendo = +pag.dataset.lendo || 0;
+      pararTudo(); narrandoCap = false; pag.dataset.lendo = 0;
+      pausa = lendo > 0 ? { l: pos.l, c: pos.c, v: lendo } : pausa;
+      guarda.por('pausa-cap', pausa);
+      rotuloOuvir();
+      return;
+    }
     pararTudo();
     const vs = (BIBLIA[pos.l][pos.c - 1] || []).map(versoTexto);
-    const ini = modo === 'versos' && nPags(vs.length) > 1 ? pg * POR_PAG : 0;
+    const ini = Math.max(0, (pausaAqui() || 1) - 1);
     narrandoCap = true;
-    botao.classList.add('ouvindo'); botao.dataset.rotulo = 'Ouvir capítulo'; botao.querySelector('span').textContent = 'Parar';
-    /* começa na página que está aberta */
-    VOZ.narrar([LIVROS[pos.l][0] + ', capítulo ' + pos.c + (ini ? ', a partir do versículo ' + (ini + 1) : '') + '.'].concat(vs.slice(ini)), {
+    pag.querySelectorAll('.verso.parou').forEach((e) => e.classList.remove('parou'));
+    botao.classList.add('ouvindo'); botao.querySelector('span').textContent = T('Parar');
+    VOZ.narrar([LIVROS[pos.l][0] + T(', capítulo ') + pos.c + (ini ? T(', a partir do versículo ') + (ini + 1) : '') + '.'].concat(vs.slice(ini)), {
       frase: (n, k) => {
+        if (k === 0) return;
         const vk = k + ini;
         pag.dataset.lendo = vk;
-        if (modo === 'versos' && vk > 0 && pagDe(vk, vs.length) !== pg) { pg = pagDe(vk, vs.length); selV = 0; desenharPagina(); }
         pag.querySelectorAll('#corpo-cap .lendo').forEach((e) => e.classList.remove('lendo'));
         const v = pag.querySelector('#v-' + vk);
-        if (v) { v.classList.add('lendo'); v.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        if (v) {
+          v.classList.add('lendo');
+          const c = $('#corpo-cap');
+          if (c && getComputedStyle(c).overflowY === 'auto') { const r = v.getBoundingClientRect(), rc = c.getBoundingClientRect(); if (r.top < rc.top || r.bottom > rc.bottom) c.scrollTo({ top: c.scrollTop + r.top - rc.top - 20, behavior: 'smooth' }); }
+          else v.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
       },
-      fim: () => { narrandoCap = false; pag.dataset.lendo = 0; limparMarcas(); }
+      fim: () => {
+        narrandoCap = false; pag.dataset.lendo = 0; limparMarcas();
+        if (pausaAqui()) { pausa = null; guarda.por('pausa-cap', null); }
+        rotuloOuvir();
+      }
     });
   }
   sel.addEventListener('change', () => abrirCap(+sel.value, 1, 0, 0, false));
@@ -437,7 +470,7 @@
       if (livroTodo) linhas.push('', 'Capítulo ' + c, '');
       (BIBLIA[pos.l][c - 1] || []).forEach((t, i) => linhas.push((i + 1) + ' ' + limpa(t)));
     });
-    linhas.push('', '—', 'Texto: Bíblia Livre, edição de 2018. Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles.', 'Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR): https://creativecommons.org/licenses/by/3.0/br/', 'Baixado de A Bíblia em desenhos: https://abibliaemdesenhos.com.br/');
+    linhas.push('', '—', ...(I18N.lingua() === 'pt' || !I18N.temBiblia() ? ['Texto: Bíblia Livre, edição de 2018. Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles.', 'Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR): https://creativecommons.org/licenses/by/3.0/br/'] : [I18N.nomeBiblia() + ' — ' + T('domínio público')]), 'Baixado de A Bíblia em desenhos: https://abibliaemdesenhos.com.br/');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
     a.download = (livroTodo ? nome : nome + ' ' + pos.c) + '.txt';
@@ -483,23 +516,25 @@
       return out + esc(txt.slice(ult));
     };
     const naHistoria = CENAS.map((c, i) => [c, i]).filter(([c]) => casa(norm(c.t + ' ' + c.x + ' ' + c.v))).slice(0, 6);
-    let html = `<h3>Resultados para “${esc(q)}”</h3>`;
+    let html = `<div class="pag-topo"><h3>${T('Resultados para “{q}”', { q: esc(q) })}</h3><button class="btn clara mini" type="button" data-ir="${pos.l},${pos.c}">${T('Voltar à leitura')}</button></div><div class="corpo-cap busca-res">`;
     if (naHistoria.length) {
       html += '<div class="res-grupo">Nas histórias desenhadas</div><div class="resultados">' +
         naHistoria.map(([c, i]) => `<button class="res" type="button" data-abrir="${i}"><b>${esc(c.t)}</b> · ${esc(c.r)}</button>`).join('') + '</div>';
     }
-    if (!pronta()) { pag.innerHTML = html + '<p>A Bíblia ainda está carregando. Tente de novo em um instante.</p>'; return; }
+    if (!pronta()) { pag.innerHTML = html + `<p>${T('A Bíblia ainda está carregando. Tente de novo em um instante.')}</p></div>`; return; }
     if (!indice) construirIndice();
     const achados = [];
     let n = 0;
     for (const it of indice) { if (casa(it[4])) { n++; if (achados.length < 150) achados.push(it); } }
-    html += `<div class="res-grupo">Na Bíblia: ${n.toLocaleString('pt-BR')} versículo${n === 1 ? '' : 's'}${n > 150 ? ' (mostrando os 150 primeiros)' : ''}</div>`;
+    html += `<div class="res-grupo">${T(n === 1 ? 'Na Bíblia: {n} versículo' : 'Na Bíblia: {n} versículos', { n: n.toLocaleString(I18N.html()) })}${n > 150 ? ' ' + T('(mostrando os 150 primeiros)') : ''}</div>`;
     html += n ? '<div class="resultados">' + achados.map(([l, c, v, t]) => `<button class="res" type="button" data-vai="${l},${c},${v}"><b>${esc(LIVROS[l][0])} ${c}:${v}</b> ${hl(t)}</button>`).join('') + '</div>'
-      : '<p>Nenhum versículo encontrado. Tente outra palavra, ou uma referência como João 3:16.</p>';
-    pag.innerHTML = html;
+      : `<p>${T('Nenhum versículo encontrado. Tente outra palavra, ou uma referência como João 3:16.')}</p>`;
+    pag.innerHTML = html + '</div>';
     pag.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   $('#form-busca').addEventListener('submit', (e) => { e.preventDefault(); buscar($('#busca').value); });
+  /* busca pelo botão do topo */
+  window.buscarBiblia = (txt) => { $('#busca').value = txt; buscar(txt); if (!lerRef(txt)) $('#ler-a-biblia').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('#sugestoes').innerHTML = ['João 3:16', 'Salmos 23', 'Romanos 8:28', '1 Coríntios 13', 'Isaías 53', 'amor', 'esperança', 'não temas'].map((s) => `<button class="chip" type="button" data-busca="${esc(s)}">${esc(s)}</button>`).join('');
   $('#sugestoes').addEventListener('click', (e) => { const b = e.target.closest('[data-busca]'); if (b) { $('#busca').value = b.dataset.busca; buscar(b.dataset.busca); } });
 
@@ -940,5 +975,14 @@
   const pedido = refUrl ? lerRef(refUrl) : null;
   if (pedido) { pos = { l: pedido.l, c: pedido.c }; history.replaceState(null, '', location.pathname + location.hash); }
   const iniciar = () => pedido ? (abrirCap(pedido.l, pedido.c, pedido.v, pedido.v2, false), setTimeout(() => { const v = $('#v-' + pedido.v); if (v) v.scrollIntoView({ block: 'center' }); }, 700)) : abrirCap(pos.l, pos.c, alvo, alvo, location.hash === '#ler-a-biblia' && alvo > 0);
-  if (pronta()) iniciar(); else { abrirCap(pos.l, pos.c, 0, 0, false); window.addEventListener('DOMContentLoaded', iniciar); }
+  const buscaUrl = new URLSearchParams(location.search).get('busca');
+  const comecar = () => { iniciar(); if (buscaUrl) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => window.buscarBiblia(buscaUrl), 300); } };
+  if (pronta()) comecar();
+  else {
+    abrirCap(pos.l, pos.c, 0, 0, false);
+    const sb = document.createElement('script');
+    sb.src = I18N.biblia();
+    sb.onload = () => { indice = null; comecar(); };
+    document.body.appendChild(sb);
+  }
 }
