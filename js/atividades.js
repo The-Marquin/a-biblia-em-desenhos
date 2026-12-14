@@ -29,7 +29,7 @@
     const [l, c, v] = b.dataset.biblia.split(',').map(Number);
     guarda.por('cap', { l: l, c: c });
     guarda.por('alvo', v);
-    location.href = 'index.html#ler-a-biblia';
+    location.href = './#ler-a-biblia';
   });
 
   /* ---------- abas ---------- */
@@ -141,7 +141,7 @@
         <div class="btns" style="justify-content:center">
           <button class="btn" type="button" id="q-comecar">Jogar de novo</button>
           <button class="btn clara" type="button" id="q-temas">Escolher outro tema</button>
-          <a class="btn azul" href="index.html#historia">Ler as histórias</a>
+          <a class="btn azul" href="./#historia">Ler as histórias</a>
         </div>
       </div></div>`;
     animar(app);

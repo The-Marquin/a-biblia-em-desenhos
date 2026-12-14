@@ -26,4 +26,4 @@ Dê dois cliques em `Abrir o site.bat` (precisa do Python instalado). Abrir o `i
 Uso livre e gratuito, **venda proibida**. Pode copiar e adaptar sem fins comerciais, citando a fonte.
 Texto bíblico: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0 BR. Nos outros idiomas: World English Bible, Reina-Valera 1909 e Louis Segond 1910, todas em domínio público (eBible.org).
 Os louvores pertencem aos seus artistas e são apenas incorporados do YouTube.
-Detalhes em [creditos.html](creditos.html).
+Detalhes em [creditos](https://abibliaemdesenhos.com.br/creditos).

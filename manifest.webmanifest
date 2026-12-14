@@ -3,7 +3,7 @@
   "short_name": "Bíblia em Desenhos",
   "description": "A Bíblia inteira contada em desenhos animados, com a Bíblia completa, louvores, atividades e o versículo do dia. Gratuito.",
   "lang": "pt-BR",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#2f9be0",
@@ -40,7 +40,7 @@
   "shortcuts": [
     {
       "name": "Versículo do dia",
-      "url": "./widget.html",
+      "url": "./widget",
       "icons": [
         {
           "src": "favicon/android-chrome-192x192.png",
@@ -50,7 +50,7 @@
     },
     {
       "name": "Ler a Bíblia",
-      "url": "./index.html#ler-a-biblia",
+      "url": "./#ler-a-biblia",
       "icons": [
         {
           "src": "favicon/android-chrome-192x192.png",
@@ -60,7 +60,7 @@
     },
     {
       "name": "Atividades",
-      "url": "./atividades.html",
+      "url": "./atividades",
       "icons": [
         {
           "src": "favicon/android-chrome-192x192.png",

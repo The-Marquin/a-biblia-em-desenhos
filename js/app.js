@@ -357,7 +357,7 @@
 
   /* ações de um versículo */
   const refDe = (v) => `${LIVROS[pos.l][0]} ${pos.c}:${v}`;
-  const linkDe = (v) => urlBase() + 'index.html?ref=' + encodeURIComponent(refDe(v)) + '#ler-a-biblia';
+  const linkDe = (v) => urlBase() + './?ref=' + encodeURIComponent(refDe(v)) + '#ler-a-biblia';
   const urlBase = () => location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://abibliaemdesenhos.com.br/';
   function avisoLeitor(t) {
     let a = $('#leitor-aviso');
@@ -531,21 +531,21 @@
       ['#louvores', 'Louvores', 'musicas louvor gospel hinos cancoes player'],
       ['#deus-te-ama', 'Deus te ama', 'salvacao oracao evangelho amor de deus'],
       ['#versiculo-do-dia', 'Versículo do dia', 'versiculo diario widget hoje instalar app'],
-      ['atividades.html#quiz', 'Quiz', 'atividades perguntas jogo'],
-      ['atividades.html#quem', 'Quem sou eu?', 'atividades personagens adivinhar jogo'],
-      ['atividades.html#versiculo', 'Complete o versículo', 'atividades memorizar jogo'],
-      ['atividades.html#livros', 'Livros da Bíblia', 'atividades ordem dos livros jogo'],
-      ['atividades.html#baloes', 'Salve os balões', 'atividades jogo baloes'],
-      ['atividades.html#vf', 'Verdadeiro ou falso', 'atividades jogo'],
-      ['atividades.html#pares', 'Ligue os pares', 'atividades jogo pares'],
-      ['atividades.html#quebra', 'Quebra-cabeça', 'atividades jogo quebra cabeca'],
-      ['atividades.html#cruzadinha', 'Cruzadinha', 'atividades palavras cruzadas jogo'],
-      ['atividades.html#memoria', 'Memória', 'atividades jogo da memoria'],
-      ['atividades.html#caca', 'Caça-palavras', 'atividades caca palavras jogo'],
-      ['atividades.html#ordem', 'Ordem da história', 'atividades sequencia jogo'],
-      ['atividades.html#colorir', 'Colorir', 'atividades pintar desenhos colorir'],
-      ['atividades.html#leituras', 'Leituras', 'atividades plano de leitura biblica'],
-      ['creditos.html', 'Créditos', 'creditos direitos autores licenca fontes']
+      ['atividades#quiz', 'Quiz', 'atividades perguntas jogo'],
+      ['atividades#quem', 'Quem sou eu?', 'atividades personagens adivinhar jogo'],
+      ['atividades#versiculo', 'Complete o versículo', 'atividades memorizar jogo'],
+      ['atividades#livros', 'Livros da Bíblia', 'atividades ordem dos livros jogo'],
+      ['atividades#baloes', 'Salve os balões', 'atividades jogo baloes'],
+      ['atividades#vf', 'Verdadeiro ou falso', 'atividades jogo'],
+      ['atividades#pares', 'Ligue os pares', 'atividades jogo pares'],
+      ['atividades#quebra', 'Quebra-cabeça', 'atividades jogo quebra cabeca'],
+      ['atividades#cruzadinha', 'Cruzadinha', 'atividades palavras cruzadas jogo'],
+      ['atividades#memoria', 'Memória', 'atividades jogo da memoria'],
+      ['atividades#caca', 'Caça-palavras', 'atividades caca palavras jogo'],
+      ['atividades#ordem', 'Ordem da história', 'atividades sequencia jogo'],
+      ['atividades#colorir', 'Colorir', 'atividades pintar desenhos colorir'],
+      ['atividades#leituras', 'Leituras', 'atividades plano de leitura biblica'],
+      ['creditos', 'Créditos', 'creditos direitos autores licenca fontes']
     ];
     const noSite = SITE.filter(([, t, k]) => casa(norm(T(t) + ' ' + t + ' ' + k))).slice(0, 8);
     if (noSite.length) {
@@ -1008,7 +1008,7 @@
     ajuda.hidden = false;
   });
   const urlSite = location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://abibliaemdesenhos.com.br/';
-  $('#codigo-txt').value = `<iframe src="${urlSite}widget.html?raio=20" title="Versículo do dia" width="100%" height="340" style="border:0;border-radius:20px;max-width:760px" loading="lazy"></iframe>`;
+  $('#codigo-txt').value = `<iframe src="${urlSite}widget?raio=20" title="Versículo do dia" width="100%" height="340" style="border:0;border-radius:20px;max-width:760px" loading="lazy"></iframe>`;
   $('#codigo-bt').addEventListener('click', (e) => { const c = $('#codigo'); c.hidden = !c.hidden; e.currentTarget.setAttribute('aria-expanded', !c.hidden); });
   $('#codigo-copiar').addEventListener('click', (e) => {
     const b = e.currentTarget, t = $('#codigo-txt');

@@ -3,7 +3,11 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '34';
+  var V = '35';
+  /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
+  if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
+    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
+  }
   /* idiomas já traduzidos (os outros aparecem só quando o arquivo de tradução estiver pronto) */
   var PRONTAS = ['pt', 'en', 'es', 'fr'];
   var LINGUAS = {
@@ -220,7 +224,7 @@ var I18N = (function () {
         txt = norm(txt); if (!txt) return;
         dlg.close();
         if (typeof window.buscarBiblia === 'function') window.buscarBiblia(txt);
-        else location.href = 'index.html?busca=' + encodeURIComponent(txt) + '#ler-a-biblia';
+        else location.href = './?busca=' + encodeURIComponent(txt) + '#ler-a-biblia';
       };
       dlg.querySelector('form').onsubmit = function (e) { e.preventDefault(); ir(campo.value); };
       dlg.querySelector('.busca-fechar').onclick = function () { dlg.close(); };

@@ -77,14 +77,14 @@
       <button type="button" id="compartilhar">Compartilhar</button>
       <button type="button" id="ontem" aria-label="Versículo do dia anterior">◀</button>
       <button type="button" id="amanha" aria-label="Voltar para hoje" hidden>Hoje ▶</button>
-      <a id="abrir" href="index.html#ler-a-biblia" target="_top">Ler o capítulo</a>
+      <a id="abrir" href="./#ler-a-biblia" target="_top">Ler o capítulo</a>
     </div>
   </div>
   <div class="aviso" id="aviso" role="status"></div>
-  <div class="fonte"><span id="nome-biblia">Bíblia Livre</span> · <a href="index.html" target="_top">A Bíblia em Desenhos</a></div>
+  <div class="fonte"><span id="nome-biblia">Bíblia Livre</span> · <a href="./" target="_top">A Bíblia em Desenhos</a></div>
 </div>
-<script src="js/idioma.js?v=34"></script>
-<script src="js/versiculo-dia.js?v=34"></script>
+<script src="js/idioma.js?v=35"></script>
+<script src="js/versiculo-dia.js?v=35"></script>
 <script>
 (function () {
   I18N.dados();
@@ -121,7 +121,7 @@
 
   /* liga cada referência ao leitor da Bíblia do site */
   function linkRef(ref) {
-    return 'index.html?ref=' + encodeURIComponent(ref) + '#ler-a-biblia';
+    return './?ref=' + encodeURIComponent(ref) + '#ler-a-biblia';
   }
   function mostrar() {
     var d = new Date(); d.setDate(d.getDate() + desvio);
@@ -141,7 +141,7 @@
   mostrar();
 
   function aviso(t) { var a = document.getElementById('aviso'); a.textContent = t; a.classList.add('on'); setTimeout(function () { a.classList.remove('on'); }, 1800); }
-  var textoCompleto = function () { return '“' + atual[1] + '” (' + atual[0] + ', ' + I18N.nomeBiblia() + ')\n' + SITE + 'widget.html'; };
+  var textoCompleto = function () { return '“' + atual[1] + '” (' + atual[0] + ', ' + I18N.nomeBiblia() + ')\n' + SITE + 'widget'; };
 
   var falando = false;
   document.getElementById('ouvir').onclick = function () {
@@ -161,7 +161,7 @@
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso(T('Versículo copiado!')); }, function () { aviso(T('Não deu para copiar')); });
   };
   document.getElementById('compartilhar').onclick = function () {
-    if (navigator.share) navigator.share({ title: T('Versículo do dia'), text: '“' + atual[1] + '” (' + atual[0] + ')', url: SITE + 'widget.html' }).catch(function () { });
+    if (navigator.share) navigator.share({ title: T('Versículo do dia'), text: '“' + atual[1] + '” (' + atual[0] + ')', url: SITE + 'widget' }).catch(function () { });
     else window.open('https://wa.me/?text=' + encodeURIComponent(textoCompleto()), '_blank', 'noopener');
   };
   document.getElementById('ontem').onclick = function () { desvio--; mostrar(); };

@@ -1,7 +1,7 @@
 /* Guarda o site no aparelho para abrir mais rápido e funcionar sem internet.
    Mude VERSAO sempre que publicar arquivos novos. */
-var VERSAO = 'bd-34';
-var BASE = ['./', 'index.html', 'atividades.html', 'creditos.html', 'widget.html', 'manifest.webmanifest', 'favicon/favicon.svg', 'favicon/android-chrome-192x192.png'];
+var VERSAO = 'bd-35';
+var BASE = ['./', 'atividades', 'creditos', 'widget', 'manifest.webmanifest', 'favicon/favicon.svg', 'favicon/android-chrome-192x192.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));
 });
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (r.mode === 'navigate') {
     e.respondWith(fetch(r).then(function (res) { var c = res.clone(); caches.open(VERSAO).then(function (k) { k.put(r, c); }); return res; })
-      .catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (x) { return x || caches.match('index.html'); }); }));
+      .catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (x) { return x || caches.match('./'); }); }));
     return;
   }
   e.respondWith(caches.match(r).then(function (x) {
