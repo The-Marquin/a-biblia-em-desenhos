@@ -13,6 +13,7 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **Histórias para os pequenos**: versão curta das 63 cenas e narração mais devagar quando a idade escolhida é 3 a 6 anos
 - **Versículo do dia**: widget animado que muda com a hora do dia, para ouvir, copiar, compartilhar ou colocar em outro site
 - **App**: o site pode ser instalado no celular ou no computador e abre mesmo sem internet
+- **Leitor da Bíblia**: um versículo por linha, em páginas de 10, com ouvir, copiar, compartilhar e link de cada versículo; opção de texto corrido, letra maior ou menor e setas do teclado
 - **Baixar a Bíblia**: cada capítulo ou livro inteiro em arquivo de texto
 
 ## Como abrir no computador

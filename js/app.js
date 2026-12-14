@@ -236,7 +236,25 @@
     const n = LIVROS[pos.l][2];
     caps.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" data-cap="${i + 1}" aria-current="${i + 1 === pos.c}" aria-label="Capítulo ${i + 1}">${i + 1}</button>`).join('');
   }
-  function abrirCap(l, c, v, v2, rolar) {
+  /* ---------- leitor: versículos separados, em páginas ---------- */
+  const POR_PAG = 10;
+  let modo = guarda.ler('leitor-modo', 'versos');      // 'versos' = um por linha, em páginas; 'corrido' = texto corrido
+  let fonte = guarda.ler('leitor-fonte', 19);
+  let pg = 0, selV = 0, marcados = [0, 0];
+  const nPags = (n) => (modo === 'corrido' || n <= POR_PAG + 2) ? 1 : Math.ceil(n / POR_PAG);
+  const pagDe = (v, n) => nPags(n) === 1 ? 0 : Math.min(nPags(n) - 1, Math.floor((v - 1) / POR_PAG));
+  /* texto do versículo: [palavra] = palavra acrescentada pelos tradutores (itálico); [(Álefe)]: = letra hebraica do Salmo 119 */
+  function versoHTML(t) {
+    let rot = '';
+    t = String(t).replace(/^\[\(([^)]*)\)\s*\]\s*:\s*/, (_, x) => { rot = x; return ''; });
+    const h = esc(t).replace(/\[\s*([^\]]*?)\s*\]/g, '<i class="acr" title="Palavra acrescentada pelos tradutores para dar sentido">$1</i>');
+    return (rot ? `<span class="letra-heb">${esc(rot)}</span>` : '') + h;
+  }
+  const versoTexto = (t) => String(t).replace(/^\[\([^)]*\)\s*\]\s*:\s*/, '').replace(/\[\s*([^\]]*?)\s*\]/g, '$1');
+  const SETA_E = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SETA_D = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function abrirCap(l, c, v, v2, rolar, ultimaPag) {
     pos = { l: l, c: c };
     guarda.por('cap', pos);
     sel.value = l;
@@ -247,44 +265,156 @@
     const anterior = c > 1 ? [l, c - 1] : (l > 0 ? [l - 1, LIVROS[l - 1][2]] : null);
     const proximo = c < LIVROS[l][2] ? [l, c + 1] : (l < 65 ? [l + 1, 1] : null);
     if (narrandoCap) { VOZ.parar(); narrandoCap = false; }
-    pag.innerHTML = `<h3>${esc(nome)} ${c} <span class="pequeno">${vs.length} versículos</span>
+    marcados = [v || 0, v2 || v || 0];
+    selV = 0;
+    pg = v ? pagDe(v, vs.length) : (ultimaPag ? nPags(vs.length) - 1 : 0);
+    pag.innerHTML = `<h3 id="cap-titulo" tabindex="-1">${esc(nome)} ${c} <span class="pequeno">${vs.length} versículos</span>
         <button class="btn sol mini" type="button" data-ouvircap="1" style="margin-left:auto">${ICO_SOM}<span>Ouvir capítulo</span></button></h3>
-      <div class="texto-b">${vs.map((t, i) => `<span id="v-${i + 1}"${v && i + 1 >= v && i + 1 <= v2 ? ' class="alvo"' : ''}><sup>${i + 1}</sup>${esc(t)} </span>`).join('')}</div>
+      <div class="ajustes-leitura" role="group" aria-label="Ajustes de leitura">
+        <div class="grupo-chips" role="group" aria-label="Como mostrar o texto">
+          <button class="chip" type="button" data-modo="versos" aria-pressed="${modo === 'versos'}">Por versículo</button>
+          <button class="chip" type="button" data-modo="corrido" aria-pressed="${modo === 'corrido'}">Texto corrido</button>
+        </div>
+        <div class="grupo-chips" role="group" aria-label="Tamanho da letra">
+          <button class="chip" type="button" data-fonte="-1" aria-label="Diminuir a letra">A−</button>
+          <button class="chip" type="button" data-fonte="1" aria-label="Aumentar a letra">A+</button>
+        </div>
+      </div>
+      <div id="corpo-cap"></div>
+      <p class="sr" id="pag-aviso" aria-live="polite"></p>
       <div class="baixar-cap">
         <span>Baixar para ler sem internet:</span>
         <button class="chip" type="button" data-baixar="cap">${esc(nome)} ${c}</button>
         <button class="chip" type="button" data-baixar="livro">O livro de ${esc(nome)} inteiro</button>
       </div>
       <div class="nav-cap">
-        ${anterior ? `<button class="btn sol mini" type="button" data-ir="${anterior[0]},${anterior[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#22303c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(LIVROS[anterior[0]][0])} ${anterior[1]}</button>` : '<span></span>'}
-        ${proximo ? `<button class="btn mini" type="button" data-ir="${proximo[0]},${proximo[1]}">${esc(LIVROS[proximo[0]][0])} ${proximo[1]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ''}
+        ${anterior ? `<button class="btn sol mini" type="button" data-ir="${anterior[0]},${anterior[1]}">${SETA_E}${esc(LIVROS[anterior[0]][0])} ${anterior[1]}</button>` : '<span></span>'}
+        ${proximo ? `<button class="btn mini" type="button" data-ir="${proximo[0]},${proximo[1]}">${esc(LIVROS[proximo[0]][0])} ${proximo[1]}${SETA_D}</button>` : ''}
       </div>`;
+    desenharPagina();
     if (rolar) {
       const alvo = v ? pag.querySelector('#v-' + v) : null;
       (alvo || pag).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: alvo ? 'center' : 'start' });
     }
   }
+
+  /* desenha só os versículos da página atual e os botões de página (não interrompe a narração) */
+  function desenharPagina() {
+    const corpo = $('#corpo-cap');
+    if (!corpo) return;
+    const vs = BIBLIA[pos.l][pos.c - 1] || [], n = vs.length, tot = nPags(n);
+    pg = Math.max(0, Math.min(tot - 1, pg));
+    const ini = tot === 1 ? 0 : pg * POR_PAG, fim = tot === 1 ? n : Math.min(n, ini + POR_PAG);
+    const marcado = (k) => marcados[0] && k >= marcados[0] && k <= marcados[1];
+    const l = pos.l, c = pos.c;
+    const capAnt = c > 1 ? [l, c - 1] : (l > 0 ? [l - 1, LIVROS[l - 1][2]] : null);
+    const capProx = c < LIVROS[l][2] ? [l, c + 1] : (l < 65 ? [l + 1, 1] : null);
+    const lendo = narrandoCap ? (pag.dataset.lendo | 0) : 0;
+    let h;
+    if (modo === 'corrido') {
+      h = `<div class="texto-b" style="font-size:${fonte}px">${vs.map((t, i) => `<span id="v-${i + 1}" class="${marcado(i + 1) ? 'alvo' : ''}${lendo === i + 1 ? ' lendo' : ''}"><sup>${i + 1}</sup>${versoHTML(t)} </span>`).join('')}</div>`;
+    } else {
+      h = `<ol class="versos" start="${ini + 1}" style="font-size:${fonte}px" aria-label="Versículos ${ini + 1} a ${fim}">` +
+        vs.slice(ini, fim).map((t, k) => {
+          const i = ini + k + 1;
+          return `<li class="verso${marcado(i) ? ' alvo' : ''}${selV === i ? ' sel' : ''}${lendo === i ? ' lendo' : ''}" id="v-${i}">
+            <button type="button" class="verso-bt" data-verso="${i}" aria-expanded="${selV === i}"><span class="num" aria-hidden="true">${i}</span><span class="vt"><span class="sr">Versículo ${i}: </span>${versoHTML(t)}</span></button>
+            ${selV === i ? `<div class="v-acoes" role="group" aria-label="Ações do versículo ${i}">
+              <button class="chip" type="button" data-vacao="ouvir">${ICO_SOM}Ouvir</button>
+              <button class="chip" type="button" data-vacao="copiar">Copiar</button>
+              <button class="chip" type="button" data-vacao="compartilhar">Compartilhar</button>
+              <button class="chip" type="button" data-vacao="link">Copiar link</button>
+            </div>` : ''}
+          </li>`;
+        }).join('') + '</ol>';
+      if (tot > 1) {
+        /* números das páginas: primeira, última e as vizinhas da atual */
+        const nums = [];
+        for (let k = 0; k < tot; k++) if (k === 0 || k === tot - 1 || Math.abs(k - pg) <= 1) nums.push(k); else if (nums[nums.length - 1] !== -1) nums.push(-1);
+        h += `<nav class="paginacao" aria-label="Páginas do capítulo">
+          ${pg > 0 ? `<button class="btn clara mini" type="button" data-pag="${pg - 1}" aria-label="Página anterior">${SETA_E}<span>Anterior</span></button>`
+            : capAnt ? `<button class="btn clara mini" type="button" data-ir="${capAnt[0]},${capAnt[1]}" data-fim="1" aria-label="Capítulo anterior: ${esc(LIVROS[capAnt[0]][0])} ${capAnt[1]}">${SETA_E}<span>${capAnt[0] === pos.l ? 'Cap. ' + capAnt[1] : esc(LIVROS[capAnt[0]][0]) + ' ' + capAnt[1]}</span></button>` : '<span></span>'}
+          <div class="pag-nums">${nums.map((k) => k < 0 ? '<span aria-hidden="true">…</span>' : `<button type="button" data-pag="${k}" ${k === pg ? 'aria-current="page"' : ''} aria-label="Página ${k + 1}, versículos ${k * POR_PAG + 1} a ${Math.min(n, (k + 1) * POR_PAG)}">${k + 1}</button>`).join('')}</div>
+          ${pg < tot - 1 ? `<button class="btn mini" type="button" data-pag="${pg + 1}" aria-label="Próxima página"><span>Próxima</span>${SETA_D}</button>`
+            : capProx ? `<button class="btn mini" type="button" data-ir="${capProx[0]},${capProx[1]}" aria-label="Próximo capítulo: ${esc(LIVROS[capProx[0]][0])} ${capProx[1]}"><span>${capProx[0] === pos.l ? 'Cap. ' + capProx[1] : esc(LIVROS[capProx[0]][0]) + ' 1'}</span>${SETA_D}</button>` : '<span></span>'}
+        </nav>
+        <p class="pag-info">Página ${pg + 1} de ${tot} · versículos ${ini + 1} a ${fim} · use as setas ← → do teclado</p>`;
+      }
+    }
+    corpo.innerHTML = h;
+  }
+  function irPagina(k, foco) {
+    const n = (BIBLIA[pos.l][pos.c - 1] || []).length, tot = nPags(n);
+    if (k < 0 || k >= tot) return;
+    pg = k; selV = 0;
+    desenharPagina();
+    $('#pag-aviso').textContent = `Página ${pg + 1} de ${tot}`;
+    if (foco) { $('#cap-titulo').focus({ preventScroll: true }); $('#cap-titulo').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+
+  /* ações de um versículo */
+  const refDe = (v) => `${LIVROS[pos.l][0]} ${pos.c}:${v}`;
+  const linkDe = (v) => urlBase() + 'index.html?ref=' + encodeURIComponent(refDe(v)) + '#ler-a-biblia';
+  const urlBase = () => location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://the-marquin.github.io/a-biblia-em-desenhos/';
+  function avisoLeitor(t) {
+    let a = $('#leitor-aviso');
+    if (!a) { a = document.createElement('div'); a.id = 'leitor-aviso'; a.className = 'leitor-aviso'; a.setAttribute('role', 'status'); document.body.appendChild(a); }
+    a.textContent = t; a.classList.add('on');
+    clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('on'), 1800);
+  }
+  const copiar = (t, ok) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => avisoLeitor(ok), () => avisoLeitor('Não deu para copiar'));
+  function acaoVerso(acao, v) {
+    const t = versoTexto(BIBLIA[pos.l][pos.c - 1][v - 1]), ref = refDe(v);
+    if (acao === 'ouvir') { pararTudo(); narrandoCap = false; VOZ.narrar([t, falavel(ref)]); }
+    if (acao === 'copiar') copiar(`“${t}” (${ref}, Bíblia Livre)`, 'Versículo copiado!');
+    if (acao === 'link') copiar(linkDe(v), 'Link copiado!');
+    if (acao === 'compartilhar') {
+      if (navigator.share) navigator.share({ title: ref, text: `“${t}” (${ref})`, url: linkDe(v) }).catch(() => {});
+      else window.open('https://wa.me/?text=' + encodeURIComponent(`“${t}” (${ref})\n${linkDe(v)}`), '_blank', 'noopener');
+    }
+  }
+
   let narrandoCap = false;
   function ouvirCap(botao) {
-    if (narrandoCap) { pararTudo(); narrandoCap = false; return; }
+    if (narrandoCap) { pararTudo(); narrandoCap = false; pag.dataset.lendo = 0; return; }
     pararTudo();
-    const vs = BIBLIA[pos.l][pos.c - 1] || [];
+    const vs = (BIBLIA[pos.l][pos.c - 1] || []).map(versoTexto);
+    const ini = modo === 'versos' && nPags(vs.length) > 1 ? pg * POR_PAG : 0;
     narrandoCap = true;
     botao.classList.add('ouvindo'); botao.dataset.rotulo = 'Ouvir capítulo'; botao.querySelector('span').textContent = 'Parar';
-    VOZ.narrar([LIVROS[pos.l][0] + ', capítulo ' + pos.c + '.'].concat(vs), {
+    /* começa na página que está aberta */
+    VOZ.narrar([LIVROS[pos.l][0] + ', capítulo ' + pos.c + (ini ? ', a partir do versículo ' + (ini + 1) : '') + '.'].concat(vs.slice(ini)), {
       frase: (n, k) => {
-        pag.querySelectorAll('.texto-b .lendo').forEach((e) => e.classList.remove('lendo'));
-        const v = pag.querySelector('#v-' + k);
+        const vk = k + ini;
+        pag.dataset.lendo = vk;
+        if (modo === 'versos' && vk > 0 && pagDe(vk, vs.length) !== pg) { pg = pagDe(vk, vs.length); selV = 0; desenharPagina(); }
+        pag.querySelectorAll('#corpo-cap .lendo').forEach((e) => e.classList.remove('lendo'));
+        const v = pag.querySelector('#v-' + vk);
         if (v) { v.classList.add('lendo'); v.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       },
-      fim: () => { narrandoCap = false; limparMarcas(); }
+      fim: () => { narrandoCap = false; pag.dataset.lendo = 0; limparMarcas(); }
     });
   }
   sel.addEventListener('change', () => abrirCap(+sel.value, 1, 0, 0, false));
   caps.addEventListener('click', (e) => { const b = e.target.closest('[data-cap]'); if (b) abrirCap(pos.l, +b.dataset.cap, 0, 0, true); });
   pag.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ir]');
-    if (b) { const [l, c] = b.dataset.ir.split(',').map(Number); abrirCap(l, c, 0, 0, true); }
+    if (b) { const [l, c] = b.dataset.ir.split(',').map(Number); abrirCap(l, c, 0, 0, true, !!b.dataset.fim); return; }
+    const pb = e.target.closest('[data-pag]');
+    if (pb) { irPagina(+pb.dataset.pag, true); return; }
+    const vb = e.target.closest('[data-verso]');
+    if (vb) { const k = +vb.dataset.verso; selV = selV === k ? 0 : k; desenharPagina(); const nb = pag.querySelector(`[data-verso="${k}"]`); if (nb) nb.focus(); return; }
+    const va = e.target.closest('[data-vacao]');
+    if (va) { acaoVerso(va.dataset.vacao, selV); return; }
+    const md = e.target.closest('[data-modo]');
+    if (md) {
+      const n = (BIBLIA[pos.l][pos.c - 1] || []).length, primeiro = modo === 'versos' ? pg * POR_PAG + 1 : 1;
+      modo = md.dataset.modo; guarda.por('leitor-modo', modo);
+      pag.querySelectorAll('[data-modo]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.modo === modo));
+      pg = pagDe(primeiro, n); selV = 0; desenharPagina(); return;
+    }
+    const fo = e.target.closest('[data-fonte]');
+    if (fo) { fonte = Math.max(15, Math.min(30, fonte + 2 * fo.dataset.fonte)); guarda.por('leitor-fonte', fonte); pag.querySelectorAll('.versos, .texto-b').forEach((x) => { x.style.fontSize = fonte + 'px'; }); return; }
     const bx = e.target.closest('[data-baixar]');
     if (bx) { baixarTexto(bx.dataset.baixar === 'livro'); return; }
     const oc = e.target.closest('[data-ouvircap]');
@@ -292,7 +422,12 @@
     const r = e.target.closest('[data-vai]');
     if (r) { const [l, c, v] = r.dataset.vai.split(',').map(Number); abrirCap(l, c, v, v, true); }
   });
-
+  /* setas do teclado mudam de página (quando não está digitando) */
+  pag.addEventListener('keydown', (e) => {
+    if (modo !== 'versos' || e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); irPagina(pg + 1, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); irPagina(pg - 1, true); }
+  });
   /* baixa o capítulo ou o livro inteiro num arquivo de texto, com a fonte e o aviso de uso livre */
   function baixarTexto(livroTodo) {
     const limpa = (x) => String(x).replace(/^\[\([^)]*\)\s*\]\s*:\s*/, '').replace(/\[\s*([^\]]*?)\s*\]/g, '$1');

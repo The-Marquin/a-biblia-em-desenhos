@@ -902,3 +902,37 @@ body.sem-rolar { overflow: hidden }
 
 /* ---------- baixar capítulo ---------- */
 .baixar-cap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 4px; font-weight: 700; font-size: 14px; color: #5b6670 }
+
+/* ---------- leitor da Bíblia: versículos separados e páginas ---------- */
+.pagina h3:focus { outline: none }
+.ajustes-leitura { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0 16px }
+.ajustes-leitura .grupo-chips { display: flex; gap: 6px; flex-wrap: wrap }
+.versos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-family: Georgia, "Times New Roman", serif; line-height: 1.6; max-width: 72ch }
+.verso { border-radius: 14px; border: 2px solid transparent; transition: background .3s, border-color .3s }
+.verso-bt { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 10px; width: 100%; padding: 8px 10px; cursor: pointer; border-radius: 12px; font: inherit; line-height: inherit; color: var(--ink) }
+.verso-bt:hover { background: var(--sand2) }
+.verso-bt:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px }
+.verso .num { justify-self: center; align-self: start; min-width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 99px; background: color-mix(in srgb, var(--coral) 14%, transparent); color: var(--coral); font: 800 .7em/1 Nunito, sans-serif; margin-top: .15em }
+.verso.alvo { background: color-mix(in srgb, var(--gold) 38%, transparent); border-color: color-mix(in srgb, var(--gold) 80%, transparent) }
+.verso.sel { background: var(--sand2); border-color: var(--line) }
+.verso.lendo { background: color-mix(in srgb, var(--gold) 55%, transparent) }
+.v-acoes { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px calc(2.4em + 20px); font-size: 15px }
+.v-acoes .chip svg { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px }
+.acr { color: var(--soft, #5b6670) }
+.letra-heb { display: block; font: 800 .72em/1.2 Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); margin-bottom: 2px }
+.paginacao { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; flex-wrap: wrap }
+.pag-nums { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center }
+.pag-nums button { min-width: 44px; min-height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); font: 800 15px Nunito, sans-serif; cursor: pointer }
+.pag-nums button[aria-current=page] { background: var(--sand); color: #22303c; box-shadow: 0 3px 0 var(--line) }
+.pag-nums button:focus-visible { outline: 3px solid var(--gold) }
+.pag-nums span { font-weight: 800; color: var(--soft, #5b6670) }
+.pag-info { text-align: center; font-size: 13px; color: var(--soft, #5b6670); margin: 8px 0 0 }
+.leitor-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; background: #22303c; color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 800; opacity: 0; transition: opacity .3s; pointer-events: none }
+.leitor-aviso.on { opacity: 1 }
+@media (max-width: 560px) {
+  .paginacao { justify-content: center }
+  .paginacao > .btn { flex: 1 1 40% }
+  .pag-nums { order: -1; flex-basis: 100% }
+  .v-acoes { padding-left: 10px }
+  .verso-bt { grid-template-columns: 2em minmax(0, 1fr); gap: 8px; padding: 8px 4px }
+}
