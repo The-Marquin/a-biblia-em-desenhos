@@ -240,7 +240,24 @@ var Interacao = (function () {
     setTimeout(function () { box.remove(); }, 3400);
   }
 
+  /* ---------- idade escolhida: 'pequenos' (3 a 6), 'criancas' (7 a 11) ou 'todos' (12 anos ou mais) ---------- */
+  var IDADES = [['pequenos', 'Pequenos', '3 a 6 anos'], ['criancas', 'Crianças', '7 a 11 anos'], ['todos', 'Jovens e adultos', '12 anos ou mais']];
+  function idade() { return ler('idade', ''); }
+  function definirIdade(v) { guardar('idade', v); try { window.dispatchEvent(new CustomEvent('idade', { detail: v })); } catch (e) { } }
+  /* botões de escolha da idade, para colocar em qualquer página */
+  function chipsIdade() {
+    var a = idade();
+    return IDADES.map(function (x) { return '<button class="chip idade-chip" type="button" data-idade="' + x[0] + '" aria-pressed="' + (x[0] === a) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>'; }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-idade]');
+    if (!b) return;
+    definirIdade(b.dataset.idade);
+    document.querySelectorAll('[data-idade]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.idade === b.dataset.idade); });
+  });
+
   return {
+    idade: idade, definirIdade: definirIdade, chipsIdade: chipsIdade, IDADES: IDADES,
     confete: confete,
     som: SOM, faiscas: faiscas,
     narrar: narrar, parar: parar, frases: frases,

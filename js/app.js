@@ -43,7 +43,20 @@
     '<path d="M150 200 C120 184 196 170 182 156 C172 146 206 132 214 112 L220 112 C216 134 188 148 196 158 C212 176 170 186 196 200Z" fill="#f2d49a" stroke="#22303c" stroke-width="2"/>' +
     d.arvore(40, 176, .9, '#e8503a') + d.arvore(290, 172, .8) + d.palmeira(76, 168, .6) + d.ovelha(260, 186) + d.ovelha(286, 192, .9, true) +
     d.P(196, 150, { c: '#e8503a', s: .35, m: 1, k: 1 }) + d.P(204, 146, { c: '#3aa6dd', s: .38, k: 2 }) + d.pomba(70, 80, .8) + d.pomba(110, 98, .5, true) + livroAberto;
-  $('#arte-abertura').innerHTML = d.cena(abertura, 'Uma Bíblia aberta diante de um caminho que leva a uma colina com uma cruz, sob o nascer do sol');
+  /* o desenho da abertura ocupa a tela toda: o céu e os morros continuam para a esquerda, onde fica o texto */
+  const extensao = '<rect x="-420" width="760" height="200" fill="url(#g-dawn)"/>' +
+    '<path d="M-420 150 C-330 118 -250 124 -170 138 S-60 116 4 150 V200 H-420Z" fill="#b7dfa0"/>' +
+    '<path d="M-420 176 C-320 152 -230 160 -150 170 S-40 150 4 176 V200 H-420Z" fill="#7cc36b" stroke="#22303c" stroke-width="2.5"/>' +
+    d.nuvem(-330, 30, .8) + d.nuvem(-190, 52, .6) + d.nuvem(-80, 22, .9) + d.pomba(-120, 70, .6) +
+    d.arvore(-250, 176, .8) + d.palmeira(-150, 170, .55) + d.ovelha(-60, 188, .9) + d.arbusto(-330, 186, .9);
+  const montarAbertura = () => {
+    const largo = matchMedia('(min-width: 761px)').matches;
+    $('#arte-abertura').innerHTML = d.cena(extensao + abertura, 'Uma Bíblia aberta diante de um caminho que leva a uma colina com uma cruz, sob o nascer do sol. Toque no desenho.')
+      .replace('viewBox="0 0 320 200"', 'viewBox="' + (largo ? '-300 0 620 200' : '120 0 200 200') + '" preserveAspectRatio="' + (largo ? 'xMaxYMax slice' : 'xMidYMax slice') + '"');
+    animar($('.abertura'));
+  };
+  montarAbertura();
+  matchMedia('(min-width: 761px)').addEventListener('change', montarAbertura);
 
   /* ---------- ícones das partes ---------- */
   const IC = [
@@ -59,13 +72,15 @@
   ];
   $('#trilha').innerHTML = PARTES.map((p, i) => `<a class="parada" href="#${p.id}" style="--c:${p.cor}"><div class="bola"><svg viewBox="0 0 40 40" aria-hidden="true">${IC[i]}</svg></div><b>${esc(p.n)}</b><span>${p.cenas.length} cenas</span></a>`).join('');
 
+  /* texto da cena: para os pequenos (3 a 6 anos) usa a versão curta, se houver */
+  const txt = (c) => (VOZ.idade() === 'pequenos' && window.HISTORIA_PEQUENOS && HISTORIA_PEQUENOS[c.t]) || c.x;
   /* ---------- as partes e cenas ---------- */
   const bolhas = () => [12, 28, 47, 63, 81, 92].map((x, i) => `<i style="left:${x}%;bottom:-40px;width:${18 + i * 7}px;height:${18 + i * 7}px;animation-delay:-${i * 1.6}s"></i>`).join('');
   let gi = 0;
   $('#partes').innerHTML = PARTES.map((p) => {
     const cenas = p.cenas.map((c) => {
       const i = gi++;
-      const fr = emFrases([c.t, c.x, c.v]);
+      const fr = emFrases([c.t, txt(c), c.v]);
       return `<article class="cena-bloco" id="cena-${i + 1}">
         <div class="quadro">${d.cena(c.s, 'Desenho: ' + esc(c.t))}<span class="num">${i + 1} de ${total}</span>${DEDO}</div>
         <div class="cena-texto">
@@ -96,6 +111,18 @@
   }).join('');
   animar(document);
 
+  /* quando a idade muda, troca o texto das cenas na hora */
+  window.addEventListener('idade', () => {
+    CENAS.forEach((c, i) => {
+      const el = document.querySelector('#cena-' + (i + 1) + ' .cena-texto p');
+      if (el) el.innerHTML = emFrases([c.t, txt(c), c.v])[1];
+    });
+    const nota = $('#idade-hist');
+    if (nota) nota.hidden = VOZ.idade() !== 'pequenos';
+    VOZ.definirVelocidade(VOZ.idade() === 'pequenos' ? 0.8 : 1);
+    document.querySelectorAll('[data-vel]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.vel === VOZ.velocidade()));
+  });
+  if ($('#idade-hist')) $('#idade-hist').hidden = VOZ.idade() !== 'pequenos';
   /* ---------- narrar cenas ---------- */
   let narrando = -1, noDialogo = false;
   function marcar(raiz, n) {
@@ -116,7 +143,7 @@
     const q = raiz.querySelector('.quadro');
     if (q) q.classList.add('falando');
     if (botao) { botao.classList.add('ouvindo'); const s = botao.querySelector('span'); if (s) { botao.dataset.rotulo = botao.dataset.rotulo || s.textContent; s.textContent = 'Parar'; } }
-    const ok = VOZ.narrar([c.t, c.x, c.v + ' ' + falavel(c.vr)], {
+    const ok = VOZ.narrar([c.t, txt(c), c.v + ' ' + falavel(c.vr)], {
       frase: (n) => marcar(raiz, n),
       fim: () => { limparMarcas(); narrando = -1; if (fim) fim(); }
     });
@@ -138,7 +165,7 @@
     guarda.por('cena', atual);
     const c = CENAS[atual], p = PARTES[c.parte];
     const corpo = $('#dl-corpo');
-    const fr = emFrases([c.t, c.x, c.v]);
+    const fr = emFrases([c.t, txt(c), c.v]);
     corpo.innerHTML = `<div class="quadro">${d.cena(c.s, 'Desenho: ' + esc(c.t))}${DEDO}</div>
       <div class="cena-texto"><span class="ref">${esc(p.n)} · ${esc(c.r)}</span><h3>${fr[0]}</h3><p>${fr[1]}</p>
       <blockquote class="versiculo">${fr[2]}<cite>${esc(c.vr)}</cite></blockquote></div>`;
@@ -223,6 +250,11 @@
     pag.innerHTML = `<h3>${esc(nome)} ${c} <span class="pequeno">${vs.length} versículos</span>
         <button class="btn sol mini" type="button" data-ouvircap="1" style="margin-left:auto">${ICO_SOM}<span>Ouvir capítulo</span></button></h3>
       <div class="texto-b">${vs.map((t, i) => `<span id="v-${i + 1}"${v && i + 1 >= v && i + 1 <= v2 ? ' class="alvo"' : ''}><sup>${i + 1}</sup>${esc(t)} </span>`).join('')}</div>
+      <div class="baixar-cap">
+        <span>Baixar para ler sem internet:</span>
+        <button class="chip" type="button" data-baixar="cap">${esc(nome)} ${c}</button>
+        <button class="chip" type="button" data-baixar="livro">O livro de ${esc(nome)} inteiro</button>
+      </div>
       <div class="nav-cap">
         ${anterior ? `<button class="btn sol mini" type="button" data-ir="${anterior[0]},${anterior[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#22303c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(LIVROS[anterior[0]][0])} ${anterior[1]}</button>` : '<span></span>'}
         ${proximo ? `<button class="btn mini" type="button" data-ir="${proximo[0]},${proximo[1]}">${esc(LIVROS[proximo[0]][0])} ${proximo[1]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ''}
@@ -253,11 +285,30 @@
   pag.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ir]');
     if (b) { const [l, c] = b.dataset.ir.split(',').map(Number); abrirCap(l, c, 0, 0, true); }
+    const bx = e.target.closest('[data-baixar]');
+    if (bx) { baixarTexto(bx.dataset.baixar === 'livro'); return; }
     const oc = e.target.closest('[data-ouvircap]');
     if (oc) { ouvirCap(oc); return; }
     const r = e.target.closest('[data-vai]');
     if (r) { const [l, c, v] = r.dataset.vai.split(',').map(Number); abrirCap(l, c, v, v, true); }
   });
+
+  /* baixa o capítulo ou o livro inteiro num arquivo de texto, com a fonte e o aviso de uso livre */
+  function baixarTexto(livroTodo) {
+    const limpa = (x) => String(x).replace(/^\[\([^)]*\)\s*\]\s*:\s*/, '').replace(/\[\s*([^\]]*?)\s*\]/g, '$1');
+    const nome = LIVROS[pos.l][0], caps = livroTodo ? Array.from({ length: LIVROS[pos.l][2] }, (_, i) => i + 1) : [pos.c];
+    const linhas = [livroTodo ? nome : nome + ' ' + pos.c, ''];
+    caps.forEach((c) => {
+      if (livroTodo) linhas.push('', 'Capítulo ' + c, '');
+      (BIBLIA[pos.l][c - 1] || []).forEach((t, i) => linhas.push((i + 1) + ' ' + limpa(t)));
+    });
+    linhas.push('', '—', 'Texto: Bíblia Livre, edição de 2018. Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles.', 'Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR): https://creativecommons.org/licenses/by/3.0/br/', 'Baixado de A Bíblia em desenhos: https://the-marquin.github.io/a-biblia-em-desenhos/');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/plain;charset=utf-8' }));
+    a.download = (livroTodo ? nome : nome + ' ' + pos.c) + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
 
   function abrirRef(txt) {
     const r = lerRef(txt);
@@ -710,6 +761,7 @@
     document.querySelectorAll('[data-vel]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.vel === VOZ.velocidade()));
   };
   marcarChips();
+  $('#idade-narrador').innerHTML = VOZ.chipsIdade();
   $('#narrador').addEventListener('click', (e) => {
     const v = e.target.closest('[data-voz]'), r = e.target.closest('[data-vel]');
     if (v) { VOZ.definirVoz(v.dataset.voz); marcarChips(); VOZ.narrar([v.dataset.voz === 'homem' ? 'Olá! Agora eu vou contar as histórias.' : 'Olá! Agora eu vou contar as histórias.']); }
@@ -720,9 +772,38 @@
   $('#sons').addEventListener('change', (e) => VOZ.definirSons(e.target.checked));
   if (!VOZ.temVoz()) $('#sem-voz').hidden = false;
 
+  /* ---------- versículo do dia: instalar o app e código para outros sites ---------- */
+  let pedidoInstalar = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; });
+  const jaInstalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (jaInstalado) $('#instalar').hidden = true;
+  $('#instalar').addEventListener('click', () => {
+    const ajuda = $('#instalar-ajuda');
+    if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar.userChoice.then(() => { pedidoInstalar = null; }); return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    ajuda.textContent = ios
+      ? 'No iPhone: toque no botão Compartilhar do Safari e depois em "Adicionar à Tela de Início".'
+      : 'No celular: abra o menu do navegador (⋮) e toque em "Instalar app" ou "Adicionar à tela inicial". No computador: use o ícone de instalar na barra de endereço do Chrome ou do Edge.';
+    ajuda.hidden = false;
+  });
+  const urlSite = location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://the-marquin.github.io/a-biblia-em-desenhos/';
+  $('#codigo-txt').value = `<iframe src="${urlSite}widget.html?raio=20" title="Versículo do dia" width="100%" height="340" style="border:0;border-radius:20px;max-width:760px" loading="lazy"></iframe>`;
+  $('#codigo-bt').addEventListener('click', (e) => { const c = $('#codigo'); c.hidden = !c.hidden; e.currentTarget.setAttribute('aria-expanded', !c.hidden); });
+  $('#codigo-copiar').addEventListener('click', (e) => {
+    const b = e.currentTarget, t = $('#codigo-txt');
+    t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { b.textContent = 'Copiado!'; }, () => { document.execCommand('copy'); b.textContent = 'Copiado!'; });
+    setTimeout(() => { b.textContent = 'Copiar código'; }, 2000);
+  });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
   /* ---------- quando a Bíblia terminar de carregar ---------- */
   const alvo = guarda.ler('alvo', 0);
   guarda.por('alvo', 0);
-  const iniciar = () => abrirCap(pos.l, pos.c, alvo, alvo, location.hash === '#ler-a-biblia' && alvo > 0);
+  /* endereço com ?ref=João 3:16 (vem do widget do versículo do dia) */
+  const refUrl = new URLSearchParams(location.search).get('ref');
+  const pedido = refUrl ? lerRef(refUrl) : null;
+  if (pedido) { pos = { l: pedido.l, c: pedido.c }; history.replaceState(null, '', location.pathname + location.hash); }
+  const iniciar = () => pedido ? (abrirCap(pedido.l, pedido.c, pedido.v, pedido.v2, false), setTimeout(() => { const v = $('#v-' + pedido.v); if (v) v.scrollIntoView({ block: 'center' }); }, 700)) : abrirCap(pos.l, pos.c, alvo, alvo, location.hash === '#ler-a-biblia' && alvo > 0);
   if (pronta()) iniciar(); else { abrirCap(pos.l, pos.c, 0, 0, false); window.addEventListener('DOMContentLoaded', iniciar); }
 }

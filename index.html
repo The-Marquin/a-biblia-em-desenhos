@@ -6,10 +6,14 @@
 <title>A Bíblia em desenhos</title>
 <meta name="claude:search" content="Site gratuito que conta a Bíblia inteira com desenhos animados, de Gênesis ao Apocalipse, em 63 cenas ilustradas com texto e versículo. Tem a Bíblia completa para ler e buscar versículos, os 66 livros resumidos, a vinda e a volta de Jesus, uma playlist de louvores e uma seção sobre o amor de Deus. Visual de livro infantil ilustrado, colorido, com botões animados.">
 <meta name="description" content="A Bíblia inteira contada em desenhos animados, com a Bíblia completa para ler e buscar, louvores e a mensagem do amor de Deus. Gratuito.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f9be0">
+<link rel="icon" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-apple-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=27">
+<link rel="stylesheet" href="css/estilo.css?v=28">
 </head>
 <body>
 
@@ -49,6 +53,7 @@
 
 <main id="inicio">
   <section class="band abertura">
+    <div class="palco" id="arte-abertura"></div>
     <div class="in">
       <div class="texto">
         <h1>A Bíblia inteira, contada em desenhos</h1>
@@ -67,8 +72,8 @@
             Ouvir louvores
           </a>
         </div>
+        <p class="dica-abertura"><span aria-hidden="true">👆</span> Toque no desenho: tudo se mexe e faz som!</p>
       </div>
-      <div class="palco" id="arte-abertura"></div>
     </div>
   </section>
   <div class="numeros">
@@ -77,6 +82,30 @@
     <div><b>31.102</b><span>versículos</span></div>
     <div><b>63</b><span>cenas desenhadas</span></div>
   </div>
+
+  <section class="band dia-sec" id="versiculo-do-dia">
+    <div class="in dia-grade">
+      <div class="dia-widget"><iframe src="widget.html" title="Versículo do dia" loading="lazy"></iframe></div>
+      <div class="dia-texto">
+        <h2>Versículo do dia</h2>
+        <p>Todo dia um versículo novo, com o céu que muda conforme a hora. Ouça, copie, mande para alguém ou leia o capítulo inteiro.</p>
+        <div class="btns">
+          <button class="btn" type="button" id="instalar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M12 7v8M8.5 11.5 12 15l3.5-3.5" fill="none" stroke="#e8503a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Instalar o app
+          </button>
+          <a class="btn clara" href="widget.html" target="_blank" rel="noopener">Abrir só o versículo</a>
+          <button class="btn sol" type="button" id="codigo-bt" aria-expanded="false">Colocar no meu site</button>
+        </div>
+        <p class="pequeno" id="instalar-ajuda" hidden></p>
+        <div class="codigo" id="codigo" hidden>
+          <p class="pequeno">Copie este código e cole no seu site ou blog. O versículo muda sozinho todo dia.</p>
+          <textarea id="codigo-txt" readonly rows="3"></textarea>
+          <button class="chip" type="button" id="codigo-copiar">Copiar código</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="band mapa" id="historia">
     <div class="in">
@@ -94,6 +123,8 @@
           <button class="chip" type="button" data-vel="1" aria-pressed="true">Normal</button>
           <button class="chip" type="button" data-vel="1.2" aria-pressed="false">Rápido</button>
         </div>
+        <div class="grupo-chips idade-grupo" role="group" aria-label="Idade de quem vai ouvir"><span>Para quem?</span><div class="idade-chips" id="idade-narrador"></div></div>
+        <p class="pequeno" id="idade-hist" hidden style="margin:0;flex-basis:100%">Modo para os pequenos: as histórias aparecem numa versão curta e a narração fica mais devagar.</p>
         <label class="interruptor"><input type="checkbox" id="sons" checked> Sons ao tocar nos desenhos</label>
         <button class="btn sol mini" type="button" id="testar-voz">Testar a voz</button>
         <p class="pequeno" id="sem-voz" hidden style="margin:0">Este navegador não tem voz em português. A narração funciona no Chrome, Edge e Safari.</p>
@@ -311,7 +342,8 @@
         <li><a href="#criancas">Para as crianças</a></li>
         <li><a href="#louvores">Louvores</a></li>
         <li><a href="#deus-te-ama">Deus te ama</a></li>
-        <li><a href="atividades.html">Atividades: 9 jogos bíblicos</a></li>
+        <li><a href="atividades.html">Atividades: 12 jogos bíblicos</a></li>
+        <li><a href="widget.html">Versículo do dia</a></li>
         <li><a href="atividades.html#colorir">Desenhos para colorir</a></li>
         <li><a href="atividades.html#leituras">Planos de leitura</a></li>
       </ul>
@@ -351,12 +383,13 @@
   </div>
 </dialog>
 
-<script src="js/desenhos.js?v=27"></script>
-<script src="js/interacao.js?v=27"></script>
-<script src="js/historia.js?v=27"></script>
-<script src="js/livros.js?v=27"></script>
-<script src="js/louvores.js?v=27"></script>
-<script src="js/app.js?v=27"></script>
-<script src="js/biblia.js?v=27" defer></script>
+<script src="js/desenhos.js?v=28"></script>
+<script src="js/interacao.js?v=28"></script>
+<script src="js/historia.js?v=28"></script>
+<script src="js/livros.js?v=28"></script>
+<script src="js/louvores.js?v=28"></script>
+<script src="js/historia-criancas.js?v=28"></script>
+<script src="js/app.js?v=28"></script>
+<script src="js/biblia.js?v=28" defer></script>
 </body>
 </html>

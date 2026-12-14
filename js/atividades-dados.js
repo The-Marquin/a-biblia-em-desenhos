@@ -136,3 +136,59 @@ var VERSICULOS = [
   ['João 8:32', 'E conhecereis a verdade, e a verdade vos libertará.', 'verdade', ['força', 'lei', 'estrada']],
   ['Atos 16:31', 'Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa.', 'salvo', ['rico', 'sábio', 'forte']]
 ];
+
+/* Ligue os pares: [personagem, o que combina com ele, referência] */
+var PARES = [
+  ['Noé', 'A arca e os animais', 'Gênesis 7:9'],
+  ['Abraão', 'Contar as estrelas do céu', 'Gênesis 15:5'],
+  ['José', 'A túnica colorida', 'Gênesis 37:3'],
+  ['Moisés', 'As tábuas dos Dez Mandamentos', 'Êxodo 34:29'],
+  ['Josué', 'As muralhas de Jericó', 'Josué 6:20'],
+  ['Gideão', 'Os trezentos homens', 'Juízes 7:7'],
+  ['Sansão', 'O cabelo comprido', 'Juízes 16:17'],
+  ['Rute', 'As espigas no campo', 'Rute 2:2'],
+  ['Samuel', 'A voz de Deus à noite', '1 Samuel 3:10'],
+  ['Davi', 'A funda e a pedra', '1 Samuel 17:49'],
+  ['Salomão', 'O templo de Jerusalém', '1 Reis 6:14'],
+  ['Elias', 'O fogo do céu', '1 Reis 18:38'],
+  ['Jonas', 'O grande peixe', 'Jonas 1:17'],
+  ['Daniel', 'A cova dos leões', 'Daniel 6:16'],
+  ['Ester', 'A coroa de rainha', 'Ester 2:17'],
+  ['Neemias', 'Reconstruir os muros', 'Neemias 2:17'],
+  ['Maria', 'A visita do anjo Gabriel', 'Lucas 1:26'],
+  ['João Batista', 'O batismo no rio Jordão', 'Mateus 3:13'],
+  ['Pedro', 'A rede de pesca', 'Lucas 5:6'],
+  ['Zaqueu', 'Subir na árvore', 'Lucas 19:4'],
+  ['Lázaro', 'Saiu do túmulo', 'João 11:44'],
+  ['O bom samaritano', 'Cuidou do homem ferido', 'Lucas 10:34'],
+  ['Paulo', 'A luz no caminho de Damasco', 'Atos 9:3'],
+  ['Tomé', 'Tocar nas marcas de Jesus', 'João 20:27']
+];
+
+/* Verdadeiro ou falso: [frase, é verdadeira?, explicação, referência] */
+var VF = [
+  ['Deus criou o mundo em seis dias e descansou no sétimo.', true, 'Gênesis conta que Deus descansou no sétimo dia.', 'Gênesis 2:2'],
+  ['Noé levou só os animais grandes para a arca.', false, 'Entraram animais de todas as espécies, grandes e pequenos.', 'Gênesis 7:14'],
+  ['O sinal da promessa de Deus a Noé foi o arco-íris.', true, 'Deus colocou o arco nas nuvens como sinal.', 'Gênesis 9:13'],
+  ['José foi vendido pelos próprios irmãos.', true, 'Os irmãos o venderam a mercadores que iam para o Egito.', 'Gênesis 37:28'],
+  ['Moisés abriu o rio Jordão com o cajado.', false, 'Foi o mar Vermelho que se abriu quando Moisés estendeu a mão.', 'Êxodo 14:21'],
+  ['No deserto, Deus mandou maná do céu para o povo comer.', true, 'O maná caía todas as manhãs.', 'Êxodo 16:15'],
+  ['As muralhas de Jericó caíram depois que o povo gritou e tocou as trombetas.', true, 'O povo rodeou a cidade por sete dias.', 'Josué 6:20'],
+  ['Davi venceu Golias com uma espada enorme.', false, 'Davi usou uma funda e uma pedra.', '1 Samuel 17:50'],
+  ['Jonas ficou três dias dentro de um grande peixe.', true, 'Depois o peixe o deixou na praia.', 'Jonas 1:17'],
+  ['Daniel foi jogado numa fornalha de fogo.', false, 'Daniel foi jogado na cova dos leões. Na fornalha estavam seus três amigos.', 'Daniel 6:16'],
+  ['Jesus nasceu em Belém.', true, 'Maria e José viajaram até Belém, onde Jesus nasceu.', 'Lucas 2:4'],
+  ['Os magos seguiram uma estrela até Jesus.', true, 'A estrela parou sobre o lugar onde estava o menino.', 'Mateus 2:9'],
+  ['Jesus foi batizado no mar da Galileia.', false, 'Jesus foi batizado por João no rio Jordão.', 'Mateus 3:13'],
+  ['Jesus transformou água em vinho numa festa de casamento.', true, 'Foi em Caná da Galileia, o primeiro sinal de Jesus.', 'João 2:11'],
+  ['Jesus escolheu sete discípulos.', false, 'Jesus escolheu doze discípulos.', 'Marcos 3:14'],
+  ['Com cinco pães e dois peixes, Jesus alimentou uma multidão.', true, 'Cerca de cinco mil homens comeram, e ainda sobraram doze cestos.', 'João 6:13'],
+  ['Zaqueu subiu numa árvore porque era baixinho.', true, 'Ele queria ver Jesus passar.', 'Lucas 19:4'],
+  ['Na parábola, o filho que voltou foi expulso pelo pai.', false, 'O pai correu, abraçou o filho e fez uma festa.', 'Lucas 15:20'],
+  ['Jesus ressuscitou no terceiro dia.', true, 'O túmulo estava vazio no primeiro dia da semana.', 'Lucas 24:6'],
+  ['Jesus disse que ia voltar.', true, 'Ele prometeu preparar um lugar e voltar para buscar os seus.', 'João 14:3'],
+  ['A Bíblia tem 66 livros.', true, 'São 39 no Antigo Testamento e 27 no Novo.', ''],
+  ['O primeiro livro do Novo Testamento é Apocalipse.', false, 'O primeiro é Mateus. Apocalipse é o último.', 'Mateus 1:1'],
+  ['O Salmo 23 começa com: o Senhor é meu pastor.', true, 'É um dos salmos mais conhecidos, escrito por Davi.', 'Salmos 23:1'],
+  ['Saulo, que perseguia os cristãos, passou a se chamar Paulo e anunciou Jesus.', true, 'Ele encontrou Jesus no caminho de Damasco.', 'Atos 9:3']
+];

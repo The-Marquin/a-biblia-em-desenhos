@@ -6,10 +6,14 @@
 <title>Atividades bíblicas</title>
 <meta name="claude:search" content="Página de atividades bíblicas gratuitas do site A Bíblia em desenhos. Tem um quiz ilustrado com perguntas sobre a Bíblia, desenhos animados que reagem ao toque e narração, e cruzadinhas bíblicas com dicas e versículos. Visual colorido de livro infantil, com botões animados e confete ao acertar.">
 <meta name="description" content="Quiz, cruzadinha, jogo da memória, caça-palavras, ordem da história e desenhos bíblicos para colorir. Tudo gratuito, para todas as idades.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f9be0">
+<link rel="icon" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-apple-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=27">
+<link rel="stylesheet" href="css/estilo.css?v=28">
 </head>
 <body>
 
@@ -47,7 +51,8 @@
   <section class="band ativ-topo">
     <div class="in">
       <h1>Atividades</h1>
-      <p class="lead">Aprenda brincando! Escolha uma atividade: são 9 jogos sobre a Bíblia, desenhos para colorir e leituras para cada dia.</p>
+      <p class="lead">Aprenda brincando! Escolha uma atividade: são 12 jogos sobre a Bíblia, desenhos para colorir e leituras para cada dia.</p>
+      <div class="filtro-idade" id="filtro-idade"></div>
       <div class="abas" role="tablist">
         <a class="btn aba" href="#quiz" role="tab" id="aba-quiz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#3aa6dd" stroke="#22303c" stroke-width="2"/><path d="M9 9.5a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#fff"/></svg>Quiz
@@ -63,6 +68,15 @@
         </a>
         <a class="btn aba" href="#baloes" role="tab">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15 q-1 4 1 7" fill="none" stroke="#22303c" stroke-width="1.4"/><ellipse cx="9" cy="9" rx="5.5" ry="6.5" fill="#e8503a" stroke="#22303c" stroke-width="1.8"/><path d="M16 17 q1 3 -1 5" fill="none" stroke="#22303c" stroke-width="1.4"/><ellipse cx="16" cy="11" rx="5" ry="6" fill="#ffc83a" stroke="#22303c" stroke-width="1.8"/></svg>Salve os balões
+        </a>
+        <a class="btn aba" href="#vf" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="10" height="14" rx="3" fill="#7cc36b" stroke="#22303c" stroke-width="2"/><path d="M4 12l2 2 3.5-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="5" width="10" height="14" rx="3" fill="#e8503a" stroke="#22303c" stroke-width="2"/><path d="M15.5 9.5l4 5M19.5 9.5l-4 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Verdadeiro ou falso
+        </a>
+        <a class="btn aba" href="#pares" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3" width="8" height="6" rx="2" fill="#ffc83a" stroke="#22303c" stroke-width="1.8"/><rect x="14.5" y="15" width="8" height="6" rx="2" fill="#ffc83a" stroke="#22303c" stroke-width="1.8"/><rect x="1.5" y="15" width="8" height="6" rx="2" fill="#9fd8f5" stroke="#22303c" stroke-width="1.8"/><rect x="14.5" y="3" width="8" height="6" rx="2" fill="#9fd8f5" stroke="#22303c" stroke-width="1.8"/><path d="M9.5 6l5 12M9.5 18l5-12" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg>Ligue os pares
+        </a>
+        <a class="btn aba" href="#quebra" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v3a2 2 0 1 0 4 0V3h7v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3z" fill="#3aa6dd" stroke="#22303c" stroke-width="1.8" stroke-linejoin="round"/></svg>Quebra-cabeça
         </a>
         <a class="btn aba" href="#cruzadinha" role="tab" id="aba-cruz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M2 9h20M2 15h20M9 2v20M15 2v20" stroke="#22303c" stroke-width="1.6"/><rect x="9" y="9" width="6" height="6" fill="#e8503a"/></svg>Cruzadinha
@@ -83,7 +97,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6 Q7 4 12 7 Q17 4 22 6 V20 Q17 18 12 21 Q7 18 2 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M12 7 V21" stroke="#22303c" stroke-width="2"/><path d="M5 10h4M5 13.5h4M15 10h4M15 13.5h3" stroke="#3aa6dd" stroke-width="1.8" stroke-linecap="round"/></svg>Leituras
         </a>
       </div>
-    </div>
     </div>
   </section>
 
@@ -176,6 +189,30 @@
     </div>
   </section>
 
+  <section class="band" id="vf" hidden>
+    <div class="in">
+      <h2 style="text-align:center">Verdadeiro ou falso</h2>
+      <p style="text-align:center;margin-inline:auto">Leia a frase sobre a Bíblia e diga se ela é verdadeira ou falsa.</p>
+      <div id="vf-app" class="jogo-app"></div>
+    </div>
+  </section>
+
+  <section class="band" id="pares" hidden>
+    <div class="in">
+      <h2 style="text-align:center">Ligue os pares</h2>
+      <p style="text-align:center;margin-inline:auto">Cada personagem da Bíblia combina com uma coisa da sua história. Ligue os dois!</p>
+      <div id="pares-app" class="jogo-app"></div>
+    </div>
+  </section>
+
+  <section class="band" id="quebra" hidden>
+    <div class="in">
+      <h2 style="text-align:center">Quebra-cabeça</h2>
+      <p style="text-align:center;margin-inline:auto">Monte os desenhos da história da Bíblia trocando as peças de lugar.</p>
+      <div id="quebra-app" class="jogo-app"></div>
+    </div>
+  </section>
+
   <section class="band" id="leituras" hidden>
     <div class="in">
       <h2 style="text-align:center">Leituras</h2>
@@ -208,16 +245,18 @@
   </div>
 </footer>
 
-<script src="js/desenhos.js?v=27"></script>
-<script src="js/interacao.js?v=27"></script>
-<script src="js/historia.js?v=27"></script>
-<script src="js/livros.js?v=27"></script>
-<script src="js/atividades-dados.js?v=27"></script>
-<script src="js/atividades.js?v=27"></script>
-<script src="js/colorir-dados.js?v=27"></script>
-<script src="js/jogos.js?v=27"></script>
-<script src="js/jogos2.js?v=27"></script>
-<script src="js/leituras-dados.js?v=27"></script>
-<script src="js/leituras.js?v=27"></script>
+<script src="js/desenhos.js?v=28"></script>
+<script src="js/interacao.js?v=28"></script>
+<script src="js/historia.js?v=28"></script>
+<script src="js/livros.js?v=28"></script>
+<script src="js/atividades-dados.js?v=28"></script>
+<script src="js/atividades.js?v=28"></script>
+<script src="js/colorir-dados.js?v=28"></script>
+<script src="js/jogos.js?v=28"></script>
+<script src="js/jogos2.js?v=28"></script>
+<script src="js/leituras-dados.js?v=28"></script>
+<script src="js/leituras.js?v=28"></script>
+<script src="js/historia-criancas.js?v=28"></script>
+<script src="js/jogos3.js?v=28"></script>
 </body>
 </html>

@@ -96,19 +96,27 @@ svg { display: block }
 .topo nav a:hover, .topo nav a:focus-visible { background: rgba(255, 255, 255, .22); transform: translateY(-2px); outline: none }
 @media (max-width: 860px) { .marca { width: 100%; margin: 0 } }
 
-/* ---------- abertura ---------- */
-.abertura { background: linear-gradient(#2f9be0, #8fd3f3); color: #fff; padding-bottom: 0; overflow: hidden }
-.abertura .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: end }
-.abertura h1 { text-shadow: 0 3px 0 rgba(0, 0, 0, .18) }
-.abertura p { color: #fff }
-.abertura .texto { padding-bottom: clamp(32px, 5vw, 70px) }
-.palco { border: 3px solid var(--line); border-bottom: 0; border-radius: 28px 28px 0 0; overflow: hidden; background: #fff; box-shadow: 0 -6px 0 rgba(0, 0, 0, .08) }
+/* ---------- abertura: o desenho ocupa a área toda e o texto fica dentro dele ---------- */
+.abertura { position: relative; color: #fff; padding: 0; overflow: hidden; min-height: min(80vh, 620px); display: flex; align-items: center; background: #f6b98a }
+.abertura .palco { position: absolute; inset: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; cursor: pointer }
+.abertura .palco svg.cena { width: 100%; height: 100%; display: block }
+.abertura::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(90deg, rgba(23, 52, 92, .72) 0%, rgba(23, 52, 92, .5) 34%, rgba(23, 52, 92, 0) 62%) }
+.abertura .in { position: relative; z-index: 2; width: 100%; pointer-events: none; padding-block: clamp(36px, 6vw, 80px) }
+.abertura .texto { max-width: 520px; pointer-events: auto }
+.abertura h1 { text-shadow: 0 3px 0 rgba(0, 0, 0, .25), 0 0 24px rgba(0, 0, 0, .25) }
+.abertura p { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .45) }
+.dica-abertura { margin: 18px 0 0; font-weight: 800; font-size: 15px; display: inline-flex; gap: 8px; align-items: center; background: rgba(255, 255, 255, .18); border: 2px solid rgba(255, 255, 255, .6); padding: 6px 14px; border-radius: 99px; backdrop-filter: blur(3px); animation: pulsa 2.4s ease-in-out infinite }
+.ja-tocou .dica-abertura { animation: none; opacity: .8 }
+@media (max-width: 760px) {
+  .abertura { min-height: min(86vh, 720px); align-items: flex-start }
+  .abertura::before { background: linear-gradient(180deg, rgba(23, 52, 92, .7) 0%, rgba(23, 52, 92, .45) 45%, rgba(23, 52, 92, 0) 72%) }
+  .abertura .in { padding-block: 26px 40% }
+}
 .numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--sand); border-block: 3px solid var(--line); color: #22303c }
 .numeros div { padding: 18px 12px; text-align: center; border-right: 3px solid var(--line) }
 .numeros div:last-child { border-right: 0 }
 .numeros b { display: block; font: 800 clamp(28px, 4vw, 42px)/1 "Baloo 2", sans-serif }
 .numeros span { font-size: 15px; font-weight: 700 }
-@media (max-width: 860px) { .abertura .in { grid-template-columns: minmax(0, 1fr) } .abertura .texto { padding-bottom: 8px } }
 @media (max-width: 560px) { .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)) } .numeros div:nth-child(2) { border-right: 0 } .numeros div:nth-child(-n+2) { border-bottom: 3px solid var(--line) } }
 
 /* ---------- mapa das partes ---------- */
@@ -829,3 +837,68 @@ body.sem-rolar { overflow: hidden }
 .teclado button:hover:not([disabled]) { transform: translateY(-2px) }
 .teclado button.tem { background: #c9f0c9; color: #12391a; box-shadow: none }
 .teclado button.nao { background: var(--bg2); color: var(--soft); opacity: .5; box-shadow: none }
+
+/* ---------- filtro de idade ---------- */
+.filtro-idade { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 12px 16px; margin: 0 0 18px; color: #22303c }
+.filtro-idade .idade-tit, .idade-tit { font: 800 19px/1 "Baloo 2", sans-serif }
+.idade-chips { display: flex; flex-wrap: wrap; gap: 8px }
+.idade-chip { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.1; padding: 6px 14px; min-height: 44px; justify-content: center }
+.idade-chip small { font-weight: 600; font-size: 12px; opacity: .8 }
+.filtro-idade .pequeno { flex-basis: 100%; margin: 0 }
+.link-bt { background: none; border: 0; padding: 0; color: #1f6fae; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer }
+.aba.fora-idade { opacity: .55 }
+
+/* ---------- quebra-cabeça ---------- */
+.quebra-area { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 18px; align-items: start }
+.quebra { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 3px; aspect-ratio: 16 / 10; background: var(--line); border: 3px solid var(--line); border-radius: 16px; overflow: hidden }
+.quebra.pronto { display: block; gap: 0 }
+.quebra-inteiro svg { display: block; width: 100%; height: 100% }
+.peca { padding: 0; border: 0; background: #fff; cursor: pointer; position: relative; display: block; min-height: 0; overflow: hidden; transition: transform .15s }
+.peca svg { display: block; width: 100%; height: 100% }
+.peca.sel { outline: 4px solid #ffc83a; outline-offset: -4px; transform: scale(.94); z-index: 1 }
+.peca:hover { filter: brightness(1.06) }
+.quebra-lado { color: #22303c; background: #fff; border: 3px solid var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 6px }
+.quebra-lado small { color: #5b6670; font-weight: 700 }
+.quebra-lado p { color: #22303c; margin: 0 }
+.quebra-modelo svg { width: 100%; display: block; border-radius: 10px; border: 2px solid var(--line) }
+@media (max-width: 700px) { .quebra-area { grid-template-columns: 1fr } .quebra-lado { grid-template-columns: 110px 1fr; align-items: center } .quebra-lado .quebra-modelo { grid-row: 1 / span 3 } }
+
+/* ---------- ligue os pares ---------- */
+.pares { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 10px; align-items: stretch }
+.pares-col, .pares-meio { display: grid; gap: 10px; grid-auto-rows: 1fr }
+.pares-meio span { display: grid; place-items: center; font-weight: 800; color: #9aa4ad }
+.par-bt { min-height: 54px; border: 3px solid var(--line); border-radius: 14px; background: #fff; font: 800 16px/1.2 Nunito, sans-serif; color: #22303c; padding: 8px 12px; cursor: pointer; box-shadow: 0 4px 0 var(--line); transition: transform .1s }
+.par-bt.dir { font-weight: 700; background: #fffaf0 }
+.par-bt.sel { background: #ffe9a8; transform: translateY(2px); box-shadow: 0 2px 0 var(--line) }
+.par-bt.feito { background: var(--cor); box-shadow: none; transform: translateY(4px); cursor: default }
+.treme { animation: treme-bt .4s }
+@keyframes treme-bt { 20% { transform: translateX(-6px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
+@media (max-width: 560px) { .pares { grid-template-columns: 1fr 1fr; } .pares-meio { display: none } .par-bt { font-size: 14px; min-height: 60px } }
+
+/* ---------- verdadeiro ou falso ---------- */
+.vf-frase { display: flex; gap: 12px; align-items: center; justify-content: center; text-align: center }
+.vf-frase p { font: 800 clamp(20px, 3vw, 26px)/1.3 "Baloo 2", sans-serif; margin: 0; max-width: 640px }
+.vf-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px auto 8px; max-width: 560px }
+.vf-bt { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 3px solid var(--line); border-radius: 20px; padding: 16px; font: 800 20px "Baloo 2", sans-serif; cursor: pointer; color: #fff; box-shadow: 0 6px 0 var(--line); transition: transform .1s }
+.vf-bt svg { width: 42px; height: 42px }
+.vf-bt.sim { background: #4fae55 }
+.vf-bt.nao { background: #e8503a }
+.vf-bt:disabled { opacity: .45; cursor: default }
+.vf-bt.certa { opacity: 1; outline: 5px solid #ffc83a; transform: translateY(3px); box-shadow: 0 3px 0 var(--line) }
+.vf-bt.errada { opacity: 1; filter: grayscale(.5) }
+.vf-bt:not(:disabled):active { transform: translateY(4px); box-shadow: 0 2px 0 var(--line) }
+
+/* ---------- versículo do dia ---------- */
+.dia-sec { background: #fff7e6; color: #22303c }
+.dia-sec h2, .dia-sec p { color: #22303c }
+.dia-grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: center }
+.dia-widget { border: 3px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 6px 0 var(--line); background: #2f9be0 }
+.dia-widget iframe { display: block; width: 100%; height: 340px; border: 0 }
+.dia-texto h2 { margin-top: 0 }
+.codigo { margin-top: 12px; display: grid; gap: 8px }
+.codigo textarea { width: 100%; font: 13px/1.4 ui-monospace, Consolas, monospace; border: 2px solid var(--line); border-radius: 12px; padding: 10px; resize: vertical }
+.codigo .chip { justify-self: start }
+@media (max-width: 860px) { .dia-grade { grid-template-columns: 1fr } .dia-widget iframe { height: 360px } }
+
+/* ---------- baixar capítulo ---------- */
+.baixar-cap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 4px; font-weight: 700; font-size: 14px; color: #5b6670 }

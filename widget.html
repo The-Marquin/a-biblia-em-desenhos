@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versículo do dia · A Bíblia em desenhos</title>
+<meta name="description" content="Um versículo da Bíblia por dia, animado, para ver no celular, instalar como app ou colocar no seu site.">
+<meta name="theme-color" content="#2f9be0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  html, body { margin: 0; height: 100% }
+  body { font-family: Nunito, system-ui, sans-serif; color: #fff; overflow: hidden; background: #1f6fae }
+  .w { position: relative; height: 100%; min-height: 240px; display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 5vw, 40px); overflow: hidden; border-radius: var(--raio, 0) }
+  .ceu { position: absolute; inset: 0; z-index: 0; transition: background 1s }
+  .dia .ceu { background: linear-gradient(#2f9be0, #8fd3f3 70%, #ffe3a6) }
+  .tarde .ceu { background: linear-gradient(#5a6fc8, #f6a26a 70%, #ffd38a) }
+  .noite .ceu { background: linear-gradient(#0f1a3c, #2b3a78 70%, #4a4f96) }
+  svg.fundo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none }
+  .astro { animation: brilha 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box }
+  .raios { animation: gira 40s linear infinite; transform-origin: center; transform-box: fill-box }
+  .nuvem { animation: passa linear infinite }
+  .estrela { animation: pisca 3s ease-in-out infinite }
+  .pomba { animation: voa 14s linear infinite }
+  .asa { animation: bate .5s ease-in-out infinite alternate; transform-origin: 0 0; transform-box: fill-box }
+  .morro { opacity: .95 }
+  @keyframes brilha { 50% { transform: scale(1.08) } }
+  @keyframes gira { to { transform: rotate(360deg) } }
+  @keyframes passa { from { transform: translateX(-30%) } to { transform: translateX(130vw) } }
+  @keyframes pisca { 50% { opacity: .2 } }
+  @keyframes voa { from { transform: translate(-80px, 20px) } 50% { transform: translate(50vw, -10px) } to { transform: translate(110vw, 10px) } }
+  @keyframes bate { to { transform: scaleY(-.4) } }
+  .conteudo { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; width: 100% }
+  .rotulo { display: inline-flex; align-items: center; gap: 8px; font: 800 14px/1 "Baloo 2", sans-serif; letter-spacing: .06em; text-transform: uppercase; background: rgba(0, 0, 0, .22); padding: 7px 12px; border-radius: 99px }
+  .rotulo i { width: 8px; height: 8px; border-radius: 50%; background: #ffc83a; animation: pisca 1.6s infinite }
+  blockquote { margin: 14px 0 8px; font: 800 clamp(20px, 4.2vw, 34px)/1.28 "Baloo 2", sans-serif; text-shadow: 0 2px 0 rgba(0, 0, 0, .2), 0 0 18px rgba(0, 0, 0, .25) }
+  blockquote span { display: inline-block; opacity: 0; transform: translateY(10px); animation: entra .5s forwards }
+  @keyframes entra { to { opacity: 1; transform: none } }
+  cite { display: block; font-style: normal; font-weight: 800; font-size: clamp(15px, 2.4vw, 18px); opacity: 0; animation: entra .6s forwards; text-shadow: 0 1px 3px rgba(0, 0, 0, .4) }
+  .bts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+  .bts button, .bts a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 2px solid #22303c; border-radius: 99px; background: #fff; color: #22303c; font: 800 14px Nunito, sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 #22303c }
+  .bts button:active, .bts a:active { transform: translateY(2px); box-shadow: 0 1px 0 #22303c }
+  .bts .sol { background: #ffc83a }
+  .bts svg { width: 18px; height: 18px }
+  .aviso { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; background: #22303c; color: #fff; padding: 8px 14px; border-radius: 99px; font-weight: 800; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none }
+  .aviso.on { opacity: 1 }
+  .fonte { position: absolute; right: 10px; bottom: 6px; z-index: 2; font-size: 10px; opacity: .75 }
+  .fonte a { color: inherit }
+  .mini .bts { display: none }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important } }
+</style>
+</head>
+<body>
+<div class="w" id="w">
+  <div class="ceu"></div>
+  <svg class="fundo" id="fundo" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="conteudo">
+    <span class="rotulo"><i></i><span id="quando">Versículo do dia</span></span>
+    <blockquote id="texto"></blockquote>
+    <cite id="ref"></cite>
+    <div class="bts">
+      <button type="button" class="sol" id="ouvir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg><span>Ouvir</span></button>
+      <button type="button" id="copiar">Copiar</button>
+      <button type="button" id="compartilhar">Compartilhar</button>
+      <button type="button" id="ontem" aria-label="Versículo do dia anterior">◀</button>
+      <button type="button" id="amanha" aria-label="Voltar para hoje" hidden>Hoje ▶</button>
+      <a id="abrir" href="index.html#ler-a-biblia" target="_top">Ler o capítulo</a>
+    </div>
+  </div>
+  <div class="aviso" id="aviso" role="status"></div>
+  <div class="fonte">Bíblia Livre · <a href="index.html" target="_top">A Bíblia em desenhos</a></div>
+</div>
+<script src="js/versiculo-dia.js?v=28"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var w = document.getElementById('w');
+  if (q.get('mini') === '1') w.classList.add('mini');
+  if (q.get('raio')) w.style.setProperty('--raio', (parseInt(q.get('raio'), 10) || 0) + 'px');
+  var SITE = 'https://the-marquin.github.io/a-biblia-em-desenhos/';
+  var desvio = 0, atual;
+
+  /* fundo animado: muda com a hora do dia (ou ?fundo=dia|tarde|noite) */
+  var h = new Date().getHours();
+  var periodo = q.get('fundo') || (h >= 6 && h < 16 ? 'dia' : h >= 16 && h < 19 ? 'tarde' : 'noite');
+  w.classList.add(periodo);
+  var nuvem = function (x, y, s, dur, atraso) {
+    return '<g class="nuvem" style="animation-duration:' + dur + 's;animation-delay:-' + atraso + 's"><g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="#fff" opacity="' + (periodo === 'noite' ? .25 : .9) + '"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="-22" cy="6" rx="22" ry="12"/><ellipse cx="24" cy="6" rx="24" ry="12"/><ellipse cx="4" cy="-10" rx="20" ry="14"/></g></g>';
+  };
+  var svg = '';
+  if (periodo === 'noite') {
+    for (var i = 0; i < 40; i++) svg += '<circle class="estrela" style="animation-delay:-' + (i * .37 % 3).toFixed(2) + 's" cx="' + (i * 197 % 800) + '" cy="' + (i * 83 % 200) + '" r="' + (1 + i % 3 * .6) + '" fill="#fff"/>';
+    svg += '<g class="astro"><circle cx="680" cy="70" r="30" fill="#fff4c2"/><circle cx="694" cy="62" r="26" fill="#2b3a78"/></g>';
+  } else {
+    var sx = periodo === 'dia' ? 660 : 640, sy = periodo === 'dia' ? 70 : 150;
+    svg += '<g class="raios" opacity=".25">' + Array.from({ length: 12 }, function (_, k) { var a = k * Math.PI / 6; return '<path d="M' + sx + ' ' + sy + ' L' + (sx + Math.cos(a) * 400) + ' ' + (sy + Math.sin(a) * 400) + ' L' + (sx + Math.cos(a + .18) * 400) + ' ' + (sy + Math.sin(a + .18) * 400) + 'Z" fill="#fff"/>'; }).join('') + '</g>';
+    svg += '<g class="astro"><circle cx="' + sx + '" cy="' + sy + '" r="46" fill="#fff3b0" opacity=".45"/><circle cx="' + sx + '" cy="' + sy + '" r="30" fill="#ffd54a" stroke="#22303c" stroke-width="3"/></g>';
+  }
+  svg += nuvem(0, 50, 1, 60, 10) + nuvem(0, 110, .7, 80, 50) + nuvem(0, 30, .55, 95, 20);
+  if (periodo !== 'noite') svg += '<g class="pomba"><g transform="translate(0 90)"><path d="M0 0 C10 -8 24 -6 30 0 L40 -4 L36 4 C26 10 8 8 0 0Z" fill="#fff" stroke="#22303c" stroke-width="2"/><path class="asa" d="M12 -2 L20 -18 L26 -2Z" fill="#fff" stroke="#22303c" stroke-width="2"/></g></g>';
+  var m1 = periodo === 'noite' ? '#24305e' : '#b7dfa0', m2 = periodo === 'noite' ? '#1a2448' : '#7cc36b';
+  svg += '<path class="morro" d="M0 260 C140 220 260 230 380 248 S640 214 800 246 V300 H0Z" fill="' + m1 + '"/><path class="morro" d="M0 284 C160 260 300 266 420 276 S680 256 800 274 V300 H0Z" fill="' + m2 + '" stroke="#22303c" stroke-width="3"/>';
+  document.getElementById('fundo').innerHTML = svg;
+
+  /* liga cada referência ao leitor da Bíblia do site */
+  function linkRef(ref) {
+    return 'index.html?ref=' + encodeURIComponent(ref) + '#ler-a-biblia';
+  }
+  function mostrar() {
+    var d = new Date(); d.setDate(d.getDate() + desvio);
+    atual = versiculoDoDia(d);
+    var palavras = atual[1].split(' ');
+    document.getElementById('texto').innerHTML = palavras.map(function (p, i) {
+      return '<span style="animation-delay:' + (i * .06).toFixed(2) + 's">' + p.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span>';
+    }).join(' ');
+    var ref = document.getElementById('ref');
+    ref.textContent = atual[0];
+    ref.style.animationDelay = (palavras.length * .06 + .1).toFixed(2) + 's';
+    ref.style.animation = 'none'; void ref.offsetWidth; ref.style.animation = '';
+    document.getElementById('quando').textContent = desvio === 0 ? 'Versículo do dia' : d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' });
+    document.getElementById('amanha').hidden = desvio === 0;
+    document.getElementById('abrir').href = linkRef(atual[0]);
+  }
+  mostrar();
+
+  function aviso(t) { var a = document.getElementById('aviso'); a.textContent = t; a.classList.add('on'); setTimeout(function () { a.classList.remove('on'); }, 1800); }
+  var textoCompleto = function () { return '“' + atual[1] + '” (' + atual[0] + ', Bíblia Livre)\n' + SITE + 'widget.html'; };
+
+  var falando = false;
+  document.getElementById('ouvir').onclick = function () {
+    var s = window.speechSynthesis, rot = this.querySelector('span');
+    if (!s) { aviso('Este navegador não tem voz'); return; }
+    if (falando) { s.cancel(); falando = false; rot.textContent = 'Ouvir'; return; }
+    var u = new SpeechSynthesisUtterance(atual[1] + ' ' + atual[0].replace(':', ', versículo ').replace('-', ' a '));
+    u.lang = 'pt-BR'; u.rate = .95;
+    var v = s.getVoices().filter(function (x) { return /^pt(-|_)BR/i.test(x.lang); })[0];
+    if (v) u.voice = v;
+    u.onend = function () { falando = false; rot.textContent = 'Ouvir'; };
+    falando = true; rot.textContent = 'Parar';
+    s.cancel(); s.speak(u);
+  };
+  document.getElementById('copiar').onclick = function () {
+    var t = textoCompleto();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { aviso('Versículo copiado!'); }, function () { aviso('Não deu para copiar'); });
+  };
+  document.getElementById('compartilhar').onclick = function () {
+    if (navigator.share) navigator.share({ title: 'Versículo do dia', text: '“' + atual[1] + '” (' + atual[0] + ')', url: SITE + 'widget.html' }).catch(function () { });
+    else window.open('https://wa.me/?text=' + encodeURIComponent(textoCompleto()), '_blank', 'noopener');
+  };
+  document.getElementById('ontem').onclick = function () { desvio--; mostrar(); };
+  document.getElementById('amanha').onclick = function () { desvio = 0; mostrar(); };
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { });
+})();
+</script>
+</body>
+</html>
