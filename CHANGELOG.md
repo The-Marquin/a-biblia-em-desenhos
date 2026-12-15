@@ -2,6 +2,12 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 57 — 15/12/2026
+- **5 jogos novos**: Sete dias da criação, Detetive bíblico, Quem disse isso?, Encontre a ovelha perdida e Pesca milagrosa (nova categoria "Agilidade").
+- Núcleo para os jogos novos: telas comuns (conversa, pergunta, montar, tela final), motor de arcade e motor de "encontrar na cena". Cada jogo novo tem o próprio arquivo e carrega só quando é aberto.
+- "Meu progresso" passou a carregar só quando é aberto (a página de Atividades ficou mais leve).
+- Agora são 22 jogos.
+
 ## 56 — 15/12/2026
 - **Atividades virou um portal**: vitrine com capas desenhadas, destaques e novidades, "Continue jogando", favoritas, categorias, busca e filtro por idade.
 - Cada jogo só carrega quando é aberto: a página abre com ~115 KB de JS em vez de ~430 KB.

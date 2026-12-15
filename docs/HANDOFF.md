@@ -4,8 +4,8 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (15/12/2026)
 
-- **Versão no ar:** 56.
-- **Fase do roadmap:** 1 concluída (vitrine, carregamento sob demanda, progresso, "Meu progresso"). **Próximo: Fase 2**, primeiros jogos novos, começando pelo `painel.js` e por `Jogos.registrar` (ver D-010).
+- **Versão no ar:** 57.
+- **Fase do roadmap:** 2 em andamento. Prontos (v57): núcleo dos jogos novos (`jogos.js`, `painel.js`, `arcade.js`, `cena-busca.js`) e 5 jogos: Sete dias da criação, Detetive bíblico, Quem disse isso?, Encontre a ovelha perdida e Pesca milagrosa. **Próximo (v58):** motores `mundo` e `construir`, Missão de Noé, Armadura de Deus, Cinco pães e dois peixes, Encontre as diferenças e Frutos do Espírito.
 - **Desenvolvimento:** só o Claude, por decisão do dono (ver D-009 em [DECISIONS.md](DECISIONS.md)).
 
 ## Para começar uma sessão

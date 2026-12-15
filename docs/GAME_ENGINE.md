@@ -26,53 +26,48 @@ Regra: **antes de escrever um jogo, veja se um motor já faz 80% dele**. Se não
 
 ## 2. Manifesto do jogo
 
-Cada jogo tem uma entrada em `js/nucleo/catalogo.js`:
+Cada jogo tem uma entrada em `js/nucleo/catalogo.js` (exemplo real, da Pesca milagrosa):
 
 ```js
 {
-  id: 'missao-noe',                 // único, vira o endereço atividades#missao-noe
-  nome: 'A missão de Noé',          // pt; traduzido por T()
-  desc: 'Junte os animais aos pares, guarde comida e entre na arca antes da chuva.',
-  cat: 'aventuras',                 // aventuras | arcade | raciocinio | criar | conhecimento | explorar | construir | musica | familia
-  motor: 'mundo',
-  capa: "ceu('day')+morros()+arca(160,120)", // desenho da capa (SVG gerado, sem imagem)
-  idades: ['criancas', 'jovens'],   // pequenos | criancas | jovens | adultos
-  dificuldades: ['facil', 'normal'],
-  refs: ['Gênesis 6–9'],
-  arquivo: 'js/jogos/missao-noe.js',
-  offline: true,
-  versao: 1,
-  conquistas: ['amigo-dos-animais', 'construtor-da-arca'],
-  lugares: ['Monte Ararate'],       // passaporte
-  personagens: ['Noé'],             // álbum
-  estado: 'pronto',                 // ideia | fazendo | teste | pronto
-  novo: '2027-01'                   // aparece em "Novidades" até 60 dias depois
+  id: 'pesca',                       // único, vira o endereço atividades#pesca
+  nome: 'Pesca milagrosa',           // em pt; a vitrine traduz com T()
+  cat: 'agilidade',                  // aventuras | conhecimento | raciocinio | agilidade | criar | familia | leitura
+  idades: 'pct',                     // p pequenos, c crianças, t jovens e adultos
+  novo: '2026-12', destaque: true,   // "novo" some da etiqueta ~75 dias depois
+  desc: 'Pedro não pegou nada a noite toda…',
+  refs: 'Lucas 5:1-11',
+  arquivo: 'js/jogos/pesca.js',      // o jogo
+  motores: ['js/nucleo/arcade.js'],  // motores que ele usa (carregados antes dele)
+  capa: function () { return d.ceu('day') + d.mar(90) + … }   // desenho SVG 320×200, sem imagem
 }
 ```
 
-A vitrine, os filtros, a busca, o passaporte, o álbum e as conquistas são montados **só** a partir dessas entradas. Jogo com `estado` diferente de `pronto` não aparece para o público (aparece com `?dev=1`).
+Ao abrir `atividades#pesca`, a vitrine carrega, uma vez só: os dados comuns, `nucleo/jogos.js`, `nucleo/painel.js`, os `motores` e o `arquivo`. A seção da página é criada sozinha (não precisa mexer no HTML). As conquistas, o passaporte (`LUGARES`) e o álbum (`ALBUM` no catálogo, fichas em `nucleo/meu-progresso.js`) são listas à parte.
 
 ## 3. Arquivo do jogo
 
 ```js
-/* A missão de Noé (Gênesis 6–9): … uma linha sobre o jogo … */
-Jogos.registrar('missao-noe', {
-  iniciar(el, ctx) {
-    // el: o <div> do jogo. ctx: { T, esc, idade, dificuldade, progresso, painel, som, salvo }
-    // ctx.salvo traz a partida salva (ou null) para "continuar".
-  },
-  salvar() { return { /* estado para continuar depois */ }; },
-  parar() { /* tirar listeners, cancelar requestAnimationFrame, parar narração */ }
-});
+/* Pesca milagrosa (Lucas 5:1-11): … uma linha sobre o jogo … */
+Jogos.registrar('pesca', (() => {
+  let jogo = null;
+  function iniciar(el, c) {
+    // el: o <div> do jogo. c (contexto): T, esc, D, som, voz, biblia(ref), embaralhar, sortear,
+    //   idade(), nivel() (0 pequenos, 1 crianças, 2 jovens e adultos), ref(r), vivo(), final({...})
+    // c.vivo() fica falso quando a pessoa sai do jogo: confira depois de cada await.
+  }
+  return { iniciar, parar() { if (jogo) jogo.parar(); } };   // parar: laços, listeners, sons
+})());
 ```
 
-Ao terminar, o jogo chama:
+Telas prontas em `nucleo/painel.js` (todas devolvem promessa, para usar com `await`):
 
-```js
-ctx.progresso.concluir('missao-noe', { estrelas: 3, pontos: 120, refs: ['Gênesis 7:1'] });
-```
+- `Painel.conversa(el, { arte, titulo, quem, fala, ref, botao })`
+- `Painel.escolha(el, { pergunta, citacao, opcoes, certa, explica, ref, topo })` → número de erros
+- `Painel.montar(el, { titulo, texto, partes })` → número de erros
+- `Painel.final(el, …)`, chamada por `c.final({ estrelas, pontos, titulo, texto, verso, ref, arte, deNovo })`: grava estrelas e XP (`Progresso.concluir`), confere conquistas e mostra estrelas, o versículo, "ler na Bíblia", "jogar de novo" e "todas as atividades".
 
-Isso grava estrelas e XP, confere conquistas e mostra a **tela final padrão**: o que aconteceu na Bíblia, a referência (com link para ler), estrelas, "jogar de novo" e "próximo jogo".
+Motores prontos: `Arcade.criar(el, { fundo, jogador, nasce, intervalo, tempo, vidas, acabou, aoPegar, aoFim })` e `Busca.criar(el, { cena, alvos, frente, cena2, alvos1, alvos2, aoAchar, aoFim })` (encontrar na cena e diferenças). Ver o comentário no topo de cada arquivo.
 
 ## 4. Regras que todo jogo segue
 

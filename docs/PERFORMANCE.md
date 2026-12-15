@@ -10,7 +10,7 @@
 
 | O quê | Limite | Hoje |
 |---|---|---|
-| JS da página de Atividades antes de abrir um jogo | 120 KB | ~430 KB (todos os jogos de uma vez) → resolver na Fase 1 |
+| JS da página de Atividades antes de abrir um jogo | 120 KB (arquivos sem compactar) | v57: ~111 KB (~33 KB transferidos, compactados). Antes da Fase 1: ~430 KB. "Meu progresso" e cada jogo carregam à parte. |
 | Um minijogo (código + dados) | 60 KB | jogos atuais: 12–40 KB |
 | Uma aventura (carga inicial) | 150 KB | Aventura no tempo de Jesus: 40 KB |
 | Imagens por jogo | 0 (SVG gerado) | 0 |

@@ -75,9 +75,28 @@ var CATALOGO = (function () {
       capa: function () { return fundo('#22303c', '#3b4f63') + '<path d="M180 16 L104 112 H152 L136 186 L220 80 H170Z" fill="#ffc83a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>' + C(64, 60, 26, '#fff') + '<path d="M64 60V44M64 60l12 8" stroke="#22303c" stroke-width="4" stroke-linecap="round"/>'; } },
     { id: 'leituras', nome: 'Leituras', cat: 'leitura', idades: 'pct',
       desc: 'Planos para ler a Bíblia um pouco por dia e textos curtos para refletir.', arquivos: ['js/leituras-dados.js', 'js/leituras.js'],
-      capa: function () { return fundo('#f3e6c8', '#e7d2a2') + '<path d="M40 60 Q100 44 160 70 Q220 44 280 60 V170 Q220 154 160 180 Q100 154 40 170Z" fill="#fff" stroke="#22303c" stroke-width="4" stroke-linejoin="round"/><path d="M160 70V180" stroke="#22303c" stroke-width="3"/><path d="M62 86h70M62 104h60M62 122h70M188 86h70M188 104h56M188 122h66" stroke="#9fc7e0" stroke-width="5" stroke-linecap="round"/>' + d.fogo(272, 44, .6); } }
+      capa: function () { return fundo('#f3e6c8', '#e7d2a2') + '<path d="M40 60 Q100 44 160 70 Q220 44 280 60 V170 Q220 154 160 180 Q100 154 40 170Z" fill="#fff" stroke="#22303c" stroke-width="4" stroke-linejoin="round"/><path d="M160 70V180" stroke="#22303c" stroke-width="3"/><path d="M62 86h70M62 104h60M62 122h70M188 86h70M188 104h56M188 122h66" stroke="#9fc7e0" stroke-width="5" stroke-linecap="round"/>' + d.fogo(272, 44, .6); } },
+    /* ---------- Fase 2: jogos novos, um arquivo cada (js/jogos/) ---------- */
+    { id: 'sete-dias', nome: 'Sete dias da criação', cat: 'conhecimento', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Descubra o que Deus criou em cada dia, da luz até o descanso do sétimo dia.', refs: 'Gênesis 1–2', arquivo: 'js/jogos/sete-dias.js',
+      capa: function () { return d.ceu('day') + '<rect width="106" height="200" fill="#1b2340"/><circle cx="53" cy="80" r="26" fill="#fff8dc" stroke="#ffc83a" stroke-width="5"/>' + d.mar(150, '#3a9bd8') + d.arvore(180, 150, .9, true) + d.pomba(250, 60, .7) + d.peixe(240, 178, 1, '#f08a3a') + TX(53, 160, '1–7', 34, '#fff'); } },
+    { id: 'detetive', nome: 'Detetive bíblico', cat: 'raciocinio', idades: 'ct', novo: '2026-12',
+      desc: 'Abra as pistas uma de cada vez e descubra quem é. Com menos pistas, você ganha mais pontos!', refs: 'Gênesis a Marcos', arquivo: 'js/jogos/detetive.js',
+      capa: function () { return fundo('#3b3170', '#4b3f8a') + R(60, 46, 130, 110, '#f3e6c8', 10) + R(78, 70, 80, 10, '#c9b48a', 5) + R(78, 92, 96, 10, '#c9b48a', 5) + R(78, 114, 60, 10, '#c9b48a', 5) + '<circle cx="210" cy="118" r="36" fill="#bfe6ff" fill-opacity=".8" stroke="#22303c" stroke-width="8"/><path d="M236 144 L272 180" stroke="#22303c" stroke-width="14" stroke-linecap="round"/>' + TX(210, 132, '?', 40, '#3b3170'); } },
+    { id: 'quem-disse', nome: 'Quem disse isso?', cat: 'conhecimento', idades: 'ct', novo: '2026-12',
+      desc: 'Frases famosas da Bíblia: descubra quem falou cada uma.', refs: 'Gênesis a Filipenses', arquivo: 'js/jogos/quem-disse.js',
+      capa: function () { return fundo('#e8503a', '#f07a62') + '<path d="M50 40 H270 Q286 40 286 56 V120 Q286 136 270 136 H130 L96 166 L104 136 H50 Q34 136 34 120 V56 Q34 40 50 40Z" fill="#fff" stroke="#22303c" stroke-width="4"/>' + TX(160, 108, '“ ? ”', 52, '#e8503a'); } },
+    { id: 'ovelha-perdida', nome: 'Encontre a ovelha perdida', cat: 'raciocinio', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Uma ovelhinha se perdeu! Procure por ela no pasto, entre as pedras, perto do rio e de noite.', refs: 'Lucas 15:3-7', arquivo: 'js/jogos/ovelha-perdida.js', motores: ['js/nucleo/cena-busca.js'],
+      capa: function () { return d.ceu('day') + d.morros(100, '#a9d692', '#86bb6c') + d.chao(130, '#8cc56b') + d.ovelha(200, 168, 1.3) + d.arbusto(232, 178, 1.3) + '<circle cx="110" cy="100" r="34" fill="#bfe6ff" fill-opacity=".5" stroke="#22303c" stroke-width="7"/><path d="M134 124 L166 156" stroke="#22303c" stroke-width="12" stroke-linecap="round"/>'; } },
+    { id: 'pesca', nome: 'Pesca milagrosa', cat: 'agilidade', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Pedro não pegou nada a noite toda. Agora, obedecendo a Jesus, mova a rede e pegue o máximo de peixes!', refs: 'Lucas 5:1-11', arquivo: 'js/jogos/pesca.js', motores: ['js/nucleo/arcade.js'],
+      capa: function () { return d.ceu('day') + d.mar(90, '#2f86c6') + '<rect y="100" width="320" height="100" fill="#1f6fae" opacity=".35"/>' + d.barco(150, 96, 1.1, true) + '<path d="M120 140 Q160 190 200 140Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/>' + d.peixe(80, 160, 1.1, '#f08a3a') + d.peixe(240, 150, 1.2, '#ffd23a', true) + d.peixe(160, 176, 1, '#e8503a'); } },
   ];
-  JOGOS.forEach(function (j) { j.carregar = COMUM.concat(j.arquivos); });
+  /* jogos novos: núcleo dos jogos + motores que usam + o arquivo do jogo */
+  JOGOS.forEach(function (j) {
+    j.carregar = j.arquivo ? COMUM.concat(['js/nucleo/jogos.js', 'js/nucleo/painel.js'], j.motores || [], [j.arquivo]) : COMUM.concat(j.arquivos);
+  });
   return JOGOS;
 })();
 
@@ -86,39 +105,15 @@ var CATEGORIAS = [
   ['aventuras', 'Aventuras', '#e8503a'],
   ['conhecimento', 'Conhecimento bíblico', '#3aa6dd'],
   ['raciocinio', 'Raciocínio e quebra-cabeças', '#8b5aa8'],
+  ['agilidade', 'Agilidade', '#2f86c6'],
   ['criar', 'Criatividade', '#f08a3a'],
   ['familia', 'Família e EBD', '#3b8a3b'],
   ['leitura', 'Leitura e reflexão', '#a66a3a']
 ];
 
-/* passaporte: lugares que as aventuras carimbam (os que ainda não têm jogo aparecem como "em breve") */
-var LUGARES = [
-  ['Belém', 'Lucas 2:4'], ['Nazaré', 'Lucas 2:51'], ['Rio Jordão', 'Mateus 3:13'], ['Mar da Galileia', 'Lucas 5:1'],
-  ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
-  ['Egito', 'Êxodo 1:1', 1], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Nínive', 'Jonas 3:3', 1], ['Roma', 'Atos 28:16', 1]
-];
-
-/* álbum de personagens: desenho, resumo, acontecimentos, referências e o que aprendemos */
-var ALBUM = [
-  { id: 'jose', nome: 'José', p: { c: '#c98a52', b: 1 }, resumo: 'Carpinteiro de Nazaré, marido de Maria. Cuidou de Jesus desde o nascimento.',
-    fatos: ['Obedeceu ao anjo e recebeu Maria como esposa', 'Levou a família para Belém e depois para o Egito', 'Ensinou a Jesus o trabalho de carpinteiro'], refs: 'Mateus 1:20–24 · Lucas 2:4 · Mateus 13:55',
-    ensino: 'Obedecer a Deus mesmo quando não entendemos tudo.' },
-  { id: 'joao-batista', nome: 'João Batista', p: { c: '#8a6a4a', b: 1 }, resumo: 'Profeta que preparou o caminho para Jesus, pregando no deserto e batizando no rio Jordão.',
-    fatos: ['Chamou o povo ao arrependimento', 'Batizou Jesus no rio Jordão', 'Disse: Eis o Cordeiro de Deus'], refs: 'Mateus 3:1–17 · João 1:29',
-    ensino: 'Apontar para Jesus, e não para nós mesmos.' },
-  { id: 'pedro', nome: 'Pedro', p: { c: '#4f7a9a', b: 1 }, resumo: 'Pescador da Galileia chamado por Jesus para ser pescador de gente. Tornou-se um dos líderes da igreja.',
-    fatos: ['Deixou as redes para seguir Jesus', 'Andou sobre as águas', 'Pregou no dia de Pentecostes'], refs: 'Lucas 5:1–11 · Mateus 14:29 · Atos 2:14',
-    ensino: 'Jesus perdoa e dá uma nova chance a quem volta para ele.' },
-  { id: 'menino', nome: 'O menino do lanche', p: { c: '#f4c66a', k: 1 }, resumo: 'Um menino que tinha cinco pães e dois peixes e os entregou a Jesus.',
-    fatos: ['Entregou o pouco que tinha', 'Jesus multiplicou o lanche', 'Mais de cinco mil pessoas comeram'], refs: 'João 6:9–13',
-    ensino: 'Nas mãos de Jesus, o pouco se torna muito.' },
-  { id: 'maria-madalena', nome: 'Maria Madalena', p: { c: '#9fc7e0', m: 1 }, resumo: 'Seguidora de Jesus que esteve junto à cruz e foi a primeira a vê-lo ressuscitado.',
-    fatos: ['Seguiu Jesus e o ajudou', 'Ficou perto da cruz', 'Encontrou o túmulo vazio e anunciou: Vi o Senhor!'], refs: 'Lucas 8:2 · João 20:1–18',
-    ensino: 'Contar a boa notícia de que Jesus está vivo.' },
-  { id: 'jesus', nome: 'Jesus', jesus: true, resumo: 'O Filho de Deus, que nasceu em Belém, ensinou, curou, morreu na cruz por nós e ressuscitou.',
-    fatos: ['Nasceu em Belém', 'Foi batizado no rio Jordão', 'Morreu na cruz e ressuscitou ao terceiro dia'], refs: 'Lucas 2:7 · Mateus 3:16 · Mateus 28:6',
-    ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' }
-];
+/* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
+var ALBUM = [['jose', 'José'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['jesus', 'Jesus']]
+  .map(function (a) { return { id: a[0], nome: a[1] }; });
 
 /* conquistas: id, nome, como ganhar, ícone, teste (recebe o progresso) */
 var CONQUISTAS = [

@@ -1,0 +1,122 @@
+/* Núcleo: telas comuns dos jogos novos, para não repetir em cada jogo.
+   Painel.escolha (pergunta com opções), Painel.montar (tocar as peças na ordem), Painel.conversa
+   (alguém fala), Painel.final (estrelas, referência bíblica, jogar de novo). Cada uma desenha dentro
+   de um elemento e devolve uma promessa, para o jogo seguir com await. */
+var Painel = (function () {
+  var T = BD.T, esc = BD.esc;
+  var VOZ = window.Interacao;
+  function som(n) { try { if (VOZ && VOZ.som[n]) VOZ.som[n](); } catch (e) { } }
+  var ESTRELA = function (on) { return '<svg viewBox="0 0 40 40" class="' + (on ? 'on' : '') + '" aria-hidden="true"><path d="M20 3l5 11 12 1.4-9 8 2.6 12L20 29.5 9.4 35.4 12 23.4l-9-8L15 14z" fill="' + (on ? '#ffc83a' : '#d9d2c2') + '" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/></svg>'; };
+  function estrelas(n) { return '<div class="estrelas" role="img" aria-label="' + esc(T('{n} de 3 estrelas', { n: n })) + '">' + [0, 1, 2].map(function (i) { return ESTRELA(i < n); }).join('') + '</div>'; }
+  function arte(svg, rotulo) { return svg ? '<div class="jg-arte">' + (svg.indexOf('<svg') === 0 ? svg : D.cena(svg, esc(rotulo || ''))) + '</div>' : ''; }
+  function sub(o) { return o.sub ? '<p class="jg-sub">' + esc(o.sub) + '</p>' : ''; }
+  function foco(el) { var b = el.querySelector('button:not([disabled])'); if (b) b.focus({ preventScroll: true }); }
+  function ouvir(el, textos) {
+    var b = el.querySelector('.jg-ouvir');
+    if (b && VOZ) b.onclick = function () { VOZ.narrar(textos); };
+  }
+  var BT_OUVIR = function () { return '<button class="btn clara mini jg-ouvir" type="button">🔊 ' + esc(T('Ouvir')) + '</button>'; };
+
+  /* alguém fala; o jogo segue quando a pessoa toca em "Continuar" */
+  function conversa(el, o) {
+    return new Promise(function (ok) {
+      el.innerHTML = '<div class="painel-jogo jg-conversa">' + arte(o.arte, o.quem) + '<div class="corpo">' + sub(o) +
+        (o.titulo ? '<h3>' + esc(o.titulo) + '</h3>' : '') +
+        '<p class="jg-fala">' + (o.quem ? '<b>' + esc(o.quem) + ':</b> ' : '') + esc(o.fala) + '</p>' +
+        (o.ref ? '<p class="jg-ref">' + Jogos.biblia(o.ref) + '</p>' : '') +
+        '<div class="btns"><button class="btn sol" type="button" data-ok>' + esc(o.botao || T('Continuar')) + '</button>' + BT_OUVIR() + '</div></div></div>';
+      ouvir(el, [(o.quem ? o.quem + '. ' : '') + o.fala]);
+      el.querySelector('[data-ok]').onclick = function () { if (VOZ) VOZ.parar(); ok(); };
+      foco(el); som('pessoa');
+    });
+  }
+
+  /* pergunta com opções. o.opcoes: textos ou { t, svg }; o.certa: índice da certa.
+     Resolve com o número de erros antes de acertar. */
+  function escolha(el, o) {
+    return new Promise(function (ok) {
+      var ops = o.opcoes.map(function (x, i) { return { x: typeof x === 'string' ? { t: x } : x, i: i }; });
+      if (o.embaralhar !== false) ops = BD.embaralhar(ops);
+      var comArte = ops.some(function (p) { return p.x.svg; });
+      var erros = 0;
+      el.innerHTML = '<div class="painel-jogo jg-escolha">' + (o.topo || '') + arte(o.arte, o.pergunta) + '<div class="corpo">' + sub(o) +
+        '<h3 class="jg-pergunta">' + esc(o.pergunta) + '</h3>' + (o.citacao ? '<blockquote class="jg-citacao">“' + esc(o.citacao) + '”</blockquote>' : '') + (o.texto ? '<p>' + esc(o.texto) + '</p>' : '') +
+        '<div class="jg-ops' + (comArte ? ' com-arte' : '') + '">' + ops.map(function (p) {
+          return '<button class="btn clara jg-op" type="button" data-i="' + p.i + '">' + (p.x.svg ? '<svg viewBox="0 0 320 200" aria-hidden="true">' + p.x.svg + '</svg>' : '') + '<span>' + esc(p.x.t) + '</span></button>';
+        }).join('') + '</div><div class="jg-explica" aria-live="polite"></div>' +
+        (o.ouvir !== false ? '<div class="btns jg-acoes">' + BT_OUVIR() + '</div>' : '') + '</div></div>';
+      ouvir(el, [o.pergunta].concat(o.citacao ? [o.citacao] : [], ops.map(function (p) { return p.x.t; })));
+      var caixa = el.querySelector('.jg-ops');
+      caixa.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-i]'); if (!b || b.disabled) return;
+        if (+b.dataset.i === o.certa) {
+          som('acerto'); b.classList.add('certo');
+          caixa.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+          var ex = el.querySelector('.jg-explica');
+          ex.innerHTML = '<div class="explica"><b>' + esc(erros ? T('Isso mesmo!') : T('Acertou!')) + '</b>' + (o.explica ? '<p>' + esc(o.explica) + '</p>' : '') +
+            '<div class="btns">' + (o.ref ? Jogos.biblia(o.ref) : '') + '<button class="btn sol" type="button" data-seguir>' + esc(o.seguir || T('Continuar')) + '</button></div></div>';
+          var s = ex.querySelector('[data-seguir]');
+          s.onclick = function () { if (VOZ) VOZ.parar(); ok(erros); };
+          s.focus({ preventScroll: true });
+          if (o.aoAcertar) o.aoAcertar(erros);
+        } else {
+          erros++; som('erro'); b.disabled = true; b.classList.add('errado');
+          if (o.aoErrar) o.aoErrar(erros);
+        }
+      });
+      foco(el);
+    });
+  }
+
+  /* tocar as peças na ordem. o.partes na ordem certa (texto ou { t, svg }). Resolve com os erros. */
+  function montar(el, o) {
+    return new Promise(function (ok) {
+      var partes = o.partes.map(function (x) { return typeof x === 'string' ? { t: x } : x; });
+      var pos = 0, erros = 0;
+      el.innerHTML = '<div class="painel-jogo jg-montar">' + arte(o.arte, o.titulo) + '<div class="corpo">' + sub(o) + '<h3>' + esc(o.titulo) + '</h3>' +
+        (o.texto ? '<p>' + esc(o.texto) + '</p>' : '') + '<ol class="jg-resp"></ol>' +
+        '<div class="jg-pecas">' + BD.embaralhar(partes.map(function (p, i) { return [p, i]; })).map(function (a) {
+          return '<button class="chip jg-peca" type="button" data-i="' + a[1] + '">' + (a[0].svg ? '<svg viewBox="0 0 320 200" aria-hidden="true">' + a[0].svg + '</svg>' : '') + '<span>' + esc(a[0].t) + '</span></button>';
+        }).join('') + '</div></div></div>';
+      var resp = el.querySelector('.jg-resp');
+      function desenha() {
+        resp.innerHTML = partes.slice(0, pos).map(function (p) { return '<li class="ok">' + esc(p.t) + '</li>'; }).join('') + (pos < partes.length ? '<li class="vaga">?</li>' : '');
+      }
+      desenha();
+      el.querySelector('.jg-pecas').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-i]'); if (!b) return;
+        var i = +b.dataset.i;
+        if (i === pos || partes[i].t === partes[pos].t) {
+          b.remove(); pos++; som('toque'); desenha();
+          if (pos === partes.length) { som('acerto'); setTimeout(function () { ok(erros); }, 500); }
+        } else { erros++; som('erro'); b.classList.add('errado'); setTimeout(function () { b.classList.remove('errado'); }, 500); }
+      });
+      foco(el);
+    });
+  }
+
+  /* tela final padrão: estrelas, mensagem, referência bíblica, jogar de novo */
+  function final(el, o) {
+    var n = Math.max(0, Math.min(3, o.estrelas | 0));
+    el.innerHTML = '<div class="painel-jogo jg-final">' + arte(o.arte, o.titulo) + '<div class="corpo final">' + estrelas(n) +
+      '<h3 class="grande">' + esc(o.titulo || T(n === 3 ? 'Incrível! Você foi muito bem!' : n === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.')) + '</h3>' +
+      (o.pontos != null ? '<p class="jg-pontos">' + esc(T('{n} pontos', { n: o.pontos })) + '</p>' : '') +
+      (o.texto ? '<p>' + esc(o.texto) + '</p>' : '') +
+      (o.verso ? '<blockquote class="jg-verso">“' + esc(o.verso) + '”' + (o.ref ? ' <cite>' + esc(window.I18N && I18N.ref ? I18N.ref(o.ref) : o.ref) + '</cite>' : '') + '</blockquote>' : '') +
+      '<div class="btns" style="justify-content:center">' + (o.ref ? Jogos.biblia(o.ref) : '') +
+      '<button class="btn sol" type="button" data-de-novo>' + esc(T('Jogar de novo')) + '</button>' +
+      '<a class="btn clara" href="#">' + esc(T('Todas as atividades')) + '</a></div></div></div>';
+    el.querySelector('[data-de-novo]').onclick = function () { if (o.deNovo) o.deNovo(); };
+    if (window.Progresso) Progresso.concluir(o.id || null, { estrelas: n });
+    som('vitoria');
+    if (n >= 2 && VOZ) VOZ.confete(90);
+    foco(el);
+  }
+
+  /* placar simples no topo do jogo */
+  function placar(itens) {
+    return '<div class="contador jg-placar">' + itens.map(function (x) { return '<span>' + esc(x[0]) + ' <b' + (x[2] ? ' id="' + x[2] + '"' : '') + '>' + esc(x[1]) + '</b></span>'; }).join('') + '</div>';
+  }
+
+  return { conversa: conversa, escolha: escolha, montar: montar, final: final, estrelas: estrelas, placar: placar, arte: arte };
+})();

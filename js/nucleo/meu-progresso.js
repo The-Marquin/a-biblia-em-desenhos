@@ -1,0 +1,113 @@
+/* Núcleo: a página "Meu progresso" (nível, conquistas, passaporte, álbum, histórico, ajustes e dados).
+   Carregada só quando a pessoa abre atividades#meu-progresso. */
+/* passaporte: lugares que as aventuras carimbam (os que ainda não têm jogo aparecem como "em breve") */
+var LUGARES = [
+  ['Belém', 'Lucas 2:4'], ['Nazaré', 'Lucas 2:51'], ['Rio Jordão', 'Mateus 3:13'], ['Mar da Galileia', 'Lucas 5:1'],
+  ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
+  ['Egito', 'Êxodo 1:1', 1], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Nínive', 'Jonas 3:3', 1], ['Roma', 'Atos 28:16', 1]
+];
+
+/* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
+var FICHAS = [
+  { id: 'jose', nome: 'José', p: { c: '#c98a52', b: 1 }, resumo: 'Carpinteiro de Nazaré, marido de Maria. Cuidou de Jesus desde o nascimento.',
+    fatos: ['Obedeceu ao anjo e recebeu Maria como esposa', 'Levou a família para Belém e depois para o Egito', 'Ensinou a Jesus o trabalho de carpinteiro'], refs: 'Mateus 1:20–24 · Lucas 2:4 · Mateus 13:55',
+    ensino: 'Obedecer a Deus mesmo quando não entendemos tudo.' },
+  { id: 'joao-batista', nome: 'João Batista', p: { c: '#8a6a4a', b: 1 }, resumo: 'Profeta que preparou o caminho para Jesus, pregando no deserto e batizando no rio Jordão.',
+    fatos: ['Chamou o povo ao arrependimento', 'Batizou Jesus no rio Jordão', 'Disse: Eis o Cordeiro de Deus'], refs: 'Mateus 3:1–17 · João 1:29',
+    ensino: 'Apontar para Jesus, e não para nós mesmos.' },
+  { id: 'pedro', nome: 'Pedro', p: { c: '#4f7a9a', b: 1 }, resumo: 'Pescador da Galileia chamado por Jesus para ser pescador de gente. Tornou-se um dos líderes da igreja.',
+    fatos: ['Deixou as redes para seguir Jesus', 'Andou sobre as águas', 'Pregou no dia de Pentecostes'], refs: 'Lucas 5:1–11 · Mateus 14:29 · Atos 2:14',
+    ensino: 'Jesus perdoa e dá uma nova chance a quem volta para ele.' },
+  { id: 'menino', nome: 'O menino do lanche', p: { c: '#f4c66a', k: 1 }, resumo: 'Um menino que tinha cinco pães e dois peixes e os entregou a Jesus.',
+    fatos: ['Entregou o pouco que tinha', 'Jesus multiplicou o lanche', 'Mais de cinco mil pessoas comeram'], refs: 'João 6:9–13',
+    ensino: 'Nas mãos de Jesus, o pouco se torna muito.' },
+  { id: 'maria-madalena', nome: 'Maria Madalena', p: { c: '#9fc7e0', m: 1 }, resumo: 'Seguidora de Jesus que esteve junto à cruz e foi a primeira a vê-lo ressuscitado.',
+    fatos: ['Seguiu Jesus e o ajudou', 'Ficou perto da cruz', 'Encontrou o túmulo vazio e anunciou: Vi o Senhor!'], refs: 'Lucas 8:2 · João 20:1–18',
+    ensino: 'Contar a boa notícia de que Jesus está vivo.' },
+  { id: 'jesus', nome: 'Jesus', jesus: true, resumo: 'O Filho de Deus, que nasceu em Belém, ensinou, curou, morreu na cruz por nós e ressuscitou.',
+    fatos: ['Nasceu em Belém', 'Foi batizado no rio Jordão', 'Morreu na cruz e ressuscitou ao terceiro dia'], refs: 'Lucas 2:7 · Mateus 3:16 · Mateus 28:6',
+    ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' }
+];
+
+var MeuProgresso = (function () {
+  var T = BD.T, esc = BD.esc, $ = BD.$, P = Progresso;
+  var meu = document.getElementById('meu-progresso');
+  var el = null, porId = {}, estrelas = function () { return ''; };
+  function figura(c) {
+    return '<svg viewBox="-21 -60 42 62" aria-hidden="true">' + (c.jesus ? D.J(0, 0, {}) : D.P(0, 0, c.p)) + '</svg>';
+  }
+  function desenhar(alvo, o) {
+    el = alvo; porId = o.porId; estrelas = o.estrelas;
+    var d = P.dados(), n = P.nivel(), pct = n.ate > n.de ? Math.round((n.xp - n.de) / (n.ate - n.de) * 100) : 100;
+    var feitas = CATALOGO.filter(function (j) { return P.jogo(j.id) && P.jogo(j.id).vezes; }).length;
+    var data = function (t) { return new Date(t).toLocaleDateString(window.I18N ? I18N.html() : 'pt-BR', { day: 'numeric', month: 'short' }); };
+    var ok = function (v) { return '<span class="mp-ok" aria-hidden="true">' + (v ? '✓' : '') + '</span>'; };
+    el.innerHTML =
+      '<div class="vt-barra-jogo"><a class="btn clara" href="#">← ' + esc(T('Todas as atividades')) + '</a></div>' +
+      '<h2>' + esc(T('Meu progresso')) + '</h2>' +
+      (P.funciona ? '' : '<p class="mp-alerta">' + esc(T('Este navegador não deixa guardar o progresso (por exemplo, numa aba anônima). Os jogos funcionam, mas nada fica salvo.')) + '</p>') +
+      '<div class="mp-nivel"><span class="vt-nivel grande">' + n.n + '</span><div><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b><span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span>' +
+      '<small>' + esc(T('{x} pontos de experiência', { x: n.xp })) + (n.ate > n.de ? ' · ' + esc(T('faltam {f} para o próximo nível', { f: n.ate - n.xp })) : '') + '</small></div>' +
+      '<ul class="mp-numeros"><li><b>' + feitas + '/' + CATALOGO.length + '</b>' + esc(T('atividades feitas')) + '</li><li><b>⭐ ' + P.totalEstrelas() + '</b>' + esc(T('estrelas')) + '</li><li><b>🏅 ' + d.conquistas.length + '</b>' + esc(T('conquistas')) + '</li><li><b>🛂 ' + d.lugares.length + '</b>' + esc(T('lugares')) + '</li></ul></div>' +
+
+      '<h3>' + esc(T('Conquistas')) + '</h3><ul class="mp-conq">' + CONQUISTAS.map(function (c) {
+        var tem = d.conquistas.indexOf(c[0]) >= 0;
+        return '<li class="' + (tem ? 'tem' : c[4] ? '' : 'breve') + '"><span class="mp-ico" aria-hidden="true">' + c[3] + '</span><b>' + esc(T(c[1])) + '</b><small>' + esc(T(c[2])) + '</small>' + ok(tem) + '</li>';
+      }).join('') + '</ul>' +
+
+      '<h3>' + esc(T('Passaporte bíblico')) + '</h3><p class="pequeno">' + esc(T('Cada lugar visitado nas aventuras ganha um carimbo.')) + '</p><ul class="mp-pass">' + LUGARES.map(function (l) {
+        var tem = d.lugares.indexOf(l[0]) >= 0;
+        return '<li class="' + (tem ? 'tem' : l[2] ? 'breve' : '') + '"><b>' + esc(T(l[0])) + '</b><small>' + (tem ? esc(window.I18N ? I18N.ref(l[1]) : l[1]) : esc(T(l[2] ? 'em breve' : 'ainda não visitado'))) + '</small></li>';
+      }).join('') + '</ul>' +
+
+      '<h3>' + esc(T('Álbum de personagens')) + '</h3><p class="pequeno">' + esc(T('Os personagens entram no álbum quando você os encontra nas aventuras.')) + '</p><ul class="mp-album">' + ALBUM.map(function (a) {
+        var c = FICHAS.filter(function (f) { return f.id === a.id; })[0] || a;
+        if (d.album.indexOf(c.id) < 0) return '<li class="falta"><span class="mp-fig">?</span><b>???</b></li>';
+        return '<li><details><summary><span class="mp-fig">' + figura(c) + '</span><b>' + esc(T(c.nome)) + '</b></summary><div class="mp-ficha"><p>' + esc(T(c.resumo)) + '</p><ul>' +
+          c.fatos.map(function (f) { return '<li>' + esc(T(f)) + '</li>'; }).join('') + '</ul><p class="pequeno">' + esc(window.I18N ? I18N.ref(c.refs) : c.refs) + '</p><p class="mp-ensino">💡 ' + esc(T(c.ensino)) + '</p></div></details></li>';
+      }).join('') + '</ul>' +
+
+      (d.historico.length ? '<h3>' + esc(T('Atividades recentes')) + '</h3><ol class="mp-hist">' + d.historico.slice(0, 8).map(function (h) {
+        var j = porId[h[0]]; return j ? '<li><a href="#' + j.id + '">' + esc(T(j.nome)) + '</a><span>' + estrelas(h[2]) + ' · ' + esc(data(h[1])) + '</span></li>' : '';
+      }).join('') + '</ol>' : '') +
+
+      '<h3>' + esc(T('Ajustes')) + '</h3><div class="mp-ajustes">' +
+      '<label><input type="checkbox" id="mp-sons"' + (Interacao.sons() ? ' checked' : '') + '> ' + esc(T('Efeitos sonoros dos jogos')) + '</label>' +
+      '<label><input type="checkbox" id="mp-calmo"' + (BD.guarda.ler('calmo', false) ? ' checked' : '') + '> ' + esc(T('Reduzir animações (sem confete nem movimentos)')) + '</label>' +
+      '<p class="pequeno">' + esc(T('A música dos louvores tem o próprio controle, na barrinha embaixo da tela.')) + '</p></div>' +
+
+      '<h3>' + esc(T('Usar sem internet')) + '</h3><p class="pequeno">' + esc(T('As atividades que você já abriu funcionam sem internet. Para guardar todas de uma vez:')) + '</p>' +
+      '<div class="btns"><button class="btn azul" type="button" id="mp-baixar">' + esc(T('Baixar todas as atividades')) + '</button></div><p class="pequeno" id="mp-baixar-msg" role="status"></p>' +
+
+      '<h3>' + esc(T('Meus dados')) + '</h3><p class="pequeno">' + esc(T('Tudo fica só neste aparelho: não há conta nem cadastro. Você pode guardar uma cópia, trazer de outro aparelho ou apagar.')) + '</p>' +
+      '<div class="btns"><button class="btn clara" type="button" id="mp-exportar">' + esc(T('Guardar uma cópia')) + '</button>' +
+      '<label class="btn clara" for="mp-importar">' + esc(T('Trazer uma cópia')) + '</label><input type="file" id="mp-importar" accept="application/json,.json" hidden>' +
+      '<button class="btn" type="button" id="mp-apagar">' + esc(T('Apagar meu progresso')) + '</button></div><p class="pequeno" id="mp-dados-msg" role="status"></p>';
+  }
+  meu.addEventListener('change', function (e) {
+    if (e.target.id === 'mp-sons') Interacao.definirSons(e.target.checked);
+    if (e.target.id === 'mp-calmo') Interacao.definirCalmo(e.target.checked);
+    if (e.target.id === 'mp-importar' && e.target.files[0]) {
+      var r = new FileReader();
+      r.onload = function () { var ok = P.importar(String(r.result)); $('#mp-dados-msg').textContent = T(ok ? 'Cópia trazida! Recarregando...' : 'Este arquivo não é uma cópia válida do progresso.'); if (ok) setTimeout(function () { location.reload(); }, 900); };
+      r.readAsText(e.target.files[0]);
+    }
+  });
+  meu.addEventListener('click', function (e) {
+    if (e.target.closest('#mp-exportar')) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([P.exportar()], { type: 'application/json' }));
+      a.download = 'biblia-em-desenhos-progresso.json'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    }
+    if (e.target.closest('#mp-apagar') && confirm(T('Apagar todo o progresso dos jogos neste aparelho? Isso não pode ser desfeito.'))) { P.apagar(); desenhar(el, { porId: porId, estrelas: estrelas }); $('#mp-dados-msg').textContent = T('Progresso apagado.'); }
+    if (e.target.closest('#mp-baixar')) {
+      var msg = $('#mp-baixar-msg'), arqs = {}; CATALOGO.forEach(function (j) { j.carregar.forEach(function (f) { arqs[f] = 1; }); });
+      var lista = Object.keys(arqs), feitos = 0; msg.textContent = T('Baixando...');
+      Promise.all(lista.map(function (f) { return fetch(f + (BD.V ? '?v=' + BD.V : '')).then(function (r) { if (r.ok) feitos++; }).catch(function () { }); }))
+        .then(function () { msg.textContent = feitos === lista.length ? T('Pronto! Todas as atividades funcionam sem internet neste aparelho.') : T('Não deu para baixar tudo. Confira a internet e tente de novo.'); });
+    }
+  });
+
+  return { desenhar: desenhar };
+})();

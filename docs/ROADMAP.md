@@ -29,19 +29,19 @@ Objetivo: a página de Atividades vira um portal, sem perder nenhum jogo.
 
 **Pronto quando:** todas as 19 atividades abrem pela vitrine; a página carrega menos de 120 KB de JS antes de abrir um jogo; o progresso antigo (`bd-*`) foi migrado sem perder nada; varredura sem quebras nos 4 idiomas.
 
-## Fase 2 — Primeiros jogos novos (validam os motores)
+## Fase 2 — Primeiros jogos novos (validam os motores) — 5 de 10 prontos (v57)
 
 | # | Jogo | Motor novo que ele cria |
 |---|---|---|
 | 1 | A02 A missão de Noé (com G01 Construa a arca) | `mundo` extraído da Aventura |
-| 2 | B03 Encontre a ovelha perdida | `cena-busca` |
-| 3 | E08 Sete dias da criação | — (`montar`) |
-| 4 | B01 Pesca milagrosa | `arcade` |
-| 5 | F01 Detetive bíblico | — (`escolha` com pistas) |
+| 2 | ✅ B03 Encontre a ovelha perdida (v57) | `cena-busca` |
+| 3 | ✅ E08 Sete dias da criação (v57) | — (`montar`) |
+| 4 | ✅ B01 Pesca milagrosa (v57) | `arcade` |
+| 5 | ✅ F01 Detetive bíblico (v57) | — (`escolha` com pistas) |
 | 6 | E09 Armadura de Deus | `construir` |
 | 7 | B02 Cinco pães e dois peixes | — (`arcade`) |
 | 8 | C04 Encontre as diferenças | — (`cena-busca`) |
-| 9 | E03 Quem disse isso? | — (`escolha`) |
+| 9 | ✅ E03 Quem disse isso? (v57) | — (`escolha`) |
 | 10 | E10 Frutos do Espírito (com B18) | — (`pares` + `arcade`) |
 
 A "Sequência dos acontecimentos" (C06), pedida na lista original, já existe (Ordem da história). No lugar dela entraram E03 e E10.
