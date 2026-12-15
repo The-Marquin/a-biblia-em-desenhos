@@ -10,7 +10,8 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **Quatro idiomas**: português, inglês, espanhol e francês, com escolha de idioma e país ao entrar (o site inteiro, inclusive os jogos, as leituras e os créditos)
 - **Os 66 livros** explicados
 - **Louvores**: playlist com vídeos do YouTube, que continua tocando ao abrir as Atividades ou os Créditos (com uma barrinha fixa embaixo para pausar, trocar de música ou fechar; o volume abaixa sozinho durante as leituras em voz alta), separada por temas e com o botão **Salvar playlist no YT Music**
-- **Atividades**: quiz ilustrado (com modo contra o relógio), Monte o versículo, Labirinto da ovelhinha, Desafio relâmpago, Quem sou eu?, Complete o versículo, Livros da Bíblia, Verdadeiro ou falso, Ligue os pares, quebra-cabeça com os desenhos, Salve os balões, cruzadinhas, jogo da memória, caça-palavras, ordem da história, desenhos para colorir (pintar na tela, salvar imagem ou imprimir) e leituras (7 planos de leitura com progresso e 20 textos para refletir), com filtro de idade (pequenos, crianças, jovens e adultos)
+- **Atividades**: Aventura no tempo de Jesus (mapa aberto com 6 fases e 15 provas), Tabuleiro bíblico (1 a 4 jogadores), quiz ilustrado (com modo contra o relógio), Monte o versículo, Labirinto da ovelhinha, Desafio relâmpago, Quem sou eu?, Complete o versículo, Livros da Bíblia, Verdadeiro ou falso, Ligue os pares, quebra-cabeça com os desenhos, Salve os balões, cruzadinhas, jogo da memória, caça-palavras, ordem da história, desenhos para colorir (pintar na tela, salvar imagem ou imprimir) e leituras (7 planos de leitura com progresso e 20 textos para refletir), com filtro de idade (pequenos, crianças, jovens e adultos)
+- **Mini EBD de domingo**: história, versículo, conversa, atividade e oração, uma lição por semana
 - **Devocional do dia** para jovens e adultos: versículo, capítulo para ler, louvor para ouvir e oração; muda todo dia
 - **Filmes e séries cristãos** para crianças, jovens e família, com link gratuito ou para ver onde assistir
 - **Para professores**: sugestões de aulas de escola bíblica, uma para cada parte da história, para imprimir ou mandar no WhatsApp
@@ -32,3 +33,7 @@ Uso livre e gratuito, **venda proibida**. Pode copiar e adaptar sem fins comerci
 Texto bíblico: Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0 BR. Nos outros idiomas: World English Bible, Reina-Valera 1909 e Louis Segond 1910, todas em domínio público (eBible.org).
 Os louvores pertencem aos seus artistas e são apenas incorporados do YouTube.
 Detalhes em [creditos](https://abibliaemdesenhos.com.br/creditos).
+
+## Documentação para quem desenvolve
+
+O plano da plataforma de jogos, a arquitetura e as regras de trabalho estão em [`docs/`](docs/) (comece por [`docs/HANDOFF.md`](docs/HANDOFF.md) e [`docs/ROADMAP.md`](docs/ROADMAP.md)). O histórico de versões está em [`CHANGELOG.md`](CHANGELOG.md).

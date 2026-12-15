@@ -1,0 +1,84 @@
+# Roadmap
+
+Ordem de trabalho da plataforma de jogos. Cada fase termina publicada e testada ([TESTING.md](TESTING.md)) antes da próxima começar. Situação de cada item no [GAME_CATALOG.md](GAME_CATALOG.md).
+
+Legenda: ⬜ a fazer · 🔄 em andamento · ✅ feito
+
+## Fase 0 — Auditoria ✅ (dez/2026, v55)
+
+- ✅ Repositório, páginas, scripts e tamanhos analisados ([ARCHITECTURE.md](ARCHITECTURE.md))
+- ✅ 19 atividades atuais identificadas
+- ✅ Catálogo proposto comparado com o existente, com as duplicidades fundidas (125 itens → ~80 jogos e 13 motores)
+- ✅ Arquitetura-alvo, padrão de jogos, testes e diretrizes documentados
+- ⬜ **Aprovação do dono** antes da Fase 1 (ela muda a página de Atividades)
+
+## Fase 1 — Fundação (mexe na estrutura: precisa de aprovação)
+
+Objetivo: a página de Atividades vira um portal, sem perder nenhum jogo.
+
+1. ⬜ `js/nucleo/base.js`: helpers comuns (fim da repetição entre arquivos)
+2. ⬜ `js/nucleo/catalogo.js`: manifesto das 19 atividades atuais
+3. ⬜ `js/nucleo/carregador.js` + `Jogos.registrar`: jogos carregados sob demanda
+4. ⬜ Migrar as atividades atuais para `js/jogos/<id>.js`, uma por vez (os endereços `atividades#quiz` etc. continuam valendo)
+5. ⬜ Vitrine: destaques, continue jogando, favoritos, novidades, categorias, busca e filtros (idade, dificuldade, tema)
+6. ⬜ `js/nucleo/progresso.js`: XP, níveis de explorador, estrelas, conquistas iniciais, histórico, exportar/importar/apagar
+7. ⬜ "Meu progresso": conquistas, estrelas, passaporte (vazio no início) e álbum
+8. ⬜ `js/nucleo/ajustes.js`: música e efeitos separados, narração, reduzir animações
+9. ⬜ `js/nucleo/painel.js`: diálogo, quiz, montar, ordenar e tela final padrão (extraídos da Aventura)
+10. ⬜ Service worker: guardar os jogos abertos e "baixar para usar sem internet"
+
+**Pronto quando:** todas as 19 atividades abrem pela vitrine; a página carrega menos de 120 KB de JS antes de abrir um jogo; o progresso antigo (`bd-*`) foi migrado sem perder nada; varredura sem quebras nos 4 idiomas.
+
+## Fase 2 — Primeiros jogos novos (validam os motores)
+
+| # | Jogo | Motor novo que ele cria |
+|---|---|---|
+| 1 | A02 A missão de Noé (com G01 Construa a arca) | `mundo` extraído da Aventura |
+| 2 | B03 Encontre a ovelha perdida | `cena-busca` |
+| 3 | E08 Sete dias da criação | — (`montar`) |
+| 4 | B01 Pesca milagrosa | `arcade` |
+| 5 | F01 Detetive bíblico | — (`escolha` com pistas) |
+| 6 | E09 Armadura de Deus | `construir` |
+| 7 | B02 Cinco pães e dois peixes | — (`arcade`) |
+| 8 | C04 Encontre as diferenças | — (`cena-busca`) |
+| 9 | E03 Quem disse isso? | — (`escolha`) |
+| 10 | E10 Frutos do Espírito (com B18) | — (`pares` + `arcade`) |
+
+A "Sequência dos acontecimentos" (C06), pedida na lista original, já existe (Ordem da história). No lugar dela entraram E03 e E10.
+
+## Fase 3 — Grandes aventuras
+
+- ⬜ A03 A jornada de Moisés (maná, labirinto C02, mandamentos E12, tabernáculo)
+- ⬜ A04 Davi e o gigante (rebanho G09)
+- ⬜ A05 A aventura de Jonas
+- ⬜ A08 José do Egito (celeiros G06)
+- ⬜ A07 As viagens de Paulo (navegação B12, mensageiro B14)
+- ⬜ A15 As parábolas de Jesus (semeador, moeda, samaritano, casa na rocha, dez virgens, tesouro, pérola, mostarda, filho pródigo)
+- ⬜ Ampliar a Aventura no tempo de Jesus (pastores e magos em Belém, A14)
+
+## Fase 4 — Criatividade, EBD e família
+
+- ⬜ D01 Colorir ampliado (D06 pintura por números, D08 desenho livre)
+- ⬜ D04 Monte seu cenário → D02 Estúdio de quadrinhos
+- ⬜ D05 Estúdio de cartões (marcador D09, pergaminho D10)
+- ⬜ I08 Gerador para professores (atividades, provas com gabarito, folhas para imprimir)
+- ⬜ I04 Bingo · I03 Roleta · I05 Mímica (com I06) · I02 Quiz em equipes · I07 Gincana
+- ⬜ I11 Modo apresentação (para todos os jogos)
+- ⬜ I12 Certificados
+- ⬜ I13 Plano de aula e I15 Desafio em família, a partir das aulas e da mini EBD
+
+## Fase 5 — A Grande Jornada Bíblica
+
+- ⬜ D03 Crie seu explorador
+- ⬜ E16 Mapa bíblico: o mapa geral que liga os mundos (as aventuras das fases 2 e 3) e mostra o passaporte
+- ⬜ A01 A Jornada: capítulos de Gênesis a Atos, desbloqueados em ordem, cada um sendo uma aventura existente
+- ⬜ Álbum completo de personagens e conquistas finais (Grande explorador)
+
+## Fase 6 — Expansão contínua
+
+O restante do catálogo, em lotes de 3 a 5 jogos por versão, sempre por um motor já existente: A06, A09–A13, B04, B07, C05, C08, C09, C12, D07, D11, D12, E07, E11, E13–E15, E17–E20, F02, F03, F08, F10, G02, G04, G05, G10, H01, H04–H06, I14.
+
+## Fora do plano (decidido)
+
+- Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.
+- Chinês e mandarim (em segundo plano, só se o dono pedir).

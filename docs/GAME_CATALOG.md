@@ -1,0 +1,214 @@
+# Catálogo de atividades
+
+Catálogo completo: o que já existe no site e o que foi proposto. Para cada item proposto há a situação, o motor que ele usa ([GAME_ENGINE.md](GAME_ENGINE.md)) e a fase do [ROADMAP.md](ROADMAP.md).
+
+**Situação**
+- ✅ **existe**: já está no site
+- 🟡 **parcial**: existe uma parte, falta completar
+- 🔀 **fundido**: é duplicado de outro item e entra nele
+- 🆕 **novo**: ainda não existe
+
+## 0. O que existe hoje (versão 55)
+
+| Atividade no site | Equivale a | Motor |
+|---|---|---|
+| Aventura no tempo de Jesus (6 fases, 15 provas) | A01 (mundos 11–14), A14, parte de A15, B01, B02, B03 | mundo |
+| Tabuleiro bíblico (1–4 jogadores) | I01 | tabuleiro |
+| Quiz ilustrado (com contra o relógio) | E01 | escolha |
+| Quem sou eu? | E02 | escolha |
+| Complete o versículo | E05 | escolha |
+| Livros da Bíblia | E06 | montar |
+| Salve os balões (adivinhe a palavra) | — (fora do catálogo; fica) | escolha |
+| Verdadeiro ou falso | E04 | escolha |
+| Ligue os pares | C15 (parcial), C10 | pares |
+| Quebra-cabeça | C01 | construir |
+| Cruzadinhas | — (fora do catálogo; fica) | — |
+| Jogo da memória | C14 (com cenas) | pares |
+| Caça-palavras | — (fora do catálogo; fica) | — |
+| Ordem da história | C06 | montar |
+| Colorir (pintar, salvar, imprimir) | D01 | pintar |
+| Monte o versículo | C07 | montar |
+| Labirinto da ovelhinha | C03 | labirinto |
+| Desafio relâmpago | E01 (modo rápido) | escolha |
+| Leituras (7 planos e 20 reflexões) | — (fora do catálogo; fica) | — |
+| Mini EBD de domingo (página inicial) | I15 (parcial) | — |
+| Aulas para professores (página Professores) | I13 (parcial), I09 (parcial) | gerador |
+| Histórias narradas (as 72 cenas com voz) | H08 | — |
+
+Nenhuma atividade atual será removida. As que não estão no catálogo proposto (balões, cruzadinha, caça-palavras, leituras) entram nele como estão.
+
+## A. Grandes aventuras (motor `mundo`)
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| A01 | A Grande Jornada Bíblica | 🟡 parcial | A Aventura atual vira o mundo "Jesus" da Jornada. Os outros mundos são as aventuras A02–A15, ligadas por um mapa geral | 5 |
+| A02 | A missão de Noé | 🆕 novo | absorve B06, F04 e G01 (arca, pares de animais, construção) | 2 |
+| A03 | A jornada de Moisés | 🆕 novo | absorve B05 (maná), C02 (labirinto), F05, F07, G04 (tabernáculo), G07 (acampamento) e E12 (mandamentos), como provas | 3 |
+| A04 | Davi e o gigante | 🆕 novo | absorve G09 (cuide do rebanho) | 3 |
+| A05 | A aventura de Jonas | 🆕 novo | | 3 |
+| A06 | As muralhas de Jericó | 🆕 novo | | 6 |
+| A07 | As viagens de Paulo | 🆕 novo | absorve B12 (navegação), B14 (mensageiro) e G08 | 3 |
+| A08 | José do Egito | 🆕 novo | absorve G06 (celeiros) | 3 |
+| A09 | A jornada de Abraão | 🆕 novo | | 6 |
+| A10 | Daniel na Babilônia | 🆕 novo | | 6 |
+| A11 | Ester e o reino | 🆕 novo | | 6 |
+| A12 | A história de Rute | 🆕 novo | absorve B13 (colheita de Rute) | 6 |
+| A13 | A reconstrução de Jerusalém | 🆕 novo | absorve G03 | 6 |
+| A14 | O nascimento de Jesus | 🔀 fundido | já é a fase 1 da Aventura atual (Belém), que será ampliada (pastores, magos) e absorve F06 | — |
+| A15 | As parábolas de Jesus | 🟡 parcial | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
+
+## B. Minijogos e arcade (motor `arcade`, salvo indicação)
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| B01 | Pesca milagrosa | 🟡 parcial | hoje é coleta na Aventura; vira arcade com rede | 2 |
+| B02 | Cinco pães e dois peixes | 🟡 parcial | hoje é coleta na Aventura; vira jogo de distribuir | 2 |
+| B03 | Encontre a ovelha perdida | 🟡 parcial | `cena-busca`; absorve o C03 novo (o labirinto já existe) | 2 |
+| B04 | Corrida pelo deserto | 🆕 novo | | 6 |
+| B05 | Colheita de maná | 🔀 → A03 | também jogável sozinho, como arcade | 3 |
+| B06 | Animais da arca | 🔀 → A02 | | — |
+| B07 | O bom pastor | 🆕 novo | conduzir ovelhas | 6 |
+| B08 | A moeda perdida | 🔀 → A15 | `cena-busca` | 3 |
+| B09 | O semeador | 🔀 → A15 | | 3 |
+| B10 | A casa sobre a rocha | 🔀 → A15 | `construir` | 3 |
+| B11 | O bom samaritano | 🔀 → A15 | | 3 |
+| B12 | Navegação bíblica | 🔀 → A07 | | — |
+| B13 | Colheita de Rute | 🔀 → A12 | | — |
+| B14 | O mensageiro | 🔀 → A07 | | — |
+| B15 | As dez virgens | 🔀 → A15 | | 3 |
+| B16 | Caminhos do deserto | 🔀 → C02 | é labirinto | — |
+| B17 | A pequena semente | 🔀 → A15 | semente de mostarda | 3 |
+| B18 | Frutos do Espírito | 🔀 → E10 | arcade de coleta como modo do E10 | 2 |
+| B19 | O tesouro escondido | 🔀 → A15 | | 3 |
+| B20 | A pérola de grande valor | 🔀 → A15 | | 3 |
+
+## C. Raciocínio e quebra-cabeças
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| C01 | Quebra-cabeças bíblicos | ✅ existe | acrescentar mais dificuldades | 6 |
+| C02 | Labirinto de Moisés | 🆕 novo | mesmo motor do labirinto da ovelhinha, outro cenário; absorve B16 | 3 |
+| C03 | Labirinto da ovelha perdida | ✅ existe | é o Labirinto da ovelhinha | — |
+| C04 | Encontre as diferenças | 🆕 novo | duas cenas SVG com diferenças geradas | 2 |
+| C05 | Sudoku bíblico | 🆕 novo | 4×4 (crianças) e 6×6 com símbolos | 6 |
+| C06 | Sequência dos acontecimentos | ✅ existe | é a Ordem da história | — |
+| C07 | Versículo embaralhado | ✅ existe | é o Monte o versículo | — |
+| C08 | Complete a imagem | 🆕 novo | `cena-busca` | 6 |
+| C09 | Dominó bíblico | 🆕 novo | `pares` | 6 |
+| C10 | Associação de símbolos | 🟡 parcial | modo do Ligue os pares | 6 |
+| C11 | Enigmas bíblicos | 🔀 → F10 | mesmo mecanismo de pistas | — |
+| C12 | Escape room bíblico | 🆕 novo | junta motores (`cena-busca`, `montar`, `escolha`) | 6 |
+| C13 | Memória sonora | 🔀 → H05 | mesmo motor `sequencia-som` | — |
+| C14 | Memória de personagens | ✅ existe | Jogo da memória (acrescentar baralho só de personagens) | 6 |
+| C15 | Memória de versículos | 🟡 parcial | Ligue os pares com versículo ↔ referência | 6 |
+
+## D. Criatividade (motor `pintar` ou `construir`)
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| D01 | Desenhos para colorir | ✅ existe | ampliar: balde, pincel, borracha, desfazer | 4 |
+| D02 | Estúdio de quadrinhos | 🆕 novo | personagens e cenários da biblioteca + balões; salvar em PNG | 4 |
+| D03 | Crie seu explorador | 🆕 novo | o explorador da Jornada (A01); sem foto, sem nome obrigatório | 5 |
+| D04 | Monte seu cenário bíblico | 🆕 novo | `construir`; base do D02 e do D11 | 4 |
+| D05 | Cartões bíblicos | 🆕 novo | junto com D09 e D10, num só "Estúdio de cartões" | 4 |
+| D06 | Pintura por números | 🔀 → D01 | modo do Colorir | 4 |
+| D07 | Ligue os pontos | 🆕 novo | | 6 |
+| D08 | Desenho livre | 🔀 → D01 | modo "tela em branco" com carimbos | 4 |
+| D09 | Marcador de Bíblia | 🔀 → D05 | | 4 |
+| D10 | Pergaminho | 🔀 → D05 | | 4 |
+| D11 | Teatro bíblico | 🔀 → D02 | modo "apresentar" do estúdio | 6 |
+| D12 | Livro ilustrado | 🔀 → D02 | várias páginas do estúdio, imprimir | 6 |
+
+## E. Conhecimento (motor `escolha`, `montar` ou `pares`)
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| E01 | Quiz bíblico | ✅ existe | acrescentar dificuldades por idade (já filtra por tema) | — |
+| E02 | Quem sou eu? | ✅ existe | | — |
+| E03 | Quem disse isso? | 🆕 novo | `escolha` | 2 |
+| E04 | Verdadeiro ou falso | ✅ existe | | — |
+| E05 | Complete o versículo | ✅ existe | | — |
+| E06 | Livros da Bíblia | ✅ existe | | — |
+| E07 | Antigo ou Novo Testamento | 🆕 novo | arrastar para dois lados | 6 |
+| E08 | Sete dias da criação | 🆕 novo | `montar` com desenho que vai se formando | 2 |
+| E09 | Armadura de Deus | 🆕 novo | `construir` (vestir a peça e ler o versículo de Efésios 6) | 2 |
+| E10 | Frutos do Espírito | 🆕 novo | absorve B18 | 2 |
+| E11 | Os doze apóstolos | 🆕 novo | `pares`; alimenta o álbum | 6 |
+| E12 | Os dez mandamentos | 🔀 → A03 | também sozinho, como `montar` | 3 |
+| E13 | Milagres de Jesus | 🆕 novo | `escolha` com as cenas | 6 |
+| E14 | Parábolas e ensinamentos | 🆕 novo | `pares` (história ↔ mensagem) | 6 |
+| E15 | Linha do tempo bíblica | 🟡 parcial | a Ordem da história com todas as 72 cenas e eras | 6 |
+| E16 | Mapa bíblico interativo | 🆕 novo | também é a tela do passaporte | 5 |
+| E17 | Profissões bíblicas | 🆕 novo | | 6 |
+| E18 | Animais da Bíblia | 🆕 novo | absorve H07 (sons da criação) | 6 |
+| E19 | Objetos da Bíblia | 🆕 novo | | 6 |
+| E20 | Desafio de referências | 🆕 novo | usa a Bíblia completa que já está no site | 6 |
+
+## F. Investigação e exploração (motor `cena-busca` ou `mundo`)
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| F01 | Detetive bíblico | 🆕 novo | pistas → qual é a história | 2 |
+| F02 | Encontre no Éden | 🆕 novo | `cena-busca` | 6 |
+| F03 | Objetos escondidos em Jerusalém | 🆕 novo | `cena-busca` | 6 |
+| F04 | Mistérios da arca | 🔀 → A02 | | — |
+| F05 | Explorador do Egito | 🔀 → A03 / A08 | | — |
+| F06 | Explorador de Belém | 🔀 → A14 | | — |
+| F07 | Explorador do deserto | 🔀 → A03 | | — |
+| F08 | Arqueólogo bíblico | 🆕 novo | sempre separando achado arqueológico real de enfeite do jogo (ver diretrizes) | 6 |
+| F09 | Fragmentos do pergaminho | 🔀 → C07 | modo do Monte o versículo | — |
+| F10 | O personagem misterioso | 🟡 parcial | é o Quem sou eu? com pistas progressivas; absorve C11 | 6 |
+
+## G. Construção e simulação (motor `construir`)
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| G01 | Construa a arca de Noé | 🔀 → A02 | também sozinho | 2 |
+| G02 | Construa o templo de Salomão | 🆕 novo | | 6 |
+| G03 | Reconstrua Jerusalém | 🔀 → A13 | | — |
+| G04 | Monte o tabernáculo | 🔀 → A03 | também sozinho | 6 |
+| G05 | Construa uma cidade bíblica | 🆕 novo | | 6 |
+| G06 | Celeiros do Egito | 🔀 → A08 | | — |
+| G07 | Acampamento no deserto | 🔀 → A03 | | — |
+| G08 | Construa uma embarcação | 🔀 → A07 | | — |
+| G09 | Cuide do rebanho | 🔀 → A04 | | — |
+| G10 | Jardim da criação | 🔀 → E08 | modo livre depois dos sete dias | 6 |
+
+## H. Música e sons (motor `sequencia-som`)
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| H01 | Piano virtual | 🆕 novo | junto com H02: um instrumento com "peles" (piano, harpa, flauta) | 6 |
+| H02 | Harpa de Davi | 🔀 → H01 | | 6 |
+| H03 | Desafio de ritmo | 🔀 → H05 | | — |
+| H04 | Identifique os instrumentos | 🆕 novo | sons sintetizados, sem gravações | 6 |
+| H05 | Memória musical | 🆕 novo | absorve C13 e H03 | 6 |
+| H06 | Aprenda melodias | 🆕 novo | **só** melodias de domínio público ou originais | 6 |
+| H07 | Sons da criação | 🔀 → E18 | | — |
+| H08 | Histórias narradas | ✅ existe | as 72 cenas com narração e texto na tela | — |
+
+## I. Família, igrejas e EBD
+
+| Id | Nome | Situação | Observação | Fase |
+|---|---|---|---|---|
+| I01 | Tabuleiro bíblico | ✅ existe | | — |
+| I02 | Quiz em equipes | 🆕 novo | placar de equipes sobre o banco do Quiz; combina com I11 | 4 |
+| I03 | Roleta bíblica | 🆕 novo | `sorteio` | 4 |
+| I04 | Bingo bíblico | 🆕 novo | cartelas para imprimir + sorteio na tela | 4 |
+| I05 | Mímica bíblica | 🆕 novo | `sorteio` | 4 |
+| I06 | Desenhe e adivinhe | 🔀 → I05 | mesmo sorteio, outro modo | 4 |
+| I07 | Gincana bíblica | 🆕 novo | o professor escolhe jogos do catálogo e equipes | 4 |
+| I08 | Gerador de atividades | 🆕 novo | junto com I09 e I10: "Gerador para professores" | 4 |
+| I09 | Atividades para imprimir | 🟡 parcial | colorir e aulas já imprimem | 4 |
+| I10 | Gerador de provas | 🔀 → I08 | com gabarito | 4 |
+| I11 | Modo apresentação | 🆕 novo | recurso de todos os jogos (tela cheia, letra grande), não um jogo | 4 |
+| I12 | Certificados | 🆕 novo | gerados pelo sistema de progresso ou pelo professor | 4 |
+| I13 | Plano de aula | 🟡 parcial | as aulas da página Professores | 4 |
+| I14 | Diário de oração | 🆕 novo | só no aparelho; exportar e apagar | 6 |
+| I15 | Desafio bíblico em família | 🟡 parcial | a mini EBD de domingo é o começo | 4 |
+
+## Resumo
+
+- **Itens propostos:** 125 (A15, B20, C15, D12, E20, F10, G10, H8, I15)
+- **Já existem:** 13 · **parciais (existe uma parte):** 12 · **fundidos em outro item:** 42 · **novos de verdade:** 57
+- Com as 19 atividades atuais, os 57 novos e os parciais completados, a plataforma chega a **cerca de 80 jogos e ferramentas distintos**, apoiados em **13 motores**.
