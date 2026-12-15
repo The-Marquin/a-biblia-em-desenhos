@@ -2,6 +2,11 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 59 — 16/12/2026
+- **Movimento para cima, para baixo e para os lados** nos jogos de pegar: na Pesca milagrosa a rede desce e sobe presa ao barco por uma corda; em Cinco pães e dois peixes e Frutos do Espírito o cesto também sobe e desce. Setas, W A S D, toque e 4 botões na tela do celular.
+- Controle em cruz (▲ ◀ ▶ ▼) na tela do celular na Missão de Noé e na Aventura no tempo de Jesus.
+- W A S D funciona também com o Caps Lock ligado.
+
 ## 58 — 16/12/2026
 - **5 jogos novos**: A missão de Noé (construir a arca e levar os animais), Armadura de Deus, Cinco pães e dois peixes, Encontre as diferenças e Frutos do Espírito. A Fase 2 está completa: agora são 27 jogos.
 - Desenhos fiéis à Bíblia e à época: a arca como em Gênesis 6 (caixa comprida de madeira com piche, três andares, porta do lado e abertura de luz), o soldado romano do tempo de Paulo, pães de cevada e peixinhos da Galileia, frutas da terra de Israel e espinheiros.

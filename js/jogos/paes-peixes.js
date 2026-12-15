@@ -45,10 +45,10 @@ Jogos.registrar('paes-peixes', (() => {
       jogo = Arcade.criar(el, {
         rotulo: T('O monte perto do mar da Galileia'),
         fundo: MONTE + POVO(126, 14, 1),
-        jogador: { svg: cesto(160, 186, .95, false), y: 172, larg: 50, alt: 26 },
+        jogador: { svg: cesto(160, 186, .95, false), y: 172, larg: 50, alt: 26, cima: 118, baixo: 178 },
         tempo: nv === 0 ? 0 : 45, vidas: nv === 0 ? 0 : 3,
         acabou: nv === 0 ? (e) => e.pontos >= META : null,
-        dica: T('Arraste, toque ou use as setas para mover o cesto. Fuja das pedras!'),
+        dica: T('Arraste, toque ou use as setas para levar o cesto para cima, para baixo e para os lados. Fuja das pedras!'),
         intervalo: (t) => Math.max(.35, .85 - t / 70),
         nasce: () => {
           const x = 20 + Math.random() * 280, vy = (45 + Math.random() * 35) * [.8, 1, 1.2][nv], gira = (Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 120);

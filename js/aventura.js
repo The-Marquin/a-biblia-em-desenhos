@@ -96,6 +96,7 @@
       <div class="av-palco"><canvas id="av-tela" aria-label="${esc(T('Mapa da aventura'))}"></canvas>
         <div class="av-coleta" id="av-coleta" hidden></div>
         <div class="av-painel" id="av-painel" hidden></div></div>
+      <div class="dpad" role="group" aria-label="${esc(T('Andar'))}">${[['c', '▲', 'Para cima'], ['e', '◀', 'Para a esquerda'], ['d', '▶', 'Para a direita'], ['b', '▼', 'Para baixo']].map((b) => `<button class="btn clara dpad-${b[0]}" type="button" data-k="${b[0]}" aria-label="${esc(T(b[2]))}">${b[1]}</button>`).join('')}</div>
       <p class="av-dica">${esc(T('Toque no mapa (ou use as setas do teclado) para andar. Chegue perto das pessoas e das estrelas.'))}</p>
     </div>`;
     const cv = app.querySelector('#av-tela'), ctx = cv.getContext('2d');
@@ -118,10 +119,16 @@
     const teclas = {};
     addEventListener('keydown', (e) => {
       if (app.closest('section').hidden || !painel.hidden) return;
-      const k = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 'c', ArrowDown: 'b', a: 'e', d: 'd', w: 'c', s: 'b' }[e.key];
+      const k = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 'c', ArrowDown: 'b', a: 'e', d: 'd', w: 'c', s: 'b', A: 'e', D: 'd', W: 'c', S: 'b' }[e.key];
       if (k) { teclas[k] = true; jog.alvo = null; e.preventDefault(); }
     });
-    addEventListener('keyup', (e) => { const k = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 'c', ArrowDown: 'b', a: 'e', d: 'd', w: 'c', s: 'b' }[e.key]; if (k) teclas[k] = false; });
+    /* botões em cruz na tela (aparecem só em telas de toque) */
+    app.querySelectorAll('.dpad button').forEach((b) => {
+      const k = b.dataset.k;
+      b.addEventListener('pointerdown', (e) => { if (!painel.hidden) return; teclas[k] = true; jog.alvo = null; e.preventDefault(); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => { teclas[k] = false; }));
+    });
+    addEventListener('keyup', (e) => { const k = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 'c', ArrowDown: 'b', a: 'e', d: 'd', w: 'c', s: 'b', A: 'e', D: 'd', W: 'c', S: 'b' }[e.key]; if (k) teclas[k] = false; });
     let segurando = false;
     const paraMundo = (e) => { const r = cv.getBoundingClientRect(); return { x: cam.x + (e.clientX - r.left - cw / 2) / zoom, y: cam.y + (e.clientY - r.top - ch / 2) / zoom }; };
     cv.addEventListener('pointerdown', (e) => { segurando = true; jog.alvo = paraMundo(e); try { cv.setPointerCapture(e.pointerId); } catch (er) { } });
@@ -418,7 +425,7 @@
     }
     atualizarHud();
     app.querySelector('#av-ajuda').onclick = () => abrir(`<h3>${esc(T('Como jogar'))}</h3><ul class="av-lista">
-      <li>${esc(T('Toque e segure no mapa para andar (no computador, use as setas ou W A S D).'))}</li>
+      <li>${esc(T('Toque e segure no mapa, ou use os botões, para andar (no computador, setas ou W A S D).'))}</li>
       <li>${esc(T('Fale com o guia de cada lugar: ele tem um ponto de exclamação.'))}</li>
       <li>${esc(T('As estrelas amarelas são provas. Os objetos brilhando são para juntar.'))}</li>
       <li>${esc(T('A seta amarela na borda mostra para onde ir.'))}</li>

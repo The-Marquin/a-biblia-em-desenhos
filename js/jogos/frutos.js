@@ -53,7 +53,7 @@ Jogos.registrar('frutos', (() => {
         jogo = Arcade.criar(area, {
           rotulo: T('Árvore dos frutos do Espírito'),
           fundo: D.ceu('day') + D.morros(120, '#a9d692', '#86bb6c') + D.chao(160, '#9fcf7a'),
-          jogador: { svg: D.cesto(160, 184, 1, false), y: 174, larg: 54, alt: 26 },
+          jogador: { svg: D.cesto(160, 184, 1, false), y: 174, larg: 54, alt: 26, cima: 112, baixo: 178 },
           tempo: 0, vidas: 0,
           dica: nv === 0 ? T('Pegue os nove frutos com o cesto!') : T('Pegue os nove frutos e fuja do que não é fruto do Espírito!'),
           intervalo: () => [1.1, .9, .75][nv],

@@ -1152,7 +1152,6 @@ Object.assign(TRAD.es, {
   "Abraão respondeu a Isaque, seu filho, no caminho para o monte.": "Abraham respondió a Isaac, su hijo, camino al monte.",
   "Achou!": "¡La encontraste!",
   "Animais entrando de dois em dois": "Animales entrando de dos en dos",
-  "Arraste, toque ou use as setas para mover a rede. Os peixes dourados valem 3!": "Arrastra, toca o usa las flechas para mover la red. ¡Los peces dorados valen 3!",
   "As redes estão ficando cheias!": "¡Las redes se están llenando!",
   "Caso resolvido! +{n} pontos": "¡Caso resuelto! +{n} puntos",
   "Casos resolvidos: {n} pontos de {t}.": "Casos resueltos: {n} puntos de {t}.",
@@ -1346,7 +1345,6 @@ Object.assign(TRAD.es, {
   "Aqui está um menino com cinco pães e dois peixes. Mas o que é isso para tanta gente?": "Aquí hay un muchacho que tiene cinco panes y dos peces; pero ¿qué es esto para tantos?",
   "Armadura de Deus": "La armadura de Dios",
   "Arraste uma peça até o lugar dela, ou toque na peça e depois no desenho.": "Arrastra una pieza hasta su lugar, o toca la pieza y luego el dibujo.",
-  "Arraste, toque ou use as setas para mover o cesto. Fuja das pedras!": "Arrastra, toca o usa las flechas para mover la canasta. ¡Evita las piedras!",
   "Bondade": "Bondad",
   "Briga": "Pelea",
   "Buscar os animais": "Buscar los animales",
@@ -1438,7 +1436,6 @@ Object.assign(TRAD.es, {
   "Todos reunidos! Agora volte para a porta da arca.": "¡Todos reunidos! Ahora vuelve a la puerta del arca.",
   "Tomai também o capacete da salvação": "Tomad el yelmo de la salvación",
   "Tomando o escudo da fé": "Tomad el escudo de la fe",
-  "Toque e segure no mapa para andar (no computador, setas ou W A S D).": "Toca y mantén en el mapa para caminar (en la computadora, flechas o W A S D).",
   "Toque nas {n} diferenças entre as duas figuras.": "Toca las {n} diferencias entre las dos figuras.",
   "Um menino entregou o seu lanche, e Jesus o multiplicou! Pegue com o cesto os pães e os peixes para alimentar o povo.": "¡Un niño entregó su merienda, y Jesús la multiplicó! Atrapa con la canasta los panes y los peces para alimentar al pueblo.",
   "Ver o que Jesus fez": "Ver lo que hizo Jesús",
@@ -1463,7 +1460,11 @@ Object.assign(TRAD.es, {
   "Madeira e piche": "Madera y brea",
   "Mestre, trabalhamos a noite toda e não pegamos nada. Mas, porque tu dizes, vou lançar as redes.": "Maestro, hemos trabajado toda la noche y nada hemos pescado; pero en tu palabra echaré la red.",
   "Maria respondeu ao anjo Gabriel, que anunciou o nascimento de Jesus.": "María respondió al ángel Gabriel, que anunció el nacimiento de Jesús.",
-  "Moisés levou ao faraó do Egito o recado de Deus.": "Moisés llevó al faraón de Egipto el mensaje de Dios."
+  "Moisés levou ao faraó do Egito o recado de Deus.": "Moisés llevó al faraón de Egipto el mensaje de Dios.",
+  "Andar": "Caminar",
+  "Toque e segure no mapa, ou use os botões, para andar (no computador, setas ou W A S D).": "Toca y mantén en el mapa, o usa los botones, para caminar (en la computadora, flechas o W A S D).",
+  "Arraste, toque ou use as setas para levar a rede para cima, para baixo e para os lados. Os peixes dourados valem 3!": "Arrastra, toca o usa las flechas para llevar la red hacia arriba, hacia abajo y a los lados. ¡Los peces dorados valen 3!",
+  "Arraste, toque ou use as setas para levar o cesto para cima, para baixo e para os lados. Fuja das pedras!": "Arrastra, toca o usa las flechas para llevar la canasta hacia arriba, hacia abajo y a los lados. ¡Evita las piedras!"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Dirección oficial del sitio: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

@@ -22,8 +22,8 @@ var Mundo = (function () {
     el.innerHTML = '<div class="mu"><div class="mu-palco">' +
       '<svg class="mu-svg" viewBox="0 0 320 200" role="img" aria-label="' + esc(o.rotulo || '') + '">' + o.fundo +
       '<g class="mu-objs"></g><g class="mu-jog"><g class="mu-seta"><path d="M0 -40 L9 -28 H3 V-20 H-3 V-28 H-9 Z" fill="#ffc83a" stroke="#22303c" stroke-width="2"/></g>' + '<g class="mu-eu"><g class="mu-pe">' + o.jogador.svg + '</g></g></g></svg>' +
-      '<div class="mu-painel" hidden></div></div>' +
-      '<p class="mu-dica">' + esc(T('Toque e segure no mapa para andar (no computador, setas ou W A S D).')) + '</p></div>';
+      '<div class="mu-painel" hidden></div></div>' + '<div class="dpad" role="group" aria-label="' + esc(T('Andar')) + '">' + [['c', '▲', 'Para cima'], ['e', '◀', 'Para a esquerda'], ['d', '▶', 'Para a direita'], ['b', '▼', 'Para baixo']].map(function (b) { return '<button class="btn clara dpad-' + b[0] + '" type="button" data-k="' + b[0] + '" aria-label="' + esc(T(b[2])) + '">' + b[1] + '</button>'; }).join('') + '</div>' +
+      '<p class="mu-dica">' + esc(T('Toque e segure no mapa, ou use os botões, para andar (no computador, setas ou W A S D).')) + '</p></div>';
     var svg = el.querySelector('.mu-svg'), gObjs = el.querySelector('.mu-objs'), gJog = el.querySelector('.mu-jog'), seta = el.querySelector('.mu-seta');
     var caixa = el.querySelector('.mu-painel'), eu = el.querySelector('.mu-eu');
     var trilha = [], fila = [], entrando = null;
@@ -75,7 +75,13 @@ var Mundo = (function () {
     svg.addEventListener('pointermove', function (e) { if (segura && !pausa) alvoToque = paraMundo(e); });
     var solta = function () { segura = false; };
     svg.addEventListener('pointerup', solta); svg.addEventListener('pointercancel', solta);
-    var MAPA = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 'c', ArrowDown: 'b', a: 'e', d: 'd', w: 'c', s: 'b' };
+    var MAPA = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 'c', ArrowDown: 'b', a: 'e', d: 'd', w: 'c', s: 'b', A: 'e', D: 'd', W: 'c', S: 'b' };
+    /* botões em cruz na tela (aparecem só em telas de toque) */
+    [].forEach.call(el.querySelectorAll('.dpad button'), function (b) {
+      var k = b.dataset.k;
+      b.addEventListener('pointerdown', function (e) { if (pausa) return; teclas[k] = 1; alvoToque = null; e.preventDefault(); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { teclas[k] = 0; }); });
+    });
     var baixa = function (e) { var k = MAPA[e.key]; if (!k || pausa || el.closest('section').hidden) return; teclas[k] = 1; alvoToque = null; e.preventDefault(); };
     var sobe = function (e) { var k = MAPA[e.key]; if (k) teclas[k] = 0; };
     addEventListener('keydown', baixa); addEventListener('keyup', sobe);

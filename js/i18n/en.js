@@ -1152,7 +1152,6 @@ Object.assign(TRAD.en, {
   "Abraão respondeu a Isaque, seu filho, no caminho para o monte.": "Abraham answered his son Isaac on the way up the mountain.",
   "Achou!": "Found it!",
   "Animais entrando de dois em dois": "Animals going in two by two",
-  "Arraste, toque ou use as setas para mover a rede. Os peixes dourados valem 3!": "Drag, tap or use the arrow keys to move the net. Golden fish are worth 3!",
   "As redes estão ficando cheias!": "The nets are getting full!",
   "Caso resolvido! +{n} pontos": "Case solved! +{n} points",
   "Casos resolvidos: {n} pontos de {t}.": "Cases solved: {n} points out of {t}.",
@@ -1346,7 +1345,6 @@ Object.assign(TRAD.en, {
   "Aqui está um menino com cinco pães e dois peixes. Mas o que é isso para tanta gente?": "Here is a boy with five loaves and two fish, but how far will they go among so many?",
   "Armadura de Deus": "The armor of God",
   "Arraste uma peça até o lugar dela, ou toque na peça e depois no desenho.": "Drag a piece to its place, or tap the piece and then the picture.",
-  "Arraste, toque ou use as setas para mover o cesto. Fuja das pedras!": "Drag, tap or use the arrow keys to move the basket. Avoid the stones!",
   "Bondade": "Goodness",
   "Briga": "Quarreling",
   "Buscar os animais": "Bring the animals",
@@ -1438,7 +1436,6 @@ Object.assign(TRAD.en, {
   "Todos reunidos! Agora volte para a porta da arca.": "Everyone is here! Now go back to the door of the ark.",
   "Tomai também o capacete da salvação": "Take the helmet of salvation",
   "Tomando o escudo da fé": "Take up the shield of faith",
-  "Toque e segure no mapa para andar (no computador, setas ou W A S D).": "Touch and hold the map to walk (on a computer, arrow keys or W A S D).",
   "Toque nas {n} diferenças entre as duas figuras.": "Tap the {n} differences between the two pictures.",
   "Um menino entregou o seu lanche, e Jesus o multiplicou! Pegue com o cesto os pães e os peixes para alimentar o povo.": "A boy gave his lunch, and Jesus multiplied it! Catch the loaves and fish with the basket to feed the crowd.",
   "Ver o que Jesus fez": "See what Jesus did",
@@ -1463,7 +1460,11 @@ Object.assign(TRAD.en, {
   "Madeira e piche": "Wood and pitch",
   "Mestre, trabalhamos a noite toda e não pegamos nada. Mas, porque tu dizes, vou lançar as redes.": "Master, we’ve worked hard all night and haven’t caught anything. But because you say so, I will let down the nets.",
   "Maria respondeu ao anjo Gabriel, que anunciou o nascimento de Jesus.": "Mary answered the angel Gabriel, who announced the birth of Jesus.",
-  "Moisés levou ao faraó do Egito o recado de Deus.": "Moses brought God’s message to Pharaoh of Egypt."
+  "Moisés levou ao faraó do Egito o recado de Deus.": "Moses brought God’s message to Pharaoh of Egypt.",
+  "Andar": "Walk",
+  "Toque e segure no mapa, ou use os botões, para andar (no computador, setas ou W A S D).": "Touch and hold the map, or use the buttons, to walk (on a computer, arrow keys or W A S D).",
+  "Arraste, toque ou use as setas para levar a rede para cima, para baixo e para os lados. Os peixes dourados valem 3!": "Drag, tap or use the arrow keys to move the net up, down and sideways. Golden fish are worth 3!",
+  "Arraste, toque ou use as setas para levar o cesto para cima, para baixo e para os lados. Fuja das pedras!": "Drag, tap or use the arrow keys to move the basket up, down and sideways. Avoid the stones!"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Official site address: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

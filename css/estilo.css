@@ -1531,3 +1531,9 @@ html.calmo *, html.calmo *::before, html.calmo *::after { animation-duration: .0
 .fr-cesta { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0; margin: 0 0 10px }
 .fr-cesta li { padding: 3px 10px; border-radius: 99px; border: 2px dashed rgba(255, 255, 255, .6); color: #fff; font-weight: 700; font-size: 14px }
 .fr-cesta li.ok { border: 2px solid var(--line); background: #d8f3c9; color: #22303c }
+/* controle em cruz dos mapas (Missão de Noé e Aventura): só em telas de toque */
+.dpad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 52px); grid-template-areas: ". c ." "e . d" ". b ."; gap: 6px; justify-content: center; margin: 12px auto 0 }
+.dpad .btn { min-height: 0; padding: 0; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none }
+.dpad-c { grid-area: c } .dpad-e { grid-area: e } .dpad-d { grid-area: d } .dpad-b { grid-area: b }
+@media (hover: hover) and (pointer: fine) { .dpad { display: none } }
+.ar-bts .ar-sobe, .ar-bts .ar-desce { flex: .8 1 0 }

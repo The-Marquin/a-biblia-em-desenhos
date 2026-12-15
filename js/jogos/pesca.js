@@ -18,16 +18,16 @@ Jogos.registrar('pesca', (() => {
     })();
 
     function jogar() {
-      const REDE = '<path d="M160 104 V150" stroke="#7a4a24" stroke-width="2"/>' + D.barco(160, 106, .7, false) +
-        '<path d="M132 150 Q160 182 188 150 Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/><path d="M139 150 Q160 166 181 150 M146 150 L156 170 M174 150 L164 170 M160 150 V174" stroke="#f3e6c8" stroke-width="2" fill="none"/>';
+      const BARCO = D.barco(160, 106, .7, false);
+      const REDE = '<path d="M132 150 Q160 182 188 150 Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/><path d="M139 150 Q160 166 181 150 M146 150 L156 170 M174 150 L164 170 M160 150 V174" stroke="#f3e6c8" stroke-width="2" fill="none"/>';
       jogo = Arcade.criar(el, {
         rotulo: T('O mar da Galileia'),
         fundo: D.ceu('day') + D.sol(280, 30, 16) + D.morros(80, '#a9d692', '#86bb6c') + D.mar(100, '#2f86c6') + '<rect y="110" width="320" height="90" fill="#1f6fae" opacity=".35"/>',
-        jogador: { svg: REDE, y: 158, larg: 56, alt: 30 },
+        jogador: { svg: REDE, topo: BARCO, corda: 104, y: 158, larg: 56, alt: 30, cima: 130, baixo: 184 },
         /* os pequenos jogam sem relógio: a partida acaba quando a rede junta 20 peixes */
         tempo: nv === 0 ? 0 : TEMPO,
         acabou: nv === 0 ? (e) => e.pontos >= 20 : null,
-        dica: T('Arraste, toque ou use as setas para mover a rede. Os peixes dourados valem 3!'),
+        dica: T('Arraste, toque ou use as setas para levar a rede para cima, para baixo e para os lados. Os peixes dourados valem 3!'),
         intervalo: (t) => Math.max(.28, .8 - t / 60) * [1.3, 1, .85][nv],
         nasce: () => {
           const esq = Math.random() < .5, dourado = Math.random() < .12;

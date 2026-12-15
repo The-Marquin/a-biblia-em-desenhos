@@ -1152,7 +1152,6 @@ Object.assign(TRAD.fr, {
   "Abraão respondeu a Isaque, seu filho, no caminho para o monte.": "Abraham a répondu à son fils Isaac sur le chemin de la montagne.",
   "Achou!": "Trouvée !",
   "Animais entrando de dois em dois": "Des animaux entrant deux par deux",
-  "Arraste, toque ou use as setas para mover a rede. Os peixes dourados valem 3!": "Glisse, touche ou utilise les flèches pour déplacer le filet. Les poissons dorés valent 3 !",
   "As redes estão ficando cheias!": "Les filets se remplissent !",
   "Caso resolvido! +{n} pontos": "Enquête résolue ! +{n} points",
   "Casos resolvidos: {n} pontos de {t}.": "Enquêtes résolues : {n} points sur {t}.",
@@ -1346,7 +1345,6 @@ Object.assign(TRAD.fr, {
   "Aqui está um menino com cinco pães e dois peixes. Mas o que é isso para tanta gente?": "Il y a ici un garçon qui a cinq pains et deux poissons ; mais qu’est-ce que cela pour tant de gens ?",
   "Armadura de Deus": "L’armure de Dieu",
   "Arraste uma peça até o lugar dela, ou toque na peça e depois no desenho.": "Glisse une pièce à sa place, ou touche la pièce puis le dessin.",
-  "Arraste, toque ou use as setas para mover o cesto. Fuja das pedras!": "Glisse, touche ou utilise les flèches pour déplacer le panier. Évite les pierres !",
   "Bondade": "Bonté",
   "Briga": "Dispute",
   "Buscar os animais": "Chercher les animaux",
@@ -1438,7 +1436,6 @@ Object.assign(TRAD.fr, {
   "Todos reunidos! Agora volte para a porta da arca.": "Tout le monde est là ! Retourne maintenant à la porte de l’arche.",
   "Tomai também o capacete da salvação": "Prenez aussi le casque du salut",
   "Tomando o escudo da fé": "Prenez le bouclier de la foi",
-  "Toque e segure no mapa para andar (no computador, setas ou W A S D).": "Touche et maintiens sur la carte pour marcher (sur ordinateur, flèches ou W A S D).",
   "Toque nas {n} diferenças entre as duas figuras.": "Touche les {n} différences entre les deux images.",
   "Um menino entregou o seu lanche, e Jesus o multiplicou! Pegue com o cesto os pães e os peixes para alimentar o povo.": "Un garçon a donné son goûter, et Jésus l’a multiplié ! Attrape les pains et les poissons avec le panier pour nourrir la foule.",
   "Ver o que Jesus fez": "Voir ce que Jésus a fait",
@@ -1463,7 +1460,11 @@ Object.assign(TRAD.fr, {
   "Madeira e piche": "Du bois et du bitume",
   "Mestre, trabalhamos a noite toda e não pegamos nada. Mas, porque tu dizes, vou lançar as redes.": "Maître, nous avons travaillé toute la nuit sans rien prendre ; mais, sur ta parole, je jetterai les filets.",
   "Maria respondeu ao anjo Gabriel, que anunciou o nascimento de Jesus.": "Marie a répondu à l’ange Gabriel, qui annonçait la naissance de Jésus.",
-  "Moisés levou ao faraó do Egito o recado de Deus.": "Moïse a porté au pharaon d’Égypte le message de Dieu."
+  "Moisés levou ao faraó do Egito o recado de Deus.": "Moïse a porté au pharaon d’Égypte le message de Dieu.",
+  "Andar": "Marcher",
+  "Toque e segure no mapa, ou use os botões, para andar (no computador, setas ou W A S D).": "Touche et maintiens sur la carte, ou utilise les boutons, pour marcher (sur ordinateur, flèches ou W A S D).",
+  "Arraste, toque ou use as setas para levar a rede para cima, para baixo e para os lados. Os peixes dourados valem 3!": "Glisse, touche ou utilise les flèches pour déplacer le filet en haut, en bas et sur les côtés. Les poissons dorés valent 3 !",
+  "Arraste, toque ou use as setas para levar o cesto para cima, para baixo e para os lados. Fuja das pedras!": "Glisse, touche ou utilise les flèches pour déplacer le panier en haut, en bas et sur les côtés. Évite les pierres !"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

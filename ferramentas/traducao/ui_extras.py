@@ -645,7 +645,6 @@ UI = [
     ('Abraão respondeu a Isaque, seu filho, no caminho para o monte.', 'Abraham answered his son Isaac on the way up the mountain.', 'Abraham respondió a Isaac, su hijo, camino al monte.', 'Abraham a répondu à son fils Isaac sur le chemin de la montagne.'),
     ('Achou!', 'Found it!', '¡La encontraste!', 'Trouvée !'),
     ('Animais entrando de dois em dois', 'Animals going in two by two', 'Animales entrando de dos en dos', 'Des animaux entrant deux par deux'),
-    ('Arraste, toque ou use as setas para mover a rede. Os peixes dourados valem 3!', 'Drag, tap or use the arrow keys to move the net. Golden fish are worth 3!', 'Arrastra, toca o usa las flechas para mover la red. ¡Los peces dorados valen 3!', 'Glisse, touche ou utilise les flèches pour déplacer le filet. Les poissons dorés valent 3 !'),
     ('As redes estão ficando cheias!', 'The nets are getting full!', '¡Las redes se están llenando!', 'Les filets se remplissent !'),
     ('Caso resolvido! +{n} pontos', 'Case solved! +{n} points', '¡Caso resuelto! +{n} puntos', 'Enquête résolue ! +{n} points'),
     ('Casos resolvidos: {n} pontos de {t}.', 'Cases solved: {n} points out of {t}.', 'Casos resueltos: {n} puntos de {t}.', 'Enquêtes résolues : {n} points sur {t}.'),
@@ -840,7 +839,6 @@ UI = [
     ('Aqui está um menino com cinco pães e dois peixes. Mas o que é isso para tanta gente?', 'Here is a boy with five loaves and two fish, but how far will they go among so many?', 'Aquí hay un muchacho que tiene cinco panes y dos peces; pero ¿qué es esto para tantos?', 'Il y a ici un garçon qui a cinq pains et deux poissons ; mais qu’est-ce que cela pour tant de gens ?'),
     ('Armadura de Deus', 'The armor of God', 'La armadura de Dios', 'L’armure de Dieu'),
     ('Arraste uma peça até o lugar dela, ou toque na peça e depois no desenho.', 'Drag a piece to its place, or tap the piece and then the picture.', 'Arrastra una pieza hasta su lugar, o toca la pieza y luego el dibujo.', 'Glisse une pièce à sa place, ou touche la pièce puis le dessin.'),
-    ('Arraste, toque ou use as setas para mover o cesto. Fuja das pedras!', 'Drag, tap or use the arrow keys to move the basket. Avoid the stones!', 'Arrastra, toca o usa las flechas para mover la canasta. ¡Evita las piedras!', 'Glisse, touche ou utilise les flèches pour déplacer le panier. Évite les pierres !'),
     ('Bondade', 'Goodness', 'Bondad', 'Bonté'),
     ('Briga', 'Quarreling', 'Pelea', 'Dispute'),
     ('Buscar os animais', 'Bring the animals', 'Buscar los animales', 'Chercher les animaux'),
@@ -932,7 +930,6 @@ UI = [
     ('Todos reunidos! Agora volte para a porta da arca.', 'Everyone is here! Now go back to the door of the ark.', '¡Todos reunidos! Ahora vuelve a la puerta del arca.', 'Tout le monde est là ! Retourne maintenant à la porte de l’arche.'),
     ('Tomai também o capacete da salvação', 'Take the helmet of salvation', 'Tomad el yelmo de la salvación', 'Prenez aussi le casque du salut'),
     ('Tomando o escudo da fé', 'Take up the shield of faith', 'Tomad el escudo de la fe', 'Prenez le bouclier de la foi'),
-    ('Toque e segure no mapa para andar (no computador, setas ou W A S D).', 'Touch and hold the map to walk (on a computer, arrow keys or W A S D).', 'Toca y mantén en el mapa para caminar (en la computadora, flechas o W A S D).', 'Touche et maintiens sur la carte pour marcher (sur ordinateur, flèches ou W A S D).'),
     ('Toque nas {n} diferenças entre as duas figuras.', 'Tap the {n} differences between the two pictures.', 'Toca las {n} diferencias entre las dos figuras.', 'Touche les {n} différences entre les deux images.'),
     ('Um menino entregou o seu lanche, e Jesus o multiplicou! Pegue com o cesto os pães e os peixes para alimentar o povo.', 'A boy gave his lunch, and Jesus multiplied it! Catch the loaves and fish with the basket to feed the crowd.', '¡Un niño entregó su merienda, y Jesús la multiplicó! Atrapa con la canasta los panes y los peces para alimentar al pueblo.', 'Un garçon a donné son goûter, et Jésus l’a multiplié ! Attrape les pains et les poissons avec le panier pour nourrir la foule.'),
     ('Ver o que Jesus fez', 'See what Jesus did', 'Ver lo que hizo Jesús', 'Voir ce que Jésus a fait'),
@@ -960,4 +957,9 @@ UI = [
     ('Mestre, trabalhamos a noite toda e não pegamos nada. Mas, porque tu dizes, vou lançar as redes.', 'Master, we’ve worked hard all night and haven’t caught anything. But because you say so, I will let down the nets.', 'Maestro, hemos trabajado toda la noche y nada hemos pescado; pero en tu palabra echaré la red.', 'Maître, nous avons travaillé toute la nuit sans rien prendre ; mais, sur ta parole, je jetterai les filets.'),
     ('Maria respondeu ao anjo Gabriel, que anunciou o nascimento de Jesus.', 'Mary answered the angel Gabriel, who announced the birth of Jesus.', 'María respondió al ángel Gabriel, que anunció el nacimiento de Jesús.', 'Marie a répondu à l’ange Gabriel, qui annonçait la naissance de Jésus.'),
     ('Moisés levou ao faraó do Egito o recado de Deus.', 'Moses brought God’s message to Pharaoh of Egypt.', 'Moisés llevó al faraón de Egipto el mensaje de Dios.', 'Moïse a porté au pharaon d’Égypte le message de Dieu.'),
+    # ---------- Movimento em 4 direções (v59) ----------
+    ('Andar', 'Walk', 'Caminar', 'Marcher'),
+    ('Toque e segure no mapa, ou use os botões, para andar (no computador, setas ou W A S D).', 'Touch and hold the map, or use the buttons, to walk (on a computer, arrow keys or W A S D).', 'Toca y mantén en el mapa, o usa los botones, para caminar (en la computadora, flechas o W A S D).', 'Touche et maintiens sur la carte, ou utilise les boutons, pour marcher (sur ordinateur, flèches ou W A S D).'),
+    ('Arraste, toque ou use as setas para levar a rede para cima, para baixo e para os lados. Os peixes dourados valem 3!', 'Drag, tap or use the arrow keys to move the net up, down and sideways. Golden fish are worth 3!', 'Arrastra, toca o usa las flechas para llevar la red hacia arriba, hacia abajo y a los lados. ¡Los peces dorados valen 3!', 'Glisse, touche ou utilise les flèches pour déplacer le filet en haut, en bas et sur les côtés. Les poissons dorés valent 3 !'),
+    ('Arraste, toque ou use as setas para levar o cesto para cima, para baixo e para os lados. Fuja das pedras!', 'Drag, tap or use the arrow keys to move the basket up, down and sideways. Avoid the stones!', 'Arrastra, toca o usa las flechas para llevar la canasta hacia arriba, hacia abajo y a los lados. ¡Evita las piedras!', 'Glisse, touche ou utilise les flèches pour déplacer le panier en haut, en bas et sur les côtés. Évite les pierres !'),
 ]
