@@ -24,29 +24,7 @@
     if (l < 0) return '';
     return `<button class="chip" type="button" data-biblia="${l},${m[2]},${m[3] || 0}">${esc(ref)} · ${T('ler na Bíblia')}</button>`;
   }
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-biblia]');
-    if (!b) return;
-    const [l, c, v] = b.dataset.biblia.split(',').map(Number);
-    guarda.por('cap', { l: l, c: c });
-    guarda.por('alvo', v);
-    I18N.ir('./#ler-a-biblia');
-  });
-
-  /* ---------- abas ---------- */
-  const ABAS = ['aventura','tabuleiro','quiz','quem','versiculo','livros','vf','pares','quebra','cruzadinha','memoria','caca','baloes','ordem','colorir','montar','labirinto','relampago','leituras'];
-  function aba() {
-    const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'quiz';
-    ABAS.forEach((k) => {
-      $('#' + k).hidden = k !== atual;
-      const b = document.querySelector(`.aba[href="#${k}"]`);
-      if (b) b.setAttribute('aria-current', k === atual);
-    });
-    VOZ.parar();
-    window.dispatchEvent(new CustomEvent('abaAtividade', { detail: atual }));
-  }
-  window.addEventListener('hashchange', aba);
-  aba();
+  /* o clique em [data-biblia] e as abas agora ficam no núcleo (js/nucleo/base.js e vitrine.js) */
 
   /* ================= QUIZ ================= */
   const TEMAS = [['tudo', 'Tudo misturado'], ['at', 'Antigo Testamento'], ['nt', 'Jesus e a igreja'], ['biblia', 'Conhecendo a Bíblia']];
@@ -166,6 +144,7 @@
         </div>
       </div></div>`;
     animar(app);
+    if (window.Progresso) Progresso.concluir(null, { estrelas: est });
     VOZ.som.vitoria();
     if (est >= 2) VOZ.confete(90);
   }

@@ -2,6 +2,13 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 56 — 15/12/2026
+- **Atividades virou um portal**: vitrine com capas desenhadas, destaques e novidades, "Continue jogando", favoritas, categorias, busca e filtro por idade.
+- Cada jogo só carrega quando é aberto: a página abre com ~115 KB de JS em vez de ~430 KB.
+- **Meu progresso**: níveis de explorador, pontos, estrelas, 14 conquistas, passaporte bíblico, álbum de personagens e histórico; guardar, trazer e apagar uma cópia; baixar todas as atividades para usar sem internet.
+- Ajuste "Reduzir animações" (também segue a preferência do aparelho).
+- O progresso antigo dos jogos e da Aventura foi aproveitado.
+
 ## Documentação — 15/12/2026 (o site em si não muda)
 - Documentação da plataforma de jogos: arquitetura, catálogo comparado, roadmap, padrão de jogos, testes, diretrizes, desempenho, identidade visual, decisões e continuidade (`docs/`, `CLAUDE.md`).
 

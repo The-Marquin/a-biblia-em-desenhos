@@ -4,7 +4,9 @@ var Interacao = (function () {
   var guardar = function (k, v) { try { localStorage.setItem('bd-' + k, JSON.stringify(v)); } catch (e) { } };
   var ler = function (k, p) { try { var v = localStorage.getItem('bd-' + k); return v === null ? p : JSON.parse(v); } catch (e) { return p; } };
   var NS = 'http://www.w3.org/2000/svg';
-  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* menos movimento: pelo aparelho (prefers-reduced-motion) ou pelo ajuste "Reduzir animações" do site */
+  var calmo = !!(ler('calmo', false) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
+  if (ler('calmo', false)) document.documentElement.classList.add('calmo');
 
   /* ---------- sons ---------- */
   var sonsLigados = ler('sons', true), ctx = null;
@@ -267,6 +269,7 @@ var Interacao = (function () {
     temVoz: function () { return !!fala; },
     voz: function () { return voz; }, definirVoz: definirVoz,
     velocidade: function () { return velocidade; }, definirVelocidade: definirVelocidade,
+    calmo: function () { return calmo; }, definirCalmo: function (v) { guardar('calmo', !!v); calmo = !!v || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); document.documentElement.classList.toggle('calmo', !!v); },
     sons: function () { return sonsLigados; }, definirSons: function (v) { sonsLigados = v; guardar('sons', v); }
   };
 })();

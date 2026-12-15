@@ -32,6 +32,7 @@
       <p style="margin:10px auto">${T(est === 3 ? 'Incrível! Você foi muito bem!' : est === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.')}${extra || ''}${novo ? ' <strong>' + T('Novo recorde!') + '</strong>' : rec ? ' ' + T('Seu recorde: {n} pontos.', { n: rec }) : ''}</p>
       <div class="btns" style="justify-content:center"><button class="btn" type="button" data-de-novo="1">Jogar de novo</button></div>
     </div></div>`;
+    if (window.Progresso) Progresso.concluir(null, { estrelas: est });
     VOZ.som.vitoria();
     if (est >= 2) VOZ.confete(90);
   }

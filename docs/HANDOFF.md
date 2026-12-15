@@ -4,8 +4,8 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (15/12/2026)
 
-- **Versão no ar:** 55.
-- **Fase do roadmap:** 0 concluída (auditoria e documentação). **A Fase 1 espera a aprovação do dono**, porque muda a página de Atividades (vitrine, carregamento sob demanda, progresso).
+- **Versão no ar:** 56.
+- **Fase do roadmap:** 1 concluída (vitrine, carregamento sob demanda, progresso, "Meu progresso"). **Próximo: Fase 2**, primeiros jogos novos, começando pelo `painel.js` e por `Jogos.registrar` (ver D-010).
 - **Desenvolvimento:** só o Claude, por decisão do dono (ver D-009 em [DECISIONS.md](DECISIONS.md)).
 
 ## Para começar uma sessão
@@ -22,6 +22,6 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Problemas conhecidos
 
-- A página de Atividades carrega os 19 jogos de uma vez (~430 KB de JS). Resolver na Fase 1.
 - O menu "baixar" fechado aparece como falso positivo na varredura de quebras.
-- A Aventura e o Tabuleiro guardam o progresso em chaves próprias (`bd-aventura`); serão migrados para `bd-progresso` na Fase 1.
+- A Aventura continua com a partida em `bd-aventura` (onde a pessoa está no mapa); lugares, álbum e conquistas já vão para `bd-progresso`.
+- As conquistas "Amigo dos animais", "Construtor da arca" e "Conhecedor das parábolas" aparecem como "em breve" até existirem os jogos delas.

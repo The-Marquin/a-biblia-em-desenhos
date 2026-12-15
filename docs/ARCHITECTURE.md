@@ -71,7 +71,7 @@ Princípio: **evoluir o que existe, sem reescrever**. Continua sem build, sem fr
 │   │   ├── base.js                T, esc, $, embaralhar, sortear, guarda, aguardar
 │   │   ├── progresso.js           XP, níveis, estrelas, conquistas, passaporte, álbum, histórico, exportar/importar
 │   │   ├── catalogo.js            REGISTRO: manifesto de todos os jogos
-│   │   ├── carregador.js          abre um jogo sob demanda (injeta o script uma vez)
+│   │   ├── vitrine.js             vitrine, rotas (atividades#id), carregamento sob demanda e "Meu progresso"
 │   │   ├── painel.js              caixa de diálogo, quiz, montar, ordenar, tela final (tirados de aventura.js)
 │   │   ├── mundo.js               motor de mapa: câmera, movimento, colisão, toque/teclado, guias, itens
 │   │   ├── arcade.js              laço de jogo, pontos, tempo, pausa, controles na tela
@@ -90,7 +90,7 @@ Os jogos atuais (`atividades.js`, `jogos.js` … `jogos4.js`, `leituras.js`, `av
 
 1. `catalogo.js` lista todos os jogos (manifesto, ver [GAME_ENGINE.md](GAME_ENGINE.md)).
 2. `atividades.html` mostra a **vitrine**: destaques, continue jogando, favoritos, categorias, busca e filtros. Tudo é montado a partir do catálogo.
-3. Ao tocar numa capa, o endereço vira `atividades#<id>` (o voltar do navegador funciona) e `carregador.js` busca `js/jogos/<id>.js` uma única vez.
+3. Ao tocar numa capa, o endereço vira `atividades#<id>` (o voltar do navegador funciona) e `vitrine.js` busca os arquivos da atividade uma única vez (`BD.script`). Os jogos antigos recebem o evento `abaAtividade`; os novos usarão `js/jogos/<id>.js` (D-010).
 4. O arquivo do jogo chama `Jogos.registrar('<id>', { iniciar(el, ctx), parar() })`.
 5. O jogo usa `ctx.progresso` para estrelas, XP e conquistas, e `ctx.painel` para diálogos e provas.
 6. Ao concluir, a tela final mostra a referência bíblica, as estrelas ganhas e o que foi desbloqueado.

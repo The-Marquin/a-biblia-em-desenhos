@@ -30,6 +30,7 @@
       <p style="margin:10px auto">${T(est === 3 ? 'Incrível! Você foi muito bem!' : est === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.')}${novo ? ' <strong>' + T('Novo recorde!') + '</strong>' : rec ? ' ' + T('Seu recorde: {n} pontos.', { n: rec }) : ''}</p>
       <div class="btns" style="justify-content:center"><button class="btn" type="button" data-de-novo="1">Jogar de novo</button></div>
     </div></div>`;
+    if (window.Progresso) Progresso.concluir(null, { estrelas: est });
     VOZ.som.vitoria();
     if (est >= 2) VOZ.confete(90);
   }
@@ -166,43 +167,8 @@
     desenharVf();
   });
 
-  /* ================= FILTRO DE IDADE ================= */
-  /* para quem cada atividade é indicada: p = pequenos, c = crianças, t = jovens e adultos */
-  const INDICADA = {
-    quiz: 'ct', quem: 'ct', versiculo: 'ct', livros: 'ct', vf: 'pct', pares: 'ct', cruzadinha: 'ct', memoria: 'pct',
-    caca: 'ct', baloes: 'ct', ordem: 'ct', quebra: 'pct', colorir: 'pc', leituras: 'pct', montar: 'ct', labirinto: 'pct', relampago: 'ct'
-  };
-  /* nível que cada jogo começa, conforme a idade */
-  const NIVEL = { pequenos: { 'mem-nivel': 'facil', 'cc-dif': 'facil', 'quebra-tam': 'p', 'quiz-relogio': false, 'lab-nivel': 'facil' }, criancas: { 'mem-nivel': 'medio', 'cc-dif': 'facil', 'quebra-tam': 'm', 'quiz-relogio': false, 'lab-nivel': 'medio' }, todos: { 'mem-nivel': 'desafio', 'cc-dif': 'desafio', 'quebra-tam': 'md', 'quiz-relogio': true, 'lab-nivel': 'dificil' } };
-  const caixa = $('#filtro-idade');
-  let verTodas = false;
-  function filtrar() {
-    const id = Interacao.idade(), letra = { pequenos: 'p', criancas: 'c', todos: 't' }[id];
-    let fora = 0;
-    document.querySelectorAll('.abas .aba').forEach((a) => {
-      const k = a.getAttribute('href').slice(1);
-      const ok = !letra || (INDICADA[k] || 'pct').includes(letra);
-      a.classList.toggle('fora-idade', !ok);
-      a.hidden = !ok && !verTodas;
-      if (!ok) fora++;
-    });
-    const nome = (Interacao.IDADES.find((x) => x[0] === id) || [])[1];
-    $('#idade-nota').innerHTML = !id ? 'Escolha a idade para ver as atividades mais indicadas e começar no nível certo.'
-      : `Mostrando as atividades indicadas para <b>${esc(nome)}</b>.${fora ? ` <button class="link-bt" type="button" id="ver-todas">${verTodas ? 'Mostrar só as indicadas' : T('Ver todas as atividades (+{n})', { n: fora })}</button>` : ''}`;
-  }
-  if (caixa) {
-    caixa.innerHTML = `<span class="idade-tit">Para quem?</span><div class="idade-chips">${Interacao.chipsIdade()}</div><p class="pequeno" id="idade-nota"></p>`;
-    caixa.addEventListener('click', (e) => { if (e.target.closest('#ver-todas')) { verTodas = !verTodas; filtrar(); } });
-    window.addEventListener('idade', (e) => {
-      const n = NIVEL[e.detail];
-      if (n) Object.keys(n).forEach((k) => guarda.por(k, n[k]));
-      qcTam = guarda.ler('quebra-tam', qcTam);
-      if (iniciado.quebra) quebra(false);
-      verTodas = false;
-      filtrar();
-    });
-    filtrar();
-  }
+  /* a idade escolhida muda o tamanho do quebra-cabeça (o filtro de idade agora fica na vitrine, js/nucleo/vitrine.js) */
+  window.addEventListener('idade', () => { setTimeout(() => { qcTam = guarda.ler('quebra-tam', qcTam); if (iniciado.quebra) quebra(false); }, 0); });
 
   /* ================= início ================= */
   const INICIAR = { quebra: () => quebra(), pares: pares, vf: vfInicio };

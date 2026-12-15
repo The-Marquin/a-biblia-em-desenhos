@@ -291,8 +291,8 @@
     }
     if (e.target.closest('#col-desfazer')) { const u = desfazer.pop(); if (!u) return; if (u[1]) pintura[u[0]] = u[1]; else delete pintura[u[0]]; aplicarPintura(); salvarPintura(); return; }
     if (e.target.closest('#col-limpar')) { if (Object.keys(pintura).length && !confirm('Apagar todas as cores deste desenho?')) return; pintura = {}; desfazer = []; aplicarPintura(); salvarPintura(); return; }
-    if (e.target.closest('#col-salvar')) { salvarImagem(); return; }
-    if (e.target.closest('#col-imprimir')) imprimir();
+    if (e.target.closest('#col-salvar')) { salvarImagem(); if (window.Progresso) Progresso.concluir('colorir'); return; }
+    if (e.target.closest('#col-imprimir')) { imprimir(); if (window.Progresso) Progresso.concluir('colorir'); }
   });
   col.addEventListener('input', (e) => {
     if (e.target.id !== 'col-outra') return;

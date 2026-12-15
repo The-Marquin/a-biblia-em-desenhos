@@ -12,20 +12,20 @@ Legenda: ⬜ a fazer · 🔄 em andamento · ✅ feito
 - ✅ Arquitetura-alvo, padrão de jogos, testes e diretrizes documentados
 - ⬜ **Aprovação do dono** antes da Fase 1 (ela muda a página de Atividades)
 
-## Fase 1 — Fundação (mexe na estrutura: precisa de aprovação)
+## Fase 1 — Fundação ✅ (dez/2026, v56)
 
 Objetivo: a página de Atividades vira um portal, sem perder nenhum jogo.
 
-1. ⬜ `js/nucleo/base.js`: helpers comuns (fim da repetição entre arquivos)
-2. ⬜ `js/nucleo/catalogo.js`: manifesto das 19 atividades atuais
-3. ⬜ `js/nucleo/carregador.js` + `Jogos.registrar`: jogos carregados sob demanda
-4. ⬜ Migrar as atividades atuais para `js/jogos/<id>.js`, uma por vez (os endereços `atividades#quiz` etc. continuam valendo)
-5. ⬜ Vitrine: destaques, continue jogando, favoritos, novidades, categorias, busca e filtros (idade, dificuldade, tema)
-6. ⬜ `js/nucleo/progresso.js`: XP, níveis de explorador, estrelas, conquistas iniciais, histórico, exportar/importar/apagar
-7. ⬜ "Meu progresso": conquistas, estrelas, passaporte (vazio no início) e álbum
-8. ⬜ `js/nucleo/ajustes.js`: música e efeitos separados, narração, reduzir animações
-9. ⬜ `js/nucleo/painel.js`: diálogo, quiz, montar, ordenar e tela final padrão (extraídos da Aventura)
-10. ⬜ Service worker: guardar os jogos abertos e "baixar para usar sem internet"
+1. ✅ `js/nucleo/base.js`: helpers comuns e o carregador de scripts (`BD.script`)
+2. ✅ `js/nucleo/catalogo.js`: manifesto das 19 atividades, com capas desenhadas em código, lugares, álbum, conquistas e níveis
+3. ✅ Jogos carregados sob demanda, pela vitrine (`js/nucleo/vitrine.js`). `Jogos.registrar` fica para os jogos novos da Fase 2 (ver D-010)
+4. ✅ As atividades atuais continuam nos arquivos agrupados, mas só carregam quando abertas; separar em `js/jogos/<id>.js` quando cada uma for mexida (D-010)
+5. ✅ Vitrine: destaques, continue jogando, favoritos, novidades, categorias, busca e filtros (idade, dificuldade, tema)
+6. ✅ `js/nucleo/progresso.js`: XP, níveis de explorador, estrelas, conquistas iniciais, histórico, exportar/importar/apagar
+7. ✅ "Meu progresso": conquistas, estrelas, passaporte (vazio no início) e álbum
+8. ✅ Ajustes em "Meu progresso": efeitos sonoros e reduzir animações (`Interacao.definirCalmo`); a música segue na barrinha do louvor
+9. ⏭️ Adiado para a Fase 2, junto do primeiro jogo novo que precisar dele: `js/nucleo/painel.js`: diálogo, quiz, montar, ordenar e tela final padrão (extraídos da Aventura)
+10. ✅ Service worker: guardar os jogos abertos e "baixar para usar sem internet"
 
 **Pronto quando:** todas as 19 atividades abrem pela vitrine; a página carrega menos de 120 KB de JS antes de abrir um jogo; o progresso antigo (`bd-*`) foi migrado sem perder nada; varredura sem quebras nos 4 idiomas.
 

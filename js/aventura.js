@@ -75,6 +75,7 @@
           { id: 'tumulo', tipo: 'final', x: 1215, y: 1100, titulo: 'O túmulo vazio' }
         ] }
     ];
+    const LUGAR = [['Belém'], ['Nazaré', 'jose'], ['Rio Jordão', 'joao-batista'], ['Mar da Galileia', 'pedro'], ['O monte', 'menino'], ['Jerusalém', 'maria-madalena']];
     const TOTAL = FASES.reduce((n, f) => n + f.provas.length, 0);
 
     /* ---------- progresso ---------- */
@@ -345,6 +346,8 @@
       if (!est.feitas.includes(p.id)) est.feitas.push(p.id);
       guardar(); som('acerto');
       const fi = FASES.findIndex((f) => f.provas.includes(p)), fimFase = faseCompleta(FASES[fi]);
+      /* passaporte e álbum (js/nucleo/progresso.js) */
+      if (fimFase && window.Progresso) { Progresso.lugar(LUGAR[fi][0]); if (LUGAR[fi][1]) Progresso.personagem(LUGAR[fi][1]); }
       let extra = '';
       if (fimFase && fi < FASES.length - 1) { extra = `<p class="av-fase-ok">🎉 ${esc(T('Fase completa!'))} ${esc(T('Agora siga a seta até: {f}', { f: T(FASES[fi + 1].nome) }))}</p>`; if (VOZ) VOZ.confete(70); som('vitoria'); }
       abrir(`<h3>✓ ${esc(T('Muito bem!'))}</h3>${msg ? `<p>${esc(msg)}</p>` : ''}${extra}<div class="btns"><button class="btn sol" type="button" data-fechar>${esc(T('Continuar'))}</button></div>`);
@@ -399,6 +402,7 @@
           <h3>${esc(c.t)}</h3><p class="av-fala">“${esc(c.v)}” (${esc(c.vr)})</p>
           <p>${esc(T('Você completou a aventura no tempo de Jesus! Ele nasceu, cresceu, ensinou, curou, morreu na cruz por nós e venceu a morte. E ele está vivo hoje!'))}</p>
           <div class="btns"><a class="btn sol" href="./#parte-8">${esc(T('Ler a história de Jesus'))}</a><button class="btn clara" type="button" data-fechar>${esc(T('Passear pelo mapa'))}</button></div></div>`);
+        if (window.Progresso) { Progresso.lugar('Jerusalém'); Progresso.personagem('maria-madalena'); Progresso.personagem('jesus'); }
         som('vitoria'); if (VOZ) VOZ.confete(160);
       }
     }
