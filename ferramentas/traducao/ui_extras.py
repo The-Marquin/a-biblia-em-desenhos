@@ -294,4 +294,11 @@ UI = [
 ('Para ouvir com a tela apagada, abra a lista no YT Music.', 'To listen with the screen off, open the list in YT Music.', 'Para escuchar con la pantalla apagada, abre la lista en YT Music.', 'Pour écouter écran éteint, ouvrez la liste dans YT Music.'),
 ('Abrir no YT Music', 'Open in YT Music', 'Abrir en YT Music', 'Ouvrir dans YT Music'),
 ('Não mostrar de novo', "Don't show again", 'No mostrar de nuevo', 'Ne plus afficher'),
+('Versículo da noite', 'Verse of the night', 'Versículo de la noche', 'Verset du soir'),
+('Compartilhar como imagem', 'Share as an image', 'Compartir como imagen', 'Partager en image'),
+('Post', 'Post', 'Publicación', 'Publication'),
+('Story', 'Story', 'Historia', 'Story'),
+('Apresentação', 'Slide', 'Presentación', 'Présentation'),
+('Imagem salva!', 'Image saved!', '¡Imagen guardada!', 'Image enregistrée !'),
+('Não deu para criar a imagem', "Couldn't create the image", 'No se pudo crear la imagen', "Impossible de créer l'image"),
 ]

@@ -63,5 +63,14 @@ var HISTORIA_PEQUENOS = {
   'Saulo encontra Jesus': 'Saulo não gostava dos cristãos. No caminho, uma luz forte brilhou e Jesus falou com ele. Saulo mudou de vida e virou o apóstolo Paulo.',
   'Paulo leva o evangelho': 'Paulo viajou por muitos lugares, de barco e a pé, contando de Jesus. Ele também escreveu cartas que estão na Bíblia.',
   'Jesus vai voltar': 'Jesus prometeu que vai voltar para buscar todos os que o amam. Por isso vivemos com alegria e esperança.',
-  'Tudo se fará novo': 'No fim, Deus vai fazer tudo novo. Não vai ter mais choro, nem dor, nem tristeza. Vamos morar com Deus para sempre!'
+  'Tudo se fará novo': 'No fim, Deus vai fazer tudo novo. Não vai ter mais choro, nem dor, nem tristeza. Vamos morar com Deus para sempre!',
+  'Débora, a juíza': 'Débora era uma mulher sábia que ajudava o povo de Deus. Ela ouviu Deus e disse a Baraque: Vai, que Deus vai na frente! E Deus deu a vitória a Israel.',
+  'Davi e Jônatas': 'Jônatas e Davi eram melhores amigos. Jônatas deu a sua capa e o seu arco para Davi e sempre cuidou dele. Deus quer que a gente seja um bom amigo.',
+  'Jesus no templo aos doze anos': 'Quando tinha 12 anos, Jesus foi ao templo e conversou com os mestres. Todos ficaram admirados com o que Ele sabia! Depois Ele voltou para casa e obedecia aos pais.',
+  'A água vira vinho': 'Numa festa de casamento, o vinho acabou. Jesus mandou encher os potes com água, e a água virou o melhor vinho da festa! Foi o primeiro milagre de Jesus.',
+  'Nicodemos visita Jesus à noite': 'Nicodemos foi conversar com Jesus de noite. Jesus contou que Deus ama tanto o mundo que mandou o seu Filho, para que quem crê nele viva para sempre com Deus.',
+  'A mulher junto ao poço': 'Jesus encontrou uma mulher perto de um poço e conversou com ela. Ele falou de uma água especial, que mata a sede para sempre: a vida que vem de Deus! Ela ficou tão feliz que foi contar para todo mundo.',
+  'O semeador': 'Jesus contou a história de um homem que jogava sementes. Algumas caíram em lugares ruins, mas as que caíram em terra boa cresceram muito! O nosso coração é como a terra boa quando ouvimos e obedecemos a Deus.',
+  'Jesus anda sobre as águas': 'Os amigos de Jesus estavam num barco, de noite, com muito vento. Jesus veio andando por cima da água! Pedro tentou andar também, ficou com medo e começou a afundar, mas Jesus segurou a mão dele.',
+  'Paulo e Silas na prisão': 'Paulo e Silas estavam presos, mas, em vez de ficar tristes, cantavam louvores a Deus. Então a terra tremeu, as portas se abriram, e o guarda da prisão também passou a crer em Jesus!',
 };

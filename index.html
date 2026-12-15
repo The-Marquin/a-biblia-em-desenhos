@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Bíblia em Desenhos</title>
 <link rel="canonical" href="https://abibliaemdesenhos.com.br/">
-<meta name="claude:search" content="Site gratuito que conta a Bíblia inteira com desenhos animados, de Gênesis ao Apocalipse, em 63 cenas ilustradas com texto e versículo. Tem a Bíblia completa para ler e buscar versículos, os 66 livros resumidos, a vinda e a volta de Jesus, uma playlist de louvores e uma seção sobre o amor de Deus. Visual de livro infantil ilustrado, colorido, com botões animados.">
+<meta name="claude:search" content="Site gratuito que conta a Bíblia inteira com desenhos animados, de Gênesis ao Apocalipse, em 72 cenas ilustradas com texto e versículo. Tem a Bíblia completa para ler e buscar versículos, os 66 livros resumidos, a vinda e a volta de Jesus, uma playlist de louvores e uma seção sobre o amor de Deus. Visual de livro infantil ilustrado, colorido, com botões animados.">
 <meta name="description" content="A Bíblia inteira contada em desenhos animados, com a Bíblia completa para ler e buscar, louvores e a mensagem do amor de Deus. Gratuito.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A Bíblia em Desenhos">
@@ -32,13 +32,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=53">
+<link rel="stylesheet" href="css/estilo.css?v=54">
 </head>
 <body>
 
 <!-- cores e padrões usados por todos os desenhos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <radialGradient id="d-luz" cx=".12" cy=".05" r=".85"><stop offset="0" stop-color="#fff8e0" stop-opacity=".22"/><stop offset=".55" stop-color="#fff8e0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="d-vinheta" cx=".5" cy=".48" r=".72"><stop offset=".7" stop-color="#1a1030" stop-opacity="0"/><stop offset="1" stop-color="#1a1030" stop-opacity=".22"/></radialGradient>
     <linearGradient id="g-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cb8ec"/><stop offset="1" stop-color="#d4f0fb"/></linearGradient>
     <linearGradient id="g-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a7a"/><stop offset="1" stop-color="#ffe6ae"/></linearGradient>
     <linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a40"/><stop offset="1" stop-color="#2e4180"/></linearGradient>
@@ -76,7 +78,7 @@
     <div class="in">
       <div class="texto">
         <h1>A Bíblia inteira, contada em desenhos</h1>
-        <p class="lead">De Gênesis ao Apocalipse: a história de Deus e do seu amor por nós, em 63 cenas animadas, com a Bíblia completa para ler e buscar.</p>
+        <p class="lead">De Gênesis ao Apocalipse: a história de Deus e do seu amor por nós, em 72 cenas animadas, com a Bíblia completa para ler e buscar.</p>
         <div class="btns">
           <button class="btn pulsa" type="button" id="comecar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 Q8 3 12 6 Q16 3 20 5 V19 Q16 17 12 20 Q8 17 4 19Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M12 6 V20" stroke="#22303c" stroke-width="2"/></svg>
@@ -100,7 +102,7 @@
     <div><b>66</b><span>livros</span></div>
     <div><b>1.189</b><span>capítulos</span></div>
     <div><b>31.102</b><span>versículos</span></div>
-    <div><b>63</b><span>cenas desenhadas</span></div>
+    <div><b>72</b><span>cenas desenhadas</span></div>
   </div>
 
   <section class="band destaque-criancas" aria-labelledby="dc-titulo">
@@ -434,7 +436,7 @@
     <div class="meio">
       <button class="btn sol mini" type="button" id="dl-ouvir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6" fill="none" stroke="#22303c" stroke-width="2" stroke-linecap="round"/></svg>Ouvir</button>
       <label class="interruptor"><input type="checkbox" id="dl-auto"> Narrar tudo</label>
-      <span id="dl-pos">1 de 63</span>
+      <span id="dl-pos">1 de 72</span>
     </div>
     <button class="btn mini" type="button" id="dl-prox">
       Avançar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -442,17 +444,17 @@
   </div>
 </dialog>
 
-<script src="js/idioma.js?v=53"></script>
-<script src="js/desenhos.js?v=53"></script>
-<script src="js/interacao.js?v=53"></script>
-<script src="js/historia.js?v=53"></script>
-<script src="js/livros.js?v=53"></script>
-<script src="js/louvores.js?v=53"></script>
-<script src="js/gospel.js?v=53"></script>
-<script src="js/extras-dados.js?v=53"></script>
-<script src="js/historia-criancas.js?v=53"></script>
-<script src="js/app.js?v=53"></script>
-<script src="js/contato.js?v=53"></script>
-<script src="js/extras.js?v=53"></script>
+<script src="js/idioma.js?v=54"></script>
+<script src="js/desenhos.js?v=54"></script>
+<script src="js/interacao.js?v=54"></script>
+<script src="js/historia.js?v=54"></script>
+<script src="js/livros.js?v=54"></script>
+<script src="js/louvores.js?v=54"></script>
+<script src="js/gospel.js?v=54"></script>
+<script src="js/extras-dados.js?v=54"></script>
+<script src="js/historia-criancas.js?v=54"></script>
+<script src="js/app.js?v=54"></script>
+<script src="js/contato.js?v=54"></script>
+<script src="js/extras.js?v=54"></script>
 </body>
 </html>

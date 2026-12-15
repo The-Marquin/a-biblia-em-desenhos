@@ -3,7 +3,7 @@ window.TRAD = window.TRAD || {};
 TRAD.es = TRAD.es || {};
 Object.assign(TRAD.es, {
  "textos": {
-  "Site gratuito que conta a Bíblia inteira com desenhos animados, de Gênesis ao Apocalipse, em 63 cenas ilustradas com texto e versículo. Tem a Bíblia completa para ler e buscar versículos, os 66 livros resumidos, a vinda e a volta de Jesus, uma playlist de louvores e uma seção sobre o amor de Deus. Visual de livro infantil ilustrado, colorido, com botões animados.": "Sitio gratuito que cuenta toda la Biblia con dibujos animados, de Génesis a Apocalipsis, en 63 escenas ilustradas con texto y versículo. Tiene la Biblia completa para leer y buscar, los 66 libros resumidos, la venida y el regreso de Jesús, una lista de alabanzas y una sección sobre el amor de Dios.",
+  "Site gratuito que conta a Bíblia inteira com desenhos animados, de Gênesis ao Apocalipse, em 72 cenas ilustradas com texto e versículo. Tem a Bíblia completa para ler e buscar versículos, os 66 livros resumidos, a vinda e a volta de Jesus, uma playlist de louvores e uma seção sobre o amor de Deus. Visual de livro infantil ilustrado, colorido, com botões animados.": "Sitio gratuito que cuenta toda la Biblia con dibujos animados, de Génesis a Apocalipsis, en 72 escenas ilustradas con texto y versículo. Tiene la Biblia completa para leer y buscar, los 66 libros resumidos, la venida y el regreso de Jesús, una lista de alabanzas y una sección sobre el amor de Dios.",
   "A Bíblia inteira contada em desenhos animados, com a Bíblia completa para ler e buscar, louvores e a mensagem do amor de Deus. Gratuito.": "Toda la Biblia contada en dibujos animados, con la Biblia completa para leer y buscar, alabanzas y el mensaje del amor de Dios. Gratis.",
   "A Bíblia em desenhos": "La Biblia en dibujos",
   "A Bíblia em desenhos, início": "La Biblia en dibujos, inicio",
@@ -47,7 +47,7 @@ Object.assign(TRAD.es, {
   "Deus te ama": "Dios te ama",
   "Atividades": "Actividades",
   "A Bíblia inteira, contada em desenhos": "Toda la Biblia, contada en dibujos",
-  "De Gênesis ao Apocalipse: a história de Deus e do seu amor por nós, em 63 cenas animadas, com a Bíblia completa para ler e buscar.": "De Génesis a Apocalipsis: la historia de Dios y de su amor por nosotros, en 63 escenas animadas, con la Biblia completa para leer y buscar.",
+  "De Gênesis ao Apocalipse: a história de Deus e do seu amor por nós, em 72 cenas animadas, com a Bíblia completa para ler e buscar.": "De Génesis a Apocalipsis: la historia de Dios y de su amor por nosotros, en 72 escenas animadas, con la Biblia completa para leer y buscar.",
   "Ler como livro": "Leer como libro",
   "Buscar versículo": "Buscar versículo",
   "Ouvir louvores": "Escuchar alabanzas",
@@ -804,7 +804,14 @@ Object.assign(TRAD.es, {
   "parte {n}": "parte {n}",
   "Para ouvir com a tela apagada, abra a lista no YT Music.": "Para escuchar con la pantalla apagada, abre la lista en YT Music.",
   "Abrir no YT Music": "Abrir en YT Music",
-  "Não mostrar de novo": "No mostrar de nuevo"
+  "Não mostrar de novo": "No mostrar de nuevo",
+  "Versículo da noite": "Versículo de la noche",
+  "Compartilhar como imagem": "Compartir como imagen",
+  "Post": "Publicación",
+  "Story": "Historia",
+  "Apresentação": "Presentación",
+  "Imagem salva!": "¡Imagen guardada!",
+  "Não deu para criar a imagem": "No se pudo crear la imagen"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Dirección oficial del sitio: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

@@ -50,15 +50,34 @@ var D = (function () {
   function morros(y, longe, perto) {
     longe = longe || '#b7dfa0'; perto = perto || '#7cc36b';
     return '<path d="M0 ' + (y - 6) + ' C60 ' + (y - 40) + ' 120 ' + (y - 34) + ' 170 ' + (y - 18) + ' S270 ' + (y - 44) + ' 320 ' + (y - 16) + ' V200 H0Z" fill="' + longe + '"/>' +
-      '<path d="M0 ' + (y + 10) + ' C70 ' + (y - 14) + ' 150 ' + (y - 6) + ' 200 ' + (y + 4) + ' S290 ' + (y - 12) + ' 320 ' + (y + 2) + ' V200 H0Z" fill="' + perto + '" ' + K + '/>';
+      '<path d="M0 ' + (y - 6) + ' C60 ' + (y - 40) + ' 120 ' + (y - 34) + ' 170 ' + (y - 18) + ' S270 ' + (y - 44) + ' 320 ' + (y - 16) + '" fill="none" stroke="#fff" stroke-width="3" opacity=".22"/>' +
+      '<path d="M0 ' + (y + 10) + ' C70 ' + (y - 14) + ' 150 ' + (y - 6) + ' 200 ' + (y + 4) + ' S290 ' + (y - 12) + ' 320 ' + (y + 2) + ' V200 H0Z" fill="' + perto + '" ' + K + '/>' + tufos(y + 20, '#000', .13);
   }
 
   function deserto(y) {
     return '<path d="M0 ' + (y - 4) + ' C80 ' + (y - 30) + ' 150 ' + (y - 24) + ' 210 ' + (y - 10) + ' S300 ' + (y - 26) + ' 320 ' + (y - 14) + ' V200 H0Z" fill="#f2d49a"/>' +
-      '<path d="M0 ' + (y + 12) + ' C90 ' + (y - 6) + ' 170 ' + y + ' 320 ' + (y + 8) + ' V200 H0Z" fill="#e7bd72" ' + K + '/>';
+      '<path d="M0 ' + (y + 12) + ' C90 ' + (y - 6) + ' 170 ' + y + ' 320 ' + (y + 8) + ' V200 H0Z" fill="#e7bd72" ' + K + '/>' + pedrinhas(y + 22);
   }
 
-  function chao(y, c) { return '<rect y="' + y + '" width="320" height="' + (200 - y) + '" fill="' + (c || '#e7c27a') + '"/>'; }
+  /* detalhes do chão (posições fixas, para o desenho ser sempre igual) */
+  function tufos(y, c, op) {
+    var s = '';
+    [[22, 0], [64, 12], [118, 4], [170, 16], [226, 6], [274, 14], [304, 2]].forEach(function (p) {
+      var yy = y + p[1]; if (yy > 196) return;
+      s += 'M' + p[0] + ' ' + yy + ' q-1 -4 -4 -5 M' + p[0] + ' ' + yy + ' q0 -5 1 -7 M' + p[0] + ' ' + yy + ' q1 -4 4 -4 ';
+    });
+    return '<path d="' + s + '" fill="none" stroke="' + c + '" stroke-width="1.5" stroke-linecap="round" opacity="' + op + '"/>';
+  }
+  function pedrinhas(y) {
+    var s = '';
+    [[30, 4], [90, 14], [150, 2], [205, 12], [262, 6], [300, 16]].forEach(function (p) {
+      var yy = y + p[1]; if (yy > 197) return;
+      s += '<ellipse cx="' + p[0] + '" cy="' + yy + '" rx="2.6" ry="1.4"/><ellipse cx="' + (p[0] + 7) + '" cy="' + (yy + 3) + '" rx="1.4" ry=".9"/>';
+    });
+    return '<g fill="#000" opacity=".12">' + s + '</g>';
+  }
+
+  function chao(y, c) { return '<rect y="' + y + '" width="320" height="' + (200 - y) + '" fill="' + (c || '#e7c27a') + '"/><rect y="' + y + '" width="320" height="3" fill="#fff" opacity=".18"/>' + pedrinhas(y + 10); }
 
   function mar(y, c) {
     c = c || '#2f86c6';
@@ -122,6 +141,9 @@ var D = (function () {
     else { ae = 'M-6 -34 L-10 -16'; ad = 'M6 -34 L10 -16'; }
     g += '<path d="M-8 -37 Q0 -41 8 -37 L13 0 L-13 0Z" fill="' + c + '" ' + K + '/>';
     g += '<path d="M4 -38 L13 0 L5 0Z" fill="#000" opacity=".13"/>';
+    g += '<path d="M-12.4 -4.5 L12.4 -4.5" stroke="#fff" stroke-width="1.8" opacity=".3"/>';
+    g += '<path d="M-4.5 -38.6 L0 -33.5 L4.5 -38.6" fill="none" stroke="' + L + '" stroke-width="1.3" stroke-linejoin="round" opacity=".75"/>';
+    g += '<path d="M-9.5 0.2 q0 -3.2 4.2 -3 q2.4 .2 2.4 3Z M2.9 0.2 q0 -3.2 4.2 -3 q2.6 .2 2.6 3Z" fill="#7a4a24" ' + K + ' stroke-width="1.4"/>';
     g += '<path d="M-6 -36 L-9 -6" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>';
     if (o.b) g += '<path d="M-10 -22 L10 -24" stroke="' + o.b + '" stroke-width="4" stroke-linecap="round"/>';
     g += braco(ae, c) + braco(ad, c);
@@ -130,12 +152,17 @@ var D = (function () {
     if (a === 'cajado') g += '<path d="M17 -62 Q22 -68 18 -72 M17 -62 L17 0" fill="none" stroke="#7a4a24" stroke-width="3.5" stroke-linecap="round"/>' + mao(15, -27, k);
     g += '<circle cx="0" cy="-47" r="9.5" fill="' + k + '" ' + K + '/>';
     if (o.o) g += '<path d="M-5 -47 q2 1.5 4 0 M1 -47 q2 1.5 4 0" stroke="' + L + '" stroke-width="1.4" fill="none"/>';
-    else g += '<circle cx="-3.2" cy="-47.5" r="1.4" fill="' + L + '"/><circle cx="3.2" cy="-47.5" r="1.4" fill="' + L + '"/>';
+    else g += '<circle cx="-3.2" cy="-47.5" r="1.5" fill="' + L + '"/><circle cx="3.2" cy="-47.5" r="1.5" fill="' + L + '"/>' +
+      '<circle cx="-2.7" cy="-48" r=".5" fill="#fff"/><circle cx="3.7" cy="-48" r=".5" fill="#fff"/>' +
+      '<path d="M-5.2 -50.6 q2 -1.3 3.8 0 M1.4 -50.6 q2 -1.3 3.8 0" stroke="' + L + '" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/>';
+    g += '<path d="M.2 -46.4 q1.3 1.4 -.3 2.2" stroke="' + L + '" stroke-width="1" fill="none" stroke-linecap="round" opacity=".55"/>';
+    g += '<path d="M3 -53 a9.5 9.5 0 0 1 5.6 7" stroke="#000" stroke-width="2.4" fill="none" opacity=".1"/>';
     g += '<path d="M-2.5 -42.5 q2.5 2 5 0" stroke="' + L + '" stroke-width="1.3" fill="none"/>';
     g += '<circle cx="-5.5" cy="-44" r="1.8" fill="#ff8a7a" opacity=".45"/><circle cx="5.5" cy="-44" r="1.8" fill="#ff8a7a" opacity=".45"/>';
     if (o.v) g += '<path d="M-10.5 -48 Q0 -62 10.5 -48 Q8 -56 0 -56 Q-8 -56 -10.5 -48Z" fill="' + o.v + '" ' + K + ' stroke-width="1.8"/>';
     else if (o.m) g += '<path d="M-9.5 -48 Q-6 -58 0 -57 Q6 -58 9.5 -48 Q5 -53 0 -53 Q-5 -53 -9.5 -48Z" fill="' + h + '"/>';
-    else g += '<path d="M-9.5 -48 Q-8 -58 0 -57.5 Q8 -58 9.5 -48 Q6 -52 0 -52 Q-6 -52 -9.5 -48Z" fill="' + h + '" ' + K + ' stroke-width="1.6"/>';
+    else g += '<path d="M-9.5 -48 Q-8 -58 0 -57.5 Q8 -58 9.5 -48 Q6 -52 0 -52 Q-6 -52 -9.5 -48Z" fill="' + h + '" ' + K + ' stroke-width="1.6"/>' +
+      '<path d="M-5 -55 q4 -2.2 8 -.6" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".3"/>';
     if (o.d) g += '<path d="M-8.5 -45 Q-7 -33 0 -32 Q7 -33 8.5 -45 Q5 -40 2.5 -41 Q0 -39 -2.5 -41 Q-5 -40 -8.5 -45Z" fill="' + (o.d === true ? h : o.d) + '" ' + K + ' stroke-width="1.5"/>';
     if (o.r) g += '<path d="M-7 -55 L-7 -63 L-3.5 -59 L0 -65 L3.5 -59 L7 -63 L7 -55Z" fill="#ffc83a" ' + K + ' stroke-width="1.6"/>';
     return g + '</g></g>';
@@ -155,8 +182,10 @@ var D = (function () {
     if (fruta) f = '<circle cx="-10" cy="-34" r="3.5" fill="' + fruta + '" ' + K + ' stroke-width="1.5"/><circle cx="9" cy="-40" r="3.5" fill="' + fruta + '" ' + K + ' stroke-width="1.5"/><circle cx="2" cy="-26" r="3.5" fill="' + fruta + '" ' + K + ' stroke-width="1.5"/>';
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="an-vento" style="animation-delay:-' + ((++cont * 0.53) % 4).toFixed(2) + 's"><ellipse cx="4" cy="0" rx="18" ry="3" fill="#000" opacity=".15"/>' +
       '<path d="M-4 0 L-3 -22 L3 -22 L4 0Z" fill="#8a5a33" ' + K + '/>' +
-      '<circle cx="0" cy="-34" r="20" fill="#5aa64b" ' + K + '/><path d="M2 -52 A20 20 0 0 1 18 -26 A22 22 0 0 0 2 -52Z" fill="#000" opacity=".12"/>' +
-      '<circle cx="-7" cy="-42" r="6" fill="#8fd47a" opacity=".7"/>' + f + '</g></g>';
+      '<path d="M-1 -18 L-8 -26 M1 -20 L8 -28" stroke="#8a5a33" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M-14 -22 a12 12 0 0 1 -2 -20 a16 16 0 0 1 28 -6 a12 12 0 0 1 4 22 a14 14 0 0 1 -30 4Z" fill="#5aa64b" ' + K + '/>' +
+      '<path d="M16 -42 a12 12 0 0 1 2 18 a14 14 0 0 1 -18 6 a18 18 0 0 0 16 -24Z" fill="#000" opacity=".13"/>' +
+      '<circle cx="-7" cy="-42" r="6" fill="#8fd47a" opacity=".7"/><circle cx="6" cy="-48" r="3" fill="#8fd47a" opacity=".6"/>' + f + '</g></g>';
   }
 
   function palmeira(x, y, s) {
@@ -327,7 +356,8 @@ var D = (function () {
 
   /* ---------- montagem ---------- */
   function cena(conteudo, rotulo) {
-    return '<svg class="cena" viewBox="0 0 320 200" role="img" aria-label="' + rotulo + '">' + conteudo + '</svg>';
+    return '<svg class="cena" viewBox="0 0 320 200" role="img" aria-label="' + rotulo + '">' + conteudo +
+      '<rect width="320" height="200" fill="url(#d-luz)" pointer-events="none"/><rect width="320" height="200" fill="url(#d-vinheta)" pointer-events="none"/></svg>';
   }
 
   return {
