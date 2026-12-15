@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 58 — 16/12/2026
+- **5 jogos novos**: A missão de Noé (construir a arca e levar os animais), Armadura de Deus, Cinco pães e dois peixes, Encontre as diferenças e Frutos do Espírito. A Fase 2 está completa: agora são 27 jogos.
+- Desenhos fiéis à Bíblia e à época: a arca como em Gênesis 6 (caixa comprida de madeira com piche, três andares, porta do lado e abertura de luz), o soldado romano do tempo de Paulo, pães de cevada e peixinhos da Galileia, frutas da terra de Israel e espinheiros.
+- Movimento mais natural: os animais seguem Noé em fila e entram na arca; chuva, ondas e a arca boiando; pães e peixes giram ao cair e o cesto balança.
+- Dois motores novos: "construir" (encaixar peças num desenho) e "mundo" (andar por um mapa com a câmera seguindo).
+- Conquistas "Amigo dos animais", "Construtor da arca" e a nova "Soldado da fé"; Noé no álbum e o Monte Ararate no passaporte.
+- O cesto trançado e as árvores com frutas ficaram melhores em todos os jogos.
+- Traduções que faltavam em 4 textos do Detetive bíblico, da Pesca milagrosa e do Quem disse isso?.
+
 ## 57 — 15/12/2026
 - **5 jogos novos**: Sete dias da criação, Detetive bíblico, Quem disse isso?, Encontre a ovelha perdida e Pesca milagrosa (nova categoria "Agilidade").
 - Núcleo para os jogos novos: telas comuns (conversa, pergunta, montar, tela final), motor de arcade e motor de "encontrar na cena". Cada jogo novo tem o próprio arquivo e carrega só quando é aberto.

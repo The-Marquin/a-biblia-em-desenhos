@@ -4,6 +4,7 @@
 var LUGARES = [
   ['Belém', 'Lucas 2:4'], ['Nazaré', 'Lucas 2:51'], ['Rio Jordão', 'Mateus 3:13'], ['Mar da Galileia', 'Lucas 5:1'],
   ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
+  ['Monte Ararate', 'Gênesis 8:4'],
   ['Egito', 'Êxodo 1:1', 1], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Nínive', 'Jonas 3:3', 1], ['Roma', 'Atos 28:16', 1]
 ];
 
@@ -24,6 +25,9 @@ var FICHAS = [
   { id: 'maria-madalena', nome: 'Maria Madalena', p: { c: '#9fc7e0', m: 1 }, resumo: 'Seguidora de Jesus que esteve junto à cruz e foi a primeira a vê-lo ressuscitado.',
     fatos: ['Seguiu Jesus e o ajudou', 'Ficou perto da cruz', 'Encontrou o túmulo vazio e anunciou: Vi o Senhor!'], refs: 'Lucas 8:2 · João 20:1–18',
     ensino: 'Contar a boa notícia de que Jesus está vivo.' },
+  { id: 'noe', nome: 'Noé', p: { c: '#8a6a4a', b: 1 }, resumo: 'Homem justo que obedeceu a Deus: construiu a arca e salvou a família e os animais do dilúvio.',
+    fatos: ['Construiu a arca como Deus mandou', 'Levou para a arca um casal de cada animal', 'Viu o arco-íris, sinal da promessa de Deus'], refs: 'Gênesis 6:9–9:17',
+    ensino: 'Obedecer a Deus, mesmo quando os outros não entendem.' },
   { id: 'jesus', nome: 'Jesus', jesus: true, resumo: 'O Filho de Deus, que nasceu em Belém, ensinou, curou, morreu na cruz por nós e ressuscitou.',
     fatos: ['Nasceu em Belém', 'Foi batizado no rio Jordão', 'Morreu na cruz e ressuscitou ao terceiro dia'], refs: 'Lucas 2:7 · Mateus 3:16 · Mateus 28:6',
     ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' }

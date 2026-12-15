@@ -2,7 +2,7 @@
    Arcade.criar(el, {
      fundo,                       desenho do cenário (SVG)
      jogador: { svg, y, larg, alt },   o que a pessoa move para os lados (toque, arrastar ou setas)
-     nasce(t),                    devolve um item novo { svg, x, y, vx, vy, r, bom, pontos, rotulo } ou null
+     nasce(t),                    devolve um item novo { svg, x, y, vx, vy, r, bom, pontos, rotulo, gira (graus por segundo) } ou null
      intervalo,                   segundos entre um item e outro (pode ser função do tempo)
      tempo,                       duração em segundos (0 = sem tempo)
      vidas,                       quantos itens ruins podem ser pegos (0 = sem vidas)
@@ -32,7 +32,7 @@ var Arcade = (function () {
     var hPts = el.querySelector('.ar-pts'), hTempo = el.querySelector('.ar-tempo'), hVidas = el.querySelector('.ar-vidas');
     var aviso = el.querySelector('.ar-aviso'), btPausa = el.querySelector('.ar-pausa');
     var px = W / 2, alvo = null, teclas = { e: 0, d: 0 }, itens = [], proximo = .6, t = 0, ultimo = 0, raf = 0, vivo = true;
-    var larg = jg.larg || 40, alt = jg.alt || 24, py = jg.y || 170;
+    var larg = jg.larg || 40, alt = jg.alt || 24, py = jg.y || 170, inclina = 0;
     function vidas() { if (hVidas) hVidas.textContent = '❤'.repeat(Math.max(0, est.vidas)) + '♡'.repeat(Math.max(0, (o.vidas || 0) - est.vidas)); }
     vidas();
 
@@ -78,8 +78,10 @@ var Arcade = (function () {
         var v = 0;
         if (teclas.e || teclas.d) v = (teclas.d - teclas.e) * 190 * dt;
         else if (alvo != null) { var dx = alvo - px; v = Math.sign(dx) * Math.min(Math.abs(dx), 260 * dt); }
-        px = Math.max(larg / 2, Math.min(W - larg / 2, px + v));
-        gJog.setAttribute('transform', 'translate(' + (px - W / 2).toFixed(1) + ' 0)');
+        var px0 = px; px = Math.max(larg / 2, Math.min(W - larg / 2, px + v));
+        /* o que a pessoa move inclina um pouco para o lado em que anda, como um cesto balançando */
+        inclina += (Math.max(-9, Math.min(9, (px - px0) / (dt || 1) / 22)) - inclina) * Math.min(1, dt * 10);
+        gJog.setAttribute('transform', 'translate(' + (px - W / 2).toFixed(1) + ' 0) rotate(' + inclina.toFixed(1) + ' ' + W / 2 + ' ' + py + ')');
         /* itens novos */
         proximo -= dt;
         if (proximo <= 0) {
@@ -96,7 +98,8 @@ var Arcade = (function () {
           var it = itens[i];
           it.x += (it.vx || 0) * dt; it.y += (it.vy || 0) * dt;
           if (it.onda) it.y += Math.sin(t * 3 + it.x / 30) * it.onda * dt;
-          it.g.setAttribute('transform', 'translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')');
+          if (it.gira) it.ang = (it.ang || 0) + it.gira * dt;
+          it.g.setAttribute('transform', 'translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')' + (it.gira ? ' rotate(' + it.ang.toFixed(0) + ')' : ''));
           var r = it.r || 12;
           if (Math.abs(it.x - px) < larg / 2 + r * .6 && Math.abs(it.y - py) < alt / 2 + r * .6) {
             it.g.remove(); itens.splice(i, 1);

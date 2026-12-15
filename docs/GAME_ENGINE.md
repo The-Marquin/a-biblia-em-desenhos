@@ -67,7 +67,11 @@ Telas prontas em `nucleo/painel.js` (todas devolvem promessa, para usar com `awa
 - `Painel.montar(el, { titulo, texto, partes })` → número de erros
 - `Painel.final(el, …)`, chamada por `c.final({ estrelas, pontos, titulo, texto, verso, ref, arte, deNovo })`: grava estrelas e XP (`Progresso.concluir`), confere conquistas e mostra estrelas, o versículo, "ler na Bíblia", "jogar de novo" e "todas as atividades".
 
-Motores prontos: `Arcade.criar(el, { fundo, jogador, nasce, intervalo, tempo, vidas, acabou, aoPegar, aoFim })` e `Busca.criar(el, { cena, alvos, frente, cena2, alvos1, alvos2, aoAchar, aoFim })` (encontrar na cena e diferenças). Ver o comentário no topo de cada arquivo.
+Motores prontos: `Arcade.criar(el, { fundo, jogador, nasce, intervalo, tempo, vidas, acabou, aoPegar, aoFim })` e `Busca.criar(el, { cena, alvos, frente, cena2, alvos1, alvos2, aoAchar, aoFim })` (encontrar na cena e diferenças), `Construir.criar(el, { cena, pecas, emOrdem, pedido, aoEncaixar, aoFim })` (arrastar ou tocar peças até o lugar delas no desenho) e `Mundo.criar(el, { largura, altura, fundo, jogador, objetos, bloqueado, alvo, perto })` (mapa maior que a tela; `seguir(svg)` põe alguém andando atrás de quem joga e `entrar(x, y)` leva a fila até um ponto). No arcade, um item com `gira` gira enquanto cai, e o que a pessoa move inclina para o lado em que anda. Ver o comentário no topo de cada arquivo.
+
+Marcas de progresso para conquistas que não são "terminar um jogo": `Progresso.marcar('arca-construida')` e, na conquista, `p.marcou('arca-construida')`.
+
+**Realismo (pedido do dono):** cada jogo segue o texto bíblico e a época nos detalhes (medidas, roupas, objetos, comida, plantas e animais da terra de Israel), com desenhos detalhados e movimento natural, sem sair do estilo de desenho do site nem pesar a página.
 
 ## 4. Regras que todo jogo segue
 

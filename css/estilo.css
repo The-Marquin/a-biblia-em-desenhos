@@ -1489,3 +1489,45 @@ html.calmo *, html.calmo *::before, html.calmo *::after { animation-duration: .0
 .bs-lista li { background: var(--card); color: var(--ink); border: 2.5px solid var(--line); border-radius: 99px; padding: 4px 14px; font-weight: 700 }
 .bs-lista li.ok { background: #d8f3c9; color: #22303c; text-decoration: line-through }
 .jg-app > .jg-sub { color: #fff; text-align: center }
+/* construir (js/nucleo/construir.js) */
+.cs-hud { margin-bottom: 8px }
+.cs-pedido { color: #fff; text-align: center; font-weight: 800; margin: 0 0 10px; min-height: 1.4em }
+.cs-pedido.pisca { animation: treme .4s; color: #fff3a0 }
+.cs-area { max-width: 760px; margin: 0 auto }
+.cs-svg { display: block; width: 100%; height: auto; border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 6px 0 var(--sombra); background: #fff; touch-action: manipulation }
+.cs-alvo { fill: #ffc83a; fill-opacity: 0; stroke: none; pointer-events: none }
+.cs-alvo.mostra { fill-opacity: .25; stroke: #ffc83a; stroke-width: 2; stroke-dasharray: 5 4 }
+.cs-entra { animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1); transform-box: fill-box; transform-origin: center }
+.cs-msg { max-width: 760px; margin: 10px auto 0; padding: 10px 14px; background: var(--card); color: var(--ink); border: 2.5px solid var(--line); border-radius: 14px; font-weight: 700; text-align: center }
+.cs-msg.entra { animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1) }
+.cs-bandeja { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(30%, 110px), 1fr)); gap: 8px; max-width: 760px; margin: 12px auto 0 }
+.cs-peca { display: grid; justify-items: center; gap: 4px; padding: 8px 6px; background: var(--card); color: var(--ink); border: 2.5px solid var(--line); border-radius: 14px; box-shadow: 0 4px 0 var(--sombra); font: 700 13px/1.15 Nunito, sans-serif; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; overflow-wrap: anywhere }
+.cs-peca svg { width: 52px; height: 52px; pointer-events: none }
+.cs-peca span { pointer-events: none }
+.cs-peca.sel { background: var(--gold); color: #22303c; transform: translateY(-2px) }
+.cs-peca.arrastando { opacity: .4 }
+.cs-peca.errado { animation: treme .4s; background: #ffd0c6; color: #22303c }
+.cs-fantasma { position: fixed; z-index: 5000; pointer-events: none; transform: translate(-50%, -50%) scale(1.05); width: 100px; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); opacity: .95 }
+.cs-dica { color: #fff; text-align: center; margin: 10px 0 0 }
+/* mundo (js/nucleo/mundo.js) */
+.mu-hud { margin-bottom: 10px }
+.mu-palco { position: relative; max-width: 920px; margin: 0 auto; border: 3px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 6px 0 var(--sombra) }
+.mu-svg { display: block; width: 100%; height: auto; max-height: 68vh; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; background: #9fd080 }
+.mu-jog.anda .mu-pe, .mu-seg.anda .mu-pe { animation: mu-passo .3s ease-in-out infinite alternate }
+/* chuva, ondas e a arca boiando (Missão de Noé) */
+.jg-chuva { animation: jg-chuva .45s linear infinite }
+@keyframes jg-chuva { from { transform: translate(0, -14px) } to { transform: translate(-5px, 14px) } }
+.jg-onda { animation: jg-onda 2.4s ease-in-out infinite alternate }
+@keyframes jg-onda { to { transform: translateX(-14px) } }
+.jg-boia { animation: jg-boia 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100% }
+@keyframes jg-boia { from { transform: rotate(-1.5deg) translateY(1px) } to { transform: rotate(1.5deg) translateY(-2px) } }
+@keyframes mu-passo { to { transform: translateY(-2px) } }
+.mu-brilho { animation: bs-pisca .8s infinite alternate }
+.mu-painel { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; background: rgba(20, 24, 40, .45); overflow: auto }
+.mu-painel > div { width: min(100%, 520px) }
+.mu-painel .jg-arte { display: none }
+.mu-dica { color: #fff; text-align: center; margin: 10px 0 0; font-weight: 700 }
+/* frutos do Espírito */
+.fr-cesta { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0; margin: 0 0 10px }
+.fr-cesta li { padding: 3px 10px; border-radius: 99px; border: 2px dashed rgba(255, 255, 255, .6); color: #fff; font-weight: 700; font-size: 14px }
+.fr-cesta li.ok { border: 2px solid var(--line); background: #d8f3c9; color: #22303c }

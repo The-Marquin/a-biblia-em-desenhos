@@ -3,7 +3,7 @@
    Nada sai do aparelho e nada é comprado. */
 var Progresso = (function () {
   var g = BD.guarda, T = BD.T, VERSAO = 1;
-  var vazio = function () { return { versao: VERSAO, xp: 0, jogos: {}, conquistas: [], lugares: [], album: [], favoritos: [], historico: [] }; };
+  var vazio = function () { return { versao: VERSAO, xp: 0, jogos: {}, conquistas: [], lugares: [], album: [], favoritos: [], historico: [], marcas: [] }; };
   var p = g.ler('progresso', null);
   if (!p || typeof p !== 'object') p = migrar(vazio());
   if (p.versao !== VERSAO) p = Object.assign(vazio(), p, { versao: VERSAO });
@@ -32,7 +32,8 @@ var Progresso = (function () {
     fez: function (id) { return !!(p.jogos[id] && p.jogos[id].vezes > 0); },
     estrelas: function (id) { return (p.jogos[id] && p.jogos[id].estrelas) || 0; },
     lugares: function () { return p.lugares.length; },
-    temPersonagem: function (id) { return p.album.indexOf(id) >= 0; }
+    temPersonagem: function (id) { return p.album.indexOf(id) >= 0; },
+    marcou: function (m) { return (p.marcas || []).indexOf(m) >= 0; }
   };
   function conferirConquistas() {
     var novas = [];
@@ -76,6 +77,8 @@ var Progresso = (function () {
     },
     /* jogos antigos tocam o som de vitória ao terminar: conta como conclusão se o jogo não avisou antes */
     vitoria: function () { if (Date.now() - ultimaConclusao > 3000) this.concluir(null, {}); },
+    /* feitos dentro de um jogo que valem conquista (ex.: 'arca-construida') */
+    marcar: function (m) { p.marcas = p.marcas || []; if (p.marcas.indexOf(m) < 0) { p.marcas.push(m); conferirConquistas(); salvar(); } },
     lugar: function (nome) { if (p.lugares.indexOf(nome) < 0) { p.lugares.push(nome); aviso('🛂 ' + T('Carimbo no passaporte: {l}', { l: T(nome) })); conferirConquistas(); salvar(); } },
     personagem: function (id) { if (p.album.indexOf(id) < 0) { p.album.push(id); var c = (window.ALBUM || []).find(function (x) { return x.id === id; }); if (c) aviso('📗 ' + T('Novo no álbum: {n}', { n: T(c.nome) })); conferirConquistas(); salvar(); } },
     favorito: function (id) { var i = p.favoritos.indexOf(id); if (i < 0) p.favoritos.push(id); else p.favoritos.splice(i, 1); salvar(); return i < 0; },

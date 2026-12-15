@@ -92,6 +92,21 @@ var CATALOGO = (function () {
     { id: 'pesca', nome: 'Pesca milagrosa', cat: 'agilidade', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Pedro não pegou nada a noite toda. Agora, obedecendo a Jesus, mova a rede e pegue o máximo de peixes!', refs: 'Lucas 5:1-11', arquivo: 'js/jogos/pesca.js', motores: ['js/nucleo/arcade.js'],
       capa: function () { return d.ceu('day') + d.mar(90, '#2f86c6') + '<rect y="100" width="320" height="100" fill="#1f6fae" opacity=".35"/>' + d.barco(150, 96, 1.1, true) + '<path d="M120 140 Q160 190 200 140Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/>' + d.peixe(80, 160, 1.1, '#f08a3a') + d.peixe(240, 150, 1.2, '#ffd23a', true) + d.peixe(160, 176, 1, '#e8503a'); } },
+    { id: 'missao-noe', nome: 'A missão de Noé', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Construa a arca peça por peça, ande pelo mapa levando os animais de dois em dois e a comida, e veja a promessa do arco-íris.', refs: 'Gênesis 6–9', arquivo: 'js/jogos/missao-noe.js', motores: ['js/nucleo/construir.js', 'js/nucleo/mundo.js'],
+      capa: function () { var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"'; return d.ceu('day') + d.arcoiris(160, 150, 130) + d.mar(140, '#3a9bd8') + '<path d="M40 112 Q160 94 280 112 V118 H40Z" fill="#7d5130" ' + k + '/><rect x="46" y="116" width="228" height="8" fill="#1b130d" ' + k + '/><path d="M46 124 H274 Q286 124 284 134 L280 160 H40 L36 134 Q34 124 46 124Z" fill="#3a2a1e" ' + k + '/><path d="M38 136 H283 M39 148 H282" stroke="#8a6440" stroke-width="3"/><rect x="198" y="128" width="21" height="28" fill="#8a5a32" ' + k + '/>' + d.pomba(262, 50, .7, true); } },
+    { id: 'armadura', nome: 'Armadura de Deus', cat: 'criar', idades: 'pct', novo: '2026-12',
+      desc: 'Vista o soldado com o cinto da verdade, o escudo da fé, a espada do Espírito e as outras peças, e aprenda o que cada uma significa.', refs: 'Efésios 6:10-18', arquivo: 'js/jogos/armadura.js', motores: ['js/nucleo/construir.js'],
+      capa: function () { return fundo('#3aa6dd', '#6cc1ef') + '<ellipse cx="120" cy="112" rx="44" ry="58" fill="#e8f4ff" stroke="#22303c" stroke-width="4"/><path d="M120 62 V162 M88 104 H152" stroke="#e8503a" stroke-width="10" stroke-linecap="round"/><path d="M196 166 L250 54" stroke="#c7ced6" stroke-width="12" stroke-linecap="round"/><path d="M196 166 L250 54" stroke="#22303c" stroke-width="2"/><path d="M182 150 L214 166" stroke="#a66a3a" stroke-width="9" stroke-linecap="round"/>'; } },
+    { id: 'paes-peixes', nome: 'Cinco pães e dois peixes', cat: 'agilidade', idades: 'pct', novo: '2026-12',
+      desc: 'Um menino entregou o seu lanche, e Jesus o multiplicou! Pegue com o cesto os pães e os peixes para alimentar o povo.', refs: 'João 6:1-14', arquivo: 'js/jogos/paes-peixes.js', motores: ['js/nucleo/arcade.js'],
+      capa: function () { return fundo('#f4c66a', '#ffe09a') + d.cesto(160, 176, 1.6, true) + '<ellipse cx="90" cy="70" rx="26" ry="15" fill="#e3a857" stroke="#22303c" stroke-width="3"/><ellipse cx="230" cy="60" rx="26" ry="15" fill="#e3a857" stroke="#22303c" stroke-width="3"/>' + d.peixe(160, 50, 1.4, '#7cc6f2') + d.peixe(120, 116, 1.1, '#7cc6f2', true); } },
+    { id: 'diferencas', nome: 'Encontre as diferenças', cat: 'raciocinio', idades: 'pct', novo: '2026-12',
+      desc: 'Duas cenas da Bíblia quase iguais. Você consegue achar todas as diferenças?', refs: 'Marcos 4 · Lucas 2 · Gênesis 2', arquivo: 'js/jogos/diferencas.js', motores: ['js/nucleo/cena-busca.js'],
+      capa: function () { return '<rect width="320" height="200" fill="#8b5aa8"/>' + R(16, 30, 138, 140, '#bfe6ff', 12) + R(166, 30, 138, 140, '#bfe6ff', 12) + d.sol(60, 70, 16) + d.peixe(100, 140, 1, '#f08a3a') + d.peixe(250, 140, 1, '#7cc6f2') + '<circle cx="250" cy="140" r="22" fill="none" stroke="#2fbf4a" stroke-width="5"/>'; } },
+    { id: 'frutos', nome: 'Frutos do Espírito', cat: 'agilidade', idades: 'pct', novo: '2026-12',
+      desc: 'Colha os nove frutos do Espírito, fuja do que não é fruto dele e descubra cada fruto no dia a dia.', refs: 'Gálatas 5:22-23', arquivo: 'js/jogos/frutos.js', motores: ['js/nucleo/arcade.js'],
+      capa: function () { return d.ceu('day') + d.chao(150, '#9fcf7a') + d.arvore(160, 196, 2.4, true) + d.cesto(70, 186, 1, true) + TX(250, 186, '9', 40, '#fff'); } },
   ];
   /* jogos novos: núcleo dos jogos + motores que usam + o arquivo do jogo */
   JOGOS.forEach(function (j) {
@@ -112,7 +127,7 @@ var CATEGORIAS = [
 ];
 
 /* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
-var ALBUM = [['jose', 'José'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['jesus', 'Jesus']]
+var ALBUM = [['jose', 'José'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['noe', 'Noé'], ['jesus', 'Jesus']]
   .map(function (a) { return { id: a[0], nome: a[1] }; });
 
 /* conquistas: id, nome, como ganhar, ícone, teste (recebe o progresso) */
@@ -127,8 +142,9 @@ var CONQUISTAS = [
   ['viajante-biblico', 'Viajante bíblico', 'Carimbe 6 lugares no passaporte.', '🗺️', function (p) { return p.lugares() >= 6; }],
   ['conhecedor-das-escrituras', 'Conhecedor das Escrituras', 'Ganhe 3 estrelas no Quiz.', '📖', function (p) { return p.estrelas('quiz') >= 3; }],
   ['familia-reunida', 'Família reunida', 'Termine uma partida do Tabuleiro bíblico.', '🎲', function (p) { return p.fez('tabuleiro'); }],
-  ['amigo-dos-animais', 'Amigo dos animais', 'Em breve, na Missão de Noé.', '🦁', null],
-  ['construtor-da-arca', 'Construtor da arca', 'Em breve, na Missão de Noé.', '🚢', null],
+  ['amigo-dos-animais', 'Amigo dos animais', 'Leve todos os animais para a arca na Missão de Noé.', '🦁', function (p) { return p.marcou('animais-na-arca'); }],
+  ['construtor-da-arca', 'Construtor da arca', 'Construa a arca na Missão de Noé.', '🚢', function (p) { return p.marcou('arca-construida'); }],
+  ['soldado-da-fe', 'Soldado da fé', 'Vista toda a armadura de Deus.', '🛡️', function (p) { return p.fez('armadura'); }],
   ['conhecedor-das-parabolas', 'Conhecedor das parábolas', 'Em breve, nas Parábolas de Jesus.', '🌱', null],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]
 ];

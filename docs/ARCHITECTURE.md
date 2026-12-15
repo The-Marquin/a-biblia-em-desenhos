@@ -76,7 +76,8 @@ Princípio: **evoluir o que existe, sem reescrever**. Continua sem build, sem fr
 │   │   ├── jogos.js               Jogos.registrar / abrir / parar e o contexto de cada jogo
 │   │   ├── cena-busca.js          motor "encontre na cena" e diferenças
 │   │   ├── painel.js              caixa de diálogo, quiz, montar, ordenar, tela final (tirados de aventura.js)
-│   │   ├── mundo.js               motor de mapa: câmera, movimento, colisão, toque/teclado, guias, itens
+│   │   ├── mundo.js               motor de mapa: câmera, movimento, colisão, toque/teclado, fila que segue quem joga
+│   │   ├── construir.js           motor de encaixar peças num desenho (arrastar ou tocar)
 │   │   ├── arcade.js              laço de jogo, pontos, tempo, pausa, controles na tela
 │   │   ├── ajustes.js             música, efeitos, narração, reduzir animações, idade
 │   │   └── imprimir.js            folhas para imprimir/PDF pelo navegador

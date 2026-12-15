@@ -179,6 +179,7 @@ var D = (function () {
   function arvore(x, y, s, fruta) {
     s = s || 1;
     var f = '';
+    if (fruta === true) fruta = '#e8503a';
     if (fruta) f = '<circle cx="-10" cy="-34" r="3.5" fill="' + fruta + '" ' + K + ' stroke-width="1.5"/><circle cx="9" cy="-40" r="3.5" fill="' + fruta + '" ' + K + ' stroke-width="1.5"/><circle cx="2" cy="-26" r="3.5" fill="' + fruta + '" ' + K + ' stroke-width="1.5"/>';
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="an-vento" style="animation-delay:-' + ((++cont * 0.53) % 4).toFixed(2) + 's"><ellipse cx="4" cy="0" rx="18" ry="3" fill="#000" opacity=".15"/>' +
       '<path d="M-4 0 L-3 -22 L3 -22 L4 0Z" fill="#8a5a33" ' + K + '/>' +
@@ -281,8 +282,12 @@ var D = (function () {
 
   function cesto(x, y, s, cheio) {
     s = s || 1;
-    var c = cheio ? '<ellipse cx="-8" cy="-16" rx="10" ry="6" fill="#f4c66a" ' + K + ' stroke-width="2"/><ellipse cx="8" cy="-17" rx="10" ry="6" fill="#e6b45a" ' + K + ' stroke-width="2"/>' : '';
-    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + c + '<path d="M-20 -14 H20 L15 0 H-15Z" fill="#c98a52" ' + K + '/><path d="M-18 -8 H18" stroke="#8b4f2a" stroke-width="2"/></g>';
+    /* cesto trançado de vime, do tamanho de antes (40 de largura) */
+    var c = cheio ? '<ellipse cx="-8" cy="-16" rx="10" ry="6" fill="#d9a560" ' + K + ' stroke-width="2"/><ellipse cx="8" cy="-17" rx="10" ry="6" fill="#c98f4e" ' + K + ' stroke-width="2"/><path d="M-11 -17 q3 -2 6 0 M5 -18 q3 -2 6 0" stroke="#a8743c" stroke-width="1.1" fill="none"/>' : '';
+    var t = '<path d="M-20 -14 L-15 0 H15 L20 -14Z" fill="#c9a064" ' + K + '/>';
+    for (var i = -2; i <= 2; i++) t += '<path d="M' + (i * 6.5) + ' -14 L' + (i * 5) + ' 0" stroke="#8b6a3a" stroke-width="1.2"/>';
+    for (var j = 0; j < 3; j++) { var yy = -10.5 + j * 3.6; t += '<path d="M' + (-18.6 + j * 1.2) + ' ' + yy + ' Q0 ' + (yy + 2) + ' ' + (18.6 - j * 1.2) + ' ' + yy + '" fill="none" stroke="#a37f48" stroke-width="1.2"/>'; }
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + c + t + '<rect x="-21.5" y="-16.5" width="43" height="4" rx="2" fill="#b08550" ' + K + ' stroke-width="2"/></g>';
   }
 
   function tumulo(x, y, s, aberto) {
