@@ -1083,7 +1083,7 @@
      Do devocional (ou do versículo do dia, dos filmes, dos 66 livros) a pessoa toca numa sugestão e a página
      pula para outra parte. Aparece "Voltar ao devocional", e o voltar do navegador/celular também volta. */
   (() => {
-    const ORIGENS = { 'devocional': 'Voltar ao devocional', 'versiculo-do-dia': 'Voltar ao versículo do dia', 'filmes': 'Voltar aos filmes', 'livros': 'Voltar aos 66 livros' };
+    const ORIGENS = { 'devocional': 'Voltar ao devocional', 'versiculo-do-dia': 'Voltar ao versículo do dia', 'filmes': 'Voltar aos filmes', 'ebd': 'Voltar à mini EBD', 'livros': 'Voltar aos 66 livros' };
     let origem = null, botao = null;
     function mostrar() {
       if (!botao) {
@@ -1398,6 +1398,39 @@
     ajuda.hidden = false;
   });
   const urlSite = location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname.replace(/[^/]*$/, '') : 'https://abibliaemdesenhos.com.br/';
+  /* ---------- mini EBD de domingo ----------
+     Aparece só aos domingos (ou com ?ebd=1). A cada semana vem a próxima cena da história,
+     de Gênesis ao Apocalipse, e depois recomeça. */
+  (() => {
+    const sec = $('#ebd'), app = $('#ebd-app');
+    const hoje = new Date();
+    if (!sec || !app || !(hoje.getDay() === 0 || /[?&]ebd=1/.test(location.search))) return;
+    const semana = Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(2026, 0, 4)) / 6048e5);
+    const n = ((semana % CENAS.length) + CENAS.length) % CENAS.length, c = CENAS[n];
+    const aula = (window.AULAS || []).find((a) => a[0] === c.parte);
+    const data = hoje.toLocaleDateString(I18N.html(), { weekday: 'long', day: 'numeric', month: 'long' });
+    app.innerHTML = `<article class="dev-cartao ebd-cartao">
+      <p class="dev-data">${esc(data)} · ${esc(T('Lição {n} de {t}', { n: n + 1, t: CENAS.length }))}</p>
+      <h3>${esc(c.t)}</h3>
+      <div class="ebd-arte">${d.cena(c.s, 'Desenho: ' + esc(c.t))}</div>
+      <ol class="dev-passos">
+        <li><b>${esc(T('Ouça'))}</b><div><span>${esc(txt(c))}</span><button class="chip" type="button" id="ebd-ouvir">🔊 <span>${esc(T('Ouvir a história'))}</span></button></div></li>
+        <li><b>${esc(T('Decore'))}</b><div><span><i>“${esc(c.v)}”</i></span><button class="chip" type="button" data-ref="${esc(c.vr)}">${esc(c.vr)} · ${esc(T('ler'))}</button></div></li>
+        <li><b>${esc(T('Converse'))}</b><div><span>${esc(T('O que aconteceu nesta história?'))}</span><span>${esc(T('O que ela nos ensina sobre Deus?'))}</span><span>${esc(T('Como você pode viver isso nesta semana?'))}</span></div></li>
+        ${aula ? `<li><b>${esc(T('Faça'))}</b><div><span>${esc(T(aula[4]))}</span></div></li>` : ''}
+        <li><b>${esc(T('Ore'))}</b><div><span class="dev-oracao">${esc(T('Senhor, obrigado por esta história. Ajuda-me a viver o que aprendi hoje. Em nome de Jesus, amém.'))}</span></div></li>
+        <li><b>${esc(T('Jogue'))}</b><div><span>${esc(T('Para fechar, uma aventura no tempo de Jesus.'))}</span><a class="chip" href="atividades#aventura">🗺️ ${esc(T('Jogar a aventura'))}</a></div></li>
+      </ol>
+    </article>`;
+    sec.hidden = false;
+    const bt = $('#ebd-ouvir');
+    bt.addEventListener('click', () => {
+      if (bt.classList.contains('ouvindo')) { VOZ.parar(); bt.classList.remove('ouvindo'); bt.querySelector('span').textContent = T('Ouvir a história'); return; }
+      bt.classList.add('ouvindo'); bt.querySelector('span').textContent = T('Parar');
+      VOZ.narrar([c.t, txt(c), c.v + ' ' + falavel(c.vr)], { fim: () => { bt.classList.remove('ouvindo'); bt.querySelector('span').textContent = T('Ouvir a história'); } });
+    });
+  })();
+
   /* à noite (das 19h às 6h) o título vira "Versículo da noite", igual ao do widget */
   { const h = new Date().getHours(); if (h >= 19 || h < 6) { const t2 = $('#versiculo-do-dia h2'); if (t2) t2.textContent = T('Versículo da noite'); } }
   $('#codigo-txt').value = `<iframe src="${urlSite}widget?raio=20" title="Versículo do dia" width="100%" height="340" style="border:0;border-radius:20px;max-width:760px" loading="lazy"></iframe>`;

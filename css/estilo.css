@@ -1269,3 +1269,79 @@ html.com-barra .aviso-ytm { bottom: calc(var(--mb-h, 64px) + 12px) }
 /* trilha das partes: palavra longa (ex.: "commencement") quebra em vez de vazar */
 .parada b { overflow-wrap: break-word; hyphens: auto }
 @media (max-width: 420px) { .parada b { font-size: 14px } }
+/* mini EBD de domingo */
+.ebd-sec { background: #eaf6ff; color: #22303c }
+.ebd-sec h2, .ebd-sec > .in > p { color: #22303c }
+.ebd-arte { margin: 6px 0 18px; border: 3px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 5px 0 var(--sombra) }
+.ebd-arte svg { display: block }
+.ebd-cartao .dev-passos li > div > span + span { margin-top: -2px }
+.ebd-cartao { color: var(--ink) }
+.ebd-cartao h3 { color: var(--ink); margin: 4px 0 12px }
+/* ---------- aventura no tempo de Jesus ---------- */
+.av-app { max-width: 980px }
+.av-hud { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-bottom: 10px }
+.av-hud b { display: block; font: 800 clamp(17px, 2.6vw, 21px)/1.2 "Baloo 2", sans-serif }
+.av-hud small { color: var(--soft); font-weight: 700 }
+.av-bts { display: flex; gap: 6px; flex-wrap: wrap }
+.av-palco { position: relative; border: 3px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 6px 0 var(--sombra); background: #a9d692 }
+#av-tela { display: block; width: 100%; touch-action: none; cursor: pointer; -webkit-user-select: none; user-select: none }
+.av-coleta { position: absolute; left: 10px; top: 10px; background: rgba(34, 48, 60, .88); color: #fff; font-weight: 800; padding: 6px 12px; border-radius: 99px; font-size: 14px; max-width: calc(100% - 20px) }
+.av-painel { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; background: rgba(20, 24, 40, .45); overflow: auto }
+.av-caixa { width: min(560px, 100%); max-height: 100%; overflow: auto; background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: 20px; padding: clamp(14px, 3vw, 24px); box-shadow: 0 6px 0 var(--sombra) }
+.av-caixa h3 { margin: 2px 0 10px; font-size: clamp(20px, 3vw, 26px) }
+.av-caixa .btns { margin-top: 14px; flex-wrap: wrap }
+.av-sub { margin: 0; color: var(--soft); font-weight: 700; font-size: 14px }
+.av-fala { background: var(--bg); border-left: 5px solid var(--gold); padding: 10px 14px; border-radius: 0 12px 12px 0 }
+.av-lista { margin: 6px 0; padding-left: 20px; display: grid; gap: 4px }
+.av-lista li.ok { color: #3b8a3b; font-weight: 700 }
+.av-ops { display: grid; gap: 8px }
+.av-ops .btn { justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 46px }
+.av-errou { animation: av-treme .4s; opacity: .55 }
+@keyframes av-treme { 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+.av-resp { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; padding: 10px; border: 2px dashed var(--line); border-radius: 14px; margin: 8px 0 12px }
+.av-peca { background: #dff3d4; border: 2px solid #3b8a3b; border-radius: 10px; padding: 4px 10px; font-weight: 700 }
+.av-vaga { color: var(--soft); font-weight: 800; padding: 4px 8px }
+.av-pecas { display: flex; flex-wrap: wrap; gap: 8px }
+.av-pecas .chip { white-space: normal; text-align: left }
+.av-fase-ok { font-weight: 800; color: #3b8a3b }
+.av-final { text-align: center }
+.av-arte { border: 3px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 10px }
+.av-arte svg { display: block }
+.av-final .btns { justify-content: center }
+.av-dica { text-align: center; color: var(--soft); font-size: 14px; margin: 10px auto 0 }
+.aba-nova { position: relative }
+.aba-nova::after { content: "novo"; position: absolute; top: -9px; right: -6px; background: var(--coral); color: #fff; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; border: 2px solid var(--line) }
+/* ---------- tabuleiro bíblico ---------- */
+.tb-app { max-width: 980px }
+.tb-inicio { text-align: center }
+.tb-qtd { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 10px 0 16px }
+.tb-qtd .btn { min-width: 64px; justify-content: center; font-size: 22px }
+.tb-regras { text-align: left; max-width: 560px; margin: 0 auto }
+.tb { position: relative }
+.tb-topo { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 8px }
+.tb-vez { display: flex; align-items: center; gap: 8px; font: 800 clamp(18px, 2.8vw, 22px)/1.2 "Baloo 2", sans-serif }
+.tb-acoes { display: flex; align-items: center; gap: 10px }
+.tb-dado { font-size: 44px; line-height: 1; transition: transform .07s }
+.tb-dado.gira { transform: rotate(18deg) scale(1.08) }
+.tb-placar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px }
+.tb-placar span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--card); border: 2px solid var(--line); font-size: 14px; font-weight: 700 }
+.tb-placar span.vez { background: #fff3c4; color: #22303c }
+.tb-peao { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; border: 2px solid #22303c; font: 800 12px Nunito, sans-serif; font-style: normal; box-shadow: 0 2px 0 rgba(0,0,0,.3) }
+.tb-peao.vez { animation: av-pula 1s ease-in-out infinite }
+@keyframes av-pula { 50% { transform: translateY(-4px) } }
+.tb-grade { display: grid; gap: clamp(3px, .8vw, 6px); padding: clamp(6px, 1.4vw, 12px); background: #7cc36b; border: 3px solid var(--line); border-radius: 22px; box-shadow: 0 6px 0 var(--sombra) }
+.tb-casa { position: relative; aspect-ratio: 1; min-width: 0; border: 2px solid #22303c; border-radius: 12px; background: #fffaf0; color: #22303c; display: grid; place-items: center; overflow: hidden }
+.tb-num { position: absolute; left: 4px; top: 2px; font-size: clamp(9px, 1.6vw, 12px); font-weight: 800; line-height: 1.1; max-width: calc(100% - 6px); overflow-wrap: anywhere }
+.tb-ico { font-size: clamp(16px, 3vw, 24px); font-weight: 900; opacity: .75 }
+.tb-peoes { position: absolute; inset: auto 2px 2px 2px; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px }
+.tb-peoes .tb-peao { width: clamp(16px, 3.4vw, 22px); height: clamp(16px, 3.4vw, 22px); font-size: clamp(9px, 1.6vw, 11px) }
+.tb-pergunta { background: #e8f4ff }
+.tb-avanca { background: #c9f0b8 }
+.tb-volta { background: #ffd9cf }
+.tb-estrela { background: #fff1a8 }
+.tb-inicio, .tb-fim { background: #ffc83a }
+.tb-fim .tb-num { font-size: clamp(8px, 1.4vw, 11px) }
+.tb-msg { min-height: 1.6em; text-align: center; font-weight: 800; margin-top: 10px }
+.tb-painel { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 14px; background: rgba(20, 24, 40, .55) }
+.tb-certo { background: #c9f0b8 !important; border-color: #3b8a3b !important; color: #22303c !important }
+.tb-resp { margin-top: 12px; border-top: 2px dashed var(--line); padding-top: 10px }

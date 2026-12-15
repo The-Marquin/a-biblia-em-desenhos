@@ -34,7 +34,7 @@
   });
 
   /* ---------- abas ---------- */
-  const ABAS = ['quiz','quem','versiculo','livros','vf','pares','quebra','cruzadinha','memoria','caca','baloes','ordem','colorir','montar','labirinto','relampago','leituras'];
+  const ABAS = ['aventura','tabuleiro','quiz','quem','versiculo','livros','vf','pares','quebra','cruzadinha','memoria','caca','baloes','ordem','colorir','montar','labirinto','relampago','leituras'];
   function aba() {
     const atual = ABAS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'quiz';
     ABAS.forEach((k) => {

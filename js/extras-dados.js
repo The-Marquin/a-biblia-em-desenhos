@@ -50,11 +50,13 @@ var FILMES = [
   ['The Chosen: Os Escolhidos', 'The Chosen', 2019, 'j', 'Série sobre Jesus e as pessoas que andaram com ele.', 'https://www.thechosen.tv', 's'],
   ['Desafiando Gigantes', 'Facing the Giants', 2006, 'j', 'Um técnico de futebol americano aprende a confiar em Deus em meio às derrotas.', '', ''],
   ['Eu Só Posso Imaginar', 'I Can Only Imagine', 2018, 'j', 'A história real por trás de uma das canções cristãs mais conhecidas.', '', ''],
-  ['Jesus Revolution', 'Jesus Revolution', 2023, 'j', 'Jovens dos anos 1970 encontram Jesus num grande despertar espiritual.', '', ''],
+  ['A Revolução de Jesus', 'Jesus Revolution', 2023, 'j', 'Jovens dos anos 1970 encontram Jesus num grande despertar espiritual.', '', ''],
   ['Quarto de Guerra', 'War Room', 2015, 'f', 'Uma família em crise descobre o poder da oração.', '', ''],
   ['Corajosos', 'Courageous', 2011, 'f', 'Quatro policiais assumem o compromisso de serem pais presentes.', '', ''],
   ['Milagres do Paraíso', 'Miracles from Heaven', 2016, 'f', 'A história real de uma menina e da fé da sua família durante uma doença.', '', ''],
-  ['O Céu é de Verdade', 'Heaven Is for Real', 2014, 'f', 'Um menino conta ao pai o que viu durante uma cirurgia.', '', '']
+  ['O Céu é de Verdade', 'Heaven Is for Real', 2014, 'f', 'Um menino conta ao pai o que viu durante uma cirurgia.', '', ''],
+  ['Superação: O Milagre da Fé', 'Breakthrough', 2019, 'f', 'A história real de um menino que caiu num lago congelado e da mãe que não parou de orar.', '', ''],
+  ['A Paixão de Cristo', 'The Passion of the Christ', 2004, 'j', 'As últimas horas de Jesus, da oração no Getsêmani à cruz e à ressurreição. Tem cenas fortes: para jovens e adultos.', '', '']
 ];
 
 /* Aulas para professores de escola bíblica, uma para cada parte da história.
