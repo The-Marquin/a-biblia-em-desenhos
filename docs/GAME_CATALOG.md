@@ -44,8 +44,8 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A01 | A Grande Jornada Bíblica | 🟡 parcial | A Aventura atual vira o mundo "Jesus" da Jornada. Os outros mundos são as aventuras A02–A15, ligadas por um mapa geral | 5 |
 | A02 | A missão de Noé | 🆕 novo | absorve B06, F04 e G01 (arca, pares de animais, construção) | 2 |
 | A03 | A jornada de Moisés | 🆕 novo | absorve B05 (maná), C02 (labirinto), F05, F07, G04 (tabernáculo), G07 (acampamento) e E12 (mandamentos), como provas | 3 |
-| A04 | Davi e o gigante | 🆕 novo | absorve G09 (cuide do rebanho) | 3 |
-| A05 | A aventura de Jonas | 🆕 novo | | 3 |
+| A04 | Davi e o gigante | ✅ feito (v60) | absorve G09 (cuide do rebanho) | 3 |
+| A05 | A aventura de Jonas | ✅ feito (v60) | | 3 |
 | A06 | As muralhas de Jericó | 🆕 novo | | 6 |
 | A07 | As viagens de Paulo | 🆕 novo | absorve B12 (navegação), B14 (mensageiro) e G08 | 3 |
 | A08 | José do Egito | 🆕 novo | absorve G06 (celeiros) | 3 |

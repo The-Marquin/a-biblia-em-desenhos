@@ -39,7 +39,8 @@ Cada jogo tem uma entrada em `js/nucleo/catalogo.js` (exemplo real, da Pesca mil
   refs: 'Lucas 5:1-11',
   arquivo: 'js/jogos/pesca.js',      // o jogo
   motores: ['js/nucleo/arcade.js'],  // motores que ele usa (carregados antes dele)
-  capa: function () { return d.ceu('day') + d.mar(90) + … }   // desenho SVG 320×200, sem imagem
+  // a capa (desenho SVG 320×200, sem imagem) vai em js/nucleo/capas.js, com o mesmo id:
+  //   'meu-jogo': function () { return d.ceu('day') + d.mar(90) + … },
 }
 ```
 

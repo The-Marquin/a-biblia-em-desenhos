@@ -49,8 +49,8 @@ A "Sequência dos acontecimentos" (C06), pedida na lista original, já existe (O
 ## Fase 3 — Grandes aventuras
 
 - ⬜ A03 A jornada de Moisés (maná, labirinto C02, mandamentos E12, tabernáculo)
-- ⬜ A04 Davi e o gigante (rebanho G09)
-- ⬜ A05 A aventura de Jonas
+- ✅ A04 Davi e o gigante (rebanho G09), v60
+- ✅ A05 A aventura de Jonas, v60
 - ⬜ A08 José do Egito (celeiros G06)
 - ⬜ A07 As viagens de Paulo (navegação B12, mensageiro B14)
 - ⬜ A15 As parábolas de Jesus (semeador, moeda, samaritano, casa na rocha, dez virgens, tesouro, pérola, mostarda, filho pródigo)

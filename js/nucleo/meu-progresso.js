@@ -4,8 +4,8 @@
 var LUGARES = [
   ['Belém', 'Lucas 2:4'], ['Nazaré', 'Lucas 2:51'], ['Rio Jordão', 'Mateus 3:13'], ['Mar da Galileia', 'Lucas 5:1'],
   ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
-  ['Monte Ararate', 'Gênesis 8:4'],
-  ['Egito', 'Êxodo 1:1', 1], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Nínive', 'Jonas 3:3', 1], ['Roma', 'Atos 28:16', 1]
+  ['Monte Ararate', 'Gênesis 8:4'], ['Vale de Elá', '1 Samuel 17:2'], ['Nínive', 'Jonas 3:3'],
+  ['Egito', 'Êxodo 1:1', 1], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Roma', 'Atos 28:16', 1]
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -28,6 +28,12 @@ var FICHAS = [
   { id: 'noe', nome: 'Noé', p: { c: '#8a6a4a', b: 1 }, resumo: 'Homem justo que obedeceu a Deus: construiu a arca e salvou a família e os animais do dilúvio.',
     fatos: ['Construiu a arca como Deus mandou', 'Levou para a arca um casal de cada animal', 'Viu o arco-íris, sinal da promessa de Deus'], refs: 'Gênesis 6:9–9:17',
     ensino: 'Obedecer a Deus, mesmo quando os outros não entendem.' },
+  { id: 'davi', nome: 'Davi', p: { c: '#d9b56a', b: '#8a5a32', h: '#b5562a', k: 1 }, resumo: 'Jovem pastor de Belém, escolhido por Deus para ser rei. Venceu o gigante Golias confiando no Senhor.',
+    fatos: ['Livrou as ovelhas do leão e do urso', 'Foi ungido rei pelo profeta Samuel', 'Venceu Golias com uma funda e uma pedra'], refs: '1 Samuel 16–17',
+    ensino: 'Com Deus, não precisamos ter medo dos gigantes.' },
+  { id: 'jonas', nome: 'Jonas', p: { c: '#6c8fb3', b: '#5a3a1a', k: 1 }, resumo: 'Profeta que fugiu de Deus, passou três dias dentro de um grande peixe e depois levou a mensagem de Deus a Nínive.',
+    fatos: ['Fugiu num navio para Társis', 'Orou dentro do grande peixe', 'Pregou em Nínive, e a cidade se arrependeu'], refs: 'Jonas 1–4',
+    ensino: 'Deus é misericordioso e ama todas as pessoas.' },
   { id: 'jesus', nome: 'Jesus', jesus: true, resumo: 'O Filho de Deus, que nasceu em Belém, ensinou, curou, morreu na cruz por nós e ressuscitou.',
     fatos: ['Nasceu em Belém', 'Foi batizado no rio Jordão', 'Morreu na cruz e ressuscitou ao terceiro dia'], refs: 'Lucas 2:7 · Mateus 3:16 · Mateus 28:6',
     ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' }
@@ -106,7 +112,7 @@ var MeuProgresso = (function () {
     }
     if (e.target.closest('#mp-apagar') && confirm(T('Apagar todo o progresso dos jogos neste aparelho? Isso não pode ser desfeito.'))) { P.apagar(); desenhar(el, { porId: porId, estrelas: estrelas }); $('#mp-dados-msg').textContent = T('Progresso apagado.'); }
     if (e.target.closest('#mp-baixar')) {
-      var msg = $('#mp-baixar-msg'), arqs = {}; CATALOGO.forEach(function (j) { j.carregar.forEach(function (f) { arqs[f] = 1; }); });
+      var msg = $('#mp-baixar-msg'), arqs = { 'js/nucleo/capas.js': 1 }; CATALOGO.forEach(function (j) { j.carregar.forEach(function (f) { arqs[f] = 1; }); });
       var lista = Object.keys(arqs), feitos = 0; msg.textContent = T('Baixando...');
       Promise.all(lista.map(function (f) { return fetch(f + (BD.V ? '?v=' + BD.V : '')).then(function (r) { if (r.ok) feitos++; }).catch(function () { }); }))
         .then(function () { msg.textContent = feitos === lista.length ? T('Pronto! Todas as atividades funcionam sem internet neste aparelho.') : T('Não deu para baixar tudo. Confira a internet e tente de novo.'); });

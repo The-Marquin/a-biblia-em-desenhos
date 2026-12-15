@@ -71,6 +71,7 @@ Princípio: **evoluir o que existe, sem reescrever**. Continua sem build, sem fr
 │   │   ├── base.js                T, esc, $, embaralhar, sortear, guarda, aguardar
 │   │   ├── progresso.js           XP, níveis, estrelas, conquistas, passaporte, álbum, histórico, exportar/importar
 │   │   ├── catalogo.js            REGISTRO: manifesto de todos os jogos
+│   │   ├── capas.js               capas desenhadas da vitrine (carregadas depois dela)
 │   │   ├── vitrine.js             vitrine, rotas (atividades#id) e carregamento sob demanda
 │   │   ├── meu-progresso.js       página "Meu progresso", fichas do álbum e passaporte (carregada só quando aberta)
 │   │   ├── jogos.js               Jogos.registrar / abrir / parar e o contexto de cada jogo

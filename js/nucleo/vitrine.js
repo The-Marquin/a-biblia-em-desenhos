@@ -19,8 +19,14 @@
   window.addEventListener('idade', function (e) { var n = NIVEL[e.detail]; if (n) Object.keys(n).forEach(function (k) { BD.guarda.por(k, n[k]); }); estado.todas = false; if (!topo.hidden) listas(); });
 
   /* ---------- capas (desenhadas uma vez e guardadas) ---------- */
+  /* as capas (js/nucleo/capas.js) chegam logo depois da vitrine: até lá, a cor da categoria */
   var capas = {};
-  function capa(j) { return capas[j.id] || (capas[j.id] = '<svg class="vt-svg" viewBox="0 0 320 200" aria-hidden="true">' + j.capa() + '</svg>'); }
+  function desenho(id) { var f = window.CAPAS && CAPAS[id]; return f ? (capas[id] || (capas[id] = f())) : ''; }
+  function capa(j) { return '<svg class="vt-svg" data-capa="' + j.id + '" viewBox="0 0 320 200" aria-hidden="true">' + desenho(j.id) + '</svg>'; }
+  function pintarCapas() {
+    if (!window.CAPAS) { BD.script('js/nucleo/capas.js').then(pintarCapas, function () { }); return; }
+    [].forEach.call(document.querySelectorAll('.vt-svg[data-capa]'), function (s) { if (!s.firstChild) s.innerHTML = desenho(s.dataset.capa); });
+  }
   var estrelas = function (n) { return '<span class="vt-est" aria-label="' + esc(T('{n} de 3 estrelas', { n: n })) + '">' + '★★★'.slice(0, n) + '<i>' + '★★★'.slice(n) + '</i></span>'; };
   var recente = function (j) { if (!j.novo) return false; var p = j.novo.split('-'), d = new Date(+p[0], +p[1] - 1, 1); return Date.now() - d < 75 * 864e5; };
   var indicada = function (j) { var l = { pequenos: 'p', criancas: 'c', todos: 't' }[Interacao.idade()]; return !l || j.idades.indexOf(l) >= 0; };
@@ -70,6 +76,7 @@
         CATEGORIAS.map(function (c) { return bloco(c[1], todas.filter(function (j) { return j.cat === c[0]; })); }).join('');
     }
     caixa.innerHTML = html;
+    pintarCapas();
     cartaoNivel();
   }
   raiz.parentNode.addEventListener('click', function (e) {

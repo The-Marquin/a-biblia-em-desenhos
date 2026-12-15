@@ -10,7 +10,7 @@
 
 | O quê | Limite | Hoje |
 |---|---|---|
-| JS da página de Atividades antes de abrir um jogo | 120 KB (arquivos sem compactar) | v58: ~115 KB (~35 KB transferidos, compactados). Está perto do limite: o que mais pesa é o catálogo com as capas desenhadas; quando passar, levar as capas para um arquivo carregado depois da vitrine aparecer. Antes da Fase 1: ~430 KB. "Meu progresso" e cada jogo carregam à parte. |
+| JS da página de Atividades antes de abrir um jogo | 120 KB (arquivos sem compactar) | v60: ~107 KB. As capas desenhadas (~12 KB) saíram do catálogo e carregam depois da vitrine aparecer (`js/nucleo/capas.js`); antes delas, cada capa mostra a cor da categoria. v58: ~115 KB. Antes da Fase 1: ~430 KB. "Meu progresso" e cada jogo carregam à parte. |
 | Um minijogo (código + dados) | 60 KB | jogos atuais: 12–40 KB |
 | Uma aventura (carga inicial) | 150 KB | Aventura no tempo de Jesus: 40 KB |
 | Imagens por jogo | 0 (SVG gerado) | 0 |

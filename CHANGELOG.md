@@ -2,6 +2,13 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 60 — 16/12/2026
+- **Começa a Fase 3 (grandes aventuras), com 2 jogos novos.** Agora são 29 jogos.
+- **Davi e o gigante** (1 Samuel 16–17): cuide do rebanho nos campos de Belém e livre as ovelhas do leão e do urso, veja Samuel ungir Davi, escolha cinco pedras lisas no ribeiro e solte a pedra da funda na hora certa. Golias com a armadura de bronze descrita na Bíblia, o escudeiro e os acampamentos no vale de Elá.
+- **A aventura de Jonas** (Jonas 1–4): a fuga pelo porto de Jope, a tempestade (ande pelo convés e pegue a carga que os marinheiros jogam ao mar), a oração dentro do grande peixe, a mensagem pela grande cidade de Nínive (o povo e o rei se vestem de pano de saco) e a planta e o verme.
+- Conquistas novas: Vencedor de gigantes e Mensageiro de Deus. Passaporte: Vale de Elá e Nínive. Álbum: Davi e Jonas.
+- A página de Atividades abre mais leve: as capas dos jogos carregam logo depois da vitrine aparecer (`js/nucleo/capas.js`).
+
 ## 59 — 16/12/2026
 - **Movimento para cima, para baixo e para os lados** nos jogos de pegar: na Pesca milagrosa a rede desce e sobe presa ao barco por uma corda; em Cinco pães e dois peixes e Frutos do Espírito o cesto também sobe e desce. Setas, W A S D, toque e 4 botões na tela do celular.
 - Controle em cruz (▲ ◀ ▶ ▼) na tela do celular na Missão de Noé e na Aventura no tempo de Jesus.
