@@ -2,6 +2,10 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 62 — 16/12/2026
+- **Professores**: no topo fica só a aula deste domingo. As outras viraram "Aulas anteriores", no fim da página, da mais recente até a Aula 1 (domingo, 4 de janeiro de 2026); cada uma abre ao tocar. Saíram as 9 sugestões fixas e os domingos futuros fechados.
+- A aula do topo agora sai na impressão (antes a regra de imprimir só mostrava a lista de baixo).
+
 ## 61 — 16/12/2026
 - **Devocional de hoje**: o versículo do dia e o devocional viraram uma parte só. O devocional segue o tema do versículo do dia (o versículo pode ser outro, no mesmo sentido) e ganhou "Sobre a palavra" (o contexto e o sentido do texto), um jogo sobre o tema e um botão que abre pregações sobre o texto no YouTube.
 - **Céu do versículo**: além de dia, tarde e noite, agora tem o amanhecer. Quem tocar em "Tempo da minha cidade" vê também o tempo de onde está (sol, nuvens, nublado, neblina, chuva, tempestade ou neve), com a temperatura. Usa o Open-Meteo, público e gratuito; a posição é arredondada e fica só no aparelho.
