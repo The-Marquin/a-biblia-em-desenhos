@@ -4,7 +4,7 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (15/12/2026)
 
-- **Versão no ar:** 60.
+- **Versão no ar:** 61. Na v61: Devocional de hoje (junto com o versículo do dia; dados em `DEVOCIONAL_MAIS` e `DEVOCIONAL_TEMA`, em `js/extras-dados.js`, na mesma ordem de `VERSICULOS_DIA`), tempo da cidade no widget (Open-Meteo, só se a pessoa tocar) e aulas de domingo em professores.
 - **Fase do roadmap:** 2 concluída (v57 e v58): núcleo dos jogos novos (`jogos.js`, `painel.js`, `arcade.js`, `cena-busca.js`, `construir.js`, `mundo.js`) e 10 jogos. O dono pediu os jogos "o mais realista possível": fiéis à Bíblia e à época, desenhos detalhados e movimento natural (vale para os próximos jogos também). Fase 3 começou na v60 (Davi e o gigante, A aventura de Jonas). As capas da vitrine ficam em `js/nucleo/capas.js`. **Próximo:** v61 José do Egito e A jornada de Moisés; v62 As viagens de Paulo e As parábolas de Jesus; v63 ampliar a Aventura no tempo de Jesus.
 - **Desenvolvimento:** só o Claude, por decisão do dono (ver D-009 em [DECISIONS.md](DECISIONS.md)).
 

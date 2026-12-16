@@ -1432,8 +1432,8 @@
   })();
 
   /* à noite (das 19h às 6h) o título vira "Versículo da noite", igual ao do widget */
-  { const h = new Date().getHours(); if (h >= 19 || h < 6) { const t2 = $('#versiculo-do-dia h2'); if (t2) t2.textContent = T('Versículo da noite'); } }
-  $('#codigo-txt').value = `<iframe src="${urlSite}widget?raio=20" title="Versículo do dia" width="100%" height="340" style="border:0;border-radius:20px;max-width:760px" loading="lazy"></iframe>`;
+  { const h = new Date().getHours(); if (h >= 19 || h < 6) { const t2 = $('#versiculo-do-dia h3'); if (t2) t2.textContent = T('Versículo da noite'); } }
+  $('#codigo-txt').value = `<iframe src="${urlSite}widget?raio=20" title="Versículo do dia" width="100%" height="340" style="border:0;border-radius:20px;max-width:760px" loading="lazy" allow="geolocation"></iframe>`;
   $('#codigo-bt').addEventListener('click', (e) => { const c = $('#codigo'); c.hidden = !c.hidden; e.currentTarget.setAttribute('aria-expanded', !c.hidden); });
   $('#codigo-copiar').addEventListener('click', (e) => {
     const b = e.currentTarget, t = $('#codigo-txt');

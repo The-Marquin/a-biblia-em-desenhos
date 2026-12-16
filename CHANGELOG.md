@@ -2,6 +2,12 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 61 — 16/12/2026
+- **Devocional de hoje**: o versículo do dia e o devocional viraram uma parte só. O devocional segue o tema do versículo do dia (o versículo pode ser outro, no mesmo sentido) e ganhou "Sobre a palavra" (o contexto e o sentido do texto), um jogo sobre o tema e um botão que abre pregações sobre o texto no YouTube.
+- **Céu do versículo**: além de dia, tarde e noite, agora tem o amanhecer. Quem tocar em "Tempo da minha cidade" vê também o tempo de onde está (sol, nuvens, nublado, neblina, chuva, tempestade ou neve), com a temperatura. Usa o Open-Meteo, público e gratuito; a posição é arredondada e fica só no aparelho.
+- **Professores**: toda semana chega uma aula nova para o domingo, com os domingos do mês. É a mesma história da mini EBD da página inicial.
+- 17 louvores novos: Amigos do Altar (Arrocha Gospel BA) e 2metro Acústico.
+
 ## 60 — 16/12/2026
 - **Começa a Fase 3 (grandes aventuras), com 2 jogos novos.** Agora são 29 jogos.
 - **Davi e o gigante** (1 Samuel 16–17): cuide do rebanho nos campos de Belém e livre as ovelhas do leão e do urso, veja Samuel ungir Davi, escolha cinco pedras lisas no ribeiro e solte a pedra da funda na hora certa. Golias com a armadura de bronze descrita na Bíblia, o escudeiro e os acampamentos no vale de Elá.

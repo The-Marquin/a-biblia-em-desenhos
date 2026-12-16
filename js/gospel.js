@@ -1498,5 +1498,22 @@ var GOSPEL = [
   ["SdkWBHLHTgg", "Uma Nova História", "Fernandinho", "Fernandinho"],
   ["U4l40DvaeGw", "Aclame ao Senhor", "Diante do Trono", "Diante do Trono"],
   ["LQPYaPNGa38", "Ele Continua Sendo Bom", "Paulo César Baruk e Marcela Taís", "Baruk TV"],
-  ["SX6eLfd9rRk", "Cura-me", "Fernanda Brum", "MK News"]
+  ["SX6eLfd9rRk", "Cura-me", "Fernanda Brum", "MK News"],
+  ["ETtWhPIz9qc", "De Bem com a Vida", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["XimVTwaWVro", "Acima das Estrelas", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["ocfArq2Uk9U", "Aos Pés da Cruz / Deus Cuida de Mim", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["dC8NynKF7oY", "O Homem de Branco", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["YyEQySMjBgA", "Daniel / Eu Vou Orar", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["424OMsMjvpU", "Quase Morri", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["NBEU3bpFRcs", "Deixa a Lágrima Rolar", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["nVnJ56iSFIM", "Pai", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["T4g23NN7V08", "Sem Palavras", "Micael do Carmo, Silvan Oliveira, Edi Venas e Esquivel", "Arrocha Gospel BA"],
+  ["z0xEtR6sZDc", "Te Exaltamos (Acústico)", "2metro", "2metro"],
+  ["l2kIvn4Trdw", "Jesus em Tua Presença (Acústico)", "2metro", "2metro"],
+  ["Bgw1Y4taGl0", "Bartimeu (Acústico)", "2metro", "2metro"],
+  ["pehzZZQZ0m4", "Vendavais (Acústico)", "2metro", "2metro"],
+  ["8_cf-4mpBFY", "Lembra Senhor (Acústico)", "2metro", "2metro"],
+  ["Na3GUkk-eSU", "Contemplação (Acústico)", "2metro", "2metro"],
+  ["ArZrdUHzouA", "Não Há Deus Maior (Acústico)", "2metro", "2metro"],
+  ["F9kvvIgDD20", "Aos Pés da Cruz (Acústico)", "2metro", "2metro"]
 ];
