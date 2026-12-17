@@ -2,6 +2,12 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 63 — 17/12/2026
+- **Devocional de hoje com o céu de agora**: o céu animado do versículo (amanhecer, dia, tarde ou noite, e o tempo da cidade se a pessoa ligar) agora cobre a parte inteira do devocional. O versículo fica por cima do céu, e uma criança sentada numa cadeira lê a Bíblia: balança as pernas, pisca e vira a página; de noite, de pijama, com uma lamparina acesa.
+- O devocional usa o **mesmo versículo do dia** lá de cima, com uma explicação própria de cada versículo em "Sobre a palavra" (52 explicações novas, em 4 idiomas). "Sortear outro" continua trazendo outro devocional.
+- O quadro do devocional fica claro de dia e escuro de noite, deixando ver o céu atrás. A descrição do versículo foi para um cantinho, com os botões alinhados numa faixa.
+- O céu virou um arquivo só (`js/ceu.js`), usado pelo versículo e pela página.
+
 ## 62 — 16/12/2026
 - **Professores**: no topo fica só a aula deste domingo. As outras viraram "Aulas anteriores", no fim da página, da mais recente até a Aula 1 (domingo, 4 de janeiro de 2026); cada uma abre ao tocar. Saíram as 9 sugestões fixas e os domingos futuros fechados.
 - A aula do topo agora sai na impressão (antes a regra de imprimir só mostrava a lista de baixo).

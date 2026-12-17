@@ -24,42 +24,48 @@
   function devocional() {
     if (!dv || !window.DEVOCIONAL) return;
     var s = dia * 3 + extra * 101;
-    /* hoje: o devocional do mesmo tema do versículo do dia (o versículo pode ser outro, no mesmo sentido) */
+    /* hoje: o mesmo versículo do dia lá de cima, com o devocional do mesmo tema; "Sortear outro" traz outro devocional inteiro */
     var nDia = Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
     var tema = window.DEVOCIONAL_TEMA ? DEVOCIONAL_TEMA[((nDia % DEVOCIONAL_TEMA.length) + DEVOCIONAL_TEMA.length) % DEVOCIONAL_TEMA.length] : null;
-    var d = !extra && tema ? DEVOCIONAL[tema[1]] : DEVOCIONAL[sorteio(s, DEVOCIONAL.length)];
-    var mais = window.DEVOCIONAL_MAIS ? DEVOCIONAL_MAIS[DEVOCIONAL.indexOf(d)] : null;
-    var yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(T('pregação') + ' ' + R(d[1]));
+    var deHoje = !extra && tema;
+    var d = deHoje ? DEVOCIONAL[tema[1]] : DEVOCIONAL[sorteio(s, DEVOCIONAL.length)];
+    var i = DEVOCIONAL.indexOf(d), mais = window.DEVOCIONAL_MAIS ? DEVOCIONAL_MAIS[i] : null;
+    var ref = deHoje ? tema[0] : d[1];
+    var cap = deHoje ? ref.replace(/:.*$/, '') : d[2];
+    var sobre = (window.VERSICULO_SOBRE && VERSICULO_SOBRE[ref]) || (function () { for (var k = 0; k < DEVOCIONAL.length; k++) if (DEVOCIONAL[k][1] === ref && DEVOCIONAL_MAIS) return DEVOCIONAL_MAIS[k][0]; return ''; })();
+    var yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(T('pregação') + ' ' + R(ref));
     var m = MUSICAS.length ? MUSICAS[sorteio(s + 7, MUSICAS.length)] : null;
     var f = PARA_VER.length ? PARA_VER[sorteio(Math.floor(dia / 7) + extra, PARA_VER.length)] : null;
-    var verso = window.BD_VERSO ? BD_VERSO(R(d[1])) : '';
+    var verso = window.BD_VERSO ? BD_VERSO(R(ref)) : '';
     var data = hoje.toLocaleDateString(window.I18N ? I18N.html() : 'pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
     dv.innerHTML = '<article class="dev-cartao">' +
       '<p class="dev-data">' + esc(extra ? T('Outro devocional') : data) + '</p>' +
       '<h3>' + esc(T(d[0])) + '</h3>' +
-      '<blockquote class="dev-verso"><p id="dev-verso-txt">' + (verso ? '“' + esc(verso) + '”' : esc(T('Carregando o versículo...'))) + '</p><cite>' + esc(R(d[1])) + '</cite></blockquote>' +
+      '<blockquote class="dev-verso"><p id="dev-verso-txt">' + (verso ? '“' + esc(verso) + '”' : esc(T('Carregando o versículo...'))) + '</p><cite>' + esc(R(ref)) + '</cite></blockquote>' +
       '<ol class="dev-passos">' +
-      '<li><b>' + esc(T('Leia')) + '</b><div><span>' + esc(T('Leia o capítulo inteiro com calma.')) + '</span><button class="chip" type="button" data-ref="' + esc(R(d[2])) + '">' + esc(R(d[2])) + '</button></div></li>' +
-      (mais ? '<li><b>' + esc(T('Entenda')) + '</b><div><span><strong class="dev-sobre">' + esc(T('Sobre a palavra')) + ':</strong> ' + esc(T(mais[0])) + '</span></div></li>' : '') +
+      '<li><b>' + esc(T('Leia')) + '</b><div><span>' + esc(T('Leia o capítulo inteiro com calma.')) + '</span><button class="chip" type="button" data-ref="' + esc(R(cap)) + '">' + esc(R(cap)) + '</button></div></li>' +
+      (sobre ? '<li><b>' + esc(T('Entenda')) + '</b><div><span><strong class="dev-sobre">' + esc(T('Sobre a palavra')) + ':</strong> ' + esc(T(sobre)) + '</span></div></li>' : '') +
       '<li><b>' + esc(T('Pense')) + '</b><div><span>' + esc(T(d[3])) + '</span></div></li>' +
       (m ? '<li><b>' + esc(T('Ouça')) + '</b><div><span>' + esc(T('Um louvor para ouvir hoje:')) + '</span><button class="chip" type="button" data-louvor="' + esc(m[0][0]) + '" data-lista="' + m[1] + '" data-nome="' + esc(m[0][1]) + '">♪ ' + esc(m[0][1]) + ' · ' + esc(m[0][2]) + '</button></div></li>' : '') +
       (mais ? '<li><b>' + esc(T('Jogue')) + '</b><div><span>' + esc(T('Um jogo sobre este tema:')) + '</span><a class="chip" href="atividades#' + mais[1] + '">🎮 ' + esc(T(mais[2])) + '</a></div></li>' : '') +
       '<li><b>' + esc(T('Ore')) + '</b><div><span class="dev-oracao">' + esc(T(d[4])) + '</span></div></li>' +
-      '<li><b>' + esc(T('Assista')) + '</b><div><span>' + esc(T('Uma pregação sobre este texto, ou o filme da semana:')) + '</span><a class="chip" href="' + yt + '" target="_blank" rel="noopener">▶ ' + esc(T('Pregações sobre {r} no YouTube', { r: R(d[1]) })) + '</a>' +
+      '<li><b>' + esc(T('Assista')) + '</b><div><span>' + esc(T('Uma pregação sobre este texto, ou o filme da semana:')) + '</span><a class="chip" href="' + yt + '" target="_blank" rel="noopener">▶ ' + esc(T('Pregações sobre {r} no YouTube', { r: R(ref) })) + '</a>' +
         (f ? '<a class="chip" href="#filmes" data-filme="' + esc(f[1]) + '">🎬 ' + esc(titulo(f)) + '</a>' : '') + '</div></li>' +
       '</ol>' +
       '<div class="btns"><button class="btn sol mini" type="button" id="dev-ouvir">' + esc(T('Ouvir o devocional')) + '</button>' +
       '<button class="btn whats mini" type="button" id="dev-whats">' + (window.BD_CONTATO ? BD_CONTATO.ICO_WHATS : '') + esc(T('Mandar no WhatsApp')) + '</button>' +
       '<button class="btn clara mini" type="button" id="dev-outro">' + esc(T('Sortear outro')) + '</button></div>' +
       '</article>';
-    dv.dataset.verso = R(d[1]);
-    dv.dataset.i = DEVOCIONAL.indexOf(d);
+    dv.dataset.verso = R(ref);
+    dv.dataset.i = i;
+    dv.dataset.cap = R(cap);
+    dv.dataset.sobre = sobre;
   }
   function textoDevocional() {
     var d = DEVOCIONAL[+dv.dataset.i];
     var v = $('#dev-verso-txt').textContent;
-    var mais = window.DEVOCIONAL_MAIS && DEVOCIONAL_MAIS[+dv.dataset.i];
-    return [T(d[0]), v + ' (' + R(d[1]) + ')', T('Leia') + ': ' + R(d[2]), (mais ? T(mais[0]) + ' ' : '') + T(d[3]), T(d[4])];
+    var sobre = dv.dataset.sobre;
+    return [T(d[0]), v + ' (' + dv.dataset.verso + ')', T('Leia') + ': ' + dv.dataset.cap, (sobre ? T(sobre) + ' ' : '') + T(d[3]), T(d[4])];
   }
   if (dv) {
     devocional();

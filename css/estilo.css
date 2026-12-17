@@ -1552,3 +1552,34 @@ details.domingo[open] > summary::after { transform: rotate(180deg) }
 details.domingo[open] > summary { margin-bottom: 12px }
 details.domingo { margin-bottom: 12px }
 @media print { details.domingo.imprimir > summary::after { display: none } }
+
+/* ---------- Devocional de hoje com o céu de agora (v63) ----------
+   O céu (js/ceu.js) cobre a parte toda; o quadro do devocional fica claro de dia e escuro de noite. */
+.devocional.com-ceu { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #1f4f8a }
+.devocional.com-ceu .dev-ceu { z-index: -1 }
+.com-ceu > .in > h2, .com-ceu .dev-intro { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .45) }
+.com-ceu .dev-intro { font-weight: 700 }
+.com-ceu .dia-grade { grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); align-items: end; gap: 12px 24px }
+.com-ceu .dia-widget { border: 0; border-radius: 0; box-shadow: none; background: transparent; overflow: visible }
+.com-ceu .dia-widget iframe { height: 330px; color-scheme: light; background: transparent; transition: height .3s }
+.dev-crianca { width: 100%; max-width: 260px; justify-self: center; margin-bottom: -6px }
+.dia-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 22px; margin-top: 18px; padding: 12px 14px 12px 18px; border-radius: 22px; background: rgba(10, 18, 40, .42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1.5px solid rgba(255, 255, 255, .22) }
+.dia-barra .dia-texto { flex: 1 1 230px; max-width: 400px; min-width: 0 }
+.dia-barra .dia-texto h3 { margin: 0 0 2px; font-size: 18px; color: #fff }
+.dia-barra .dia-texto .pequeno { margin: 0; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .88) }
+.dia-barra .btns { margin: 0; gap: 10px; justify-content: flex-end; flex: 1 1 auto }
+.dia-barra .btn.mini { min-height: 40px; font-size: 15px; padding: 0 14px; white-space: normal; text-align: center; line-height: 1.15 }
+.dia-barra .btn svg { width: 20px; height: 20px; flex: none }
+.com-ceu #instalar-ajuda, .com-ceu .codigo .pequeno { color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .5) }
+.com-ceu .codigo { max-width: 760px; margin: 12px auto 0 }
+/* o quadro do devocional: claro de dia, escuro de noite, deixando ver o céu atrás */
+.com-ceu .dev-cartao { --ink: #22303c; --soft: #56636e; --bg: rgba(255, 247, 230, .9); --card: #fff; color: var(--ink); background: rgba(255, 255, 255, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); margin-top: 22px }
+.com-ceu.escuro .dev-cartao { --ink: #f3ead8; --soft: #b4c0ca; --bg: rgba(255, 255, 255, .08); --card: #1a2b3b; background: rgba(12, 20, 46, .78); border-color: #0b1226; box-shadow: 0 8px 0 rgba(0, 0, 0, .45) }
+.com-ceu.escuro .dev-cartao .chip { --line: #0b1226 }
+.com-ceu .dev-cartao h3 { color: var(--ink) }
+.com-ceu #devocional-app { padding-bottom: clamp(40px, 9vw, 110px) }
+@media (max-width: 860px) {
+  .com-ceu .dia-grade { grid-template-columns: 1fr }
+  .dev-crianca { max-width: 200px; grid-row: 2 }
+  .dia-barra .btns { justify-content: flex-start }
+}

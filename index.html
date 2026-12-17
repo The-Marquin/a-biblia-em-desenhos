@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=62">
+<link rel="stylesheet" href="css/estilo.css?v=63">
 </head>
 <body>
 
@@ -118,30 +118,34 @@
     </div>
   </section>
 
-  <section class="band devocional" id="devocional">
+  <section class="band devocional com-ceu" id="devocional">
+    <div class="dev-ceu" aria-hidden="true"></div>
     <div class="in">
       <h2>Devocional de hoje</h2>
-      <p>Um momento com Deus todo dia: o versículo de hoje com o céu de agora, uma palavra sobre ele, um capítulo para ler, um louvor, um jogo e uma oração. Muda todo dia.</p>
+      <p class="dev-intro">Um momento com Deus todo dia: o versículo de hoje com o céu de agora, uma palavra sobre ele, um capítulo para ler, um louvor, um jogo e uma oração. Muda todo dia.</p>
       <div class="dia-grade" id="versiculo-do-dia">
-        <div class="dia-widget"><iframe src="widget" title="Versículo do dia" loading="lazy" allow="geolocation"></iframe></div>
+        <div class="dia-widget"><iframe src="widget?embutido=1" title="Versículo do dia" loading="lazy" allow="geolocation"></iframe></div>
+        <div class="dev-crianca cr" aria-hidden="true"></div>
+      </div>
+      <div class="dia-barra">
         <div class="dia-texto">
           <h3>Versículo do dia</h3>
-          <p class="pequeno">O céu muda conforme a hora. Toque em "Tempo da minha cidade" para ver também o tempo de onde você está. Ouça, copie, mande para alguém ou leia o capítulo inteiro.</p>
-          <div class="btns">
-            <button class="btn" type="button" id="instalar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M12 7v8M8.5 11.5 12 15l3.5-3.5" fill="none" stroke="#e8503a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Instalar o app
-            </button>
-            <a class="btn clara" href="widget" target="_blank" rel="noopener">Abrir só o versículo</a>
-            <button class="btn sol" type="button" id="codigo-bt" aria-expanded="false">Colocar no meu site</button>
-          </div>
-          <p class="pequeno" id="instalar-ajuda" hidden></p>
-          <div class="codigo" id="codigo" hidden>
-            <p class="pequeno">Copie este código e cole no seu site ou blog. O versículo muda sozinho todo dia.</p>
-            <textarea id="codigo-txt" readonly rows="3"></textarea>
-            <button class="chip" type="button" id="codigo-copiar">Copiar código</button>
-          </div>
+          <p class="pequeno">O céu muda conforme a hora. Toque em "Tempo da minha cidade" para ver também o tempo de onde você está.</p>
         </div>
+        <div class="btns">
+          <button class="btn mini" type="button" id="instalar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M12 7v8M8.5 11.5 12 15l3.5-3.5" fill="none" stroke="#e8503a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Instalar o app
+          </button>
+          <a class="btn clara mini" href="widget" target="_blank" rel="noopener">Abrir só o versículo</a>
+          <button class="btn sol mini" type="button" id="codigo-bt" aria-expanded="false">Colocar no meu site</button>
+        </div>
+      </div>
+      <p class="pequeno" id="instalar-ajuda" hidden></p>
+      <div class="codigo" id="codigo" hidden>
+        <p class="pequeno">Copie este código e cole no seu site ou blog. O versículo muda sozinho todo dia.</p>
+        <textarea id="codigo-txt" readonly rows="3"></textarea>
+        <button class="chip" type="button" id="codigo-copiar">Copiar código</button>
       </div>
       <div id="devocional-app"></div>
     </div>
@@ -450,17 +454,18 @@
   </div>
 </dialog>
 
-<script src="js/idioma.js?v=62"></script>
-<script src="js/desenhos.js?v=62"></script>
-<script src="js/interacao.js?v=62"></script>
-<script src="js/historia.js?v=62"></script>
-<script src="js/livros.js?v=62"></script>
-<script src="js/louvores.js?v=62"></script>
-<script src="js/gospel.js?v=62"></script>
-<script src="js/extras-dados.js?v=62"></script>
-<script src="js/historia-criancas.js?v=62"></script>
-<script src="js/app.js?v=62"></script>
-<script src="js/contato.js?v=62"></script>
-<script src="js/extras.js?v=62"></script>
+<script src="js/idioma.js?v=63"></script>
+<script src="js/desenhos.js?v=63"></script>
+<script src="js/interacao.js?v=63"></script>
+<script src="js/historia.js?v=63"></script>
+<script src="js/livros.js?v=63"></script>
+<script src="js/louvores.js?v=63"></script>
+<script src="js/gospel.js?v=63"></script>
+<script src="js/extras-dados.js?v=63"></script>
+<script src="js/historia-criancas.js?v=63"></script>
+<script src="js/app.js?v=63"></script>
+<script src="js/contato.js?v=63"></script>
+<script src="js/extras.js?v=63"></script>
+<script src="js/ceu.js?v=63"></script>
 </body>
 </html>

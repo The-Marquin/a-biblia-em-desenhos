@@ -26,44 +26,17 @@
   html, body { margin: 0; height: 100% }
   body { font-family: Nunito, system-ui, sans-serif; color: #fff; overflow: hidden; background: #1f6fae }
   .w { position: relative; height: 100%; min-height: 240px; display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 5vw, 40px); overflow: hidden; border-radius: var(--raio, 0) }
-  .ceu { position: absolute; inset: 0; z-index: 0; transition: background 1s }
-  .dia .ceu { background: linear-gradient(#2f9be0, #8fd3f3 70%, #ffe3a6) }
-  .tarde .ceu { background: linear-gradient(#5a6fc8, #f6a26a 70%, #ffd38a) }
-  .noite .ceu { background: linear-gradient(#0f1a3c, #2b3a78 70%, #4a4f96) }
-  .amanhecer .ceu { background: linear-gradient(#4b5fa8, #e98fa0 62%, #ffd59a) }
-  .t-nublado .ceu, .t-neblina .ceu, .t-chuva .ceu, .t-neve .ceu { filter: saturate(.35) brightness(.88) }
-  .t-tempestade .ceu { filter: saturate(.3) brightness(.6) }
-  .t-nublado .morro, .t-chuva .morro, .t-neblina .morro { filter: saturate(.6) brightness(.9) }
-  .t-tempestade .morro { filter: saturate(.5) brightness(.7) }
-  .chuva path { animation: cai .8s linear infinite }
-  .neve circle { animation: neva 6s linear infinite }
-  .nevoa { animation: nevoa 30s ease-in-out infinite alternate }
-  .clarao { opacity: 0; animation: clarao 7s infinite }
-  .raio { opacity: 0; animation: clarao 7s infinite }
-  @keyframes cai { to { transform: translate(-14px, 80px) } }
-  @keyframes neva { to { transform: translate(20px, 120px) } }
-  @keyframes nevoa { to { transform: translateX(-200px) } }
-  @keyframes clarao { 0%, 90%, 93%, 100% { opacity: 0 } 91%, 94% { opacity: .5 } }
+  #ceu { z-index: 0 }
+  /* dentro do Devocional de hoje, o céu é o da página inteira: aqui fica transparente */
+  html.embutido, html.embutido body { background: transparent }
+  html.embutido #ceu { display: none }
+  html.embutido .w { justify-content: flex-start; padding: 4px 2px 22px }
   .linha-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
   .tempo-bt, .tempo-info { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .2); color: #fff; font: 800 13px Nunito, sans-serif; cursor: pointer }
   .tempo-bt:hover { background: rgba(255, 255, 255, .32) }
   .tempo-info { background: rgba(0, 0, 0, .22); cursor: default; padding-right: 4px }
   .tempo-info button { width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .2); color: #fff; font: 800 15px/1 Nunito, sans-serif; cursor: pointer }
   .mini .tempo-bt { display: none }
-  svg.fundo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none }
-  .astro { animation: brilha 4s ease-in-out infinite; transform-origin: center; transform-box: fill-box }
-  .raios { animation: gira 40s linear infinite; transform-origin: center; transform-box: fill-box }
-  .nuvem { animation: passa linear infinite }
-  .estrela { animation: pisca 3s ease-in-out infinite }
-  .pomba { animation: voa 14s linear infinite }
-  .asa { animation: bate .5s ease-in-out infinite alternate; transform-origin: 0 0; transform-box: fill-box }
-  .morro { opacity: .95 }
-  @keyframes brilha { 50% { transform: scale(1.08) } }
-  @keyframes gira { to { transform: rotate(360deg) } }
-  @keyframes passa { from { transform: translateX(-30%) } to { transform: translateX(130vw) } }
-  @keyframes pisca { 50% { opacity: .2 } }
-  @keyframes voa { from { transform: translate(-80px, 20px) } 50% { transform: translate(50vw, -10px) } to { transform: translate(110vw, 10px) } }
-  @keyframes bate { to { transform: scaleY(-.4) } }
   .conteudo { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; width: 100% }
   .rotulo { display: inline-flex; align-items: center; gap: 8px; font: 800 14px/1 "Baloo 2", sans-serif; letter-spacing: .06em; text-transform: uppercase; background: rgba(0, 0, 0, .22); padding: 7px 12px; border-radius: 99px }
   .rotulo i { width: 8px; height: 8px; border-radius: 50%; background: #ffc83a; animation: pisca 1.6s infinite }
@@ -95,8 +68,7 @@
 </head>
 <body>
 <div class="w" id="w">
-  <div class="ceu"></div>
-  <svg class="fundo" id="fundo" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div id="ceu"></div>
   <div class="conteudo">
     <div class="linha-topo"><span class="rotulo"><i></i><span id="quando">Versículo do dia</span></span>
       <button type="button" class="tempo-bt" id="tempo-bt">☁ <span>Tempo da minha cidade</span></button>
@@ -121,8 +93,9 @@
   <div class="aviso" id="aviso" role="status"></div>
   <div class="fonte"><span id="nome-biblia">Bíblia Livre</span> · <a href="./" target="_top">A Bíblia em Desenhos</a><span id="fonte-tempo" hidden> · <a href="https://open-meteo.com/" target="_blank" rel="noopener"><span>Tempo</span>: Open-Meteo</a></span></div>
 </div>
-<script src="js/idioma.js?v=62"></script>
-<script src="js/versiculo-dia.js?v=62"></script>
+<script src="js/idioma.js?v=63"></script>
+<script src="js/versiculo-dia.js?v=63"></script>
+<script src="js/ceu.js?v=63"></script>
 <script>
 (function () {
   I18N.dados();
@@ -138,44 +111,21 @@
   function nomeHoje() { return periodo === 'noite' ? T('Versículo da noite') : T('Versículo do dia'); }
 
   /* fundo animado: muda com a hora do dia (ou ?fundo=amanhecer|dia|tarde|noite) e, se a pessoa pedir, com o tempo da cidade */
-  var h = new Date().getHours();
-  var periodo = q.get('fundo') || (h >= 5 && h < 7 ? 'amanhecer' : h >= 7 && h < 16 ? 'dia' : h >= 16 && h < 19 ? 'tarde' : 'noite');
+  var embutido = q.get('embutido') === '1';
+  if (embutido) document.documentElement.classList.add('embutido');
+  var periodo = q.get('fundo') || CEU.periodo();
   var tempo = q.get('tempo') || '';   /* limpo, nuvens, nublado, neblina, chuva, tempestade, neve */
+  var ceu = document.getElementById('ceu');
   function desenhar() {
     w.className = w.className.replace(/\b(amanhecer|dia|tarde|noite|t-\w+)\b/g, '').trim() + ' ' + periodo + (tempo ? ' t-' + tempo : '');
-    var noite = periodo === 'noite', fechado = /nublado|neblina|chuva|tempestade|neve/.test(tempo);
-    var nuvem = function (x, y, s, dur, atraso, cor) {
-      return '<g class="nuvem" style="animation-duration:' + dur + 's;animation-delay:-' + atraso + 's"><g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="' + (cor || '#fff') + '" opacity="' + (noite ? .25 : fechado ? .95 : .9) + '"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="-22" cy="6" rx="22" ry="12"/><ellipse cx="24" cy="6" rx="24" ry="12"/><ellipse cx="4" cy="-10" rx="20" ry="14"/></g></g>';
-    };
-    var svg = '';
-    if (noite) {
-      if (!fechado) for (var i = 0; i < 40; i++) svg += '<circle class="estrela" style="animation-delay:-' + (i * .37 % 3).toFixed(2) + 's" cx="' + (i * 197 % 800) + '" cy="' + (i * 83 % 200) + '" r="' + (1 + i % 3 * .6) + '" fill="#fff"/>';
-      svg += '<g class="astro"' + (fechado ? ' opacity=".35"' : '') + '><circle cx="680" cy="70" r="30" fill="#fff4c2"/><circle cx="694" cy="62" r="26" fill="#2b3a78"/></g>';
-    } else {
-      var sx = periodo === 'tarde' ? 640 : periodo === 'amanhecer' ? 300 : 660, sy = periodo === 'dia' ? 70 : periodo === 'amanhecer' ? 205 : 150;
-      if (!fechado) svg += '<g class="raios" opacity=".25">' + Array.from({ length: 12 }, function (_, k) { var a = k * Math.PI / 6; return '<path d="M' + sx + ' ' + sy + ' L' + (sx + Math.cos(a) * 400) + ' ' + (sy + Math.sin(a) * 400) + ' L' + (sx + Math.cos(a + .18) * 400) + ' ' + (sy + Math.sin(a + .18) * 400) + 'Z" fill="#fff"/>'; }).join('') + '</g>';
-      svg += '<g class="astro"' + (fechado ? ' opacity=".3"' : '') + '><circle cx="' + sx + '" cy="' + sy + '" r="46" fill="#fff3b0" opacity=".45"/><circle cx="' + sx + '" cy="' + sy + '" r="30" fill="#ffd54a" stroke="#22303c" stroke-width="3"/></g>';
-    }
-    var cinza = noite ? '#8a93a8' : '#c9d0da', escura = noite ? '#59617a' : '#8d97a6';
-    if (!tempo || tempo === 'limpo') svg += nuvem(0, 50, 1, 60, 10) + nuvem(0, 30, .55, 95, 20);
-    else if (tempo === 'nuvens') svg += nuvem(0, 50, 1, 60, 10) + nuvem(0, 110, .7, 80, 50) + nuvem(0, 30, .55, 95, 20) + nuvem(0, 80, .85, 70, 35) + nuvem(0, 140, .6, 90, 5);
-    else {
-      var cor = tempo === 'tempestade' ? escura : tempo === 'neve' || tempo === 'neblina' ? '#e9edf2' : cinza;
-      for (var n = 0; n < 9; n++) svg += nuvem(0, 20 + (n * 37) % 120, .8 + (n % 3) * .35, 50 + n * 9, n * 13, cor);
-    }
-    if (tempo === 'chuva' || tempo === 'tempestade') {
-      svg += '<g class="chuva" stroke="#dbe9f7" stroke-width="2" stroke-linecap="round" opacity=".7">';
-      for (var c = 0; c < 70; c++) svg += '<path style="animation-delay:-' + (c * .13 % 1).toFixed(2) + 's" d="M' + (c * 113 % 820) + ' ' + (c * 47 % 300 - 40) + ' l-6 16"/>';
-      svg += '</g>';
-    }
-    if (tempo === 'tempestade') svg += '<rect class="clarao" width="800" height="300" fill="#fff"/><path class="raio" d="M520 40 L496 110 L516 110 L486 190" fill="none" stroke="#ffe46b" stroke-width="6" stroke-linejoin="round"/>';
-    if (tempo === 'neve') { svg += '<g class="neve" fill="#fff">'; for (var e = 0; e < 50; e++) svg += '<circle style="animation-delay:-' + (e * .29 % 6).toFixed(2) + 's" cx="' + (e * 157 % 800) + '" cy="' + (e * 61 % 300 - 30) + '" r="' + (2 + e % 3) + '"/>'; svg += '</g>'; }
-    if (tempo === 'neblina') svg += '<g class="nevoa" fill="#fff" opacity=".35"><rect y="150" width="1600" height="26" rx="13"/><rect x="-300" y="196" width="1600" height="22" rx="11"/><rect x="-120" y="236" width="1600" height="30" rx="15"/></g>';
-    if (!noite && !/chuva|tempestade|neve/.test(tempo)) svg += '<g class="pomba"><g transform="translate(0 90)"><path d="M0 0 C10 -8 24 -6 30 0 L40 -4 L36 4 C26 10 8 8 0 0Z" fill="#fff" stroke="#22303c" stroke-width="2"/><path class="asa" d="M12 -2 L20 -18 L26 -2Z" fill="#fff" stroke="#22303c" stroke-width="2"/></g></g>';
-    var m1 = noite ? '#24305e' : '#b7dfa0', m2 = noite ? '#1a2448' : '#7cc36b';
-    svg += '<path class="morro" d="M0 260 C140 220 260 230 380 248 S640 214 800 246 V300 H0Z" fill="' + m1 + '"/><path class="morro" d="M0 284 C160 260 300 266 420 276 S680 256 800 274 V300 H0Z" fill="' + m2 + '"/>';
-    document.getElementById('fundo').innerHTML = svg;
+    if (!embutido) CEU.montar(ceu, periodo, tempo, w.clientWidth, w.clientHeight, { cortar: true });
   }
+  /* embutido no Devocional de hoje: avisa a página da altura que precisa, para não sobrar nem faltar espaço */
+  if (embutido && window.parent !== window && window.ResizeObserver) {
+    var cont = document.querySelector('.conteudo');
+    new ResizeObserver(function () { window.parent.postMessage({ bd: 'altura-versiculo', h: Math.ceil(cont.getBoundingClientRect().height) + 30 }, location.origin); }).observe(cont);
+  }
+  var rTempo; window.addEventListener('resize', function () { clearTimeout(rTempo); rTempo = setTimeout(desenhar, 200); });
   desenhar();
 
   /* tempo da cidade (Open-Meteo, público e gratuito, sem cadastro). Só quando a pessoa toca no botão:
