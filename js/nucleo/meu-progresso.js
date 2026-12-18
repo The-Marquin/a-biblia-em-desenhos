@@ -5,12 +5,12 @@ var LUGARES = [
   ['Belém', 'Lucas 2:4'], ['Nazaré', 'Lucas 2:51'], ['Rio Jordão', 'Mateus 3:13'], ['Mar da Galileia', 'Lucas 5:1'],
   ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
   ['Monte Ararate', 'Gênesis 8:4'], ['Vale de Elá', '1 Samuel 17:2'], ['Nínive', 'Jonas 3:3'],
-  ['Egito', 'Êxodo 1:1', 1], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Roma', 'Atos 28:16', 1]
+  ['Egito', 'Gênesis 41:41'], ['Monte Sinai', 'Êxodo 19:2'], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Roma', 'Atos 28:16', 1]
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
 var FICHAS = [
-  { id: 'jose', nome: 'José', p: { c: '#c98a52', b: 1 }, resumo: 'Carpinteiro de Nazaré, marido de Maria. Cuidou de Jesus desde o nascimento.',
+  { id: 'jose', nome: 'José de Nazaré', p: { c: '#c98a52', b: 1 }, resumo: 'Carpinteiro de Nazaré, marido de Maria. Cuidou de Jesus desde o nascimento.',
     fatos: ['Obedeceu ao anjo e recebeu Maria como esposa', 'Levou a família para Belém e depois para o Egito', 'Ensinou a Jesus o trabalho de carpinteiro'], refs: 'Mateus 1:20–24 · Lucas 2:4 · Mateus 13:55',
     ensino: 'Obedecer a Deus mesmo quando não entendemos tudo.' },
   { id: 'joao-batista', nome: 'João Batista', p: { c: '#8a6a4a', b: 1 }, resumo: 'Profeta que preparou o caminho para Jesus, pregando no deserto e batizando no rio Jordão.',
@@ -34,6 +34,12 @@ var FICHAS = [
   { id: 'jonas', nome: 'Jonas', p: { c: '#6c8fb3', b: '#5a3a1a', k: 1 }, resumo: 'Profeta que fugiu de Deus, passou três dias dentro de um grande peixe e depois levou a mensagem de Deus a Nínive.',
     fatos: ['Fugiu num navio para Társis', 'Orou dentro do grande peixe', 'Pregou em Nínive, e a cidade se arrependeu'], refs: 'Jonas 1–4',
     ensino: 'Deus é misericordioso e ama todas as pessoas.' },
+  { id: 'jose-egito', nome: 'José do Egito', p: { c: '#7f6bb0', b: '#ffc83a', k: 1 }, resumo: 'Filho de Jacó, vendido pelos irmãos como escravo. Deus estava com ele, e José se tornou governador do Egito.',
+    fatos: ['Recebeu de Jacó uma túnica longa e enfeitada', 'Explicou os sonhos do faraó e encheu os celeiros', 'Perdoou os irmãos e salvou a família da fome'], refs: 'Gênesis 37–50',
+    ensino: 'Deus pode transformar o mal em bem, e o perdão restaura a família.' },
+  { id: 'moises', nome: 'Moisés', p: { c: '#8a6a4a', b: '#c94f4f', k: 1, h: 3, d: true }, resumo: 'Salvo das águas quando bebê, foi chamado por Deus na sarça ardente para tirar o povo de Israel do Egito.',
+    fatos: ['Falou com Deus na sarça que ardia sem se queimar', 'Estendeu a mão, e o mar se abriu', 'Recebeu os dez mandamentos no monte Sinai'], refs: 'Êxodo 2–40',
+    ensino: 'Deus guia o seu povo e cuida dele em cada passo.' },
   { id: 'jesus', nome: 'Jesus', jesus: true, resumo: 'O Filho de Deus, que nasceu em Belém, ensinou, curou, morreu na cruz por nós e ressuscitou.',
     fatos: ['Nasceu em Belém', 'Foi batizado no rio Jordão', 'Morreu na cruz e ressuscitou ao terceiro dia'], refs: 'Lucas 2:7 · Mateus 3:16 · Mateus 28:6',
     ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' }

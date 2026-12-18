@@ -1,6 +1,6 @@
 /* Guarda o site no aparelho para abrir mais rápido e funcionar sem internet.
    Mude VERSAO sempre que publicar arquivos novos. */
-var VERSAO = 'bd-63';
+var VERSAO = 'bd-64';
 var BASE = ['./', 'atividades', 'professores', 'creditos', 'widget', 'manifest.webmanifest', 'favicon/favicon.svg', 'favicon/android-chrome-192x192.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));

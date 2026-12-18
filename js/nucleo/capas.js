@@ -10,6 +10,20 @@ var CAPAS = (function () {
   var estrelinha = function (x, y, r, c) { return d.estrela(x, y, r, c || '#ffc83a'); };
 
   return {
+    'jose': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      var silo = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-22 0 V-30 Q-22 -58 0 -60 Q22 -58 22 -30 V0Z" fill="#d6b27a" ' + k + '/><path d="M-22 -18 Q0 -14 22 -18 M-21 -36 Q0 -32 21 -36" stroke="#b08a52" stroke-width="2" fill="none"/><path d="M-7 0 V-12 Q0 -18 7 -12 V0Z" fill="#5e3b1d" ' + k + '/></g>'; };
+      var feixe = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-9 0 L-3 -16 L-12 -34 Q0 -40 12 -34 L3 -16 L9 0Z" fill="#e3b552" ' + k + '/><path d="M-4.5 -17 H4.5" stroke="#8a5a32" stroke-width="3"/></g>'; };
+      return d.ceu('desert') + '<path d="M150 112 L200 64 L250 112Z M220 112 L256 78 L292 112Z" fill="#e2c58a" ' + k + '/><path d="M0 110 H320 V200 H0Z" fill="#e4c98c"/><path d="M0 124 Q160 116 320 126 V140 Q160 132 0 140Z" fill="#4f9bd0"/>' +
+        silo(230, 186, 1.1) + silo(286, 190, .9) + feixe(40, 188, 1.3) + feixe(70, 192, 1.1) +
+        '<g transform="translate(140 190)">' + d.P(0, 0, { c: '#7f6bb0', b: '#ffc83a', k: 1, a: 'abertos', s: 1.15 }) + '<g transform="scale(1.15)"><path d="M-11.2 -13 H11.2" stroke="#e8503a" stroke-width="2.6"/><path d="M-11.7 -9.5 H11.7" stroke="#ffc83a" stroke-width="2.6"/><path d="M-12.2 -6 H12.2" stroke="#3aa6dd" stroke-width="2.6"/></g></g>';
+    },
+    'moises': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return d.ceu('day') + '<path d="M0 50 H96 Q114 130 100 200 H0Z" fill="#2f86c6" ' + k + '/><path d="M320 50 H224 Q206 130 220 200 H320Z" fill="#2f86c6" ' + k + '/><path d="M96 50 Q160 42 224 50 Q206 130 220 200 H100 Q114 130 96 50Z" fill="#e7c98a"/>' +
+        '<path d="M10 90 q20 -8 40 0 t40 0 M230 90 q20 -8 40 0 t40 0 M10 140 q20 -8 40 0 t40 0 M230 140 q20 -8 40 0 t40 0" stroke="#bfe0f5" stroke-width="3" fill="none"/>' +
+        '<g transform="translate(160 192)">' + d.P(0, 0, { c: '#8a6a4a', b: '#c94f4f', k: 1, h: 3, d: true, a: 'cima', s: 1.3 }) + '</g>' + d.tabuas(118, 112, .9);
+    },
     'davi': function () { return d.ceu('day') + '<path d="M0 70 Q60 60 120 104 L0 110Z" fill="#a9c27c" stroke="#22303c" stroke-width="3"/><path d="M320 66 Q260 58 200 104 L320 110Z" fill="#b6b27a" stroke="#22303c" stroke-width="3"/><path d="M0 108 Q160 96 320 108 V200 H0Z" fill="#c9c48a"/>' +
       '<g transform="translate(236 188) scale(.95)"><path d="M-14 -40 H14 V-2 H-14Z" fill="#c08a3a" stroke="#22303c" stroke-width="3"/><path d="M-22 -92 Q0 -98 22 -92 L22 -40 H-22Z" fill="#b0803a" stroke="#22303c" stroke-width="3"/><circle cy="-104" r="13" fill="#d9a47c" stroke="#22303c" stroke-width="3"/><path d="M-13 -106 Q-13 -122 0 -122 Q13 -122 13 -106Z" fill="#c08a3a" stroke="#22303c" stroke-width="3"/><path d="M-34 -140 V0" stroke="#6b4423" stroke-width="7"/></g>' +
       '<g transform="translate(96 186)">' + d.P(0, 0, { c: '#d9b56a', b: '#8a5a32', h: '#b5562a', k: 1, a: 'aponta', s: 1 }) + '</g><circle cx="128" cy="134" r="5" fill="#d6d0c4" stroke="#22303c" stroke-width="2"/>'; },

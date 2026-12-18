@@ -43,12 +43,12 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 |---|---|---|---|---|
 | A01 | A Grande Jornada Bíblica | 🟡 parcial | A Aventura atual vira o mundo "Jesus" da Jornada. Os outros mundos são as aventuras A02–A15, ligadas por um mapa geral | 5 |
 | A02 | A missão de Noé | 🆕 novo | absorve B06, F04 e G01 (arca, pares de animais, construção) | 2 |
-| A03 | A jornada de Moisés | 🆕 novo | absorve B05 (maná), C02 (labirinto), F05, F07, G04 (tabernáculo), G07 (acampamento) e E12 (mandamentos), como provas | 3 |
+| A03 | A jornada de Moisés | ✅ feito (v64) | absorve B05 (maná), C02 (labirinto), F05, F07, G04 (tabernáculo), G07 (acampamento) e E12 (mandamentos), como provas | 3 |
 | A04 | Davi e o gigante | ✅ feito (v60) | absorve G09 (cuide do rebanho) | 3 |
 | A05 | A aventura de Jonas | ✅ feito (v60) | | 3 |
 | A06 | As muralhas de Jericó | 🆕 novo | | 6 |
 | A07 | As viagens de Paulo | 🆕 novo | absorve B12 (navegação), B14 (mensageiro) e G08 | 3 |
-| A08 | José do Egito | 🆕 novo | absorve G06 (celeiros) | 3 |
+| A08 | José do Egito | ✅ feito (v64) | absorve G06 (celeiros) | 3 |
 | A09 | A jornada de Abraão | 🆕 novo | | 6 |
 | A10 | Daniel na Babilônia | 🆕 novo | | 6 |
 | A11 | Ester e o reino | 🆕 novo | | 6 |
@@ -87,7 +87,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
 | C01 | Quebra-cabeças bíblicos | ✅ existe | acrescentar mais dificuldades | 6 |
-| C02 | Labirinto de Moisés | 🆕 novo | mesmo motor do labirinto da ovelhinha, outro cenário; absorve B16 | 3 |
+| C02 | Labirinto de Moisés | ✅ dentro de A03 (v64) | feito no motor mundo (caminhos do deserto), dentro da Jornada de Moisés; absorve B16 | 3 |
 | C03 | Labirinto da ovelha perdida | ✅ existe | é o Labirinto da ovelhinha | — |
 | C04 | Encontre as diferenças | 🆕 novo | duas cenas SVG com diferenças geradas | 2 |
 | C05 | Sudoku bíblico | 🆕 novo | 4×4 (crianças) e 6×6 com símbolos | 6 |

@@ -2,6 +2,11 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 64 — 18/12/2026
+- **José do Egito** (Gênesis 37–50), nova grande aventura: a túnica e os sonhos, a cisterna e a caravana, a prisão, os sonhos do faraó (ache as 7 espigas cheias), os sete anos de fartura (ande pelos campos do Egito juntando os feixes e leve o trigo aos celeiros de tijolo de barro) e o perdão aos irmãos.
+- **A jornada de Moisés** (Êxodo 2–40), nova grande aventura: o cesto no Nilo, a sarça ardente, a Páscoa, o mar aberto, o labirinto do deserto seguindo a coluna de nuvem (Mara, Elim e o monte Sinai), o maná e as codornizes, os dez mandamentos na ordem e o tabernáculo montado peça por peça.
+- Álbum: José do Egito e Moisés (o José de antes passou a se chamar José de Nazaré). Passaporte: Egito e Monte Sinai. Conquistas: Guardião dos celeiros e Guia no deserto. Agora são 31 jogos.
+
 ## 63 — 17/12/2026
 - **Devocional de hoje com o céu de agora**: o céu animado do versículo (amanhecer, dia, tarde ou noite, e o tempo da cidade se a pessoa ligar) agora cobre a parte inteira do devocional. O versículo fica por cima do céu, e uma criança sentada numa cadeira lê a Bíblia: balança as pernas, pisca e vira a página; de noite, de pijama, com uma lamparina acesa.
 - O devocional usa o **mesmo versículo do dia** lá de cima, com uma explicação própria de cada versículo em "Sobre a palavra" (52 explicações novas, em 4 idiomas). "Sortear outro" continua trazendo outro devocional.
