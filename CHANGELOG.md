@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 67 — 20/12/2026
+- **Começa a Fase 4 (criatividade, EBD e família).**
+- **Colorir ampliado**: além do balde (pintar uma parte), agora tem **pincel** (fino, médio e grosso), **borracha** (apaga traços e carimbos, e deixa branca uma parte pintada), **carimbos** (16 figuras: estrela, pomba, ovelha, peixe, camelo, leão, palmeira, árvore, casa, tenda, barco, nuvem, coração, cruz, pessoa e criança, em 3 tamanhos) e **desfazer** para tudo. Os traços e carimbos ficam guardados no aparelho e saem na imagem e na impressão.
+- **Pintura por números** em 6 desenhos (arca de Noé, criação, Jonas, nascimento de Jesus, bom pastor e mar aberto): cada parte mostra um número, e só a cor certa pinta.
+- **Tela em branco** para desenhar livre com o pincel e os carimbos.
+- **Estúdio de cartões**, atividade nova: cartão (com "Para" e "De", que não ficam guardados), marcador de Bíblia (imprime 3 por folha) e pergaminho, com um dos 68 versículos, 9 desenhos e 9 cores. Salva a imagem ou imprime.
+- Conquista nova: Carteiro da Palavra. Agora são 34 jogos e atividades.
+
 ## 66 — 20/12/2026
 - **Aventura no tempo de Jesus: Belém ficou maior** (Lucas 2 e Mateus 2). O anjo aparece aos pastores no campo, perto da fogueira, e anuncia o nascimento do Salvador. Junte o rebanho dos pastores, monte o versículo de Lucas 2:11, ponha em ordem a viagem dos magos (a estrela, Herodes, Belém, a casa e a volta por outro caminho) e pegue o ouro, o incenso e a mirra nos camelos. Agora são 18 provas.
 - Os magos aparecem com turbantes e camelos, junto de uma casa em Belém (Mateus 2:11).

@@ -10,6 +10,16 @@ var CAPAS = (function () {
   var estrelinha = function (x, y, r, c) { return d.estrela(x, y, r, c || '#ffc83a'); };
 
   return {
+    'cartoes': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return fundo('#fde7ef', '#ffd0df') +
+        '<g transform="rotate(-8 120 110)"><rect x="40" y="46" width="170" height="118" rx="14" fill="#fff6e0" ' + k + '/><rect x="50" y="56" width="150" height="98" rx="9" fill="none" stroke="#e86a9a" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+        '<path d="M86 130 C58 112 62 88 78 88 C84 88 88 92 89 96 C90 92 94 88 100 88 C116 88 120 112 86 130Z" fill="#e8503a" ' + k + '/>' +
+        '<path d="M120 86 H186 M120 102 H180 M120 118 H170" stroke="#b9a98a" stroke-width="4" stroke-linecap="round"/></g>' +
+        '<rect x="226" y="30" width="56" height="150" rx="10" fill="#d8ecfa" ' + k + '/><circle cx="254" cy="48" r="6" fill="#fff" stroke="#22303c" stroke-width="2.5"/>' +
+        '<path d="M254 42 Q246 22 262 14" fill="none" stroke="#e8503a" stroke-width="3.5" stroke-linecap="round"/>' +
+        d.estrela(254, 92, 16) + '<path d="M238 124 H270 M238 138 H266 M238 152 H262" stroke="#7a9ab3" stroke-width="3.5" stroke-linecap="round"/>';
+    },
     'paulo': function () {
       var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
       return d.ceu('day') + d.sol(50, 40, 16) + '<rect y="120" width="320" height="80" fill="#2f86c6"/><path d="M-20 128 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#bfe0f5" stroke-width="3"/>' +

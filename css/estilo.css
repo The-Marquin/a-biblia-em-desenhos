@@ -704,6 +704,48 @@ body.sem-rolar { overflow: hidden }
 .cor-livre input { width: 48px; height: 36px; border: 2.5px solid var(--line); border-radius: 10px; padding: 2px; background: var(--bg); cursor: pointer }
 .col-ferr .btns { gap: 8px }
 .col-dica { font-size: 14px; color: var(--soft); margin: 12px 0 0 }
+.col-modos, .col-tam { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px }
+.col-modos .chip, .col-tam .chip { white-space: normal; min-width: 0 }
+.col-modos .chip[aria-checked=true], .col-tam .chip[aria-checked=true] { background: var(--gold); color: #22303c; border-color: var(--line) }
+.col-tam i { display: inline-block; width: 18px; height: var(--g); max-height: 14px; min-height: 3px; border-radius: 9px; background: currentColor; margin-right: 6px; vertical-align: middle }
+.col-carimbos { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin: 0 0 10px }
+.col-car { aspect-ratio: 1; border: 2.5px solid var(--line); border-radius: 12px; background: #fffaf0; padding: 2px; cursor: pointer; min-width: 0 }
+.col-car svg { width: 100%; height: 100%; display: block }
+.col-car[aria-checked=true] { outline: 4px solid var(--gold); outline-offset: 1px }
+.col-legenda { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px }
+.col-num { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--line); background: var(--c); cursor: pointer; padding: 0; display: grid; place-items: center; min-width: 0 }
+.col-num b { font: 900 15px Nunito, sans-serif; color: #22303c; background: #fff; border-radius: 999px; padding: 0 6px; border: 2px solid var(--line) }
+.col-num[aria-checked=true] { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--gold); transform: scale(1.08) }
+.col-falta { margin: 10px 0 0; font-weight: 800 }
+.col-folha[data-modo=pincel] svg, .col-folha[data-modo=borracha] svg { touch-action: none; cursor: crosshair }
+.col-folha[data-modo=carimbo] svg { cursor: copy }
+.col-folha #col-nums text { font-family: Nunito, sans-serif; font-weight: 900; fill: #22303c; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round }
+.col-folha svg .p.col-errou { animation: col-errou .4s }
+@keyframes col-errou { 25%, 75% { filter: brightness(.75) } 50% { filter: none } }
+/* estúdio de cartões */
+.ct { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; max-width: 1060px; margin: 0 auto }
+@media (max-width: 860px) { .ct { grid-template-columns: minmax(0, 1fr) } }
+.ct-folha { position: sticky; top: 76px; display: flex; justify-content: center; background: #fff; border: 3px solid var(--line); border-radius: 20px; box-shadow: 0 7px 0 var(--sombra); padding: 14px; min-width: 0 }
+@media (max-width: 860px) { .ct-folha { position: static } }
+.ct-folha svg { display: block; width: 100%; height: auto; max-height: 72vh }
+.ct-folha[data-modelo=marcador] svg { width: auto; height: min(72vh, 560px); max-width: 100% }
+.ct-ferr { background: var(--card); border: 3px solid var(--line); border-radius: 20px; padding: 16px 18px; box-shadow: 0 7px 0 var(--sombra); min-width: 0 }
+.ct-modelos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
+.ct-modelos .chip { white-space: normal; min-width: 0 }
+.ct-modelos .chip[aria-checked=true] { background: var(--gold); color: #22303c }
+.ct-campo { display: grid; gap: 4px; font-weight: 800; margin: 0 0 10px }
+.ct-campo input, .ct-campo select { width: 100%; min-width: 0; font: 700 15px Nunito, sans-serif; padding: 8px 10px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--bg); color: inherit }
+.ct-pessoas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px }
+.ct-pessoas[hidden] { display: none }
+.ct-pessoas .ct-aviso { grid-column: 1 / -1; margin: -4px 0 10px }
+.ct-aviso { font-size: 13px; color: var(--soft); margin: 10px 0 0 }
+.ct-rot { font-weight: 800; margin: 14px 0 6px }
+.ct-artes { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px }
+.ct-arte { aspect-ratio: 1; border: 2.5px solid var(--line); border-radius: 12px; background: #fffaf0; padding: 3px; cursor: pointer; min-width: 0 }
+.ct-arte svg { width: 100%; height: 100%; display: block }
+.ct-arte[aria-checked=true] { outline: 4px solid var(--gold); outline-offset: 1px }
+.ct-cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 8px; margin-bottom: 14px }
+.ct-ferr .btns { gap: 8px }
 
 /* ---------- leituras ---------- */
 #leituras-app { max-width: 980px; margin: 0 auto; scroll-margin-top: 80px }

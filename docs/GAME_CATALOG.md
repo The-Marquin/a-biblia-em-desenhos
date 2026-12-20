@@ -106,16 +106,16 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
-| D01 | Desenhos para colorir | ✅ existe | ampliar: balde, pincel, borracha, desfazer | 4 |
+| D01 | Desenhos para colorir | ✅ ampliado (v67) | balde, pincel, borracha, carimbos, desfazer e tela em branco | 4 |
 | D02 | Estúdio de quadrinhos | 🆕 novo | personagens e cenários da biblioteca + balões; salvar em PNG | 4 |
 | D03 | Crie seu explorador | 🆕 novo | o explorador da Jornada (A01); sem foto, sem nome obrigatório | 5 |
 | D04 | Monte seu cenário bíblico | 🆕 novo | `construir`; base do D02 e do D11 | 4 |
-| D05 | Cartões bíblicos | 🆕 novo | junto com D09 e D10, num só "Estúdio de cartões" | 4 |
-| D06 | Pintura por números | 🔀 → D01 | modo do Colorir | 4 |
+| D05 | Cartões bíblicos | ✅ feito (v67) | "Estúdio de cartões" (`js/jogos/cartoes.js`), com D09 e D10 | 4 |
+| D06 | Pintura por números | ✅ v67 → D01 | modo do Colorir, em 6 desenhos (`NUMEROS` em `js/jogos.js`) | 4 |
 | D07 | Ligue os pontos | 🆕 novo | | 6 |
-| D08 | Desenho livre | 🔀 → D01 | modo "tela em branco" com carimbos | 4 |
-| D09 | Marcador de Bíblia | 🔀 → D05 | | 4 |
-| D10 | Pergaminho | 🔀 → D05 | | 4 |
+| D08 | Desenho livre | ✅ v67 → D01 | "Tela em branco" com pincel e carimbos | 4 |
+| D09 | Marcador de Bíblia | ✅ v67 → D05 | | 4 |
+| D10 | Pergaminho | ✅ v67 → D05 | | 4 |
 | D11 | Teatro bíblico | 🔀 → D02 | modo "apresentar" do estúdio | 6 |
 | D12 | Livro ilustrado | 🔀 → D02 | várias páginas do estúdio, imprimir | 6 |
 
