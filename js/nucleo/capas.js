@@ -10,6 +10,21 @@ var CAPAS = (function () {
   var estrelinha = function (x, y, r, c) { return d.estrela(x, y, r, c || '#ffc83a'); };
 
   return {
+    'paulo': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return d.ceu('day') + d.sol(50, 40, 16) + '<rect y="120" width="320" height="80" fill="#2f86c6"/><path d="M-20 128 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#bfe0f5" stroke-width="3"/>' +
+        '<g transform="translate(196 150) scale(1.05)"><path d="M0 -104 V-14" stroke="#6b4423" stroke-width="4"/><path d="M-34 -96 H34" stroke="#6b4423" stroke-width="3"/><path d="M-32 -94 Q0 -86 32 -94 L30 -40 Q0 -34 -30 -40Z" fill="#efe3c8" ' + k + '/><path d="M-31 -78 Q0 -71 31 -78 M-30 -60 Q0 -53 30 -60" stroke="#c9a46a" stroke-width="3" fill="none"/>' +
+        '<path d="M-74 -26 Q-60 4 0 6 Q60 4 72 -26 L80 -40 Q74 -28 60 -26 H-62 Q-76 -28 -84 -42Z" fill="#8a5a32" ' + k + '/></g>' +
+        '<path d="M0 160 Q60 150 110 160 V200 H0Z" fill="#d9c08a" ' + k + '/><g transform="translate(62 192)">' + d.P(0, 0, { c: '#5e7a6a', b: '#c9a46a', k: 1, h: 0, d: true, a: 'abertos', s: 1.1 }) + '</g>' + d.rolo(282, 172, .9);
+    },
+    'parabolas': function () {
+      var k = 'stroke="#22303c" stroke-width="2" stroke-linejoin="round"';
+      var trigo = function (x, y) { return '<path d="M' + x + ' ' + y + ' V' + (y - 44) + '" stroke="#b08a3a" stroke-width="2.4"/><path d="M' + x + ' ' + (y - 44) + ' q-6 -9 0 -20 q6 11 0 20Z" fill="#e3b552" ' + k + '/>'; };
+      var s = d.ceu('day') + d.morros(110, '#b7dfa0', '#9cc97f') + '<path d="M0 130 H320 V200 H0Z" fill="#a88a5a"/>';
+      for (var i = 0; i < 9; i++) s += trigo(176 + i * 16, 196 - (i % 2) * 8);
+      return s + '<g transform="translate(96 194)">' + d.P(0, 0, { c: '#fbfbf5', b: '#d23f2f', d: true, k: 1, a: 'abertos', s: 1.2 }) + '</g>' +
+        '<g transform="translate(270 70)"><circle r="12" fill="#d8dde3" stroke="#22303c" stroke-width="3"/><circle r="6" fill="none" stroke="#9aa3ad" stroke-width="1.5"/></g>' + d.ovelha(214, 92, .7) + d.pomba(40, 50, .6);
+    },
     'jose': function () {
       var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
       var silo = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-22 0 V-30 Q-22 -58 0 -60 Q22 -58 22 -30 V0Z" fill="#d6b27a" ' + k + '/><path d="M-22 -18 Q0 -14 22 -18 M-21 -36 Q0 -32 21 -36" stroke="#b08a52" stroke-width="2" fill="none"/><path d="M-7 0 V-12 Q0 -18 7 -12 V0Z" fill="#5e3b1d" ' + k + '/></g>'; };

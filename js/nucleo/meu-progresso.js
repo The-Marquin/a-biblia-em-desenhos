@@ -5,7 +5,7 @@ var LUGARES = [
   ['Belém', 'Lucas 2:4'], ['Nazaré', 'Lucas 2:51'], ['Rio Jordão', 'Mateus 3:13'], ['Mar da Galileia', 'Lucas 5:1'],
   ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
   ['Monte Ararate', 'Gênesis 8:4'], ['Vale de Elá', '1 Samuel 17:2'], ['Nínive', 'Jonas 3:3'],
-  ['Egito', 'Gênesis 41:41'], ['Monte Sinai', 'Êxodo 19:2'], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1], ['Roma', 'Atos 28:16', 1]
+  ['Egito', 'Gênesis 41:41'], ['Monte Sinai', 'Êxodo 19:2'], ['Atenas', 'Atos 17:22'], ['Roma', 'Atos 28:16'], ['Jericó', 'Josué 6:20', 1], ['Babilônia', 'Daniel 1:1', 1]
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -40,6 +40,9 @@ var FICHAS = [
   { id: 'moises', nome: 'Moisés', p: { c: '#8a6a4a', b: '#c94f4f', k: 1, h: 3, d: true }, resumo: 'Salvo das águas quando bebê, foi chamado por Deus na sarça ardente para tirar o povo de Israel do Egito.',
     fatos: ['Falou com Deus na sarça que ardia sem se queimar', 'Estendeu a mão, e o mar se abriu', 'Recebeu os dez mandamentos no monte Sinai'], refs: 'Êxodo 2–40',
     ensino: 'Deus guia o seu povo e cuida dele em cada passo.' },
+  { id: 'paulo', nome: 'Paulo', p: { c: '#5e7a6a', b: '#c9a46a', k: 1, h: 0, d: true }, resumo: 'Antes se chamava Saulo e perseguia os cristãos. Encontrou Jesus no caminho de Damasco e se tornou o grande missionário da igreja.',
+    fatos: ['Viu uma luz do céu e ouviu a voz de Jesus', 'Navegou pelo mar levando o evangelho a muitas cidades', 'Escreveu cartas às igrejas e chegou a Roma'], refs: 'Atos 9–28',
+    ensino: 'Jesus muda a vida de quem o encontra, e o evangelho é para todos os povos.' },
   { id: 'jesus', nome: 'Jesus', jesus: true, resumo: 'O Filho de Deus, que nasceu em Belém, ensinou, curou, morreu na cruz por nós e ressuscitou.',
     fatos: ['Nasceu em Belém', 'Foi batizado no rio Jordão', 'Morreu na cruz e ressuscitou ao terceiro dia'], refs: 'Lucas 2:7 · Mateus 3:16 · Mateus 28:6',
     ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' }

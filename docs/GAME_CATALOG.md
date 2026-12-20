@@ -47,7 +47,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A04 | Davi e o gigante | ✅ feito (v60) | absorve G09 (cuide do rebanho) | 3 |
 | A05 | A aventura de Jonas | ✅ feito (v60) | | 3 |
 | A06 | As muralhas de Jericó | 🆕 novo | | 6 |
-| A07 | As viagens de Paulo | 🆕 novo | absorve B12 (navegação), B14 (mensageiro) e G08 | 3 |
+| A07 | As viagens de Paulo | ✅ feito (v65) | absorve B12 (navegação), B14 (mensageiro) e G08 | 3 |
 | A08 | José do Egito | ✅ feito (v64) | absorve G06 (celeiros) | 3 |
 | A09 | A jornada de Abraão | 🆕 novo | | 6 |
 | A10 | Daniel na Babilônia | 🆕 novo | | 6 |
@@ -55,7 +55,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A12 | A história de Rute | 🆕 novo | absorve B13 (colheita de Rute) | 6 |
 | A13 | A reconstrução de Jerusalém | 🆕 novo | absorve G03 | 6 |
 | A14 | O nascimento de Jesus | 🔀 fundido | já é a fase 1 da Aventura atual (Belém), que será ampliada (pastores, magos) e absorve F06 | — |
-| A15 | As parábolas de Jesus | 🟡 parcial | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
+| A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
 ## B. Minijogos e arcade (motor `arcade`, salvo indicação)
 

@@ -100,6 +100,12 @@ var CATALOGO = (function () {
     { id: 'moises', nome: 'A jornada de Moisés', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do cesto no Nilo ao monte Sinai: siga a coluna de nuvem pelo deserto, recolha o maná, aprenda os dez mandamentos e monte o tabernáculo.', refs: 'Êxodo 2–40', arquivo: 'js/jogos/moises.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js']
     },
+    { id: 'paulo', nome: 'As viagens de Paulo', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
+      desc: 'Do caminho de Damasco até Roma: navegue pelo mar Egeu, leve as cartas às igrejas e junte gravetos em Malta depois do naufrágio.', refs: 'Atos 9–28', arquivo: 'js/jogos/paulo.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
+    },
+    { id: 'parabolas', nome: 'As parábolas de Jesus', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
+      desc: 'O semeador, a moeda perdida, o bom samaritano, a casa na rocha, o filho que voltou e outras histórias que Jesus contou, cada uma com um jeito de jogar.', refs: 'Mateus 7–25 · Lucas 10–15', arquivo: 'js/jogos/parabolas.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js', 'js/nucleo/construir.js']
+    },
     { id: 'armadura', nome: 'Armadura de Deus', cat: 'criar', idades: 'pct', novo: '2026-12',
       desc: 'Vista o soldado com o cinto da verdade, o escudo da fé, a espada do Espírito e as outras peças, e aprenda o que cada uma significa.', refs: 'Efésios 6:10-18', arquivo: 'js/jogos/armadura.js', motores: ['js/nucleo/construir.js'],
     },
@@ -132,7 +138,7 @@ var CATEGORIAS = [
 ];
 
 /* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
-var ALBUM = [['jose', 'José de Nazaré'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['noe', 'Noé'], ['davi', 'Davi'], ['jonas', 'Jonas'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['jesus', 'Jesus']]
+var ALBUM = [['jose', 'José de Nazaré'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['noe', 'Noé'], ['davi', 'Davi'], ['jonas', 'Jonas'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['paulo', 'Paulo'], ['jesus', 'Jesus']]
   .map(function (a) { return { id: a[0], nome: a[1] }; });
 
 /* conquistas: id, nome, como ganhar, ícone, teste (recebe o progresso) */
@@ -154,7 +160,8 @@ var CONQUISTAS = [
   ['mensageiro-de-deus', 'Mensageiro de Deus', 'Leve a mensagem de Deus a Nínive com Jonas.', '🐋', function (p) { return p.fez('jonas'); }],
   ['guardiao-dos-celeiros', 'Guardião dos celeiros', 'Encha os celeiros do Egito com José.', '🌾', function (p) { return p.fez('jose'); }],
   ['guia-no-deserto', 'Guia no deserto', 'Siga a coluna de nuvem até o monte Sinai com Moisés.', '⛰️', function (p) { return p.fez('moises'); }],
-  ['conhecedor-das-parabolas', 'Conhecedor das parábolas', 'Em breve, nas Parábolas de Jesus.', '🌱', null],
+  ['viajante-missionario', 'Viajante missionário', 'Leve o evangelho até Roma com Paulo.', '⛵', function (p) { return p.fez('paulo'); }],
+  ['conhecedor-das-parabolas', 'Conhecedor das parábolas', 'Ouça todas as parábolas de Jesus.', '🌱', function (p) { return p.fez('parabolas'); }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]
 ];
 

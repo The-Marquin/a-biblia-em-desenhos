@@ -2,6 +2,12 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 65 — 20/12/2026
+- **As viagens de Paulo** (Atos 9–28), nova grande aventura: a luz no caminho de Damasco, Ananias e as escamas, a fuga pela muralha num cesto, a visão do homem da Macedônia, a navegação pelo mar Egeu na segunda viagem (Filipos com Lídia e a prisão, Tessalônica, Atenas e o altar "Ao Deus desconhecido", Corinto com Áquila e Priscila), as cartas levadas às igrejas certas, a tempestade, o naufrágio com as 276 pessoas salvas, os gravetos e a víbora em Malta e Paulo em Roma.
+- **As parábolas de Jesus**, nova coleção: o semeador (escolha com desenhos), o grão de mostarda, a moeda perdida (procure a lamparina, a vassoura e a moeda), o bom samaritano (desça a estrada de Jerusalém a Jericó e leve o ferido no jumento até a hospedaria), a casa na rocha (construa do alicerce ao terraço e veja a chuva), o tesouro e a pérola, as dez virgens e o filho que voltou. Os pequenos jogam cinco parábolas; crianças e jovens, oito.
+- Álbum: Paulo. Passaporte: Atenas e Roma. Conquistas: Viajante missionário e Conhecedor das parábolas (que antes estava "em breve"). Agora são 33 jogos.
+- Motor do mapa: `vestir(svg)` troca o desenho de quem joga.
+
 ## 64 — 18/12/2026
 - **José do Egito** (Gênesis 37–50), nova grande aventura: a túnica e os sonhos, a cisterna e a caravana, a prisão, os sonhos do faraó (ache as 7 espigas cheias), os sete anos de fartura (ande pelos campos do Egito juntando os feixes e leve o trigo aos celeiros de tijolo de barro) e o perdão aos irmãos.
 - **A jornada de Moisés** (Êxodo 2–40), nova grande aventura: o cesto no Nilo, a sarça ardente, a Páscoa, o mar aberto, o labirinto do deserto seguindo a coluna de nuvem (Mara, Elim e o monte Sinai), o maná e as codornizes, os dez mandamentos na ordem e o tabernáculo montado peça por peça.

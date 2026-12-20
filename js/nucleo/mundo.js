@@ -9,7 +9,8 @@
      alvo(),                      { x, y } para onde a seta aponta (ou null)
      perto(obj),                  quando chega perto de um objeto
      rotulo
-   }) → { parar, tirar(id), por(obj), pausar(sim), painel(fn), seguir(svg), entrar(x, y), jogador }
+   }) → { parar, tirar(id), por(obj), pausar(sim), painel(fn), seguir(svg), entrar(x, y), vestir(svg), jogador }
+   vestir(svg): troca o desenho de quem joga (o samaritano que põe o ferido no jumento).
    seguir(svg): põe alguém andando atrás de quem joga, em fila (os animais atrás de Noé).
    entrar(x, y): a fila anda até (x, y), um por um, e some ali; devolve uma promessa.
    painel(fn): pausa o mapa, abre uma caixa por cima e chama fn(caixa); fecha quando a promessa de fn termina. */
@@ -132,7 +133,8 @@ var Mundo = (function () {
       return Promise.resolve(fn(dentro)).then(function (r) { caixa.hidden = true; caixa.innerHTML = ''; pausa = false; ultimo = 0; return r; });
     }
     function parar() { vivo = false; cancelAnimationFrame(raf); removeEventListener('keydown', baixa); removeEventListener('keyup', sobe); }
-    return { parar: parar, tirar: tirar, por: por, painel: painel, seguir: seguir, entrar: entrar, jogador: jog, pausar: function (s) { pausa = s; } };
+    function vestir(svgNovo) { eu.querySelector('.mu-pe').innerHTML = svgNovo; }
+    return { parar: parar, tirar: tirar, por: por, painel: painel, seguir: seguir, entrar: entrar, vestir: vestir, jogador: jog, pausar: function (s) { pausa = s; } };
   }
   return { criar: criar };
 })();
