@@ -22,6 +22,40 @@ var CAPAS = (function () {
         '<g transform="translate(128 172) rotate(-8)">' + d.P(0, 0, { c: '#e86a9a', m: 1, v: '#f4d0a0', k: 2, s: .8 }) + '</g>' +
         '<path d="M150 150 l10 26 l5 -9 l10 -1Z" fill="#fff" ' + k + '/>';
     },
+    'roleta': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"', cores = ['#7fb6ff', '#d6a6ff', '#ffd36b', '#ffb3d1', '#ff9f80', '#7fe0d6', '#9be07f', '#fff0a6'], g = '';
+      var pt = function (r, a) { a = a * Math.PI / 180; return (160 + r * Math.sin(a)).toFixed(1) + ' ' + (104 - r * Math.cos(a)).toFixed(1); };
+      for (var i = 0; i < 8; i++) g += '<path d="M160 104 L' + pt(78, i * 45 - 22.5 + 12) + ' A78 78 0 0 1 ' + pt(78, i * 45 + 22.5 + 12) + 'Z" fill="' + cores[i] + '" ' + k + '/>';
+      return fundo('#e9e4ff', '#d6ccff') + '<circle cx="160" cy="104" r="86" fill="#2a2350" ' + k + '/>' + g + C(160, 104, 14, '#ffc83a') +
+        '<path d="M160 34 L150 12 H170Z" fill="#e0574d" ' + k + '/>' + TX(66, 186, '❓', 26) + TX(254, 186, '🎭', 26) + estrelinha(44, 44, 12) + estrelinha(282, 50, 9);
+    },
+    'quiz-equipes': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      var eq = function (x, c, n) { return R(x, 128, 76, 50, c, 14) + TX(x + 38, 164, n, 30, '#fff'); };
+      return fundo('#e3f3fb', '#c6e6f6') + R(70, 18, 180, 96, '#fff', 16) + TX(160, 92, '?', 72, '#3aa6dd') +
+        eq(26, '#3d7be0', '5') + eq(122, '#e0574d', '3') + eq(218, '#3aa457', '4') + estrelinha(256, 30, 11) + estrelinha(52, 40, 8);
+    },
+    'mimica': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return fundo('#fbe7f6', '#f4cdea') + '<g transform="translate(96 170) scale(1.15)">' + d.P(0, 0, { c: '#7a5cc8', b: '#ffc83a', k: 1, h: 2, a: 'cima' }) + '</g>' +
+        '<g transform="rotate(8 228 96)">' + R(180, 40, 96, 112, '#fff', 12) + '<path d="M196 70 H260 M196 88 H252 M196 106 H260" stroke="#c9bfd8" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M206 124 l40 -40 l10 10 l-40 40 l-14 4Z" fill="#ffc83a" ' + k + '/></g>' + TX(40, 50, '🎭', 34) + C(262, 172, 16, '#fff') + TX(262, 180, '60', 18);
+    },
+    'bingo': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"', g = '', on = [0, 5, 10, 15, 2, 7];
+      for (var i = 0; i < 16; i++) { var x = 40 + (i % 4) * 36, y = 30 + Math.floor(i / 4) * 36; g += R(x, y, 32, 32, on.indexOf(i) >= 0 ? '#9be07f' : '#fff', 6) + (on.indexOf(i) >= 0 ? TX(x + 16, y + 24, '✔', 20) : ''); }
+      return fundo('#e6f6e3', '#c8eac2') + R(28, 18, 168, 168, '#3b8a3b', 16) + g + C(252, 82, 40, '#ffc83a') + C(252, 82, 26, '#fff') + TX(252, 92, '?', 30) +
+        R(214, 140, 80, 36, '#fff', 12) + TX(254, 166, 'BINGO!', 18, '#e0574d');
+    },
+    'gincana': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"', xadrez = '';
+      for (var i = 0; i < 6; i++) for (var j = 0; j < 3; j++) xadrez += '<rect x="' + (226 + i * 10) + '" y="' + (26 + j * 10) + '" width="10" height="10" fill="' + ((i + j) % 2 ? '#fff' : '#22303c') + '"/>';
+      return fundo('#fff1d6', '#ffe0a8') + '<path d="M0 160 C80 140 240 140 320 160 V200 H0Z" fill="#7cc36b"/>' +
+        '<path d="M224 160 V24" ' + k + ' fill="none"/>' + xadrez + '<rect x="226" y="26" width="60" height="30" fill="none" ' + k + '/>' +
+        '<path d="M120 132 h40 v-24 h-40Z M128 108 c0 -34 24 -34 24 0" fill="#ffc83a" ' + k + '/><path d="M104 58 h72 c0 40 -16 52 -36 52 s-36 -12 -36 -52Z" fill="#ffc83a" ' + k + '/>' +
+        '<path d="M104 66 c-20 0 -20 26 4 26 M176 66 c20 0 20 26 -4 26" fill="none" ' + k + '/>' + TX(140, 92, '1', 26) +
+        C(46, 172, 12, '#3d7be0') + C(80, 176, 12, '#e0574d') + C(186, 176, 12, '#3aa457') + C(282, 172, 12, '#f0b81c') + estrelinha(54, 50, 12);
+    },
     'quadrinhos': function () {
       var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
       var q = function (x, ceu, chao) { return '<rect x="' + x + '" y="40" width="92" height="120" rx="8" fill="' + ceu + '" ' + k + '/><path d="M' + (x + 1.5) + ' 128 H' + (x + 90.5) + ' V158.5 H' + (x + 1.5) + 'Z" fill="' + chao + '"/><rect x="' + x + '" y="40" width="92" height="120" rx="8" fill="none" ' + k + '/>'; };

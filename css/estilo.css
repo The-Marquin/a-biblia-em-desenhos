@@ -1680,3 +1680,122 @@ details.domingo { margin-bottom: 12px }
 .qd-tela-q svg { clip-path: inset(0 round 10px); width: min(100%, calc((100vh - 150px) * 1.6)); height: auto; border: 4px solid #fff; border-radius: 14px; background: #fff }
 .qd-tela-btns { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap }
 .qd-tela-n { font-weight: 800; min-width: 4em; text-align: center }
+
+/* ---------- jogos de turma e família (motor sorteio: js/nucleo/sorteio.js) ---------- */
+.st-prep { text-align: center }
+.st-prep h3 { font: 900 clamp(24px, 4vw, 34px)/1.15 "Baloo 2", Nunito, sans-serif; margin: 4px 0 6px }
+.st-prep > p { max-width: 640px; margin: 0 auto 10px }
+.st-prep-arte { max-width: 210px; margin: 0 auto 6px }
+.st-icones { font-size: clamp(40px, 8vw, 60px); line-height: 1.2; letter-spacing: .1em }
+.st-grupo { margin: 16px auto 0; max-width: 680px }
+.st-leg { font-weight: 800; margin: 0 0 8px }
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+.st-chips .chip { min-width: 48px; justify-content: center; text-align: center }
+.st-nomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; margin-top: 12px }
+.st-nome { display: flex; align-items: center; gap: 8px; background: var(--card); border: 2.5px solid var(--line); border-left: 10px solid var(--c); border-radius: 14px; padding: 4px 10px }
+.st-nome i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); border: 2px solid var(--line); flex: none }
+.st-nome input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 700 16px Nunito, sans-serif; padding: 6px 0 }
+.st-nome input:focus { outline: none }
+.st-nome:focus-within { outline: 3px solid var(--gold); outline-offset: 2px }
+.st-nota { font-size: 14px; color: var(--soft); margin: 8px 0 0 }
+.st-ir { justify-content: center; margin-top: 22px }
+.st-centro { justify-content: center }
+.st-centro-col { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px }
+.btn.grande { font-size: clamp(19px, 3vw, 24px); padding: 12px 26px }
+.st-prova { border-top: 10px solid var(--c) }
+.st-placar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 8px }
+.st-eq { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 6px; border-radius: 999px; background: var(--card); border: 2.5px solid var(--line); font-weight: 700; font-size: 15px; box-shadow: 0 3px 0 var(--sombra); max-width: 100% }
+.st-eq i { width: 16px; height: 16px; border-radius: 50%; background: var(--c); border: 2px solid var(--line); flex: none }
+.st-eq b { overflow-wrap: anywhere }
+.st-eq em { font: 800 19px "Baloo 2", sans-serif; font-style: normal; background: var(--c); color: #22303c; border: 2px solid var(--line); border-radius: 999px; min-width: 2em; padding: 0 6px; text-align: center }
+.st-eq.vez { outline: 4px solid var(--c); outline-offset: 2px; transform: translateY(-2px) }
+.st-aj { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: var(--sand2); color: var(--ink); font: 800 18px/1 Nunito, sans-serif; cursor: pointer; flex: none }
+.st-aj:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.st-rodada { margin: 0; text-align: center; font-weight: 800; color: var(--soft); font-size: 15px }
+.st-vez { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin: 4px 0 10px; font: 800 clamp(17px, 2.6vw, 21px)/1.25 "Baloo 2", Nunito, sans-serif; text-align: center }
+.st-vez i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 2.5px solid var(--line); flex: none }
+.st-vale { color: var(--soft) }
+.st-pergunta { font: 900 clamp(21px, 3.4vw, 30px)/1.2 "Baloo 2", Nunito, sans-serif; text-align: center; margin: 6px 0 12px }
+.st-prova .jg-citacao { font-size: clamp(18px, 2.6vw, 23px) }
+.st-instr { text-align: center; font-size: 17px; margin: 4px auto 12px; max-width: 620px }
+.st-ops .jg-op { font-size: clamp(17px, 2.4vw, 20px); font-weight: 800; min-height: 62px }
+.st-ops.dois { grid-template-columns: 1fr 1fr }
+.st-aviso { text-align: center; margin: 0 }
+.st-repasse { display: inline-block; font-weight: 800; padding: 6px 14px; border-radius: 14px; border: 2.5px solid var(--line); background: var(--c); color: #22303c; margin-bottom: 10px }
+.st-rel-caixa { display: flex; justify-content: center }
+.st-relogio { position: relative; width: 82px; height: 82px; margin: 0 auto 10px }
+.st-rel-caixa.grande .st-relogio { width: clamp(120px, 26vw, 180px); height: clamp(120px, 26vw, 180px) }
+.st-relogio svg { width: 100%; height: 100%; transform: rotate(-90deg) }
+.st-rel-f { fill: var(--card); stroke: var(--sand2); stroke-width: 10 }
+.st-rel-a { fill: none; stroke: var(--sky); stroke-width: 10; stroke-dasharray: 100; stroke-linecap: round; transition: stroke-dashoffset .2s linear }
+.st-relogio b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 28px "Baloo 2", sans-serif }
+.st-rel-caixa.grande .st-relogio b { font-size: clamp(40px, 9vw, 64px) }
+.st-relogio.pouco .st-rel-a { stroke: var(--coral) }
+.st-relogio.pouco b { color: var(--coral); animation: treme .4s }
+.st-res.sim { background: light-dark(#dff5d4, #1e3a22) }
+.st-res.nao { background: light-dark(#ffe3dc, #3a2420) }
+.st-res b { font-size: clamp(20px, 3vw, 26px) }
+.st-resposta { font-weight: 800 }
+.st-juiz { justify-content: center; margin-top: 12px }
+.st-dicas { max-width: 640px; margin: 0 auto 12px; padding-left: 1.6em; font-size: clamp(17px, 2.4vw, 20px) }
+.st-dicas li { margin: 6px 0; padding: 6px 10px; background: var(--sand2); border-radius: 10px; animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1) }
+.st-quem-bt { justify-content: center }
+.st-grande { text-align: center; font: 900 clamp(26px, 5vw, 42px)/1.15 "Baloo 2", Nunito, sans-serif; margin: 8px 0 }
+.st-carta { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; max-width: 520px; margin: 4px auto 12px; padding: 18px 20px; border: 4px solid var(--line); border-radius: 22px; background: light-dark(#fff8e4, #2a2a22); box-shadow: 0 6px 0 var(--sombra) }
+.st-carta b { font: 900 clamp(24px, 4.4vw, 36px)/1.15 "Baloo 2", Nunito, sans-serif }
+.st-carta small { font-weight: 700; color: var(--soft) }
+.st-roda { width: min(100%, 360px); margin: 4px auto }
+.st-roda svg { width: 100%; height: auto; display: block }
+.st-giro { transform-box: view-box; transform-origin: 50% 50% }
+.st-roda-t { font: 800 13px "Baloo 2", Nunito, sans-serif; fill: #22303c }
+.st-prep-arte .st-roda { width: 100% }
+.st-caiu { font: 900 clamp(20px, 3.2vw, 28px) "Baloo 2", Nunito, sans-serif; min-height: 1.3em; margin: 4px 0 }
+.st-abre { margin: 8px 0 }
+.st-abre span { font-size: clamp(54px, 10vw, 84px); line-height: 1.1 }
+.st-abre h3 { font: 900 clamp(26px, 4.6vw, 40px)/1.15 "Baloo 2", Nunito, sans-serif; margin: 0 }
+.st-abre p { margin: 0; font-weight: 700; color: var(--soft) }
+.st-placar-caixa { margin-top: 10px }
+.st-fim .st-trofeu { font-size: clamp(56px, 11vw, 90px); line-height: 1.1 }
+.st-rank { list-style: none; padding: 0; margin: 14px auto; max-width: 460px; display: grid; gap: 8px }
+.st-rank li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 14px; border: 3px solid var(--line); border-left: 12px solid var(--c); border-radius: 16px; background: var(--card); text-align: left; font-size: 18px }
+.st-rank li.ganhou { background: light-dark(#fff3c4, #3a3520); box-shadow: 0 4px 0 var(--sombra) }
+.st-rank i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 2px solid var(--line) }
+.st-rank b { overflow-wrap: anywhere }
+.st-rank em { font: 800 18px "Baloo 2", sans-serif; font-style: normal; white-space: nowrap }
+/* bingo */
+.bg { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; max-width: 1100px; margin: 0 auto }
+.bg .painel-jogo { max-width: none; margin: 0 }
+.bg-lado { display: grid; gap: 18px }
+.bg-lado h3 { margin: 0 0 4px; font: 800 21px "Baloo 2", Nunito, sans-serif }
+.bg-lado .st-chips { justify-content: flex-start; margin: 10px 0 }
+.bg-dica b { font-size: clamp(26px, 4.8vw, 40px) }
+.bg-nome { font: 900 clamp(22px, 3.6vw, 30px) "Baloo 2", Nunito, sans-serif !important; color: var(--coral) !important }
+.bg-saiu { width: 100%; margin-top: 14px; text-align: left }
+.bg-saiu ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
+.bg-saiu ul::-webkit-scrollbar { width: 8px }
+.bg-saiu ul::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; border: 2px solid #2a2350 }
+.bg-saiu ul::-webkit-scrollbar-track { background: transparent }
+.bg-saiu ul::-webkit-scrollbar-button { display: none }
+.bg-saiu li { padding: 3px 10px; border: 2px solid var(--line); border-radius: 999px; background: var(--sand2); font-weight: 700; font-size: 14px }
+.bg-saiu li:first-child { background: var(--gold); color: #22303c }
+.bg-conf { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px }
+.bg-conf label { flex: 1 1 110px }
+.bg-conf input { width: 100%; font: 800 20px Nunito, sans-serif; padding: 8px 12px; border: 2.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink) }
+.bg-msg { font-weight: 800; margin: 12px 0 8px; padding: 8px 12px; border-radius: 12px; border: 2.5px solid var(--line) }
+.bg-msg.sim { background: light-dark(#dff5d4, #1e3a22) }
+.bg-msg.nao { background: var(--sand2) }
+.bg-cartela { width: 100%; border-collapse: collapse; table-layout: fixed }
+.bg-cartela caption { font-weight: 800; margin-bottom: 4px }
+.bg-cartela td { border: 2px solid var(--line); text-align: center; padding: 6px 3px; font-size: 13px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; height: 52px }
+.bg-cartela td.on { background: light-dark(#bfeaa8, #2c5a2a) }
+.bg-cartela td i { display: block; font-style: normal; color: #2e9a4a; font-size: 16px }
+@media (max-width: 760px) { .bg { grid-template-columns: minmax(0, 1fr) } }
+
+/* ---------- modo apresentação (todos os jogos): tela cheia, letras e desenhos maiores ---------- */
+html.apresentando .topo, html.apresentando .rodape, html.apresentando .vt-barra-jogo, html.apresentando .voltar-flutua, html.apresentando .sobre { display: none !important }
+html.apresentando main > section:not([hidden]) { padding: 78px clamp(12px, 3vw, 40px) 24px; min-height: 100vh }
+html.apresentando main > section:not([hidden]) > .in { zoom: var(--ap-zoom, 1); max-width: 1500px }
+html.apresentando .painel-jogo { max-width: 1200px }
+.ap-barra { position: fixed; top: 10px; right: 10px; z-index: 1500; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; max-width: calc(100% - 20px); padding: 6px; border-radius: 999px; background: #2a2350; border: 2.5px solid var(--line); box-shadow: 0 4px 0 var(--sombra) }
+.ap-barra span { color: #fff; font-weight: 800; min-width: 3.2em; text-align: center; font-size: 14px }
+.ap-barra .chip { padding-block: 4px }

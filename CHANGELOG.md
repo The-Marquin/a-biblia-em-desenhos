@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 69 — 20/12/2026
+- **Jogos para a turma e a família**, de 2 a 4 equipes no mesmo aparelho (os nomes das equipes não ficam guardados):
+  - **Quiz em equipes**: as perguntas do Quiz por tema, uma equipe de cada vez, com placar e relógio opcional. Se a equipe errar, a pergunta passa para a próxima.
+  - **Roleta bíblica**: a equipe gira a roleta e faz a prova em que ela parar: pergunta, verdadeiro ou falso, quem sou eu, versículo, mímica, desenho, desafio ou bônus.
+  - **Mímica e desenho bíblico**: 45 cartas de histórias e parábolas (fáceis, médias e difíceis), cada uma com a referência; só quem vai fazer vê a carta, e o relógio corre.
+  - **Bingo bíblico**: cartelas numeradas para imprimir (4 por folha), com 24 personagens. A tela sorteia uma dica ("A arca e os animais"), e quem tiver o nome (Noé) marca. Pelo número da cartela, o site confere se é bingo.
+  - **Gincana bíblica**: o professor escolhe as provas e as rodadas; o placar tem + e − para dar pontos de provas feitas fora da tela.
+- **Modo apresentação** em todos os jogos (botão 📺 na barra do jogo): tela cheia, sem o topo da página, com letras e desenhos maiores (A− e A+).
+- Os jogos de turma usam o motor novo `js/nucleo/sorteio.js` (equipes, placar, roleta, relógio e as provas).
+- Conquistas novas: Turma unida e Animador da EBD. Agora são 41 jogos e atividades.
+
 ## 68 — 20/12/2026
 - **Monte seu cenário**, atividade nova: escolha um de 11 fundos (campo, deserto, mar da Galileia, campos de Belém à noite, Jerusalém, jardim, monte, tempestade, dentro de casa, rio Jordão e fundo liso) e arraste até 55 figuras: Jesus, Maria, José, pastores, pescadores, crianças, anjo, profeta, rei, animais, árvores, sol e estrelas, casas, templo, barco, arca, manjedoura, poço e outras. Dá para aumentar, diminuir, virar, pôr na frente ou atrás, copiar e apagar. Na "cena livre" vale tudo; os 8 desafios mostram o que cada história precisa ter (o jardim do Éden, os animais entrando na arca, Moisés no Sinai, o bom pastor, o nascimento de Jesus, a pesca maravilhosa, Jesus e as crianças, o túmulo vazio) e, no fim, o botão para ler na Bíblia. Salva a imagem ou imprime.
 - **Estúdio de quadrinhos**, atividade nova: de 1 a 4 quadros, cada um com fundo, figuras e balões de fala, pensamento ou narração (o texto se ajusta sozinho). Há 4 histórias prontas para começar e mudar: o nascimento de Jesus, Jesus acalma a tempestade, Zaqueu e Jonas. **Apresentar** mostra um quadro por vez em tela cheia, para contar a história à turma. Salva a folha inteira em imagem ou imprime.

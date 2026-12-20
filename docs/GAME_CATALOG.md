@@ -192,16 +192,16 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
 | I01 | Tabuleiro bíblico | ✅ existe | | — |
-| I02 | Quiz em equipes | 🆕 novo | placar de equipes sobre o banco do Quiz; combina com I11 | 4 |
-| I03 | Roleta bíblica | 🆕 novo | `sorteio` | 4 |
-| I04 | Bingo bíblico | 🆕 novo | cartelas para imprimir + sorteio na tela | 4 |
-| I05 | Mímica bíblica | 🆕 novo | `sorteio` | 4 |
-| I06 | Desenhe e adivinhe | 🔀 → I05 | mesmo sorteio, outro modo | 4 |
-| I07 | Gincana bíblica | 🆕 novo | o professor escolhe jogos do catálogo e equipes | 4 |
+| I02 | Quiz em equipes | ✅ feito (v69) | `js/jogos/quiz-equipes.js`: placar, repasse para a próxima equipe, relógio opcional | 4 |
+| I03 | Roleta bíblica | ✅ feito (v69) | `js/jogos/roleta.js`: 8 tipos de prova no motor `sorteio` | 4 |
+| I04 | Bingo bíblico | ✅ feito (v69) | `js/jogos/bingo.js`: cartelas numeradas para imprimir, sorteio de dicas, conferir pelo número | 4 |
+| I05 | Mímica bíblica | ✅ feito (v69) | `js/jogos/mimica.js`: 45 cartas em 3 níveis | 4 |
+| I06 | Desenhe e adivinhe | ✅ → I05 (v69) | mesmo sorteio, outro modo | 4 |
+| I07 | Gincana bíblica | ✅ feito (v69) | `js/jogos/gincana.js`: o professor escolhe as provas e as rodadas; pontos à mão no placar | 4 |
 | I08 | Gerador de atividades | 🆕 novo | junto com I09 e I10: "Gerador para professores" | 4 |
 | I09 | Atividades para imprimir | 🟡 parcial | colorir e aulas já imprimem | 4 |
 | I10 | Gerador de provas | 🔀 → I08 | com gabarito | 4 |
-| I11 | Modo apresentação | 🆕 novo | recurso de todos os jogos (tela cheia, letra grande), não um jogo | 4 |
+| I11 | Modo apresentação | ✅ feito (v69) | botão na barra de todos os jogos (`js/nucleo/vitrine.js`): tela cheia, zoom A−/A+ | 4 |
 | I12 | Certificados | 🆕 novo | gerados pelo sistema de progresso ou pelo professor | 4 |
 | I13 | Plano de aula | 🟡 parcial | as aulas da página Professores | 4 |
 | I14 | Diário de oração | 🆕 novo | só no aparelho; exportar e apagar | 6 |

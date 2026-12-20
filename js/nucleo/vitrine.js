@@ -104,7 +104,8 @@
     if (sec.querySelector('.vt-barra-jogo')) return;
     var fav = P.eFavorito(j.id);
     sec.querySelector('.in').insertAdjacentHTML('afterbegin', '<div class="vt-barra-jogo"><a class="btn clara" href="#">← ' + esc(T('Todas as atividades')) + '</a>' +
-      '<button class="chip" type="button" data-fav="' + j.id + '" aria-pressed="' + fav + '">' + (fav ? '★' : '☆') + ' ' + esc(T('Favorita')) + '</button></div>' +
+      '<button class="chip" type="button" data-fav="' + j.id + '" aria-pressed="' + fav + '">' + (fav ? '★' : '☆') + ' ' + esc(T('Favorita')) + '</button>' +
+      '<button class="chip" type="button" data-apresentar>📺 ' + esc(T('Modo apresentação')) + '</button></div>' +
       (j.carregar.every(function (f) { return prontos[f]; }) ? '' : '<p class="vt-carregando" role="status">' + esc(T('Carregando...')) + '</p>'));
   }
   /* os jogos novos (js/jogos/<id>.js) não têm seção no HTML: ela é criada aqui */
@@ -141,11 +142,48 @@
     })();
   }
 
+  /* ---------- modo apresentação (todos os jogos): tela cheia, letras e desenhos maiores, sem o topo da página ---------- */
+  var ZOOM = [1, 1.25, 1.5, 1.75, 2], cheia = false;
+  var raizDoc = document.documentElement;
+  function zoom(passo) {
+    var z = BD.guarda.ler('ap-zoom', window.innerWidth >= 1000 ? 1.25 : 1), k = ZOOM.indexOf(z);
+    if (k < 0) k = 1;
+    if (passo) { k = Math.max(0, Math.min(ZOOM.length - 1, k + passo)); BD.guarda.por('ap-zoom', ZOOM[k]); }
+    raizDoc.style.setProperty('--ap-zoom', ZOOM[k]);
+    var t = $('#ap-tam'); if (t) t.textContent = Math.round(ZOOM[k] * 100) + '%';
+  }
+  function apresentar() {
+    if (raizDoc.classList.contains('apresentando')) return;
+    raizDoc.classList.add('apresentando');
+    document.body.insertAdjacentHTML('beforeend', '<div class="ap-barra" id="ap-barra" role="toolbar" aria-label="' + esc(T('Modo apresentação')) + '">' +
+      '<button class="chip" type="button" data-ap="-1" aria-label="' + esc(T('Diminuir')) + '">A−</button><span id="ap-tam"></span>' +
+      '<button class="chip" type="button" data-ap="1" aria-label="' + esc(T('Aumentar')) + '">A+</button>' +
+      '<button class="chip" type="button" data-ap="sair">✕ ' + esc(T('Sair da apresentação')) + '</button></div>');
+    zoom(0);
+    cheia = false;
+    if (raizDoc.requestFullscreen && !document.fullscreenElement) raizDoc.requestFullscreen().then(function () { cheia = true; }, function () { });
+    window.scrollTo(0, 0);
+  }
+  function sairApresentacao() {
+    if (!raizDoc.classList.contains('apresentando')) return;
+    raizDoc.classList.remove('apresentando');
+    var b = $('#ap-barra'); if (b) b.remove();
+    if (cheia && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { });
+    cheia = false;
+  }
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && cheia) { cheia = false; sairApresentacao(); } });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-apresentar]')) { apresentar(); return; }
+    var a = e.target.closest('[data-ap]'); if (!a) return;
+    if (a.dataset.ap === 'sair') sairApresentacao(); else zoom(+a.dataset.ap);
+  });
+
   /* ---------- rotas: atividades (vitrine), atividades#id (jogo), atividades#meu-progresso ---------- */
   var antes = null;
   function rota() {
     var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso';
     var agora = j ? j.id : noMeu ? h : '';
+    if (!j) sairApresentacao();
     topo.hidden = !!agora;
     meu.hidden = !noMeu;
     CATALOGO.forEach(function (x) { var s = $('#' + x.id); if (s) s.hidden = x !== j; });

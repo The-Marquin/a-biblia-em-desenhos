@@ -20,7 +20,7 @@ Os ~150 itens do catálogo usam poucas mecânicas. Cada uma vira **um motor** no
 | `pintar` | pincel, cores, carimbos, salvar e imprimir | Colorir | D01, D06–D10, D12 |
 | `sequencia-som` | repetir sequência de notas ou sons | — | C13, H01–H05, H07 |
 | `tabuleiro` | dado, casas, vez de cada jogador | Tabuleiro bíblico | I01, I15 |
-| `sorteio` | roleta, mímica, bingo, cartelas | — | I03–I07 |
+| `sorteio` (`js/nucleo/sorteio.js`) | equipes e placar, roleta, relógio, cartas sem repetir, provas (pergunta, V ou F, quem sou eu, versículo, mímica, desenho, desafio, bônus) | Quiz em equipes, Roleta, Mímica, Gincana | I02, I03, I05–I07 |
 | `gerador` | montar folhas e provas e imprimir | Professores (aulas) | I08–I10, I12, I13 |
 
 Regra: **antes de escrever um jogo, veja se um motor já faz 80% dele**. Se não fizer, o jogo novo cria o motor no núcleo, e não dentro do próprio arquivo.
