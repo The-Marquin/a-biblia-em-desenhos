@@ -2,6 +2,12 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 66 — 20/12/2026
+- **Aventura no tempo de Jesus: Belém ficou maior** (Lucas 2 e Mateus 2). O anjo aparece aos pastores no campo, perto da fogueira, e anuncia o nascimento do Salvador. Junte o rebanho dos pastores, monte o versículo de Lucas 2:11, ponha em ordem a viagem dos magos (a estrela, Herodes, Belém, a casa e a volta por outro caminho) e pegue o ouro, o incenso e a mirra nos camelos. Agora são 18 provas.
+- Os magos aparecem com turbantes e camelos, junto de uma casa em Belém (Mateus 2:11).
+- Álbum: os pastores e os magos.
+- Quem já tinha jogado a aventura continua com todas as fases abertas; só ganha as provas novas de Belém.
+
 ## 65 — 20/12/2026
 - **As viagens de Paulo** (Atos 9–28), nova grande aventura: a luz no caminho de Damasco, Ananias e as escamas, a fuga pela muralha num cesto, a visão do homem da Macedônia, a navegação pelo mar Egeu na segunda viagem (Filipos com Lídia e a prisão, Tessalônica, Atenas e o altar "Ao Deus desconhecido", Corinto com Áquila e Priscila), as cartas levadas às igrejas certas, a tempestade, o naufrágio com as 276 pessoas salvas, os gravetos e a víbora em Malta e Paulo em Roma.
 - **As parábolas de Jesus**, nova coleção: o semeador (escolha com desenhos), o grão de mostarda, a moeda perdida (procure a lamparina, a vassoura e a moeda), o bom samaritano (desça a estrada de Jerusalém a Jericó e leve o ferido no jumento até a hospedaria), a casa na rocha (construa do alicerce ao terraço e veja a chuva), o tesouro e a pérola, as dez virgens e o filho que voltou. Os pequenos jogam cinco parábolas; crianças e jovens, oito.

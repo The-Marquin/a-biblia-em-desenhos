@@ -41,10 +41,13 @@
 
     /* ---------- as fases ---------- */
     const FASES = [
-      { id: 'belem', nome: 'Belém: Jesus nasce', ref: 'Lucas 2', guia: { nome: 'O anjo', x: 600, y: 1160, roupa: '#fffaf0', asas: 1, fala: 'Não tenham medo! Hoje nasceu em Belém o Salvador, Cristo, o Senhor. Ajude os magos a achar os presentes para o menino Jesus!' },
+      { id: 'belem', nome: 'Belém: Jesus nasce', ref: 'Lucas 2 · Mateus 2', guia: { nome: 'O anjo', x: 300, y: 1220, roupa: '#fffaf0', asas: 1, fala: 'Não tenham medo! Trago boas notícias de grande alegria: hoje, na cidade de Davi, nasceu o Salvador, Cristo, o Senhor. Vocês vão achar o menino envolto em panos e deitado numa manjedoura.' },
         provas: [
-          { id: 'presentes', tipo: 'coleta', titulo: 'Os presentes dos magos', itens: [['presente', 380, 1050], ['presente', 650, 1010], ['presente', 420, 1260]], fim: 'Ouro, incenso e mirra para o Rei que nasceu!' },
-          { id: 'manjedoura', tipo: 'quiz', x: 500, y: 1225, p: 'Onde Maria colocou o menino Jesus quando ele nasceu?', o: ['Numa manjedoura', 'Num palácio', 'Num barco'], ref: 'Lucas 2:7' }
+          { id: 'rebanho', tipo: 'coleta', titulo: 'O rebanho dos pastores', itens: [['ovelha', 150, 1185], ['ovelha', 110, 1330], ['ovelha', 230, 1350], ['ovelha', 380, 1300]], fim: 'Os pastores foram depressa a Belém e acharam Maria, José e o menino deitado na manjedoura!' },
+          { id: 'manjedoura', tipo: 'quiz', x: 500, y: 1225, p: 'Onde Maria colocou o menino Jesus quando ele nasceu?', o: ['Numa manjedoura', 'Num palácio', 'Num barco'], ref: 'Lucas 2:7' },
+          { id: 'nasceu', tipo: 'verso', x: 590, y: 1300, cena: 'Nasce Jesus', titulo: 'Monte o versículo' },
+          { id: 'magos', tipo: 'ordem', x: 400, y: 1130, titulo: 'A viagem dos magos', itens: ['Os magos veem a estrela no Oriente', 'Em Jerusalém, perguntam ao rei Herodes onde nasceu o rei', 'A estrela vai à frente deles até Belém', 'Entram na casa e adoram o menino', 'Avisados em sonho, voltam por outro caminho'] },
+          { id: 'presentes', tipo: 'coleta', titulo: 'Os presentes dos magos', itens: [['ouro', 205, 1040], ['incenso', 160, 1100], ['mirra', 250, 1110]], fim: 'Ouro, incenso e mirra para o Rei que nasceu!' }
         ] },
       { id: 'nazare', nome: 'Nazaré: o menino cresce', ref: 'Lucas 2', guia: { nome: 'José', x: 720, y: 360, roupa: '#c98a52', barba: 1, fala: 'Jesus cresceu aqui em Nazaré, me ajudando na carpintaria. Ele crescia em sabedoria e todos se admiravam dele. Venha aprender!' },
         provas: [
@@ -75,7 +78,7 @@
           { id: 'tumulo', tipo: 'final', x: 1215, y: 1100, titulo: 'O túmulo vazio' }
         ] }
     ];
-    const LUGAR = [['Belém'], ['Nazaré', 'jose'], ['Rio Jordão', 'joao-batista'], ['Mar da Galileia', 'pedro'], ['O monte', 'menino'], ['Jerusalém', 'maria-madalena']];
+    const LUGAR = [['Belém', 'pastores', 'magos'], ['Nazaré', 'jose'], ['Rio Jordão', 'joao-batista'], ['Mar da Galileia', 'pedro'], ['O monte', 'menino'], ['Jerusalém', 'maria-madalena']];
     const TOTAL = FASES.reduce((n, f) => n + f.provas.length, 0);
 
     /* ---------- progresso ---------- */
@@ -87,7 +90,8 @@
     const feita = (p) => est.feitas.includes(p.id);
     const faseCompleta = (f) => f.provas.every(feita);
     const faseAtual = () => { const i = FASES.findIndex((f) => !faseCompleta(f)); return i < 0 ? FASES.length : i; };
-    const liberada = (i) => i <= faseAtual();
+    /* quem já tinha jogado antes de Belém ganhar provas novas continua com as fases seguintes abertas */
+    const liberada = (i) => i <= faseAtual() || est.falou.includes(FASES[i].id) || FASES[i].provas.some(feita);
 
     /* ---------- tela ---------- */
     app.innerHTML = `<div class="av">
@@ -191,7 +195,9 @@
       ctx.fillStyle = o.pele || '#c98d62'; ctx.beginPath(); ctx.arc(0, -41, 8.5, 0, 7); ctx.fill(); ctx.stroke();
       if (o.mulher) { ctx.fillStyle = o.veu || '#7a3a8a'; ctx.beginPath(); ctx.arc(0, -43, 9.5, Math.PI, 0); ctx.lineTo(10, -30); ctx.lineTo(-10, -30); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = o.pele || '#c98d62'; ctx.beginPath(); ctx.arc(0, -40, 6.5, 0, 7); ctx.fill(); }
       else { ctx.fillStyle = '#3a2414'; ctx.beginPath(); ctx.arc(0, -43, 8.6, Math.PI * 1.05, Math.PI * 1.95); ctx.fill(); }
-      if (o.barba) { ctx.fillStyle = '#3a2414'; ctx.beginPath(); ctx.moveTo(-7, -40); ctx.quadraticCurveTo(0, -27, 7, -40); ctx.quadraticCurveTo(0, -35, -7, -40); ctx.fill(); }
+      if (o.turbante) { ctx.fillStyle = o.turbante; ctx.beginPath(); ctx.ellipse(0, -48, 10.5, 6.5, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffc83a'; ctx.beginPath(); ctx.arc(0, -50, 2.2, 0, 7); ctx.fill(); }
+      if (o.cajado) { ctx.strokeStyle = '#7a4a24'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(14, 2); ctx.lineTo(14, -50); ctx.arc(9, -50, 5, 0, Math.PI, true); ctx.stroke(); ctx.strokeStyle = '#22303c'; ctx.lineWidth = 2.2; }
+      if (o.barba) { ctx.fillStyle = o.barbaCor || '#3a2414'; ctx.beginPath(); ctx.moveTo(-7, -40); ctx.quadraticCurveTo(0, -27, 7, -40); ctx.quadraticCurveTo(0, -35, -7, -40); ctx.fill(); }
       ctx.fillStyle = '#22303c'; ctx.beginPath(); ctx.arc(-3 * (o.dir || 1), -42, 1.3, 0, 7); ctx.arc(3 * (o.dir || 1) + (o.dir ? 2 : 0), -42, 1.3, 0, 7); ctx.fill();
       ctx.restore();
     }
@@ -207,7 +213,22 @@
       if (tipo === 'presente') { ctx.fillStyle = '#e8503a'; ctx.fillRect(-10, -18, 20, 16); ctx.strokeRect(-10, -18, 20, 16); ctx.fillStyle = '#ffc83a'; ctx.fillRect(-2, -18, 4, 16); ctx.fillRect(-10, -12, 20, 4); }
       else if (tipo === 'peixe') { ctx.fillStyle = '#7fb4e0'; ctx.beginPath(); ctx.ellipse(0, -9, 12, 6, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(11, -9); ctx.lineTo(19, -15); ctx.lineTo(19, -3); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#22303c'; ctx.beginPath(); ctx.arc(-6, -10, 1.4, 0, 7); ctx.fill(); }
       else if (tipo === 'pao') { ctx.fillStyle = '#e0a85a'; ctx.beginPath(); ctx.ellipse(0, -9, 12, 7, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-5, -14); ctx.lineTo(-3, -5); ctx.moveTo(1, -15); ctx.lineTo(3, -5); ctx.stroke(); }
+      else if (tipo === 'ouro') { ctx.fillStyle = '#ffc83a'; ctx.fillRect(-11, -16, 22, 13); ctx.strokeRect(-11, -16, 22, 13); ctx.fillStyle = '#e0a52a'; ctx.beginPath(); ctx.moveTo(-12, -16); ctx.quadraticCurveTo(0, -26, 12, -16); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff3b0'; ctx.fillRect(-2, -14, 4, 5); }
+      else if (tipo === 'incenso') { ctx.fillStyle = '#b98a5a'; ctx.beginPath(); ctx.moveTo(-9, -14); ctx.lineTo(9, -14); ctx.lineTo(6, -2); ctx.lineTo(-6, -2); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f3e6c8'; ctx.beginPath(); ctx.ellipse(0, -15, 7, 3, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(120,120,140,.7)'; ctx.beginPath(); ctx.moveTo(0, -18); ctx.quadraticCurveTo(-5 + Math.sin(t * 3) * 2, -24, 0, -30); ctx.quadraticCurveTo(5, -35, 1, -40); ctx.stroke(); }
+      else if (tipo === 'mirra') { ctx.fillStyle = '#c98a52'; ctx.beginPath(); ctx.moveTo(-3, -26); ctx.lineTo(3, -26); ctx.lineTo(3, -20); ctx.quadraticCurveTo(10, -16, 8, -6); ctx.quadraticCurveTo(0, 0, -8, -6); ctx.quadraticCurveTo(-10, -16, -3, -20); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#7a4a24'; ctx.fillRect(-4, -30, 8, 4); }
       else if (tipo === 'ovelha') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(0, -10, 13, 9, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#22303c'; ctx.beginPath(); ctx.ellipse(12, -13, 5, 4, 0, 0, 7); ctx.fill(); ctx.fillRect(-7, -3, 3, 6); ctx.fillRect(5, -3, 3, 6); }
+      ctx.restore();
+    }
+    function camelo(x, y, d, t) {
+      const b = Math.sin(t * 1.2 + x) * 1;
+      ctx.save(); ctx.translate(x, y); ctx.scale(d, 1);
+      ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.beginPath(); ctx.ellipse(0, 2, 30, 5, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#22303c'; ctx.lineWidth = 2.2; ctx.fillStyle = '#c9a06a';
+      [-18, -10, 12, 20].forEach((lx) => { ctx.fillRect(lx - 2.5, -22, 5, 24); ctx.strokeRect(lx - 2.5, -22, 5, 24); });
+      ctx.beginPath(); ctx.moveTo(-26, -22); ctx.quadraticCurveTo(-24, -40, -10, -40); ctx.quadraticCurveTo(0, -56, 10, -40); ctx.quadraticCurveTo(24, -40, 26, -24); ctx.quadraticCurveTo(0, -16, -26, -22); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(22, -32); ctx.quadraticCurveTo(34, -36, 34, -52 + b); ctx.lineTo(42, -54 + b); ctx.quadraticCurveTo(46, -50 + b, 40, -47 + b); ctx.quadraticCurveTo(42, -32, 26, -24); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b2402e'; ctx.fillRect(-14, -46, 20, 8); ctx.strokeRect(-14, -46, 20, 8); ctx.fillStyle = '#ffc83a'; ctx.fillRect(-14, -40, 20, 2);
+      ctx.fillStyle = '#22303c'; ctx.beginPath(); ctx.arc(39, -51 + b, 1.3, 0, 7); ctx.fill();
       ctx.restore();
     }
     function casa(c) {
@@ -274,6 +295,9 @@
       ctx.fillStyle = '#e7c27a'; ctx.fillRect(492, 1118, 36, 14); ctx.strokeRect(492, 1118, 36, 14);
       ctx.fillStyle = '#f2c9a2'; ctx.beginPath(); ctx.arc(510, 1116, 6, 0, 7); ctx.fill(); ctx.stroke();
       estrela(510, 1020 + Math.sin(t * 2) * 4, 14, '#ffe27a');
+      /* o campo dos pastores: a fogueira */
+      ctx.fillStyle = '#7a7268'; [[-12, 0], [12, 0], [0, 6], [-6, -5], [7, -5]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(255 + dx, 1290 + dy, 4, 0, 7); ctx.fill(); });
+      const fg = Math.sin(t * 9) * 2; ctx.fillStyle = '#f08a2a'; ctx.beginPath(); ctx.moveTo(245, 1290); ctx.quadraticCurveTo(250, 1272 + fg, 255, 1262 + fg); ctx.quadraticCurveTo(262, 1274 - fg, 265, 1290); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ffd35a'; ctx.beginPath(); ctx.moveTo(250, 1290); ctx.quadraticCurveTo(255, 1278 - fg, 260, 1290); ctx.closePath(); ctx.fill();
       /* casas, árvores */
       CASAS.forEach(casa);
       /* carpintaria de José */
@@ -289,6 +313,10 @@
       const objs = [];
       OLIVEIRAS.forEach(([x, y]) => objs.push({ y, f: () => arvore(x, y, t) }));
       PALMEIRAS.forEach(([x, y]) => objs.push({ y, f: () => palmeira(x, y, t) }));
+      /* os pastores e os magos com os camelos */
+      [[215, 1275, '#a08a6a'], [290, 1340, '#8a6a4a']].forEach(([x, y, c]) => objs.push({ y, f: () => pessoa(x, y, { roupa: c, barba: 1, cajado: 1, faixa: '#e9d7b0' }, t) }));
+      [[215, 1075, 1], [150, 1135, -1]].forEach(([x, y, d]) => objs.push({ y, f: () => camelo(x, y, d, t) }));
+      [[290, 1100, '#7a3a8a', '#ffc83a', '#e8e0d0'], [325, 1120, '#2f6f8f', '#fffaf0', '#3a2414'], [270, 1135, '#b2402e', '#4f7a9a', '#3a2414']].forEach(([x, y, c, tu, bc]) => objs.push({ y, f: () => pessoa(x, y, { roupa: c, turbante: tu, barba: 1, barbaCor: bc, faixa: '#ffc83a', pele: x === 325 ? '#8a5a3a' : '#c98d62' }, t) }));
       FASES.forEach((f, fi) => {
         const lib = liberada(fi), g = f.guia;
         objs.push({ y: g.y, f: () => {
@@ -354,7 +382,7 @@
       guardar(); som('acerto');
       const fi = FASES.findIndex((f) => f.provas.includes(p)), fimFase = faseCompleta(FASES[fi]);
       /* passaporte e álbum (js/nucleo/progresso.js) */
-      if (fimFase && window.Progresso) { Progresso.lugar(LUGAR[fi][0]); if (LUGAR[fi][1]) Progresso.personagem(LUGAR[fi][1]); }
+      if (fimFase && window.Progresso) { Progresso.lugar(LUGAR[fi][0]); LUGAR[fi].slice(1).forEach((q) => Progresso.personagem(q)); }
       let extra = '';
       if (fimFase && fi < FASES.length - 1) { extra = `<p class="av-fase-ok">🎉 ${esc(T('Fase completa!'))} ${esc(T('Agora siga a seta até: {f}', { f: T(FASES[fi + 1].nome) }))}</p>`; if (VOZ) VOZ.confete(70); som('vitoria'); }
       abrir(`<h3>✓ ${esc(T('Muito bem!'))}</h3>${msg ? `<p>${esc(msg)}</p>` : ''}${extra}<div class="btns"><button class="btn sol" type="button" data-fechar>${esc(T('Continuar'))}</button></div>`);

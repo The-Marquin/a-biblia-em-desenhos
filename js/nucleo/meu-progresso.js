@@ -10,6 +10,12 @@ var LUGARES = [
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
 var FICHAS = [
+  { id: 'pastores', nome: 'Os pastores', p: { c: '#a08a6a', b: 1 }, resumo: 'Homens simples que cuidavam das ovelhas no campo, perto de Belém, na noite em que Jesus nasceu.',
+    fatos: ['Um anjo lhes anunciou o nascimento do Salvador', 'Ouviram muitos anjos louvando a Deus', 'Foram depressa e contaram a todos o que viram'], refs: 'Lucas 2:8–20',
+    ensino: 'Deus anuncia a boa notícia também aos humildes, e quem encontra Jesus conta aos outros.' },
+  { id: 'magos', nome: 'Os magos', p: { c: '#7a3a8a', b: 1 }, resumo: 'Sábios que vieram do Oriente seguindo uma estrela para adorar o rei que tinha nascido.',
+    fatos: ['Viram a estrela e fizeram uma longa viagem', 'Adoraram o menino e lhe deram ouro, incenso e mirra', 'Avisados em sonho, voltaram por outro caminho'], refs: 'Mateus 2:1–12',
+    ensino: 'Jesus é o Rei de todos os povos, e vale a pena procurá-lo e adorá-lo.' },
   { id: 'jose', nome: 'José de Nazaré', p: { c: '#c98a52', b: 1 }, resumo: 'Carpinteiro de Nazaré, marido de Maria. Cuidou de Jesus desde o nascimento.',
     fatos: ['Obedeceu ao anjo e recebeu Maria como esposa', 'Levou a família para Belém e depois para o Egito', 'Ensinou a Jesus o trabalho de carpinteiro'], refs: 'Mateus 1:20–24 · Lucas 2:4 · Mateus 13:55',
     ensino: 'Obedecer a Deus mesmo quando não entendemos tudo.' },

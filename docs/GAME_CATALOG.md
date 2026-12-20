@@ -12,7 +12,7 @@ Catálogo completo: o que já existe no site e o que foi proposto. Para cada ite
 
 | Atividade no site | Equivale a | Motor |
 |---|---|---|
-| Aventura no tempo de Jesus (6 fases, 15 provas) | A01 (mundos 11–14), A14, parte de A15, B01, B02, B03 | mundo |
+| Aventura no tempo de Jesus (6 fases, 18 provas) | A01 (mundos 11–14), A14, parte de A15, B01, B02, B03 | mundo |
 | Tabuleiro bíblico (1–4 jogadores) | I01 | tabuleiro |
 | Quiz ilustrado (com contra o relógio) | E01 | escolha |
 | Quem sou eu? | E02 | escolha |
@@ -54,7 +54,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A11 | Ester e o reino | 🆕 novo | | 6 |
 | A12 | A história de Rute | 🆕 novo | absorve B13 (colheita de Rute) | 6 |
 | A13 | A reconstrução de Jerusalém | 🆕 novo | absorve G03 | 6 |
-| A14 | O nascimento de Jesus | 🔀 fundido | já é a fase 1 da Aventura atual (Belém), que será ampliada (pastores, magos) e absorve F06 | — |
+| A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
 ## B. Minijogos e arcade (motor `arcade`, salvo indicação)

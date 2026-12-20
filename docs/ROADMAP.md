@@ -54,7 +54,7 @@ A "Sequência dos acontecimentos" (C06), pedida na lista original, já existe (O
 - ✅ A08 José do Egito (celeiros G06), v64
 - ✅ A07 As viagens de Paulo (navegação B12, mensageiro B14), v65
 - ✅ A15 As parábolas de Jesus (semeador, moeda, samaritano, casa na rocha, dez virgens, tesouro, pérola, mostarda, filho pródigo), v65
-- ⬜ Ampliar a Aventura no tempo de Jesus (pastores e magos em Belém, A14)
+- ✅ Ampliar a Aventura no tempo de Jesus (pastores e magos em Belém, A14), v66
 
 ## Fase 4 — Criatividade, EBD e família
 

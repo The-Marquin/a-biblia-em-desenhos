@@ -9,8 +9,8 @@ var CATALOGO = (function () {
 
   var JOGOS = [
     { id: 'aventura', nome: 'Aventura no tempo de Jesus', cat: 'aventuras', idades: 'ct', destaque: true, novo: '2026-12',
-      desc: 'Ande por Belém, Nazaré, o rio Jordão, o mar da Galileia e Jerusalém. Em cada lugar, um guia conta a história e você enfrenta provas: perguntas, versículos, coisas para juntar e a ordem dos acontecimentos.',
-      refs: 'Lucas 2 · Mateus 3 · Lucas 5 · João 6 · Mateus 28', arquivos: ['js/aventura.js'],
+      desc: 'Ande por Belém, Nazaré, o rio Jordão, o mar da Galileia e Jerusalém. Em Belém, ajude os pastores e os magos. Em cada lugar, um guia conta a história e você enfrenta provas: perguntas, versículos, coisas para juntar e a ordem dos acontecimentos.',
+      refs: 'Lucas 2 · Mateus 2 · Mateus 3 · Lucas 5 · João 6 · Mateus 28', arquivos: ['js/aventura.js'],
     },
     { id: 'tabuleiro', nome: 'Tabuleiro bíblico', cat: 'familia', idades: 'ct', destaque: true, novo: '2026-12',
       desc: 'De 1 a 4 jogadores no mesmo aparelho. Jogue o dado, ande pelas casas e responda às perguntas da Bíblia. Quem chegar primeiro à Nova Jerusalém vence!',
@@ -138,7 +138,7 @@ var CATEGORIAS = [
 ];
 
 /* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
-var ALBUM = [['jose', 'José de Nazaré'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['noe', 'Noé'], ['davi', 'Davi'], ['jonas', 'Jonas'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['paulo', 'Paulo'], ['jesus', 'Jesus']]
+var ALBUM = [['pastores', 'Os pastores'], ['magos', 'Os magos'], ['jose', 'José de Nazaré'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['noe', 'Noé'], ['davi', 'Davi'], ['jonas', 'Jonas'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['paulo', 'Paulo'], ['jesus', 'Jesus']]
   .map(function (a) { return { id: a[0], nome: a[1] }; });
 
 /* conquistas: id, nome, como ganhar, ícone, teste (recebe o progresso) */
