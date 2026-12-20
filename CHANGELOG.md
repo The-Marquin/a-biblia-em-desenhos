@@ -2,6 +2,13 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 68 — 20/12/2026
+- **Monte seu cenário**, atividade nova: escolha um de 11 fundos (campo, deserto, mar da Galileia, campos de Belém à noite, Jerusalém, jardim, monte, tempestade, dentro de casa, rio Jordão e fundo liso) e arraste até 55 figuras: Jesus, Maria, José, pastores, pescadores, crianças, anjo, profeta, rei, animais, árvores, sol e estrelas, casas, templo, barco, arca, manjedoura, poço e outras. Dá para aumentar, diminuir, virar, pôr na frente ou atrás, copiar e apagar. Na "cena livre" vale tudo; os 8 desafios mostram o que cada história precisa ter (o jardim do Éden, os animais entrando na arca, Moisés no Sinai, o bom pastor, o nascimento de Jesus, a pesca maravilhosa, Jesus e as crianças, o túmulo vazio) e, no fim, o botão para ler na Bíblia. Salva a imagem ou imprime.
+- **Estúdio de quadrinhos**, atividade nova: de 1 a 4 quadros, cada um com fundo, figuras e balões de fala, pensamento ou narração (o texto se ajusta sozinho). Há 4 histórias prontas para começar e mudar: o nascimento de Jesus, Jesus acalma a tempestade, Zaqueu e Jonas. **Apresentar** mostra um quadro por vez em tela cheia, para contar a história à turma. Salva a folha inteira em imagem ou imprime.
+- Os dois usam o mesmo palco novo (`js/nucleo/palco.js`), que servirá também ao teatro bíblico e ao livro ilustrado.
+- Conquistas novas: Construtor de cenas e Contador de histórias. Agora são 36 jogos e atividades.
+- Corrigido: no Estúdio de cartões, "Salvar imagem" não funcionava com os desenhos da ovelha, da estrela e dos peixes.
+
 ## 67 — 20/12/2026
 - **Começa a Fase 4 (criatividade, EBD e família).**
 - **Colorir ampliado**: além do balde (pintar uma parte), agora tem **pincel** (fino, médio e grosso), **borracha** (apaga traços e carimbos, e deixa branca uma parte pintada), **carimbos** (16 figuras: estrela, pomba, ovelha, peixe, camelo, leão, palmeira, árvore, casa, tenda, barco, nuvem, coração, cruz, pessoa e criança, em 3 tamanhos) e **desfazer** para tudo. Os traços e carimbos ficam guardados no aparelho e saem na imagem e na impressão.

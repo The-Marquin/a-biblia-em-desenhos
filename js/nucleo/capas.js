@@ -10,6 +10,28 @@ var CAPAS = (function () {
   var estrelinha = function (x, y, r, c) { return d.estrela(x, y, r, c || '#ffc83a'); };
 
   return {
+    'cenario': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return fundo('#e4f2fb', '#cde6f6') + '<rect x="24" y="22" width="200" height="136" rx="12" fill="#5cb8ec" ' + k + '/>' +
+        '<g transform="translate(24 22) scale(.625 .68)"><path d="M0 118 C60 84 120 90 170 106 S270 80 320 108 V200 H0Z" fill="#7cc36b"/></g>' +
+        d.sol(190, 50, 12) + d.palmeira(58, 140, .8) + d.casa(150, 140, 40, 34) + d.ovelha(110, 146, .8) +
+        '<rect x="24" y="22" width="200" height="136" rx="12" fill="none" ' + k + '/>' +
+        '<rect x="236" y="22" width="64" height="156" rx="12" fill="#fff" ' + k + '/>' +
+        '<g transform="translate(268 76) scale(.62)">' + d.P(0, 0, { c: '#c9a26a', b: '#7a4a24', d: true, h: 1, a: 'cajado', v: '#e9dcc0', k: 2 }) + '</g>' +
+        d.arvore(268, 126, .62) + d.estrela(268, 158, 9) +
+        '<g transform="translate(128 172) rotate(-8)">' + d.P(0, 0, { c: '#e86a9a', m: 1, v: '#f4d0a0', k: 2, s: .8 }) + '</g>' +
+        '<path d="M150 150 l10 26 l5 -9 l10 -1Z" fill="#fff" ' + k + '/>';
+    },
+    'quadrinhos': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      var q = function (x, ceu, chao) { return '<rect x="' + x + '" y="40" width="92" height="120" rx="8" fill="' + ceu + '" ' + k + '/><path d="M' + (x + 1.5) + ' 128 H' + (x + 90.5) + ' V158.5 H' + (x + 1.5) + 'Z" fill="' + chao + '"/><rect x="' + x + '" y="40" width="92" height="120" rx="8" fill="none" ' + k + '/>'; };
+      var bal = function (x, y, w) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="26" rx="10" fill="#fff" ' + k + ' stroke-width="2.5"/><path d="M' + (x + 14) + ' ' + (y + 25) + ' l-4 12 l12 -12" fill="#fff" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/><path d="M' + (x + 8) + ' ' + (y + 10) + ' h' + (w - 16) + ' M' + (x + 8) + ' ' + (y + 17) + ' h' + (w - 28) + '" stroke="#b9c2cb" stroke-width="2.5" stroke-linecap="round"/>'; };
+      return fundo('#fff3c4', '#ffe39a') + q(14, '#5cb8ec', '#7cc36b') + q(114, '#2e4180', '#3d6a48') + q(214, '#ecd9b4', '#b98a5a') +
+        '<g transform="translate(50 154) scale(.75)">' + d.J(0, 0, {}) + '</g>' + d.ovelha(84, 156, .55) +
+        d.estrela(178, 62, 7) + '<g transform="translate(148 154) scale(.75)">' + d.P(0, 0, { c: '#c9a26a', b: '#7a4a24', d: true, h: 1, a: 'cajado', v: '#e9dcc0', k: 2 }) + '</g>' +
+        '<g transform="translate(242 154) scale(.7)">' + d.P(0, 0, { m: 1, v: '#3a6fc6', c: '#ece6d6' }) + '</g><g transform="translate(284 154) scale(.7)">' + d.P(0, 0, { c: '#a0673a', d: true, f: 1 }) + '</g>' +
+        bal(22, 50, 70) + bal(122, 72, 46) + bal(226, 50, 64);
+    },
     'cartoes': function () {
       var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
       return fundo('#fde7ef', '#ffd0df') +

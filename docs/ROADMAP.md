@@ -59,7 +59,7 @@ A "Sequência dos acontecimentos" (C06), pedida na lista original, já existe (O
 ## Fase 4 — Criatividade, EBD e família
 
 - ✅ D01 Colorir ampliado (D06 pintura por números, D08 desenho livre), v67
-- ⬜ D04 Monte seu cenário → D02 Estúdio de quadrinhos
+- ✅ D04 Monte seu cenário e D02 Estúdio de quadrinhos (com o modo "apresentar", base do D11), v68
 - ✅ D05 Estúdio de cartões (marcador D09, pergaminho D10), v67
 - ⬜ I08 Gerador para professores (atividades, provas com gabarito, folhas para imprimir)
 - ⬜ I04 Bingo · I03 Roleta · I05 Mímica (com I06) · I02 Quiz em equipes · I07 Gincana

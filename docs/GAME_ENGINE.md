@@ -15,7 +15,8 @@ Os ~150 itens do catálogo usam poucas mecânicas. Cada uma vira **um motor** no
 | `cena-busca` | achar objetos escondidos numa ilustração | — | B03, B08, B19, C04, C08, F01–F07 |
 | `arcade` | pegar o que cai, desviar, conduzir | — (Balões e Relâmpago são parecidos) | B01, B02, B04, B05, B07, B12–B14, B16 |
 | `labirinto` | grade com caminho | Labirinto da ovelhinha | C02, C03, B16 |
-| `construir` | arrastar peças para o lugar certo, por etapas | Quebra-cabeça (parcial) | E09, G01–G10, D04, B10 |
+| `construir` | arrastar peças para o lugar certo, por etapas | Quebra-cabeça (parcial) | E09, G01–G10, B10 |
+| `palco` (`js/nucleo/palco.js`) | fundo + figuras livres para arrastar, aumentar, virar; balões; salvar e imprimir | Monte seu cenário, Estúdio de quadrinhos | D02, D04, D11, D12 |
 | `pintar` | pincel, cores, carimbos, salvar e imprimir | Colorir | D01, D06–D10, D12 |
 | `sequencia-som` | repetir sequência de notas ou sons | — | C13, H01–H05, H07 |
 | `tabuleiro` | dado, casas, vez de cada jogador | Tabuleiro bíblico | I01, I15 |

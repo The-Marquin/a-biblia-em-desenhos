@@ -190,7 +190,9 @@ Jogos.registrar('cartoes', (() => {
           setTimeout(() => URL.revokeObjectURL(a.href), 4000);
         }, 'image/png');
       };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgCompleto(r, r.w * esc2, r.h * esc2));
+      /* passa pelo leitor de HTML: alguns desenhos repetem um atributo, e a imagem precisa de XML válido */
+      const tmp = document.createElement('div'); tmp.innerHTML = svgCompleto(r, r.w * esc2, r.h * esc2);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(tmp.firstElementChild));
       feito();
     }
     function imprimir() {
