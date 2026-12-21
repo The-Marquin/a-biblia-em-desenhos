@@ -33,7 +33,8 @@ var Progresso = (function () {
     estrelas: function (id) { return (p.jogos[id] && p.jogos[id].estrelas) || 0; },
     lugares: function () { return p.lugares.length; },
     temPersonagem: function (id) { return p.album.indexOf(id) >= 0; },
-    marcou: function (m) { return (p.marcas || []).indexOf(m) >= 0; }
+    marcou: function (m) { return (p.marcas || []).indexOf(m) >= 0; },
+    marcas: function (pre) { return (p.marcas || []).filter(function (m) { return m.indexOf(pre) === 0; }).length; }
   };
   function conferirConquistas() {
     var novas = [];

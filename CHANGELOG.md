@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 74 — 20/12/2026
+- Fase 5, parte 4 (a última): o fim da Grande Jornada Bíblica.
+  - **Álbum completo**: 20 personagens, em ordem bíblica e separados em Antigo e Novo Testamento, com a contagem "x de 20". Novos: Adão e Eva, Abraão, Josué, Elias, Daniel e Ester, cada um com desenho, resumo, acontecimentos, passagens e o que aprendemos.
+  - Cada capítulo da Jornada põe o seu personagem no álbum (também para quem já tinha jogado antes).
+  - **Conquistas finais**: Caminhante fiel (8 capítulos), De Gênesis a Atos (Jornada inteira), Álbum completo e Passaporte cheio.
+  - **Tela final**: João 3:16, os 16 selos da Jornada, festa de confete e botões para o álbum e o passaporte (`atividades#album` abre direto no álbum).
+  - **Certificado da Jornada**: o nome é digitado só na hora de imprimir e não fica guardado; leva o explorador, os 16 selos e João 3:16.
+- Correção: ao terminar o último capítulo, a Jornada não era marcada como concluída (erro da v73).
+
 ## 73 — 20/12/2026
 - Fase 5, parte 3: **A Grande Jornada Bíblica**, no topo das Atividades (`atividades#jornada`).
   - 16 capítulos em ordem, de Gênesis a Atos: a criação, Noé, Abraão, José, Moisés, Jericó, Davi, Elias, Jonas, Daniel, Ester, Jesus, os milagres, as parábolas, a cruz e a ressurreição, e Paulo.

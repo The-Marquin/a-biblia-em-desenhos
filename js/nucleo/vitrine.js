@@ -191,7 +191,7 @@
   /* ---------- rotas: atividades (vitrine), atividades#id (jogo), atividades#meu-progresso ---------- */
   var antes = null;
   function rota() {
-    var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso' || h === 'explorador' || h === 'mapa';
+    var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso' || h === 'explorador' || h === 'mapa' || h === 'album';
     var agora = j ? j.id : noMeu ? h : '';
     if (!j) sairApresentacao();
     /* voltou para a vitrine: o jogo que abrir depois já não veio da Jornada */

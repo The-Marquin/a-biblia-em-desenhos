@@ -165,8 +165,11 @@ var CATEGORIAS = [
 ];
 
 /* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
-var ALBUM = [['pastores', 'Os pastores'], ['magos', 'Os magos'], ['jose', 'José de Nazaré'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['noe', 'Noé'], ['davi', 'Davi'], ['jonas', 'Jonas'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['paulo', 'Paulo'], ['jesus', 'Jesus']]
+/* em ordem bíblica: os 11 primeiros são do Antigo Testamento (ALBUM_AT) */
+var ALBUM = [['adao-eva', 'Adão e Eva'], ['noe', 'Noé'], ['abraao', 'Abraão'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['josue', 'Josué'], ['davi', 'Davi'], ['elias', 'Elias'], ['jonas', 'Jonas'], ['daniel', 'Daniel'], ['ester', 'Ester'],
+  ['jose', 'José de Nazaré'], ['pastores', 'Os pastores'], ['magos', 'Os magos'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['jesus', 'Jesus'], ['paulo', 'Paulo']]
   .map(function (a) { return { id: a[0], nome: a[1] }; });
+var ALBUM_AT = 11;
 
 /* conquistas: id, nome, como ganhar, ícone, teste (recebe o progresso) */
 var CONQUISTAS = [
@@ -195,6 +198,10 @@ var CONQUISTAS = [
   ['guia-no-deserto', 'Guia no deserto', 'Siga a coluna de nuvem até o monte Sinai com Moisés.', '⛰️', function (p) { return p.fez('moises'); }],
   ['viajante-missionario', 'Viajante missionário', 'Leve o evangelho até Roma com Paulo.', '⛵', function (p) { return p.fez('paulo'); }],
   ['conhecedor-das-parabolas', 'Conhecedor das parábolas', 'Ouça todas as parábolas de Jesus.', '🌱', function (p) { return p.fez('parabolas'); }],
+  ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
+  ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],
+  ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
+  ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 18; /* os 18 lugares de LUGARES, em meu-progresso.js */ }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]
 ];
 

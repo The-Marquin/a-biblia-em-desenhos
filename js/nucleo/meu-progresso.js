@@ -11,6 +11,24 @@ var LUGARES = [
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
 var FICHAS = [
+  { id: 'adao-eva', nome: 'Adão e Eva', p: { c: '#a0784a', k: 1, h: 1, d: true }, p2: { c: '#b98a5a', m: 1, k: 1, h: 1, f: true }, resumo: 'O primeiro homem e a primeira mulher. Deus os criou à sua imagem e os colocou no jardim do Éden.',
+    fatos: ['Deus formou o homem do pó da terra e soprou nele o fôlego de vida', 'Adão deu nome a todos os animais', 'Desobedeceram a Deus, mas Deus prometeu que um dia venceria o mal'], refs: 'Gênesis 1:27 · Gênesis 2:7–20 · Gênesis 3:15',
+    ensino: 'Deus nos criou com amor e, mesmo quando erramos, tem um plano para nos salvar.' },
+  { id: 'abraao', nome: 'Abraão', p: { c: '#8a6a4a', b: '#c9a46a', k: 1, h: 3, d: true, u: '#e8dcc0' }, resumo: 'Homem de fé que deixou a sua terra quando Deus o chamou. Deus prometeu que a sua família seria tão numerosa como as estrelas.',
+    fatos: ['Saiu de Harã sem saber para onde ia', 'Olhou as estrelas e creu na promessa de Deus', 'Já bem velho, recebeu o filho Isaque'], refs: 'Gênesis 12–22 · Hebreus 11:8',
+    ensino: 'Confiar em Deus e obedecer, mesmo sem ver o caminho todo.' },
+  { id: 'josue', nome: 'Josué', p: { c: '#6a7a5a', b: '#c94f4f', k: 1, h: 1, d: true }, resumo: 'Ajudante de Moisés que depois guiou o povo de Israel na entrada da terra prometida.',
+    fatos: ['Foi um dos espias que confiaram em Deus', 'Atravessou o rio Jordão com o povo', 'Viu as muralhas de Jericó caírem'], refs: 'Números 14:6–9 · Josué 1–6',
+    ensino: 'Ser forte e corajoso, porque Deus está conosco por onde formos.' },
+  { id: 'elias', nome: 'Elias', p: { c: '#7a5a3a', b: '#4a3a2a', k: 1, h: 1, d: true }, resumo: 'Profeta corajoso que chamou o povo de volta para o Deus verdadeiro.',
+    fatos: ['Foi alimentado por corvos junto ao riacho', 'Orou, e Deus mandou fogo do céu no monte Carmelo', 'Foi levado ao céu num redemoinho'], refs: '1 Reis 17–18 · 2 Reis 2:11',
+    ensino: 'Só o Senhor é Deus, e ele ouve a oração de quem confia nele.' },
+  { id: 'daniel', nome: 'Daniel', p: { c: '#3a6aa0', b: '#ffc83a', k: 1, h: 0 }, resumo: 'Jovem levado para a Babilônia que continuou fiel a Deus, mesmo longe de casa.',
+    fatos: ['Não quis comer a comida do rei para não desobedecer a Deus', 'Explicou os sonhos do rei Nabucodonosor', 'Orava três vezes por dia e foi salvo da cova dos leões'], refs: 'Daniel 1–6',
+    ensino: 'Ser fiel a Deus em todo lugar, mesmo quando ninguém mais é.' },
+  { id: 'ester', nome: 'Ester', p: { c: '#9a4ab0', b: '#ffc83a', m: 1, k: 1, h: 0, r: 1 }, resumo: 'Jovem judia que se tornou rainha da Pérsia e arriscou a vida para salvar o seu povo.',
+    fatos: ['Foi criada pelo primo Mardoqueu', 'Jejuou e pediu que o povo jejuasse', 'Falou com o rei e salvou os judeus'], refs: 'Ester 2–8',
+    ensino: 'Deus nos coloca no lugar certo, na hora certa, para fazer o bem.' },
   { id: 'pastores', nome: 'Os pastores', p: { c: '#a08a6a', b: 1 }, resumo: 'Homens simples que cuidavam das ovelhas no campo, perto de Belém, na noite em que Jesus nasceu.',
     fatos: ['Um anjo lhes anunciou o nascimento do Salvador', 'Ouviram muitos anjos louvando a Deus', 'Foram depressa e contaram a todos o que viram'], refs: 'Lucas 2:8–20',
     ensino: 'Deus anuncia a boa notícia também aos humildes, e quem encontra Jesus conta aos outros.' },
@@ -78,7 +96,15 @@ var MeuProgresso = (function () {
     });
   }
   function figura(c) {
-    return '<svg viewBox="-21 -60 42 62" aria-hidden="true">' + (c.jesus ? D.J(0, 0, {}) : D.P(0, 0, c.p)) + '</svg>';
+    if (c.p2) return '<svg viewBox="-30 -66 60 68" aria-hidden="true">' + D.P(-12, 0, Object.assign({ s: .8 }, c.p)) + D.P(12, 0, Object.assign({ s: .8 }, c.p2)) + '</svg>';
+    return '<svg viewBox="' + (c.p && c.p.r ? '-24 -68 48 70' : '-21 -60 42 62') + '" aria-hidden="true">' + (c.jesus ? D.J(0, 0, {}) : D.P(0, 0, c.p)) + '</svg>';
+  }
+  /* uma figurinha do álbum: aberta (com a ficha) ou ainda escondida */
+  function figurinha(a, d) {
+    var c = FICHAS.filter(function (f) { return f.id === a.id; })[0] || a;
+    if (d.album.indexOf(c.id) < 0) return '<li class="falta"><span class="mp-fig">?</span><b>???</b></li>';
+    return '<li><details><summary><span class="mp-fig">' + figura(c) + '</span><b>' + esc(T(c.nome)) + '</b></summary><div class="mp-ficha"><p>' + esc(T(c.resumo)) + '</p><ul>' +
+      c.fatos.map(function (f) { return '<li>' + esc(T(f)) + '</li>'; }).join('') + '</ul><p class="pequeno">' + esc(window.I18N ? I18N.ref(c.refs) : c.refs) + '</p><p class="mp-ensino">💡 ' + esc(T(c.ensino)) + '</p></div></details></li>';
   }
   function desenhar(alvo, o) {
     el = alvo; porId = o.porId; estrelas = o.estrelas;
@@ -108,12 +134,10 @@ var MeuProgresso = (function () {
         return '<li class="' + (tem ? 'tem' : l[2] ? 'breve' : '') + '"><b>' + esc(T(l[0])) + '</b><small>' + (tem ? esc(window.I18N ? I18N.ref(l[1]) : l[1]) : esc(T(l[2] ? 'em breve' : 'ainda não visitado'))) + '</small></li>';
       }).join('') + '</ul></details>' +
 
-      '<h3>' + esc(T('Álbum de personagens')) + '</h3><p class="pequeno">' + esc(T('Os personagens entram no álbum quando você os encontra nas aventuras.')) + '</p><ul class="mp-album">' + ALBUM.map(function (a) {
-        var c = FICHAS.filter(function (f) { return f.id === a.id; })[0] || a;
-        if (d.album.indexOf(c.id) < 0) return '<li class="falta"><span class="mp-fig">?</span><b>???</b></li>';
-        return '<li><details><summary><span class="mp-fig">' + figura(c) + '</span><b>' + esc(T(c.nome)) + '</b></summary><div class="mp-ficha"><p>' + esc(T(c.resumo)) + '</p><ul>' +
-          c.fatos.map(function (f) { return '<li>' + esc(T(f)) + '</li>'; }).join('') + '</ul><p class="pequeno">' + esc(window.I18N ? I18N.ref(c.refs) : c.refs) + '</p><p class="mp-ensino">💡 ' + esc(T(c.ensino)) + '</p></div></details></li>';
-      }).join('') + '</ul>' +
+      '<h3 id="mp-album">' + esc(T('Álbum de personagens')) + '</h3><p class="pequeno">' + esc(T('Os personagens entram no álbum quando você os encontra nas aventuras e na Grande Jornada Bíblica.')) + ' <b>' +
+      esc(T('{n} de {t} personagens', { n: ALBUM.filter(function (a) { return d.album.indexOf(a.id) >= 0; }).length, t: ALBUM.length })) + '</b></p>' +
+      '<h4 class="mp-sub">' + esc(T('Antigo Testamento')) + '</h4><ul class="mp-album">' + ALBUM.slice(0, ALBUM_AT).map(function (a) { return figurinha(a, d); }).join('') + '</ul>' +
+      '<h4 class="mp-sub">' + esc(T('Novo Testamento')) + '</h4><ul class="mp-album">' + ALBUM.slice(ALBUM_AT).map(function (a) { return figurinha(a, d); }).join('') + '</ul>' +
 
       (d.historico.length ? '<h3>' + esc(T('Atividades recentes')) + '</h3><ol class="mp-hist">' + d.historico.slice(0, 8).map(function (h) {
         var j = porId[h[0]]; return j ? '<li><a href="#' + j.id + '">' + esc(T(j.nome)) + '</a><span>' + estrelas(h[2]) + ' · ' + esc(data(h[1])) + '</span></li>' : '';
@@ -132,9 +156,12 @@ var MeuProgresso = (function () {
       '<label class="btn clara" for="mp-importar">' + esc(T('Trazer uma cópia')) + '</label><input type="file" id="mp-importar" accept="application/json,.json" hidden>' +
       '<button class="btn" type="button" id="mp-apagar">' + esc(T('Apagar meu progresso')) + '</button></div><p class="pequeno" id="mp-dados-msg" role="status"></p>';
     if (editando) abrirEditor();
-    var irMapa = location.hash === '#mapa';
-    var mapa = function () { var c = document.getElementById('mp-mapa'); if (c && window.Mapa) Mapa.montar(c); if (irMapa) { history.replaceState(history.state, '', '#meu-progresso'); var h = document.getElementById('mp-passaporte'); if (h) h.scrollIntoView(); } };
-    if (window.Mapa) mapa(); else BD.script('js/nucleo/mapa.js').then(mapa, function () { var c = document.getElementById('mp-mapa'); if (c) c.innerHTML = ''; });
+    /* atividades#mapa e atividades#album rolam até o passaporte ou o álbum, depois que o mapa (que fica acima) está pronto */
+    var ir = location.hash === '#mapa' ? 'mp-passaporte' : location.hash === '#album' ? 'mp-album' : '';
+    if (ir) history.replaceState(history.state, '', '#meu-progresso');
+    var rolar = function () { var h = ir && document.getElementById(ir); if (h) h.scrollIntoView(); };
+    var mapa = function () { var c = document.getElementById('mp-mapa'); if (c && window.Mapa) Mapa.montar(c); rolar(); };
+    if (window.Mapa) mapa(); else BD.script('js/nucleo/mapa.js').then(mapa, function () { var c = document.getElementById('mp-mapa'); if (c) c.innerHTML = ''; rolar(); });
   }
   meu.addEventListener('change', function (e) {
     if (e.target.id === 'mp-sons') Interacao.definirSons(e.target.checked);

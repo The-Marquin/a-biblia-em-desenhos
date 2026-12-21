@@ -3,41 +3,41 @@
    O que a pessoa já jogou conta. O botão "ver todos os capítulos" abre qualquer um (para o professor).
    Guarda: marcas 'jornada-<id>' no progresso (capítulos curtos), 'jornada' { vistos, n, de } e 'jornada-todos'. */
 (function () {
-  /* cena: título (em português) de uma cena de js/historia.js; lugar: nome do carimbo no passaporte */
+  /* pers: personagem do álbum que o capítulo dá; cena: título (em português) de uma cena de js/historia.js; lugar: nome do carimbo no passaporte */
   var CAPS = [
-    { id: 'criacao', t: 'A criação', ic: '🌍', jogos: ['sete-dias'], cena: 'Deus cria o mundo', ref: 'Gênesis 1:1',
+    { id: 'criacao', pers: 'adao-eva', t: 'A criação', ic: '🌍', jogos: ['sete-dias'], cena: 'Deus cria o mundo', ref: 'Gênesis 1:1',
       x: 'No princípio, Deus criou os céus e a terra. Descubra o que ele fez em cada um dos sete dias.' },
-    { id: 'noe', t: 'Noé e a arca', ic: '🚢', jogos: ['missao-noe'], cena: 'A arca de Noé', ref: 'Gênesis 6:14', lugar: 'Monte Ararate',
+    { id: 'noe', pers: 'noe', t: 'Noé e a arca', ic: '🚢', jogos: ['missao-noe'], cena: 'A arca de Noé', ref: 'Gênesis 6:14', lugar: 'Monte Ararate',
       x: 'Deus mandou Noé construir uma arca para salvar a família e os animais do dilúvio.' },
-    { id: 'abraao', t: 'A promessa a Abraão', ic: '✨', cenas: ['A promessa a Abraão', 'Deus provê o cordeiro'], ref: 'Gênesis 12:1', lugar: 'Harã',
+    { id: 'abraao', pers: 'abraao', t: 'A promessa a Abraão', ic: '✨', cenas: ['A promessa a Abraão', 'Deus provê o cordeiro'], ref: 'Gênesis 12:1', lugar: 'Harã',
       x: 'Deus chamou Abraão para deixar a sua terra e prometeu fazer dele uma grande família.',
       q: [['O que Deus pediu que Abraão olhasse para entender a promessa?', 'As estrelas do céu', 'Os peixes do mar', 'As árvores do campo'],
         ['Como se chamava o filho que Deus deu a Abraão e Sara?', 'Isaque', 'Moisés', 'Davi'],
         ['No monte, o que Deus deu a Abraão para o sacrifício, no lugar de Isaque?', 'Um carneiro', 'Um leão', 'Uma pomba']] },
-    { id: 'jose', t: 'José do Egito', ic: '🌾', jogos: ['jose'], cena: 'José governa o Egito', ref: 'Gênesis 41:41', lugar: 'Egito',
+    { id: 'jose', pers: 'jose-egito', t: 'José do Egito', ic: '🌾', jogos: ['jose'], cena: 'José governa o Egito', ref: 'Gênesis 41:41', lugar: 'Egito',
       x: 'José foi vendido pelos irmãos, mas Deus estava com ele e o fez governador do Egito.' },
-    { id: 'moises', t: 'Moisés e a saída do Egito', ic: '🌊', jogos: ['moises'], cena: 'O mar se abre', ref: 'Êxodo 14:21', lugar: 'Monte Sinai',
+    { id: 'moises', pers: 'moises', t: 'Moisés e a saída do Egito', ic: '🌊', jogos: ['moises'], cena: 'O mar se abre', ref: 'Êxodo 14:21', lugar: 'Monte Sinai',
       x: 'Deus usou Moisés para libertar o seu povo do Egito e guiá-lo pelo deserto até o monte Sinai.' },
-    { id: 'jerico', t: 'As muralhas de Jericó', ic: '🎺', cenas: ['Quarenta anos no deserto', 'As muralhas de Jericó'], ref: 'Josué 6:20', lugar: 'Jericó',
+    { id: 'jerico', pers: 'josue', t: 'As muralhas de Jericó', ic: '🎺', cenas: ['Quarenta anos no deserto', 'As muralhas de Jericó'], ref: 'Josué 6:20', lugar: 'Jericó',
       x: 'Depois de quarenta anos no deserto, Josué levou o povo para a terra prometida. A primeira cidade era Jericó.',
       q: [['Quem liderou o povo de Israel em Jericó?', 'Josué', 'Moisés', 'Sansão'],
         ['Quantos dias o povo marchou ao redor de Jericó?', 'Sete dias', 'Um dia', 'Quarenta dias'],
         ['O que aconteceu quando as trombetas tocaram e o povo gritou?', 'As muralhas caíram', 'Começou a chover', 'O rio secou']] },
-    { id: 'davi', t: 'Davi e o gigante', ic: '🪨', jogos: ['davi'], cena: 'Davi e Golias', ref: '1 Samuel 17:45', lugar: 'Vale de Elá',
+    { id: 'davi', pers: 'davi', t: 'Davi e o gigante', ic: '🪨', jogos: ['davi'], cena: 'Davi e Golias', ref: '1 Samuel 17:45', lugar: 'Vale de Elá',
       x: 'O jovem pastor Davi enfrentou o gigante Golias confiando no nome do Senhor.' },
-    { id: 'elias', t: 'Elias e o fogo do céu', ic: '🔥', cenas: ['Elias e o fogo do céu', 'O carro de fogo'], ref: '1 Reis 18:38', lugar: 'Monte Carmelo',
+    { id: 'elias', pers: 'elias', t: 'Elias e o fogo do céu', ic: '🔥', cenas: ['Elias e o fogo do céu', 'O carro de fogo'], ref: '1 Reis 18:38', lugar: 'Monte Carmelo',
       x: 'O povo estava seguindo o falso deus Baal. No monte Carmelo, Elias mostrou quem é o Deus verdadeiro.',
       q: [['Onde Elias desafiou os profetas de Baal?', 'No monte Carmelo', 'No mar Vermelho', 'Em Belém'],
         ['Como Deus respondeu à oração de Elias?', 'Mandou fogo do céu', 'Mandou um terremoto', 'Ficou em silêncio'],
         ['Como Elias foi levado ao céu?', 'Num redemoinho, com um carro de fogo', 'Num barco', 'Num camelo']] },
-    { id: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
+    { id: 'jonas', pers: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
       x: 'Jonas fugiu de Deus, mas Deus o salvou dentro de um grande peixe e o mandou a Nínive.' },
-    { id: 'daniel', t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
+    { id: 'daniel', pers: 'daniel', t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
       x: 'Longe de casa, na Babilônia, Daniel e seus amigos continuaram fiéis a Deus.',
       q: [['Quantas vezes por dia Daniel orava a Deus?', 'Três vezes', 'Uma vez', 'Nenhuma vez'],
         ['Quem fechou a boca dos leões?', 'Um anjo de Deus', 'O rei', 'Os soldados'],
         ['Quantos amigos de Daniel foram jogados na fornalha?', 'Três', 'Sete', 'Doze']] },
-    { id: 'ester', t: 'A rainha Ester', ic: '👑', cenas: ['A rainha Ester'], ref: 'Ester 4:14', lugar: 'Susã',
+    { id: 'ester', pers: 'ester', t: 'A rainha Ester', ic: '👑', cenas: ['A rainha Ester'], ref: 'Ester 4:14', lugar: 'Susã',
       x: 'Ester era uma jovem judia que se tornou rainha da Pérsia. Deus a usou para salvar o seu povo.',
       q: [['Quem criou Ester como filha?', 'O seu primo Mardoqueu', 'O rei', 'Daniel'],
         ['O que Ester fez antes de falar com o rei?', 'Jejuou e pediu que o povo jejuasse', 'Fugiu da cidade', 'Fez uma festa'],
@@ -48,12 +48,12 @@
       x: 'Jesus encheu as redes dos pescadores e multiplicou cinco pães e dois peixes. Nada é impossível para ele.' },
     { id: 'parabolas', t: 'As parábolas de Jesus', ic: '🌱', jogos: ['parabolas'], cena: 'O semeador', ref: 'Mateus 13:3', lugar: 'Mar da Galileia',
       x: 'Jesus ensinava com histórias do dia a dia, as parábolas, que mostram como é o reino de Deus.' },
-    { id: 'cruz', t: 'A cruz e a ressurreição', ic: '✝️', cenas: ['A cruz', 'Ele ressuscitou!'], ref: 'Lucas 24:6', lugar: 'Jerusalém',
+    { id: 'cruz', pers: 'maria-madalena', t: 'A cruz e a ressurreição', ic: '✝️', cenas: ['A cruz', 'Ele ressuscitou!'], ref: 'Lucas 24:6', lugar: 'Jerusalém',
       x: 'Jesus deu a sua vida na cruz por nós. Mas a história não terminou ali: no terceiro dia, o túmulo estava vazio!',
       q: [['Por que Jesus morreu na cruz?', 'Para nos salvar dos nossos pecados', 'Porque não tinha amigos', 'Porque perdeu uma batalha'],
         ['Em que dia Jesus ressuscitou?', 'No terceiro dia', 'No mesmo dia', 'Depois de um ano'],
         ['O que as mulheres encontraram no túmulo?', 'O túmulo vazio e um anjo', 'Uma porta trancada', 'Uma grande festa']] },
-    { id: 'paulo', t: 'Paulo leva o evangelho', ic: '⛵', jogos: ['paulo'], cena: 'Paulo leva o evangelho', ref: 'Atos 1:8', lugar: 'Roma',
+    { id: 'paulo', pers: 'paulo', t: 'Paulo leva o evangelho', ic: '⛵', jogos: ['paulo'], cena: 'Paulo leva o evangelho', ref: 'Atos 1:8', lugar: 'Roma',
       x: 'Jesus mandou levar a boa notícia até os confins da terra. Paulo viajou por mares e cidades anunciando Jesus.' }
   ];
   var DE = CAPS.length;
@@ -134,14 +134,62 @@
           if (ro && ro.scrollTo) ro.scrollTo({ left: pos(Math.min(a, DE - 1))[0] - ro.clientWidth / 2, behavior: BD.guarda.ler('calmo', false) ? 'auto' : 'smooth' });
           c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(50);
         }, 450);
+        var chegou = a >= DE && !estado.fim;
         CAPS.forEach(function (x) { if (feito(x) && estado.vistos.indexOf(x.id) < 0) estado.vistos.push(x.id); });
         estado.ja = true;
         guardar();
-        if (a >= DE && !P.fez('jornada')) P.concluir('jornada', { estrelas: 3 });
+        /* cada capítulo feito vale uma marca (para as conquistas) e o personagem dele no álbum */
+        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); });
+        if (a >= DE && !(P.jogo('jornada') || {}).vezes) P.concluir('jornada', { estrelas: 3 });
+        if (chegou && !parado) setTimeout(function () { if (parado) return; c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(140); }, 700);
       }
+      var VERSO = 'Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.';
+      /* tela final: João 3:16, os 16 selos, o certificado, o álbum e o passaporte */
       function fimDaJornada() {
-        return '<div class="jn-fim"><p class="jn-verso">“' + esc(T('Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.')) + '” <b>' + esc(c.ref('João 3:16')) + '</b></p>' +
-          '<p>' + esc(T('Do jardim do Éden até Roma, a Bíblia conta uma história só: Deus ama você e mandou Jesus para salvar. Agora é a sua vez de contar essa boa notícia!')) + '</p></div>';
+        return '<div class="jn-fim"><h3>🎉 ' + esc(T('Parabéns! Você chegou ao fim da Jornada.')) + '</h3>' +
+          '<p class="jn-verso">“' + esc(T(VERSO)) + '” <b>' + esc(c.ref('João 3:16')) + '</b></p>' +
+          '<p>' + esc(T('Do jardim do Éden até Roma, a Bíblia conta uma história só: Deus ama você e mandou Jesus para salvar. Agora é a sua vez de contar essa boa notícia!')) + '</p>' +
+          '<ul class="jn-selos" aria-label="' + esc(T('Os selos da Jornada')) + '">' + CAPS.map(function (cap) { return '<li title="' + esc(T(cap.t)) + '"><span aria-hidden="true">' + cap.ic + '</span><small>' + esc(T(cap.t)) + '</small></li>'; }).join('') + '</ul>' +
+          '<div class="btns"><button class="btn sol" type="button" data-jn-cert>🎓 ' + esc(T('Certificado da Jornada')) + '</button>' +
+          '<a class="btn clara" href="#album">📗 ' + esc(T('Ver o álbum de personagens')) + '</a><a class="btn clara" href="#mapa">🗺️ ' + esc(T('Ver o passaporte')) + '</a></div></div>';
+      }
+
+      /* ---------- certificado: o nome é digitado só para imprimir (não é guardado) ---------- */
+      function htmlCert(nome) {
+        var lang = window.I18N ? I18N.html() : 'pt-BR';
+        return '<div class="pf-cert jn-cert"><div class="pf-cert-in">' +
+          '<p class="pf-cert-igreja">' + esc(T('A Bíblia em Desenhos')) + '</p><h1>' + esc(T('Certificado')) + '</h1>' +
+          '<p class="pf-cert-motivo">' + esc(T('A Grande Jornada Bíblica')) + '</p><p>' + esc(T('Certificamos que')) + '</p>' +
+          '<p class="pf-cert-nome">' + esc(nome || '________________________') + '</p>' +
+          '<p>' + esc(T('viajou por toda a Bíblia, de Gênesis a Atos, e completou os {n} capítulos da Grande Jornada Bíblica.', { n: DE })) + '</p>' +
+          '<p class="jn-cert-selos" aria-hidden="true">' + CAPS.map(function (x) { return x.ic; }).join(' ') + '</p>' +
+          '<blockquote>“' + esc(T(VERSO)) + '” <cite>' + esc(c.ref('João 3:16')) + '</cite></blockquote>' +
+          '<div class="pf-cert-ass"><span>' + esc(new Date().toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })) + '</span><span class="pf-ass"><i></i>' + esc(T('Assinatura')) + '</span></div>' +
+          '<span class="jn-cert-ex" aria-hidden="true">' + Explorador.svg(null, {}) + '</span></div></div>';
+      }
+      function imprimir(html) {
+        var box = document.getElementById('pf-impressao');
+        if (!box) { box = document.createElement('div'); box.id = 'pf-impressao'; document.body.appendChild(box); }
+        box.innerHTML = html;
+        var st = document.getElementById('pf-pagina');
+        if (!st) { st = document.createElement('style'); st.id = 'pf-pagina'; document.head.appendChild(st); }
+        st.textContent = '@page{size:A4 landscape;margin:8mm}';
+        document.documentElement.classList.add('pf-imprimindo');
+        var fim = function () { document.documentElement.classList.remove('pf-imprimindo'); st.textContent = ''; box.innerHTML = ''; window.removeEventListener('afterprint', fim); };
+        window.addEventListener('afterprint', fim);
+        setTimeout(function () { window.print(); }, 60);
+      }
+      function certificado() {
+        el.innerHTML = '<div class="jn"><div class="btns"><button class="btn clara" type="button" data-jn-inicio>← ' + esc(T('Caminho da Jornada')) + '</button></div>' +
+          '<h3 class="jn-tit">🎓 ' + esc(T('Certificado da Jornada')) + '</h3>' +
+          '<p>' + esc(T('Escreva o nome que vai no certificado. O nome serve só para imprimir: não fica guardado no aparelho e não é enviado para lugar nenhum.')) + '</p>' +
+          '<div class="pf-grupo"><label class="pf-leg" for="jn-nome">' + esc(T('Nome')) + '</label><input class="pf-input" id="jn-nome" maxlength="40" autocomplete="off" spellcheck="false"></div>' +
+          '<div class="btns"><button class="btn sol" type="button" data-jn-imprimir>🖨️ ' + esc(T('Imprimir o certificado')) + '</button></div>' +
+          '<p class="pf-leg">' + esc(T('Como vai ficar')) + '</p><div class="pf-previa pf-previa-cert jn-cert-previa">' + htmlCert('') + '</div></div>';
+        var campo = el.querySelector('#jn-nome'), previa = el.querySelector('.jn-cert-previa');
+        campo.oninput = function () { previa.innerHTML = htmlCert(campo.value.trim()); };
+        var t = el.querySelector('.jn-tit'); t.tabIndex = -1; t.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' });
+        acoes.imprimir = function () { imprimir(htmlCert(campo.value.trim())); };
       }
 
       /* ---------- abertura de um capítulo ---------- */
@@ -184,7 +232,7 @@
         }
         function fim() {
           var primeira = !feito(cap);
-          if (window.Progresso) { P.marcar('jornada-' + cap.id); if (cap.lugar) P.lugar(cap.lugar); }
+          if (window.Progresso) { P.marcar('jornada-' + cap.id); if (cap.lugar) P.lugar(cap.lugar); if (cap.pers) P.personagem(cap.pers); }
           var est = Math.max(1, 3 - erros);
           el.innerHTML = '<div class="jn jn-final"><span class="jn-medalha" aria-hidden="true">🏅</span><h3 class="jn-tit">' + esc(T('Selo conquistado: {c}', { c: T(cap.t) })) + '</h3>' +
             '<p class="jn-estrelas" aria-label="' + esc(T('{n} de 3 estrelas', { n: est })) + '">' + '⭐'.repeat(est) + '<span class="apagada">' + '⭐'.repeat(3 - est) + '</span></p>' +
@@ -215,12 +263,14 @@
         if (b.hasAttribute('data-jn-todos')) { todos = !todos; g.por('jornada-todos', todos); inicio(); var x = el.querySelector('[data-jn-todos]'); if (x) x.focus(); return; }
         if (b.dataset.jnJogo) { try { sessionStorage.setItem('bd-jornada', b.dataset.jnJogo); } catch (x) { } return; }
         if (b.dataset.jnHistoria != null) { historia(+b.dataset.jnHistoria); return; }
+        if (b.hasAttribute('data-jn-cert')) { certificado(); return; }
+        if (b.hasAttribute('data-jn-imprimir') && acoes.imprimir) { acoes.imprimir(); return; }
         if (b.hasAttribute('data-jn-ouvir') && acoes.ouvir) acoes.ouvir();
         if (b.hasAttribute('data-jn-proxima') && acoes.proxima) acoes.proxima();
         if (b.dataset.jnResp != null && acoes.resp) acoes.resp(b);
       };
       el.querySelector && inicio();
-      this._parar = function () { parado = true; };
+      this._parar = function () { parado = true; var box = document.getElementById('pf-impressao'); if (box && !document.documentElement.classList.contains('pf-imprimindo')) box.innerHTML = ''; };
     },
     parar: function () { if (this._parar) this._parar(); }
   });
