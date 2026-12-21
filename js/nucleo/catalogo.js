@@ -59,6 +59,9 @@ var CATALOGO = (function () {
     { id: 'colorir', nome: 'Colorir', cat: 'criar', idades: 'pc', destaque: true,
       desc: 'São 15 desenhos e uma tela em branco. Pinte as partes, desenhe com o pincel, use carimbos ou pinte pelos números; depois salve a imagem ou imprima.', arquivos: ['js/colorir-dados.js', 'js/jogos.js'],
     },
+    { id: 'pontos', nome: 'Ligue os pontos', cat: 'criar', idades: 'pct', novo: '2026-12',
+      desc: 'Toque nos pontos na ordem dos números e descubra a figura: a arca, a estrela de Belém, as tábuas da Lei e a cruz vazia.', refs: 'Gênesis a 1 Coríntios', arquivo: 'js/jogos/pontos.js'
+    },
     { id: 'cartoes', nome: 'Estúdio de cartões', cat: 'criar', idades: 'pct', destaque: true, novo: '2027-01',
       desc: 'Faça um cartão, um marcador de Bíblia ou um pergaminho com um versículo, um desenho e a cor que quiser. Salve a imagem ou imprima para dar de presente.', refs: 'Salmos 119:105', arquivo: 'js/jogos/cartoes.js', motores: ['js/versiculo-dia.js'],
     },
@@ -187,6 +190,15 @@ var CATALOGO = (function () {
     { id: 'completar', nome: 'Complete a imagem', cat: 'raciocinio', idades: 'pct', novo: '2026-12',
       desc: 'Falta uma parte em cada desenho de uma história da Bíblia. Escolha a peça certa e veja a cena completa.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/completar.js'
     },
+    { id: 'sudoku', nome: 'Sudoku bíblico', cat: 'raciocinio', idades: 'pct', novo: '2026-12',
+      desc: 'Complete o tabuleiro com peixes, estrelas, pães, pombas, uvas e candeias, sem repetir nenhum na linha, na coluna ou no quadrado.', refs: 'Lucas 5 · Mateus 2 · João 6', arquivo: 'js/jogos/sudoku.js'
+    },
+    { id: 'domino', nome: 'Dominó bíblico', cat: 'raciocinio', idades: 'pct', novo: '2026-12',
+      desc: 'Encaixe as peças: cada coisa da ponta combina com o personagem da história dela, de Noé a Paulo.', refs: 'Gênesis a Atos', arquivo: 'js/jogos/domino.js'
+    },
+    { id: 'escape', nome: 'Escape room bíblico', cat: 'raciocinio', idades: 'ct', novo: '2026-12', destaque: true,
+      desc: 'A porta da sala dos rolos está trancada! Ache os objetos, resolva os enigmas da Bíblia e descubra o código do cadeado.', refs: 'João 8:32', arquivo: 'js/jogos/escape.js', motores: ['js/nucleo/cena-busca.js']
+    },
     { id: 'arqueologo', nome: 'Arqueólogo bíblico', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
       desc: 'Escave com o pincel e encontre peças de verdade, como o Grande Rolo de Isaías e a Pedra de Pilatos, e saiba em que museu elas estão.', refs: 'Isaías 40:8', arquivo: 'js/jogos/arqueologo.js'
     },
@@ -261,6 +273,10 @@ var CONQUISTAS = [
   ['testemunha-em-jerusalem', 'Testemunha em Jerusalém', 'Acompanhe a última semana de Jesus em Jerusalém.', '🌿', function (p) { return p.fez('jerusalem'); }],
   ['olhos-atentos', 'Olhos atentos', 'Complete as imagens das histórias da Bíblia.', '🧩', function (p) { return p.fez('completar'); }],
   ['arqueologo-da-biblia', 'Arqueólogo da Bíblia', 'Encontre peças de verdade numa escavação.', '🏺', function (p) { return p.fez('arqueologo'); }],
+  ['mente-organizada', 'Mente organizada', 'Complete o Sudoku bíblico.', '🔢', function (p) { return p.fez('sudoku'); }],
+  ['mestre-do-domino', 'Mestre do dominó', 'Monte a fileira do Dominó bíblico.', '🔗', function (p) { return p.fez('domino'); }],
+  ['traco-a-traco', 'Traço a traço', 'Ligue os pontos de todas as figuras.', '✏️', function (p) { return p.fez('pontos'); }],
+  ['saida-encontrada', 'Saída encontrada', 'Abra a porta do Escape room bíblico.', '🔓', function (p) { return p.fez('escape'); }],
   ['detetive-da-biblia', 'Detetive da Bíblia', 'Descubra os personagens misteriosos.', '🕵️', function (p) { return p.fez('misterioso'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],

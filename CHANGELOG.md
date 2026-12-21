@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 79 — 21/12/2026
+- Fase 6, lote 5: quatro jogos novos de raciocínio e criatividade (agora são 62 jogos).
+  - **Sudoku bíblico**: símbolos de histórias da Bíblia no lugar dos números (peixe, estrela, pão, pomba, uva e candeia). Tabuleiros 4×4 para os pequenos e 6×6 para os maiores, gerados na hora e sempre com uma só solução. Tem dica e funciona pelo teclado.
+  - **Dominó bíblico**: a ponta da fileira mostra uma coisa (a arca, a funda e a pedra, o sicômoro...) e a peça certa começa com o personagem dela.
+  - **Ligue os pontos**: dez figuras (a coroa, a tenda de Abraão, a arca, a estrela de Belém, as tábuas da Lei, a harpa de Davi...); a última é sempre a cruz vazia, com 1 Coríntios 15:3-4.
+  - **Escape room bíblico**: achar na sala dos rolos os objetos que guardam enigmas, resolver cada enigma (a resposta é um número) e abrir o cadeado. Para os maiores, o código vai na ordem em que as histórias aconteceram.
+- Conquistas novas: Mente organizada, Mestre do dominó, Traço a traço e Saída encontrada.
+
 ## 78 — 21/12/2026
 - Fase 6, lote 4: cinco jogos novos de observação e descoberta (agora são 58 jogos).
   - **Encontre no Éden** (Gênesis 2–3): os animais que Adão nomeou, o rio, o ouro e a pedra de ônix de Havilá, e a promessa de Gênesis 3:15.

@@ -233,6 +233,40 @@ var CAPAS = (function () {
         TX(110, 84, '?', 40, '#ffc83a') + R(178, 36, 124, 128, '#f3e6c8', 12) +
         [0, 1, 2].map(function (i) { return C(198, 66 + i * 34, 9, i < 2 ? '#ffc83a' : '#fffaf0') + '<path d="M214 ' + (66 + i * 34) + ' h' + (70 - i * 16) + '" stroke="#7a6a55" stroke-width="5" stroke-linecap="round"/>'; }).join('');
     },
+    'sudoku': function () {
+      var K = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      var ic = [
+        '<path d="M6 20 Q16 8 28 16 L36 9 V31 L28 24 Q16 32 6 20Z" fill="#5aa9e6" ' + K + '/>',
+        '<path d="M20 4 L24.4 14.4 L35.6 15.2 L27 22.4 L29.8 33.6 L20 27.4 L10.2 33.6 L13 22.4 L4.4 15.2 L15.6 14.4Z" fill="#ffd54a" ' + K + '/>',
+        '<path d="M5 26 Q4 12 20 11 Q36 12 35 26 Q35 31 30 31 H10 Q5 31 5 26Z" fill="#e3a857" ' + K + '/>',
+        '<path d="M6 24 Q12 14 22 18 L30 12 Q34 11 35 14 L31 17 Q32 28 20 30 Q10 31 6 24Z" fill="#fff" ' + K + '/>'];
+      var g = [[0, 1, 2, 3], [2, 3, 0, 1], [1, -1, 3, 0], [3, 0, -1, 2]], t = '';
+      for (var r = 0; r < 4; r++) for (var k = 0; k < 4; k++) {
+        t += '<rect x="' + (90 + k * 36) + '" y="' + (28 + r * 36) + '" width="36" height="36" fill="' + ((Math.floor(r / 2) + Math.floor(k / 2)) % 2 ? '#fff3d6' : '#fffaf0') + '" stroke="#c9b08a" stroke-width="1.5"/>';
+        if (g[r][k] >= 0) t += '<g transform="translate(' + (92 + k * 36) + ' ' + (30 + r * 36) + ') scale(.8)">' + ic[g[r][k]] + '</g>';
+      }
+      return fundo('#3aa6dd', '#6cc1ef') + t + '<rect x="90" y="28" width="144" height="144" fill="none" stroke="#22303c" stroke-width="4"/><path d="M162 28 V172 M90 100 H234" stroke="#22303c" stroke-width="3"/>' +
+        '<rect x="162" y="100" width="36" height="36" fill="none" stroke="#ffc83a" stroke-width="5"/>';
+    },
+    'domino': function () {
+      var peca = function (x, y, rot, a, b) {
+        var p = function (cx, n) { var pos = { 1: [[0, 0]], 2: [[-8, -8], [8, 8]], 3: [[-8, -8], [0, 0], [8, 8]], 5: [[-8, -8], [8, -8], [0, 0], [-8, 8], [8, 8]], 6: [[-8, -9], [8, -9], [-8, 0], [8, 0], [-8, 9], [8, 9]] }[n]; return pos.map(function (q) { return C(cx + q[0], q[1], 4, '#22303c'); }).join(''); };
+        return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"><rect x="-56" y="-28" width="112" height="56" rx="10" fill="#fffaf0" stroke="#22303c" stroke-width="3.5"/><path d="M0 -20 V20" stroke="#22303c" stroke-width="2.4"/>' + p(-28, a) + p(28, b) + '</g>';
+      };
+      return fundo('#2f7a3a', '#3f9a4a') + peca(86, 70, -8, 2, 5) + peca(180, 98, 6, 5, 3) + peca(140, 150, -3, 3, 6) + '<circle cx="272" cy="52" r="20" fill="#ffc83a" stroke="#22303c" stroke-width="3"/>' + TX(272, 61, '?', 26, '#22303c');
+    },
+    'pontos': function () {
+      var P = [[110, 156], [110, 66], [140, 100], [170, 46], [200, 100], [230, 66], [230, 156]];
+      return fundo('#ffd54a', '#ffe48a') + R(40, 20, 240, 166, '#fffaf0', 18) +
+        '<path d="M' + P.slice(0, 5).map(function (p) { return p.join(' '); }).join(' L') + '" fill="none" stroke="#22303c" stroke-width="4" stroke-linejoin="round"/>' +
+        P.map(function (p, i) { return C(p[0], p[1], 7, i < 5 ? '#22303c' : '#e8503a') + TX(p[0] + (i === 0 || i === 6 ? 0 : 0), p[1] + (p[1] > 120 ? 24 : -12), String(i + 1), 16, '#22303c'); }).join('') +
+        '<g transform="translate(252 150) rotate(30)"><rect x="-6" y="-48" width="12" height="44" fill="#ffc83a" stroke="#22303c" stroke-width="3"/><path d="M-6 -4 L0 8 L6 -4Z" fill="#e3a857" stroke="#22303c" stroke-width="3"/></g>';
+    },
+    'escape': function () {
+      return fundo('#5e4a3c', '#7a5e4a') + '<rect x="110" y="30" width="100" height="160" rx="6" fill="#7a4a24" stroke="#22303c" stroke-width="4"/><path d="M136 36 V186 M160 36 V186 M184 36 V186" stroke="#5e3a1e" stroke-width="3"/>' +
+        '<path d="M146 96 V80 Q160 62 174 80 V96" fill="none" stroke="#22303c" stroke-width="6"/><rect x="136" y="94" width="48" height="40" rx="6" fill="#ffc83a" stroke="#22303c" stroke-width="4"/>' +
+        TX(160, 122, '5 3 7', 15, '#22303c') + d.rolo(60, 160, 1.2) + '<g transform="translate(262 168)"><path d="M-9 -44 H9 L6 -36 Q20 -26 20 -12 Q20 0 0 0 Q-20 0 -20 -12 Q-20 -26 -6 -36Z" fill="#c9774a" stroke="#22303c" stroke-width="3"/></g>';
+    },
     'quem-disse': function () { return fundo('#e8503a', '#f07a62') + '<path d="M50 40 H270 Q286 40 286 56 V120 Q286 136 270 136 H130 L96 166 L104 136 H50 Q34 136 34 120 V56 Q34 40 50 40Z" fill="#fff" stroke="#22303c" stroke-width="4"/>' + TX(160, 108, '“ ? ”', 52, '#e8503a'); },
     'ovelha-perdida': function () { return d.ceu('day') + d.morros(100, '#a9d692', '#86bb6c') + d.chao(130, '#8cc56b') + d.ovelha(200, 168, 1.3) + d.arbusto(232, 178, 1.3) + '<circle cx="110" cy="100" r="34" fill="#bfe6ff" fill-opacity=".5" stroke="#22303c" stroke-width="7"/><path d="M134 124 L166 156" stroke="#22303c" stroke-width="12" stroke-linecap="round"/>'; },
     'pesca': function () { return d.ceu('day') + d.mar(90, '#2f86c6') + '<rect y="100" width="320" height="100" fill="#1f6fae" opacity=".35"/>' + d.barco(150, 96, 1.1, true) + '<path d="M120 140 Q160 190 200 140Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/>' + d.peixe(80, 160, 1.1, '#f08a3a') + d.peixe(240, 150, 1.2, '#ffd23a', true) + d.peixe(160, 176, 1, '#e8503a'); },

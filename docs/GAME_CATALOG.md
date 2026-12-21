@@ -90,14 +90,14 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | C02 | Labirinto de Moisés | ✅ dentro de A03 (v64) | feito no motor mundo (caminhos do deserto), dentro da Jornada de Moisés; absorve B16 | 3 |
 | C03 | Labirinto da ovelha perdida | ✅ existe | é o Labirinto da ovelhinha | — |
 | C04 | Encontre as diferenças | 🆕 novo | duas cenas SVG com diferenças geradas | 2 |
-| C05 | Sudoku bíblico | 🆕 novo | 4×4 (crianças) e 6×6 com símbolos | 6 |
+| C05 | Sudoku bíblico | ✅ feito (v79) | 4×4 (crianças) e 6×6 com símbolos | 6 |
 | C06 | Sequência dos acontecimentos | ✅ existe | é a Ordem da história | — |
 | C07 | Versículo embaralhado | ✅ existe | é o Monte o versículo | — |
 | C08 | Complete a imagem | ✅ feito (v78) | `cena-busca` | 6 |
-| C09 | Dominó bíblico | 🆕 novo | `pares` | 6 |
+| C09 | Dominó bíblico | ✅ feito (v79) | `pares` | 6 |
 | C10 | Associação de símbolos | 🟡 parcial | modo do Ligue os pares | 6 |
 | C11 | Enigmas bíblicos | 🔀 → F10 | mesmo mecanismo de pistas | — |
-| C12 | Escape room bíblico | 🆕 novo | junta motores (`cena-busca`, `montar`, `escolha`) | 6 |
+| C12 | Escape room bíblico | ✅ feito (v79) | junta motores (`cena-busca`, `montar`, `escolha`) | 6 |
 | C13 | Memória sonora | 🔀 → H05 | mesmo motor `sequencia-som` | — |
 | C14 | Memória de personagens | ✅ existe | Jogo da memória (acrescentar baralho só de personagens) | 6 |
 | C15 | Memória de versículos | 🟡 parcial | Ligue os pares com versículo ↔ referência | 6 |
@@ -112,7 +112,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | D04 | Monte seu cenário bíblico | ✅ feito (v68) | `js/jogos/cenario.js` com o palco comum `js/nucleo/palco.js` (11 fundos, 55 figuras, 8 desafios); base do D02 e do D11 | 4 |
 | D05 | Cartões bíblicos | ✅ feito (v67) | "Estúdio de cartões" (`js/jogos/cartoes.js`), com D09 e D10 | 4 |
 | D06 | Pintura por números | ✅ v67 → D01 | modo do Colorir, em 6 desenhos (`NUMEROS` em `js/jogos.js`) | 4 |
-| D07 | Ligue os pontos | 🆕 novo | | 6 |
+| D07 | Ligue os pontos | ✅ feito (v79) | | 6 |
 | D08 | Desenho livre | ✅ v67 → D01 | "Tela em branco" com pincel e carimbos | 4 |
 | D09 | Marcador de Bíblia | ✅ v67 → D05 | | 4 |
 | D10 | Pergaminho | ✅ v67 → D05 | | 4 |

@@ -12,7 +12,7 @@ Os ~150 itens do catálogo usam poucas mecânicas. Cada uma vira **um motor** no
 | `montar` | tocar peças na ordem (palavras, cenas, dias) | Monte o versículo, Ordem da história | C06, C07, E05, E08, E12, E15 |
 | `pares` | ligar ou virar cartas iguais | Memória, Ligue os pares; `Painel.ligar` (v77) para ligar colunas dentro de um jogo | C09, C10, C14, C15, B06, E10, E11 |
 | `mundo` | andar pelo mapa, falar com guias, provas, itens | Aventura no tempo de Jesus | A01–A15, F02–F07 |
-| `cena-busca` (`js/nucleo/cena-busca.js`) | achar objetos escondidos numa ilustração | Ovelha perdida, Diferenças, Encontre no Éden, Objetos em Jerusalém | B03, B08, B19, C04, C08, F01–F07 |
+| `cena-busca` (`js/nucleo/cena-busca.js`) | achar objetos escondidos numa ilustração | Ovelha perdida, Diferenças, Encontre no Éden, Objetos em Jerusalém, Escape room | B03, B08, B19, C04, C08, F01–F07 |
 | `arcade` | pegar o que cai, desviar, conduzir | — (Balões e Relâmpago são parecidos) | B01, B02, B04, B05, B07, B12–B14, B16 |
 | `labirinto` | grade com caminho | Labirinto da ovelhinha | C02, C03, B16 |
 | `construir` | arrastar peças para o lugar certo, por etapas | Quebra-cabeça (parcial) | E09, G01–G10, B10 |
