@@ -2175,3 +2175,22 @@ html.calmo .mist-pistas li.nova, html.calmo .jg-arte.completa { animation: none 
 .esc-cad.errado { animation: treme-bt .4s }
 .esc-cad.aberto { background: #8fd17a }
 html.calmo .sdk-cel.novo svg, html.calmo .sdk-cel.errado, html.calmo .dmn-bt.errado .dmn-peca, html.calmo .pts-p.prox .bola, html.calmo .pts-fig, html.calmo .esc-cad.errado { animation: none }
+
+/* ===== Fase 6, lote 6 (v80): animais, profissões, objetos, linha do tempo ===== */
+.anm-q { animation: pulsa 1.4s infinite; transform-box: fill-box; transform-origin: center }
+.lt-barra { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; padding: clamp(12px, 2.4vw, 20px) clamp(18px, 3vw, 32px) 0 }
+.lt-barra span { display: grid; place-items: center; height: 26px; border-radius: 8px; border: 2px solid var(--c); background: rgba(255, 255, 255, .06); color: #fffaf0; font: 800 14px/1 "Baloo 2", sans-serif; opacity: .75 }
+.lt-barra span.acesa { background: var(--c); color: #fff; opacity: 1; text-shadow: 0 1px 0 rgba(0, 0, 0, .35) }
+.ltc-era { margin: 0 0 18px }
+.ltc-era h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 8px; font-size: clamp(17px, 2.6vw, 20px) }
+.ltc-era h4 span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; border: 2px solid var(--line); flex: none }
+.ltc-era h4 small { font: 700 14px Nunito, sans-serif; color: var(--soft) }
+.ltc-faixa { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; border-left: 6px solid var(--c); padding-left: 10px; scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
+.ltc-faixa::-webkit-scrollbar { height: 8px } .ltc-faixa::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; border: 2px solid #2a2350 } .ltc-faixa::-webkit-scrollbar-track { background: transparent }
+.ltc-cena { position: relative; flex: 0 0 150px; display: grid; gap: 4px; padding: 6px; border: 3px solid var(--line); border-radius: 14px; background: #fffaf0; color: #22303c; cursor: pointer; text-align: center; font: inherit; box-shadow: 0 4px 0 var(--sombra) }
+.ltc-cena svg { display: block; width: 100%; height: auto; border-radius: 8px }
+.ltc-cena small { font: 700 13px/1.2 Nunito, sans-serif; overflow-wrap: anywhere }
+.ltc-cena b { position: absolute; top: 2px; left: 2px; z-index: 1; min-width: 26px; padding: 0 5px; border-radius: 9px; background: var(--c); color: #fff; border: 2px solid var(--line); font: 800 13px/20px "Baloo 2", sans-serif }
+.ltc-cena.sel { outline: 4px solid var(--gold); outline-offset: 2px }
+.ltc-cena:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px }
+html.calmo .anm-q { animation: none }

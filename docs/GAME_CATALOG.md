@@ -137,11 +137,11 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | E12 | Os dez mandamentos | 🔀 → A03 | também sozinho, como `montar` | 3 |
 | E13 | Milagres de Jesus | ✅ feito (v77) | `escolha` com as cenas | 6 |
 | E14 | Parábolas e ensinamentos | ✅ feito (v77) | `pares` (história ↔ mensagem) | 6 |
-| E15 | Linha do tempo bíblica | 🟡 parcial | a Ordem da história com todas as 72 cenas e eras | 6 |
+| E15 | Linha do tempo bíblica | ✅ feito (v80) | a Ordem da história com todas as 72 cenas e eras | 6 |
 | E16 | Mapa bíblico interativo | ✅ feito (v72) | `js/nucleo/mapa.js`, em Meu progresso (`atividades#mapa`); é a tela do passaporte | 5 |
-| E17 | Profissões bíblicas | 🆕 novo | | 6 |
-| E18 | Animais da Bíblia | 🆕 novo | absorve H07 (sons da criação) | 6 |
-| E19 | Objetos da Bíblia | 🆕 novo | | 6 |
+| E17 | Profissões bíblicas | ✅ feito (v80) | | 6 |
+| E18 | Animais da Bíblia | ✅ feito (v80) | absorve H07 (sons da criação) | 6 |
+| E19 | Objetos da Bíblia | ✅ feito (v80) | | 6 |
 | E20 | Desafio de referências | ✅ feito (v77) | usa a Bíblia completa que já está no site | 6 |
 
 ## F. Investigação e exploração (motor `cena-busca` ou `mundo`)

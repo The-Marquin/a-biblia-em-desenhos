@@ -202,6 +202,18 @@ var CATALOGO = (function () {
     { id: 'arqueologo', nome: 'Arqueólogo bíblico', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
       desc: 'Escave com o pincel e encontre peças de verdade, como o Grande Rolo de Isaías e a Pedra de Pilatos, e saiba em que museu elas estão.', refs: 'Isaías 40:8', arquivo: 'js/jogos/arqueologo.js'
     },
+    { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
+      desc: 'As 72 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+    },
+    { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
+      desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'
+    },
+    { id: 'profissoes', nome: 'Profissões bíblicas', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
+      desc: 'Pescador, pastor, médico, juíza, copeiro do rei: descubra o trabalho de cada pessoa da Bíblia.', refs: 'Êxodo a Atos', arquivo: 'js/jogos/profissoes.js'
+    },
+    { id: 'objetos', nome: 'Objetos da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
+      desc: 'Um museu com objetos das histórias da Bíblia: a funda de Davi, o cesto de Moisés, as talhas de Caná. Em que história aparece cada um?', refs: 'Gênesis a João', arquivo: 'js/jogos/objetos.js'
+    },
     { id: 'frutos', nome: 'Frutos do Espírito', cat: 'agilidade', idades: 'pct', novo: '2026-12',
       desc: 'Colha os nove frutos do Espírito, fuja do que não é fruto dele e descubra cada fruto no dia a dia.', refs: 'Gálatas 5:22-23', arquivo: 'js/jogos/frutos.js', motores: ['js/nucleo/arcade.js'],
     },
@@ -277,6 +289,10 @@ var CONQUISTAS = [
   ['mestre-do-domino', 'Mestre do dominó', 'Monte a fileira do Dominó bíblico.', '🔗', function (p) { return p.fez('domino'); }],
   ['traco-a-traco', 'Traço a traço', 'Ligue os pontos de todas as figuras.', '✏️', function (p) { return p.fez('pontos'); }],
   ['saida-encontrada', 'Saída encontrada', 'Abra a porta do Escape room bíblico.', '🔓', function (p) { return p.fez('escape'); }],
+  ['viajante-do-tempo', 'Viajante do tempo', 'Passe pelas 9 épocas da Linha do tempo bíblica.', '⏳', function (p) { return p.fez('linha-tempo'); }],
+  ['animais-da-criacao', 'Animais da criação', 'Complete Animais da Bíblia.', '🐑', function (p) { return p.fez('animais'); }],
+  ['trabalho-para-deus', 'Trabalho para Deus', 'Complete Profissões bíblicas.', '🔨', function (p) { return p.fez('profissoes'); }],
+  ['guardiao-do-museu', 'Guardião do museu', 'Complete Objetos da Bíblia.', '🏺', function (p) { return p.fez('objetos'); }],
   ['detetive-da-biblia', 'Detetive da Bíblia', 'Descubra os personagens misteriosos.', '🕵️', function (p) { return p.fez('misterioso'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],

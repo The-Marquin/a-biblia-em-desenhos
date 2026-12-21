@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 80 — 21/12/2026
+- Fase 6, lote 6: quatro jogos novos de conhecimento bíblico (agora são 66 jogos).
+  - **Linha do tempo bíblica**: as 72 cenas da história em 9 épocas. Primeiro, dizer em que época aconteceu cada cena (a época acende na barra); depois, "o que aconteceu primeiro?"; no fim, a linha do tempo completa, com todas as cenas para tocar e ler.
+  - **Animais da Bíblia**: em cada história falta um animal (a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o grande peixe de Jonas, o galo de Pedro...); ao acertar, ele aparece na cena.
+  - **Profissões bíblicas**: o lugar de trabalho de cada pessoa desenhado (Pedro pescador, Davi pastor, Paulo fazedor de tendas, Lucas médico, Lídia vendedora de púrpura, Neemias copeiro do rei, Débora juíza...). Para os maiores, no fim liga-se cada pessoa ao seu trabalho.
+  - **Objetos da Bíblia**: um museu com 14 objetos (as trombetas de Jericó, a funda de Davi, o cesto de Moisés, as talhas de Caná, o cetro de Ester, a coroa de espinhos...) e a pergunta "em que história aparece?".
+- Conquistas novas: Viajante do tempo, Animais da criação, Trabalho para Deus e Guardião do museu.
+
 ## 79 — 21/12/2026
 - Fase 6, lote 5: quatro jogos novos de raciocínio e criatividade (agora são 62 jogos).
   - **Sudoku bíblico**: símbolos de histórias da Bíblia no lugar dos números (peixe, estrela, pão, pomba, uva e candeia). Tabuleiros 4×4 para os pequenos e 6×6 para os maiores, gerados na hora e sempre com uma só solução. Tem dica e funciona pelo teclado.
