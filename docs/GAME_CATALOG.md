@@ -93,7 +93,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | C05 | Sudoku bíblico | 🆕 novo | 4×4 (crianças) e 6×6 com símbolos | 6 |
 | C06 | Sequência dos acontecimentos | ✅ existe | é a Ordem da história | — |
 | C07 | Versículo embaralhado | ✅ existe | é o Monte o versículo | — |
-| C08 | Complete a imagem | 🆕 novo | `cena-busca` | 6 |
+| C08 | Complete a imagem | ✅ feito (v78) | `cena-busca` | 6 |
 | C09 | Dominó bíblico | 🆕 novo | `pares` | 6 |
 | C10 | Associação de símbolos | 🟡 parcial | modo do Ligue os pares | 6 |
 | C11 | Enigmas bíblicos | 🔀 → F10 | mesmo mecanismo de pistas | — |
@@ -149,15 +149,15 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
 | F01 | Detetive bíblico | 🆕 novo | pistas → qual é a história | 2 |
-| F02 | Encontre no Éden | 🆕 novo | `cena-busca` | 6 |
-| F03 | Objetos escondidos em Jerusalém | 🆕 novo | `cena-busca` | 6 |
+| F02 | Encontre no Éden | ✅ feito (v78) | `cena-busca` | 6 |
+| F03 | Objetos escondidos em Jerusalém | ✅ feito (v78) | `cena-busca` | 6 |
 | F04 | Mistérios da arca | 🔀 → A02 | | — |
 | F05 | Explorador do Egito | 🔀 → A03 / A08 | | — |
 | F06 | Explorador de Belém | 🔀 → A14 | | — |
 | F07 | Explorador do deserto | 🔀 → A03 | | — |
-| F08 | Arqueólogo bíblico | 🆕 novo | sempre separando achado arqueológico real de enfeite do jogo (ver diretrizes) | 6 |
+| F08 | Arqueólogo bíblico | ✅ feito (v78) | sempre separando achado arqueológico real de enfeite do jogo (ver diretrizes) | 6 |
 | F09 | Fragmentos do pergaminho | 🔀 → C07 | modo do Monte o versículo | — |
-| F10 | O personagem misterioso | 🟡 parcial | é o Quem sou eu? com pistas progressivas; absorve C11 | 6 |
+| F10 | O personagem misterioso | ✅ feito (v78) | é o Quem sou eu? com pistas progressivas; absorve C11 | 6 |
 
 ## G. Construção e simulação (motor `construir`)
 

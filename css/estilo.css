@@ -368,7 +368,7 @@ dialog.livro-aberto[open] { animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1) }
 
 /* ---------- animações dos desenhos ---------- */
 .cena { width: 100%; height: auto }
-.cena g[class^="an-"], .cena [class^="an-"] { transform-box: fill-box; transform-origin: center }
+.cena g[class^="an-"], .cena [class^="an-"], svg g[class^="an-"], svg [class^="an-"] { transform-box: fill-box; transform-origin: center }
 .an-gira { transform-box: view-box !important; animation: gira 70s linear infinite }
 .an-pulsa { animation: pulsa 3.2s ease-in-out infinite }
 .an-pisca { animation: pisca 2.6s ease-in-out infinite }
@@ -2081,3 +2081,25 @@ html.calmo .jr-bts .pisca, html.calmo .jr-treme, html.calmo .ab-estrela path { a
 @media (max-width: 420px) { .atnt-lado { padding: 10px; } .atnt-lado b { font-size: 15px } .atnt-ic { font-size: 38px } }
 html.calmo .atnt-carta { transition: none }
 html.calmo .atnt-carta.errado, html.calmo .par-bt.errado { animation: none }
+
+/* ---------- Fase 6, lote 4 (v78): completar, arqueólogo, personagem misterioso ---------- */
+.jg-arte.completa { animation: abrir .45s cubic-bezier(.3, 1.4, .5, 1) }
+.arq-cova svg { display: block; width: 100%; height: auto; max-height: 52vh; border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 6px 0 var(--sombra);
+  touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none }
+.arq-cova svg:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px }
+.arq-terra rect, .arq-terra circle { transition: fill .15s }
+.arq-ficha b { display: block; font: 800 clamp(19px, 4.4vw, 22px)/1.2 "Baloo 2", sans-serif; margin: 6px 0 8px }
+.arq-selo { display: inline-block; padding: 2px 12px; border-radius: 99px; background: #d8f3c9; color: #22303c; border: 2px solid var(--line); font-weight: 800; font-size: 14px }
+.arq-ficha dl { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 10px; margin: 0 0 8px }
+.arq-ficha dt { font-weight: 800; min-width: 0 }
+.arq-ficha dd { margin: 0; min-width: 0; overflow-wrap: anywhere }
+@media (max-width: 420px) { .arq-ficha dl { grid-template-columns: minmax(0, 1fr) } .arq-ficha dd { margin-bottom: 6px } }
+.mist-silh { transition: filter .8s ease, opacity .8s ease; filter: brightness(0); opacity: .82 }
+.mist-silh.revela { filter: none; opacity: 1 }
+.mist-pistas { margin: 0 0 12px; padding-left: 1.4em; display: grid; gap: 6px }
+.mist-pistas li { font-size: clamp(16px, 2.4vw, 18px); line-height: 1.4; overflow-wrap: anywhere }
+.mist-pistas li.nova { animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1); font-weight: 700 }
+.mist .btns { align-items: center; margin-bottom: 12px }
+.mist-vale { font-weight: 800; color: var(--soft) }
+html.calmo .mist-silh { transition: none }
+html.calmo .mist-pistas li.nova, html.calmo .jg-arte.completa { animation: none }

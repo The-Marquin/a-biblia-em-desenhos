@@ -201,6 +201,38 @@ var CAPAS = (function () {
         [72, 88, 104, 120, 136].map(function (y) { return '<path d="M58 ' + y + ' H140 M180 ' + y + ' H262" stroke="#c9b48a" stroke-width="4" stroke-linecap="round"/>'; }).join('') +
         '<g transform="translate(232 128)"><circle r="26" fill="#bfe6ff" fill-opacity=".55" stroke="#22303c" stroke-width="6"/><path d="M18 18 L38 38" stroke="#22303c" stroke-width="9" stroke-linecap="round"/></g>' + TX(100, 30, '3:16', 22, '#fff');
     },
+    'eden': function () {
+      return d.ceu('day') + d.sol(282, 36, 14) + d.morros(104, '#a9d692', '#86bb6c') + d.chao(126, '#8cc56b') +
+        '<path d="M140 126 C160 140 130 160 160 172 C190 184 180 196 200 200 L236 200 C212 190 226 176 196 164 C168 154 190 138 164 126Z" fill="#4aa3d8" stroke="#22303c" stroke-width="2.4"/>' +
+        d.arvore(70, 150, 1.5, '#e8503a') + d.palmeira(270, 150, .9) + d.leao(250, 188, .75, true) + d.girafa(214, 150, .8) + d.pomba(120, 56, .6) + d.ovelha(96, 186, .9) +
+        '<circle cx="182" cy="96" r="26" fill="#bfe6ff" fill-opacity=".45" stroke="#22303c" stroke-width="6"/><path d="M200 114 L224 138" stroke="#22303c" stroke-width="10" stroke-linecap="round"/>';
+    },
+    'jerusalem': function () {
+      return d.ceu('day') + d.morros(100, '#c9b98a', '#b5a47a') + d.muralha(0, 136, 320, 56) +
+        '<g transform="translate(250 136)"><rect x="-26" y="-70" width="52" height="70" fill="#d9b77a" stroke="#22303c" stroke-width="2.4"/><path d="M-14 0 V-34 a14 14 0 0 1 28 0 V0Z" fill="#5a3e26"/></g>' +
+        d.chao(136, '#d9c08a') + d.palmeira(30, 152, .9) + d.J(138, 176, { a: 'abertos', s: .7 }) + '<g transform="translate(140 190)">' + d.jumento(0, 0, 1) + '</g>' +
+        '<path d="M70 192 q8 -8 22 -6 q14 -3 22 6 q-8 6 -22 4 q-14 4 -22 -4Z" fill="#c94f4f" stroke="#22303c" stroke-width="2"/>' +
+        '<circle cx="236" cy="168" r="22" fill="#bfe6ff" fill-opacity=".45" stroke="#22303c" stroke-width="6"/><path d="M252 184 L272 200" stroke="#22303c" stroke-width="9" stroke-linecap="round"/>';
+    },
+    'completar': function () {
+      return fundo('#e4f2fb', '#cde6f6') + R(30, 26, 180, 122, '#7fc4e8', 10) + '<g transform="translate(30 26) scale(.5625 .61)">' + d.mar(110, '#2c5f8f') + '</g>' +
+        d.barco(80, 112, .75) + '<circle cx="164" cy="96" r="28" fill="#fffaf0" stroke="#22303c" stroke-width="3" stroke-dasharray="8 6"/>' + TX(164, 108, '?', 34) +
+        R(226, 60, 76, 76, '#fffaf0', 12) + '<g transform="translate(264 104) scale(.5)">' + d.baleia(0, 0, 1) + '</g>' +
+        '<path d="M222 100 C206 100 200 96 194 96" fill="none" stroke="#e8503a" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>' + estrelinha(46, 172, 11) + estrelinha(286, 172, 9);
+    },
+    'arqueologo': function () {
+      return '<rect width="320" height="200" fill="#e3cfa4"/>' + '<rect y="0" width="320" height="60" fill="#c9a77a"/><path d="M0 60 H320" stroke="#22303c" stroke-width="3"/>' +
+        '<path d="M70 80 L230 76 L234 150 L66 154Z" fill="#e8e2d6" stroke="#22303c" stroke-width="3"/>' +
+        ['TIVS PILATVS', 'ECTVS IVDAE'].map(function (t, i) { return '<text x="150" y="' + (110 + i * 22) + '" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="1" fill="#7a6a55">' + t + '</text>'; }).join('') +
+        [[12, 70, 40, 24], [240, 150, 70, 40], [10, 160, 80, 40], [250, 70, 60, 34]].map(function (r) { return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="6" fill="#9a7a54"/>'; }).join('') +
+        '<g transform="translate(268 132) rotate(-35)"><rect x="-3" y="-34" width="6" height="34" fill="#8a5a33" stroke="#22303c" stroke-width="2"/><rect x="-8" y="-46" width="16" height="14" rx="3" fill="#e8dcc6" stroke="#22303c" stroke-width="2"/></g>' +
+        R(16, 14, 160, 32, '#fffaf0', 16) + TX(96, 37, '✔ ' + BD.T('Achado real'), 14, '#2f7a3a');
+    },
+    'misterioso': function () {
+      return fundo('#3b3170', '#4b3f8a') + '<g style="filter: brightness(0)" opacity=".85">' + d.P(110, 186, { c: '#888', k: 1, h: 3, d: true, a: 'cajado', s: 1.5 }) + '</g>' +
+        TX(110, 84, '?', 40, '#ffc83a') + R(178, 36, 124, 128, '#f3e6c8', 12) +
+        [0, 1, 2].map(function (i) { return C(198, 66 + i * 34, 9, i < 2 ? '#ffc83a' : '#fffaf0') + '<path d="M214 ' + (66 + i * 34) + ' h' + (70 - i * 16) + '" stroke="#7a6a55" stroke-width="5" stroke-linecap="round"/>'; }).join('');
+    },
     'quem-disse': function () { return fundo('#e8503a', '#f07a62') + '<path d="M50 40 H270 Q286 40 286 56 V120 Q286 136 270 136 H130 L96 166 L104 136 H50 Q34 136 34 120 V56 Q34 40 50 40Z" fill="#fff" stroke="#22303c" stroke-width="4"/>' + TX(160, 108, '“ ? ”', 52, '#e8503a'); },
     'ovelha-perdida': function () { return d.ceu('day') + d.morros(100, '#a9d692', '#86bb6c') + d.chao(130, '#8cc56b') + d.ovelha(200, 168, 1.3) + d.arbusto(232, 178, 1.3) + '<circle cx="110" cy="100" r="34" fill="#bfe6ff" fill-opacity=".5" stroke="#22303c" stroke-width="7"/><path d="M134 124 L166 156" stroke="#22303c" stroke-width="12" stroke-linecap="round"/>'; },
     'pesca': function () { return d.ceu('day') + d.mar(90, '#2f86c6') + '<rect y="100" width="320" height="100" fill="#1f6fae" opacity=".35"/>' + d.barco(150, 96, 1.1, true) + '<path d="M120 140 Q160 190 200 140Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/>' + d.peixe(80, 160, 1.1, '#f08a3a') + d.peixe(240, 150, 1.2, '#ffd23a', true) + d.peixe(160, 176, 1, '#e8503a'); },

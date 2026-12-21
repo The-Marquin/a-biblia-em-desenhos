@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 78 — 21/12/2026
+- Fase 6, lote 4: cinco jogos novos de observação e descoberta (agora são 58 jogos).
+  - **Encontre no Éden** (Gênesis 2–3): os animais que Adão nomeou, o rio, o ouro e a pedra de ônix de Havilá, e a promessa de Gênesis 3:15.
+  - **Objetos escondidos em Jerusalém**: a última semana de Jesus em quatro cenas (a entrada na cidade, o templo, a última ceia e o túmulo vazio).
+  - **Complete a imagem**: dez cenas da Bíblia sem uma parte; escolhe-se a peça desenhada certa e a cena aparece completa.
+  - **Arqueólogo bíblico**: escavar com o pincel e achar peças reais (Grande Rolo de Isaías, Inscrição de Siloé, Pedra de Pilatos, Ossuário de Caifás, Estela de Tel Dan, Cilindro de Ciro e Prisma de Senaqueribe), com o lugar, o ano e o museu de cada uma.
+  - **O personagem misterioso**: uma silhueta e cinco pistas; quanto menos pistas, mais pontos. São 18 personagens.
+- Conquistas novas: Explorador do Éden, Testemunha em Jerusalém, Olhos atentos, Arqueólogo da Bíblia e Detetive da Bíblia.
+- Correção: nos desenhos fora das cenas da história, o bater de asas da pomba e o fogo ficavam fora do lugar; agora mexem no lugar certo.
+
 ## 77 — 21/12/2026
 - Fase 6, lote 3: cinco jogos novos de conhecimento bíblico (agora são 53 jogos).
   - **Os doze apóstolos** (Lucas 6, Marcos 1 e 3, Atos 1): ligar cada apóstolo ao que a Bíblia conta dele, o chamado dos pescadores e a escolha de Matias. Dá os doze no álbum.
