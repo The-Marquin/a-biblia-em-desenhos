@@ -2194,3 +2194,75 @@ html.calmo .sdk-cel.novo svg, html.calmo .sdk-cel.errado, html.calmo .dmn-bt.err
 .ltc-cena.sel { outline: 4px solid var(--gold); outline-offset: 2px }
 .ltc-cena:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px }
 html.calmo .anm-q { animation: none }
+
+/* ===== Fase 6, lote 8 (v82): música ===== */
+.mus, .mel { max-width: 760px; margin: 0 auto }
+.mus-aviso { margin: 0 0 12px; padding: 12px 14px; border: 2.5px solid var(--line); border-radius: 14px; background: #fff3c4; color: #22303c; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+.mus-aviso p { margin: 0; flex: 1 1 200px; font-weight: 700 }
+.mus-abas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 12px }
+.mus-abas [aria-selected="true"] { background: var(--gold); color: #22303c }
+.mus-ficha { display: grid; grid-template-columns: minmax(90px, 160px) minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border: 2.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--sombra) }
+.mus-ficha svg { width: 100%; height: auto; display: block }
+.mus-ficha h3 { margin: 0 0 4px; font-size: clamp(18px, 3vw, 22px) }
+.mus-ficha p { margin: 0 0 8px }
+.mus-ficha .btns { margin: 0 }
+@media (max-width: 420px) { .mus-ficha { grid-template-columns: minmax(0, 1fr) } .mus-ficha svg { max-width: 200px; margin: 0 auto } }
+.mus-dica { color: #fff; text-align: center; margin: 10px 0 0; font-size: 15px }
+.mus-palco { margin-top: 14px }
+.mus-inst { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; touch-action: none; user-select: none; -webkit-user-select: none }
+.mus-n { position: relative; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; font: 800 13px/1 Nunito, sans-serif; color: #22303c; -webkit-tap-highlight-color: transparent }
+.mus-n span { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); white-space: nowrap; pointer-events: none }
+.mus-n.luz { outline: 4px solid var(--gold); outline-offset: 1px; z-index: 1 }
+.mus-n:focus-visible { outline: 4px solid #fff; outline-offset: 1px }
+/* harpa: moldura de madeira e cordas douradas, mais longas nos sons graves */
+.mus-inst.pele-harpa { padding: 14px 14px 0; border: 8px solid #8a5a33; border-bottom: 0; border-radius: 60px 60px 10px 10px; background: linear-gradient(#3b3150, #2a2350); gap: 0 }
+.mus-inst.pele-harpa .mus-n { height: 230px }
+.mus-inst.pele-harpa .mus-n::before { content: ""; position: absolute; left: 50%; bottom: 26px; width: 3px; height: calc(200px - var(--k) * 90px); transform: translateX(-50%); background: linear-gradient(#ffe7a0, #e3b23c); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25) }
+.mus-inst.pele-harpa .mus-n span { color: #fff3c4 }
+.mus-inst.pele-harpa .mus-n.toca::before { animation: corda .5s }
+.mus-inst.pele-harpa .mus-n.luz { outline-offset: -4px; border-radius: 10px; background: rgba(255, 200, 58, .18) }
+@keyframes corda { 0%, 100% { transform: translateX(-50%) } 20% { transform: translateX(-30%) } 40% { transform: translateX(-70%) } 60% { transform: translateX(-40%) } 80% { transform: translateX(-60%) } }
+/* flauta: furos numa flauta de madeira */
+.mus-inst.pele-flauta { padding: 10px 14px 6px 30px; border: 3px solid var(--line); border-radius: 999px; background: linear-gradient(#e7b874, #c98d48); box-shadow: 0 5px 0 var(--sombra) }
+.mus-inst.pele-flauta { gap: 2px }
+.mus-inst.pele-flauta .mus-n { height: 74px }
+.mus-inst.pele-flauta .mus-n::before { content: ""; position: absolute; left: 50%; top: 4px; width: min(30px, 100%); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #5a4030, #2a1c14 70%); box-shadow: inset 0 3px 4px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .35) }
+.mus-inst.pele-flauta .mus-n span { bottom: 4px; font-size: 12px; color: #3b230f }
+.mus-inst.pele-flauta .mus-n.luz { outline-offset: -2px; border-radius: 12px; background: rgba(255, 255, 255, .25) }
+.mus-inst.pele-flauta .mus-n.toca { animation: furo .35s }
+@keyframes furo { 50% { transform: scale(1.15) } }
+/* teclado */
+.mus-inst.pele-teclado { gap: 2px; padding: 8px; border: 3px solid var(--line); border-radius: 14px; background: #3b3150 }
+.mus-inst.pele-teclado .mus-n { height: 170px; border-radius: 0 0 10px 10px; background: linear-gradient(#fffaf0 80%, #e9dcc0); box-shadow: inset 0 -6px 0 #d9cba8 }
+.mus-inst.pele-teclado .mus-n.toca { animation: tecla .25s }
+@keyframes tecla { 50% { background: #ffe7a0; box-shadow: inset 0 -2px 0 #d9cba8 } }
+.mus-n.toca span { animation: furo .35s }
+/* percussão */
+.mus-perc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.mus-pad { display: grid; justify-items: center; gap: 4px; padding: 8px; border: 3px solid var(--line); border-radius: 16px; background: #fff8e6; color: #22303c; font: 800 15px/1.15 Nunito, sans-serif; box-shadow: 0 5px 0 var(--sombra); cursor: pointer; touch-action: manipulation; overflow-wrap: anywhere }
+.mus-pad svg { width: 100%; max-width: 180px; height: auto }
+.mus-pad.toca { animation: furo .3s }
+.ins-ouvir { justify-content: center; margin: 0 0 10px }
+/* memória musical */
+.mm-msg { text-align: center; font-weight: 800; min-height: 1.4em; margin: 8px 0 }
+.mm-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; margin: 0 auto }
+.mm-pad { display: grid; justify-items: center; gap: 4px; padding: 10px; border: 3px solid var(--line); border-radius: 20px; background: var(--c); color: #22303c; font: 800 15px/1.15 Nunito, sans-serif; box-shadow: 0 6px 0 var(--sombra); cursor: pointer; touch-action: manipulation; filter: saturate(.75) brightness(.92); transition: transform .08s; overflow-wrap: anywhere }
+.mm-pad svg { width: 100%; max-width: 160px; height: auto }
+.mm-pad:disabled { cursor: default }
+.mm-pad.luz { filter: none; transform: scale(1.05); box-shadow: 0 0 0 5px #fff, 0 0 26px 8px var(--c) }
+.mm-dica { text-align: center; font-size: 14px; opacity: .85; margin: 12px 0 0 }
+/* aprenda melodias */
+.mel-intro { color: #fff; text-align: center }
+.mel-lista { display: grid; gap: 10px }
+.mel-item { display: grid; gap: 2px; text-align: left; padding: 12px 14px; border: 3px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--sombra); cursor: pointer; font: inherit }
+.mel-item b { font-size: 18px } .mel-item small { opacity: .8 }
+.mel-topo { margin: 0 0 6px }
+.mel-titulo { color: #fff; text-align: center; margin: 4px 0 2px; font-size: clamp(22px, 4vw, 28px) }
+.mel-cred { color: #fff; opacity: .8; text-align: center; margin: 0 0 10px; font-size: 14px }
+.mel-verso { margin: 0 0 12px; padding: 10px 14px; border-left: 5px solid var(--gold); background: rgba(255, 255, 255, .08); color: #fff; border-radius: 10px; font-style: italic }
+.mel-verso .chip { font-style: normal; margin-top: 6px }
+.mel-bts { justify-content: center }
+.mel-barra { height: 10px; margin: 12px 0 6px; border-radius: 999px; background: rgba(255, 255, 255, .15); overflow: hidden }
+.mel-barra i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s }
+.mel-msg { color: #fff; text-align: center; font-weight: 700; min-height: 1.4em; margin: 0 }
+html.calmo .mus-n.toca::before, html.calmo .mus-n.toca, html.calmo .mus-pad.toca, html.calmo .mus-n.toca span { animation: none }

@@ -89,7 +89,7 @@ Plano aprovado pelo dono em 20/12/2026, em 9 lotes (D11 já existe desde a v68, 
 - ✅ Lote 5, v79: C05 Sudoku bíblico, C09 Dominó bíblico, D07 Ligue os pontos, C12 Escape room bíblico
 - ✅ Lote 6, v80: E17 Profissões, E18 Animais, E19 Objetos, E15 Linha do tempo completa
 - ✅ Lote 7, v81: G02 Templo de Salomão, G04 Tabernáculo, G05 Cidade bíblica, G10 Jardim da criação
-- ⬜ Lote 8, v82: H01 Instrumento virtual, H04 Identifique os instrumentos, H05 Memória musical, H06 Aprenda melodias (só domínio público ou originais)
+- ✅ Lote 8, v82: H01 Instrumento virtual, H04 Identifique os instrumentos, H05 Memória musical, H06 Aprenda melodias (só domínio público ou originais)
 - ⬜ Lote 9, v83: B04 Corrida pelo deserto, B07 O bom pastor, D12 Livro ilustrado, I14 Diário de oração (só no aparelho)
 
 ## Fora do plano (decidido)

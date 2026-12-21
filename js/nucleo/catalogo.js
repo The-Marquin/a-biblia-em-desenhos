@@ -65,6 +65,12 @@ var CATALOGO = (function () {
     { id: 'cartoes', nome: 'Estúdio de cartões', cat: 'criar', idades: 'pct', destaque: true, novo: '2027-01',
       desc: 'Faça um cartão, um marcador de Bíblia ou um pergaminho com um versículo, um desenho e a cor que quiser. Salve a imagem ou imprima para dar de presente.', refs: 'Salmos 119:105', arquivo: 'js/jogos/cartoes.js', motores: ['js/versiculo-dia.js'],
     },
+    { id: 'instrumento', nome: 'Toque um instrumento', cat: 'criar', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'A harpa de dez cordas de Davi, a flauta, o teclado e a percussão (tamborim, címbalos, shofar e campainhas de ouro). Toque à vontade.', refs: 'Salmos 150', arquivo: 'js/jogos/instrumento.js', motores: ['js/nucleo/musica.js']
+    },
+    { id: 'melodias', nome: 'Aprenda melodias', cat: 'criar', idades: 'pct', novo: '2026-12',
+      desc: 'Ouça uma melodia e aprenda a tocar seguindo a luz das teclas. Só melodias antigas, em domínio público, ou feitas para o site.', refs: 'Salmos 23, 100 e 150', arquivo: 'js/jogos/melodias.js', motores: ['js/nucleo/musica.js']
+    },
     { id: 'templo', nome: 'Construa o templo de Salomão', cat: 'criar', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'No monte Moriá, construa o templo parte por parte: o alicerce, as paredes, o pórtico, as colunas Jaquim e Boaz e o mar de bronze.', refs: '1 Reis 5–8', arquivo: 'js/jogos/templo.js', motores: ['js/nucleo/construir.js']
     },
@@ -199,6 +205,9 @@ var CATALOGO = (function () {
     { id: 'completar', nome: 'Complete a imagem', cat: 'raciocinio', idades: 'pct', novo: '2026-12',
       desc: 'Falta uma parte em cada desenho de uma história da Bíblia. Escolha a peça certa e veja a cena completa.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/completar.js'
     },
+    { id: 'memoria-musical', nome: 'Memória musical', cat: 'raciocinio', idades: 'pct', novo: '2026-12',
+      desc: 'Os instrumentos tocam uma sequência que cresce a cada rodada. Ouça com atenção e repita na mesma ordem.', refs: 'Salmos 96:1', arquivo: 'js/jogos/memoria-musical.js', motores: ['js/nucleo/musica.js']
+    },
     { id: 'sudoku', nome: 'Sudoku bíblico', cat: 'raciocinio', idades: 'pct', novo: '2026-12',
       desc: 'Complete o tabuleiro com peixes, estrelas, pães, pombas, uvas e candeias, sem repetir nenhum na linha, na coluna ou no quadrado.', refs: 'Lucas 5 · Mateus 2 · João 6', arquivo: 'js/jogos/sudoku.js'
     },
@@ -210,6 +219,9 @@ var CATALOGO = (function () {
     },
     { id: 'arqueologo', nome: 'Arqueólogo bíblico', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
       desc: 'Escave com o pincel e encontre peças de verdade, como o Grande Rolo de Isaías e a Pedra de Pilatos, e saiba em que museu elas estão.', refs: 'Isaías 40:8', arquivo: 'js/jogos/arqueologo.js'
+    },
+    { id: 'instrumentos', nome: 'Identifique os instrumentos', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
+      desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
       desc: 'As 72 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
@@ -305,6 +317,10 @@ var CONQUISTAS = [
   ['construtor-do-templo', 'Construtor do templo', 'Construa o templo de Salomão.', '🏛️', function (p) { return p.fez('templo'); }],
   ['morada-de-deus', 'Morada no meio do povo', 'Monte o tabernáculo.', '⛺', function (p) { return p.fez('tabernaculo'); }],
   ['cidade-sobre-o-monte', 'Cidade sobre o monte', 'Construa uma cidade bíblica.', '🏘️', function (p) { return p.fez('cidade'); }],
+  ['harpa-de-davi', 'Harpa de Davi', 'Toque um instrumento.', '🎵', function (p) { return p.fez('instrumento'); }],
+  ['ouvido-de-musico', 'Ouvido de músico', 'Complete Identifique os instrumentos.', '👂', function (p) { return p.fez('instrumentos'); }],
+  ['memoria-de-musico', 'Memória de músico', 'Complete a Memória musical.', '🥁', function (p) { return p.estrelas('memoria-musical') >= 2; }],
+  ['primeira-melodia', 'Primeira melodia', 'Toque uma melodia inteira.', '🎼', function (p) { return p.fez('melodias'); }],
   ['detetive-da-biblia', 'Detetive da Bíblia', 'Descubra os personagens misteriosos.', '🕵️', function (p) { return p.fez('misterioso'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],

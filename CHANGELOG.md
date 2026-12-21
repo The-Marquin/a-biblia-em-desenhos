@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 82 — 21/12/2026
+
+Fase 6, lote 8: música. Quatro atividades novas (73 jogos no total), com sons feitos pelo próprio navegador, sem gravações:
+
+- **Toque um instrumento**: harpa de dez cordas (a harpa de Davi; dá para passar o dedo pelas cordas), flauta, teclado e percussão (tamborim, címbalos, shofar e as campainhas de ouro da veste do sacerdote), cada um com o texto da Bíblia onde aparece.
+- **Identifique os instrumentos**: ouça o som e escolha o instrumento.
+- **Memória musical**: os instrumentos tocam uma sequência que cresce a cada rodada.
+- **Aprenda melodias**: ouvir e praticar seguindo a luz das teclas; só melodias em domínio público (Brilha, brilha, estrelinha; Hino da alegria, de Beethoven; Noite feliz, de Gruber) ou feitas para o site (O Senhor é o meu pastor; Louvem o Senhor).
+- Motor novo `js/nucleo/musica.js`. O louvor abaixa enquanto um instrumento toca. Se os sons do site estiverem desligados, aparece um aviso com o botão "Ligar os sons".
+- Quatro conquistas novas: Harpa de Davi, Ouvido de músico, Memória de músico e Primeira melodia.
+
 ## 81 — 21/12/2026
 - Fase 6, lote 7: jogos de construir (agora são 69 jogos).
   - **Construa o templo de Salomão**: no monte Moriá, o templo é montado na ordem da obra (alicerce, paredes, telhado de cedro, pórtico, as colunas Jaquim e Boaz, o altar e o mar de bronze), com perguntas sobre a construção e a dedicação, quando a nuvem encheu o templo.

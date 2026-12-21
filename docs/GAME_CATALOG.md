@@ -178,12 +178,12 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
-| H01 | Piano virtual | 🆕 novo | junto com H02: um instrumento com "peles" (piano, harpa, flauta) | 6 |
-| H02 | Harpa de Davi | 🔀 → H01 | | 6 |
+| H01 | Piano virtual | ✅ feito (v82) | "Toque um instrumento": harpa de dez cordas, flauta, teclado e percussão | 6 |
+| H02 | Harpa de Davi | ✅ feito (v82), dentro de H01 | | 6 |
 | H03 | Desafio de ritmo | 🔀 → H05 | | — |
-| H04 | Identifique os instrumentos | 🆕 novo | sons sintetizados, sem gravações | 6 |
-| H05 | Memória musical | 🆕 novo | absorve C13 e H03 | 6 |
-| H06 | Aprenda melodias | 🆕 novo | **só** melodias de domínio público ou originais | 6 |
+| H04 | Identifique os instrumentos | ✅ feito (v82) | sons sintetizados, sem gravações | 6 |
+| H05 | Memória musical | ✅ feito (v82) | absorve C13 e H03 | 6 |
+| H06 | Aprenda melodias | ✅ feito (v82) | 5 melodias: 3 em domínio público (Brilha estrelinha, Hino da alegria, Noite feliz) e 2 originais | 6 |
 | H07 | Sons da criação | 🔀 → E18 | | — |
 | H08 | Histórias narradas | ✅ existe | as 72 cenas com narração e texto na tela | — |
 

@@ -267,6 +267,32 @@ var CAPAS = (function () {
         '<path d="M146 96 V80 Q160 62 174 80 V96" fill="none" stroke="#22303c" stroke-width="6"/><rect x="136" y="94" width="48" height="40" rx="6" fill="#ffc83a" stroke="#22303c" stroke-width="4"/>' +
         TX(160, 122, '5 3 7', 15, '#22303c') + d.rolo(60, 160, 1.2) + '<g transform="translate(262 168)"><path d="M-9 -44 H9 L6 -36 Q20 -26 20 -12 Q20 0 0 0 Q-20 0 -20 -12 Q-20 -26 -6 -36Z" fill="#c9774a" stroke="#22303c" stroke-width="3"/></g>';
     },
+    'instrumento': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+      return fundo('#2a2350', '#3b3170') + '<path d="M100 176 Q86 110 108 40 Q118 24 132 34 L140 46" fill="none" stroke="#8a5a33" stroke-width="12" stroke-linecap="round"/><path d="M200 176 Q216 110 194 40 Q184 24 170 34 L162 46" fill="none" stroke="#8a5a33" stroke-width="12" stroke-linecap="round"/>' +
+        '<path d="M126 46 H176" stroke="#6b4426" stroke-width="10" stroke-linecap="round"/><path d="M90 150 Q150 196 210 150 L206 182 Q150 200 94 182Z" fill="#a0703f" ' + k + '/>' +
+        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { var x = 118 + i * 7.3; return '<path d="M' + x.toFixed(1) + ' 50 L' + (x + (i - 4.5) * 1.2).toFixed(1) + ' 168" stroke="#f2cf5b" stroke-width="1.8"/>'; }).join('') +
+        '<text x="254" y="78" font-size="40" fill="#ffc83a">♪</text><text x="40" y="120" font-size="34" fill="#7cc6f2">♫</text><text x="246" y="150" font-size="30" fill="#ff9ab0">♩</text>';
+    },
+    'melodias': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4"';
+      return fundo('#2a2350', '#3b3170') + '<rect x="30" y="112" width="260" height="70" rx="8" fill="#3b3150" ' + k + '/>' +
+        [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<rect x="' + (38 + i * 31.5) + '" y="118" width="29" height="58" rx="4" fill="' + (i === 4 ? '#ffe7a0' : '#fffaf0') + '" ' + k + '/>'; }).join('') +
+        '<path d="M50 70 Q90 30 130 64 T210 54 T290 70" fill="none" stroke="#ffc83a" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>' +
+        [[60, 62], [110, 46], [160, 62], [210, 50], [262, 64]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="9" ry="7" fill="#ffc83a" ' + k + '/><path d="M' + (p[0] + 8) + ' ' + p[1] + ' V' + (p[1] - 30) + '" ' + k + '/>'; }).join('');
+    },
+    'instrumentos': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return fundo('#fff3c4', '#ffe1a8') + '<path d="M30 120 Q80 136 140 104 Q176 80 186 46 L202 54 Q194 96 154 124 Q96 160 28 140Z" fill="#e8d2a6" ' + k + '/>' +
+        '<ellipse cx="240" cy="150" rx="56" ry="17" fill="#a0703f" ' + k + '/><ellipse cx="240" cy="136" rx="56" ry="17" fill="#f3e3c3" ' + k + '/>' +
+        '<path d="M222 40 H254 L268 22 V86 L254 68 H222Z" fill="#fffaf0" ' + k + '/>' + [0, 1].map(function (i) { return '<path d="M' + (278 + i * 14) + ' ' + (36 - i * 8) + ' q' + (10 + i * 4) + ' ' + (18 + i * 8) + ' 0 ' + (36 + i * 16) + '" fill="none" stroke="#e8503a" stroke-width="5" stroke-linecap="round"/>'; }).join('') +
+        '<text x="90" y="186" font-size="34" fill="#22303c">?</text>';
+    },
+    'memoria-musical': function () {
+      return fundo('#2a2350', '#3b3170') + [['#3aa6dd', 40, 26], ['#2fbf4a', 166, 26], ['#e8503a', 40, 108], ['#ffc83a', 166, 108]].map(function (p, i) {
+        return '<rect x="' + p[1] + '" y="' + p[2] + '" width="114" height="70" rx="16" fill="' + p[0] + '" stroke="#22303c" stroke-width="3"' + (i === 3 ? ' style="filter:drop-shadow(0 0 10px #ffc83a)"' : ' opacity=".8"') + '/>';
+      }).join('') + TX(97, 72, '♪', 36, '#fff') + TX(223, 72, '♫', 36, '#fff') + TX(97, 154, '♩', 36, '#fff') + TX(223, 154, '♬', 36, '#22303c');
+    },
     'templo': function () {
       var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
       return d.ceu('day') + d.sol(40, 36, 14) + d.morros(160, '#c9d6a0', '#a8c27e') + '<path d="M0 180 Q160 166 320 180 V200 H0Z" fill="#d9c08a" ' + k + '/>' +

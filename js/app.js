@@ -1151,7 +1151,7 @@
       pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/></svg>'
     };
     const aberta = () => !!caixa && caixa.classList.contains('aberta');
-    function vozDaMoldura() { try { const w = aberta() && moldura.contentWindow; return !!(w && w.Interacao && w.Interacao.falando()); } catch (e) { return false; } }
+    function vozDaMoldura() { try { const w = aberta() && moldura.contentWindow; return !!(w && ((w.Interacao && w.Interacao.falando()) || (w.Musica && w.Musica.tocando()))); } catch (e) { return false; } }
     function atualizarBarra() {
       const p = ativo();
       const falando = !p && VOZ.falando();
@@ -1176,7 +1176,7 @@
     }
     /* a cada instante: abaixa o louvor enquanto alguém lê em voz alta (aqui ou dentro da moldura) e atualiza a barrinha */
     setInterval(() => {
-      const lendo = VOZ.falando() || vozDaMoldura();
+      const lendo = VOZ.falando() || (window.Musica && Musica.tocando()) || vozDaMoldura();
       PLAYERS.forEach((p) => p.abaixar(lendo));
       atualizarBarra();
     }, 300);
