@@ -1799,3 +1799,102 @@ html.apresentando .painel-jogo { max-width: 1200px }
 .ap-barra { position: fixed; top: 10px; right: 10px; z-index: 1500; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; max-width: calc(100% - 20px); padding: 6px; border-radius: 999px; background: #2a2350; border: 2.5px solid var(--line); box-shadow: 0 4px 0 var(--sombra) }
 .ap-barra span { color: #fff; font-weight: 800; min-width: 3.2em; text-align: center; font-size: 14px }
 .ap-barra .chip { padding-block: 4px }
+
+/* ---------- ferramentas do professor (js/professor-ferramentas.js) ---------- */
+.pf-abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0 }
+.pf-abas .chip[aria-selected=true] { background: var(--sand); color: #22303c }
+.pf-grupo { margin: 14px 0 0 }
+.pf-leg { font-weight: 800; margin: 0 0 6px; display: block }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 8px }
+.pf-input { width: 100%; font: 600 16px Nunito, sans-serif; padding: 8px 12px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink) }
+textarea.pf-input { resize: vertical; min-height: 90px }
+.pf-sel select { width: 100%; font: 700 16px Nunito, sans-serif; padding: 8px 10px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink) }
+.pf-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 12px }
+.pf-acoes { margin: 18px 0 8px; align-items: center }
+.pf-conta { font-weight: 700; color: var(--soft) }
+.pf-previa { position: relative; max-height: 640px; overflow: auto; border: 3px solid var(--line); border-radius: 16px; background: #e9e4d8; padding: 12px; scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
+.pf-previa::-webkit-scrollbar { width: 10px }
+.pf-previa::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; border: 2px solid #2a2350 }
+.pf-previa::-webkit-scrollbar-track { background: transparent }
+.pf-previa::-webkit-scrollbar-button { display: none }
+.pf-previa .pf-folha { background: #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); padding: clamp(14px, 4vw, 40px); margin: 0 auto 14px; max-width: 800px }
+#pf-impressao { display: none }
+/* a folha: sempre como papel (tinta escura no fundo branco) */
+.pf-folha, .pf-cert { color: #22303c; font: 15px/1.45 Nunito, Arial, sans-serif; color-scheme: light }
+.pf-folha a { color: #1f6fa8 }
+.pf-cab { border-bottom: 2.5px solid #22303c; margin-bottom: 12px; padding-bottom: 8px }
+.pf-cab h1 { font: 900 26px/1.15 "Baloo 2", Nunito, Arial, sans-serif; margin: 0; color: #22303c }
+.pf-sobre { margin: 0; font-weight: 800; color: #8a6a1c; text-transform: uppercase; font-size: 13px; letter-spacing: .04em }
+.pf-campos { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px }
+.pf-campos span { display: flex; align-items: flex-end; gap: 4px; flex: 1 1 150px }
+.pf-campos span:first-child { flex-basis: 100% }
+.pf-campos i { flex: 1; border-bottom: 1.5px solid #22303c; height: 1.2em }
+.pf-parte { margin: 14px 0; break-inside: auto }
+.pf-parte h2 { font: 800 19px "Baloo 2", Nunito, Arial, sans-serif; margin: 0 0 2px; color: #22303c }
+.pf-instr { margin: 0 0 8px; font-style: italic; color: #56636e }
+.pf-q { margin: 0; padding-left: 1.6em }
+.pf-q > li { margin: 0 0 9px; break-inside: avoid }
+.pf-q p { margin: 0 }
+.pf-ops { list-style: none; padding: 0; margin: 3px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px }
+.pf-vf > li { list-style-position: outside }
+.pf-caixa { display: inline-block; width: 1.4em; height: 1.4em; border: 2px solid #22303c; border-radius: 4px; vertical-align: middle; margin-right: 6px; flex: none }
+.pf-lacuna { display: inline-block; min-width: 6em; border-bottom: 1.5px solid #22303c }
+.pf-banco { border: 2px dashed #8a6a1c; border-radius: 10px; padding: 6px 10px; font-weight: 700; margin: 6px 0 10px; text-align: center }
+.pf-pares { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px }
+.pf-pares ol, .pf-pares ul { margin: 0; padding-left: 1.6em }
+.pf-pares ul { list-style: none; padding-left: 0 }
+.pf-pares li { margin-bottom: 7px; break-inside: avoid }
+.pf-dicas { margin: 0 0 4px; padding-left: 1.1em }
+.pf-linha { display: inline-block; min-width: 12em; border-bottom: 1.5px solid #22303c }
+.pf-caca { border-collapse: collapse; margin: 4px auto 6px }
+.pf-caca td { width: 1.9em; height: 1.9em; text-align: center; font: 800 16px "Courier New", monospace; border: 1px solid #c9c2b0 }
+.pf-caca td.on { background: #ffe38a; outline: 1.5px solid #22303c }
+.pf-gab .pf-q > li { margin-bottom: 3px }
+.pf-gab small, .pf-q small { color: #56636e }
+.pf-rod { margin-top: 16px; padding-top: 6px; border-top: 1px solid #c9c2b0; font-size: 11px; color: #56636e; text-align: center }
+.pf-plano-arte { border: 2.5px solid #22303c; border-radius: 12px; overflow: hidden; max-width: 420px; margin: 0 auto 10px }
+.pf-plano-arte svg { display: block; width: 100%; height: auto }
+.pf-dl { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 12px; margin: 0 0 8px }
+.pf-dl dt { font-weight: 800 }
+.pf-dl dd { margin: 0 }
+.pf-folha h2 { font: 800 20px "Baloo 2", Nunito, Arial, sans-serif; margin: 12px 0 4px; color: #22303c }
+.pf-roteiro { padding-left: 1.5em; margin: 0 }
+.pf-roteiro > li { margin-bottom: 8px; break-inside: avoid }
+.pf-roteiro ul { margin: 2px 0; padding-left: 1.2em }
+.pf-min { display: inline-block; font-weight: 800; font-size: 13px; padding: 0 8px; border: 1.5px solid #22303c; border-radius: 999px; background: #fff3c4 }
+.pf-linhas-anot i { display: block; border-bottom: 1.5px solid #9a9384; height: 1.9em }
+.pf-anot { margin: 12px 0 0 }
+.pf-verso { background: #fff3c4; border: 2px solid #22303c; border-radius: 12px; padding: 8px 12px; margin: 0 0 10px }
+.pf-dias { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px }
+.pf-dias li { display: grid; grid-template-columns: auto 7.5em minmax(0, 1fr); gap: 8px; align-items: start; padding: 7px 10px; border: 2px solid #22303c; border-radius: 12px; break-inside: avoid }
+.pf-dias .pf-caixa { margin: 0 }
+.pf-ass-fam { display: flex; align-items: flex-end; gap: 6px; margin: 16px 0 4px }
+.pf-ass-fam i { flex: 1; border-bottom: 1.5px solid #22303c; height: 1.2em }
+.pf-traga { text-align: center; font-weight: 800; margin: 6px 0 0 }
+@media (max-width: 520px) { .pf-dias li { grid-template-columns: auto minmax(0, 1fr) } .pf-dias li > span:last-child { grid-column: 2 } .pf-dl { grid-template-columns: minmax(0, 1fr) } .pf-pares { grid-template-columns: minmax(0, 1fr) } }
+/* certificado: A4 deitado; as letras seguem a largura (cqw) */
+.pf-previa-cert { background: #e9e4d8 }
+.pf-cert { container-type: inline-size; width: 100%; max-width: 900px; aspect-ratio: 297 / 210; margin: 0 auto; background: #fffdf6; padding: 2.2cqw; box-shadow: 0 3px 10px rgba(0, 0, 0, .25) }
+.pf-cert-in { height: 100%; border: .9cqw double #b8902a; outline: .35cqw solid #22303c; outline-offset: .9cqw; border-radius: 1.6cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2cqw 5cqw; gap: .6cqw }
+.pf-cert p { margin: 0; font-size: 2.1cqw }
+.pf-cert-orn { width: 14cqw; height: auto }
+.pf-cert-igreja { font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #8a6a1c; font-size: 1.8cqw !important }
+.pf-cert h1 { font: 900 6.6cqw/1 "Baloo 2", Nunito, Arial, sans-serif; margin: 0; color: #b8902a; letter-spacing: .04em }
+.pf-cert-nome { font: 900 4.6cqw/1.1 "Baloo 2", Nunito, Arial, sans-serif !important; color: #22303c; border-bottom: .25cqw solid #b8902a; padding: 0 3cqw .4cqw; min-width: 55%; overflow-wrap: anywhere }
+.pf-cert-motivo { font-size: 2.4cqw !important; font-weight: 700 }
+.pf-cert blockquote { margin: .6cqw 0 0; font-style: italic; font-size: 1.7cqw; max-width: 80%; color: #56636e }
+.pf-cert cite { font-style: normal; font-weight: 800 }
+.pf-cert-ass { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: 2.2cqw; font-size: 1.7cqw; gap: 4cqw }
+.pf-ass { display: flex; flex-direction: column; align-items: center; min-width: 32% }
+.pf-ass i { width: 100%; border-top: .2cqw solid #22303c; margin-bottom: .4cqw }
+/* impressão: só o que a ferramenta mandou imprimir */
+@media print {
+  html.pf-imprimindo body > *:not(#pf-impressao):not(svg) { display: none !important }
+  html.pf-imprimindo body { background: #fff; padding: 0 !important }
+  html.pf-imprimindo #pf-impressao { display: block }
+  #pf-impressao .pf-folha { padding: 0; box-shadow: none; max-width: none; margin: 0 }
+  #pf-impressao .pf-folha + .pf-folha { break-before: page }
+  #pf-impressao .pf-cert { width: 281mm; height: 194mm; max-width: none; aspect-ratio: auto; box-shadow: none; padding: 5mm; break-after: page }
+  #pf-impressao .pf-cert:last-child { break-after: auto }
+  #pf-impressao a { color: inherit; text-decoration: none }
+}

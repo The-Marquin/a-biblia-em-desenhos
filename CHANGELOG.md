@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 70 — 20/12/2026
+- **Ferramentas para o professor**, na página Professores (fim da Fase 4):
+  - **Atividades e provas**: monta uma folha de atividades ou uma prova com as perguntas do site, em até 6 partes (múltipla escolha, verdadeiro ou falso, complete o versículo, ligue os pares, quem sou eu e caça-palavras), com o título, o tema e a quantidade de questões. As questões mudam a cada vez, e o **gabarito** sai numa folha separada.
+  - **Plano de aula**: escolha qualquer uma das 72 histórias, a idade da turma (3 a 6, 7 a 11, 12 ou mais) e o tempo (30 a 90 minutos). O plano traz o desenho, o texto bíblico, o versículo, o objetivo, os materiais e o roteiro com os minutos de cada parte, as perguntas, a atividade e os jogos indicados para a idade.
+  - **Certificados**: um nome por linha, um certificado por página (deitado), com o motivo (participação, fim do trimestre, leitura da Bíblia, versículos decorados, gincana ou outro), um versículo, a igreja e quem assina. Os nomes servem só para imprimir: não são guardados nem enviados.
+  - **Desafio em família**: uma folha com uma tarefa por dia da semana sobre a história da aula, para imprimir ou mandar aos pais pelo WhatsApp.
+- Tudo é impresso pelo próprio navegador, só com a folha (sem o resto da página).
+
 ## 69 — 20/12/2026
 - **Jogos para a turma e a família**, de 2 a 4 equipes no mesmo aparelho (os nomes das equipes não ficam guardados):
   - **Quiz em equipes**: as perguntas do Quiz por tema, uma equipe de cada vez, com placar e relógio opcional. Se a equipe errar, a pergunta passa para a próxima.

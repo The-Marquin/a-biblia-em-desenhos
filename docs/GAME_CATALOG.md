@@ -198,14 +198,14 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | I05 | Mímica bíblica | ✅ feito (v69) | `js/jogos/mimica.js`: 45 cartas em 3 níveis | 4 |
 | I06 | Desenhe e adivinhe | ✅ → I05 (v69) | mesmo sorteio, outro modo | 4 |
 | I07 | Gincana bíblica | ✅ feito (v69) | `js/jogos/gincana.js`: o professor escolhe as provas e as rodadas; pontos à mão no placar | 4 |
-| I08 | Gerador de atividades | 🆕 novo | junto com I09 e I10: "Gerador para professores" | 4 |
-| I09 | Atividades para imprimir | 🟡 parcial | colorir e aulas já imprimem | 4 |
-| I10 | Gerador de provas | 🔀 → I08 | com gabarito | 4 |
+| I08 | Gerador de atividades | ✅ feito (v70) | `js/professor-ferramentas.js`: 6 tipos de parte, folha de atividades ou prova | 4 |
+| I09 | Atividades para imprimir | ✅ feito (v70) | colorir, aulas, gerador, bingo e cartões imprimem | 4 |
+| I10 | Gerador de provas | ✅ → I08 (v70) | com gabarito em folha separada | 4 |
 | I11 | Modo apresentação | ✅ feito (v69) | botão na barra de todos os jogos (`js/nucleo/vitrine.js`): tela cheia, zoom A−/A+ | 4 |
-| I12 | Certificados | 🆕 novo | gerados pelo sistema de progresso ou pelo professor | 4 |
-| I13 | Plano de aula | 🟡 parcial | as aulas da página Professores | 4 |
+| I12 | Certificados | ✅ feito (v70) | pelo professor, nomes só para imprimir (não guardados) | 4 |
+| I13 | Plano de aula | ✅ feito (v70) | por história, idade e tempo da aula | 4 |
 | I14 | Diário de oração | 🆕 novo | só no aparelho; exportar e apagar | 6 |
-| I15 | Desafio bíblico em família | 🟡 parcial | a mini EBD de domingo é o começo | 4 |
+| I15 | Desafio bíblico em família | ✅ feito (v70) | folha da semana (imprimir ou WhatsApp) e a mini EBD | 4 |
 
 ## Resumo
 

@@ -61,11 +61,11 @@ A "Sequência dos acontecimentos" (C06), pedida na lista original, já existe (O
 - ✅ D01 Colorir ampliado (D06 pintura por números, D08 desenho livre), v67
 - ✅ D04 Monte seu cenário e D02 Estúdio de quadrinhos (com o modo "apresentar", base do D11), v68
 - ✅ D05 Estúdio de cartões (marcador D09, pergaminho D10), v67
-- ⬜ I08 Gerador para professores (atividades, provas com gabarito, folhas para imprimir)
+- ✅ I08 Gerador para professores (atividades, provas com gabarito, folhas para imprimir), v70
 - ✅ I04 Bingo · I03 Roleta · I05 Mímica (com I06) · I02 Quiz em equipes · I07 Gincana, v69
 - ✅ I11 Modo apresentação (para todos os jogos), v69
-- ⬜ I12 Certificados
-- ⬜ I13 Plano de aula e I15 Desafio em família, a partir das aulas e da mini EBD
+- ✅ I12 Certificados, v70
+- ✅ I13 Plano de aula e I15 Desafio em família, a partir das aulas e da mini EBD, v70
 
 ## Fase 5 — A Grande Jornada Bíblica
 
