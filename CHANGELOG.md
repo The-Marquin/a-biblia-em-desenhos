@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 73 — 20/12/2026
+- Fase 5, parte 3: **A Grande Jornada Bíblica**, no topo das Atividades (`atividades#jornada`).
+  - 16 capítulos em ordem, de Gênesis a Atos: a criação, Noé, Abraão, José, Moisés, Jericó, Davi, Elias, Jonas, Daniel, Ester, Jesus, os milagres, as parábolas, a cruz e a ressurreição, e Paulo.
+  - 10 capítulos abrem os jogos que já existem; quem já jogou não perde nada, e o capítulo já conta como feito. No jogo aberto pela Jornada aparece o botão "Voltar à Jornada".
+  - 6 capítulos curtos para as histórias que ainda não tinham jogo (Abraão, Jericó, Elias, Daniel, Ester, a cruz e a ressurreição): os desenhos e o texto da história (com a versão curta para os pequenos e o botão "Ouvir"), e 3 perguntas.
+  - Um caminho com as estações dos capítulos: o explorador anda até o próximo capítulo a cada selo conquistado.
+  - Abre um capítulo por vez; o botão "Ver todos os capítulos" abre qualquer um, para professores e famílias.
+  - Cada capítulo abre com o desenho, um resumo, a passagem ("ler na Bíblia") e o lugar.
+- Novos carimbos no passaporte e no mapa: Harã, monte Carmelo e Susã; Jericó e Babilônia deixaram de ser "em breve".
+- Agora são 42 jogos.
+
 ## 72 — 20/12/2026
 - Fase 5, parte 2: **Mapa bíblico**, que agora é a tela do **passaporte** em Meu progresso (`atividades#mapa`).
   - Um mapa desenhado das terras da Bíblia, da Itália à Mesopotâmia, com os lugares na posição real: mares, o Nilo, o Jordão, o Eufrates e o Tigre, montes e desertos.

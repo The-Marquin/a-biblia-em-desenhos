@@ -10,6 +10,16 @@ var CAPAS = (function () {
   var estrelinha = function (x, y, r, c) { return d.estrela(x, y, r, c || '#ffc83a'); };
 
   return {
+    'jornada': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      var est = [[40, 150, '🌍', 1], [96, 108, '🚢', 1], [150, 140, '✨', 1], [206, 98, '🌊', 0], [262, 128, '⭐', 0]];
+      return fundo('#fbefd2', '#f3dca8') + d.sol(282, 40, 16) + d.nuvem(70, 42, .8) +
+        '<path d="M0 182 C60 160 120 176 170 168 S270 150 320 170 V200 H0Z" fill="#e3c58a"/>' +
+        '<path d="M40 150 C70 150 70 108 96 108 S124 140 150 140 S180 98 206 98 S236 128 262 128" fill="none" stroke="#c9a46a" stroke-width="12" stroke-linecap="round"/>' +
+        '<path d="M40 150 C70 150 70 108 96 108 S124 140 150 140 S180 98 206 98 S236 128 262 128" fill="none" stroke="#fbf3dc" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/>' +
+        est.map(function (e) { return C(e[0], e[1], 17, e[3] ? '#ffc83a' : '#fffaf0') + '<text x="' + e[0] + '" y="' + (e[1] + 6) + '" text-anchor="middle" font-size="16">' + e[2] + '</text>'; }).join('') +
+        '<g transform="translate(206 84)">' + d.P(0, 0, { c: '#6c8fb3', b: '#ffc83a', k: 2, a: 'cajado', g: '#a0703f', s: .8 }) + '</g>';
+    },
     'cenario': function () {
       var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
       return fundo('#e4f2fb', '#cde6f6') + '<rect x="24" y="22" width="200" height="136" rx="12" fill="#5cb8ec" ' + k + '/>' +

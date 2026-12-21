@@ -1,0 +1,227 @@
+/* A Grande Jornada Bíblica (A01, Fase 5): de Gênesis a Atos, um capítulo de cada vez, com o explorador.
+   Cada capítulo é um jogo que já existe (jogos) ou um capítulo curto (cenas da história + 3 perguntas).
+   O que a pessoa já jogou conta. O botão "ver todos os capítulos" abre qualquer um (para o professor).
+   Guarda: marcas 'jornada-<id>' no progresso (capítulos curtos), 'jornada' { vistos, n, de } e 'jornada-todos'. */
+(function () {
+  /* cena: título (em português) de uma cena de js/historia.js; lugar: nome do carimbo no passaporte */
+  var CAPS = [
+    { id: 'criacao', t: 'A criação', ic: '🌍', jogos: ['sete-dias'], cena: 'Deus cria o mundo', ref: 'Gênesis 1:1',
+      x: 'No princípio, Deus criou os céus e a terra. Descubra o que ele fez em cada um dos sete dias.' },
+    { id: 'noe', t: 'Noé e a arca', ic: '🚢', jogos: ['missao-noe'], cena: 'A arca de Noé', ref: 'Gênesis 6:14', lugar: 'Monte Ararate',
+      x: 'Deus mandou Noé construir uma arca para salvar a família e os animais do dilúvio.' },
+    { id: 'abraao', t: 'A promessa a Abraão', ic: '✨', cenas: ['A promessa a Abraão', 'Deus provê o cordeiro'], ref: 'Gênesis 12:1', lugar: 'Harã',
+      x: 'Deus chamou Abraão para deixar a sua terra e prometeu fazer dele uma grande família.',
+      q: [['O que Deus pediu que Abraão olhasse para entender a promessa?', 'As estrelas do céu', 'Os peixes do mar', 'As árvores do campo'],
+        ['Como se chamava o filho que Deus deu a Abraão e Sara?', 'Isaque', 'Moisés', 'Davi'],
+        ['No monte, o que Deus deu a Abraão para o sacrifício, no lugar de Isaque?', 'Um carneiro', 'Um leão', 'Uma pomba']] },
+    { id: 'jose', t: 'José do Egito', ic: '🌾', jogos: ['jose'], cena: 'José governa o Egito', ref: 'Gênesis 41:41', lugar: 'Egito',
+      x: 'José foi vendido pelos irmãos, mas Deus estava com ele e o fez governador do Egito.' },
+    { id: 'moises', t: 'Moisés e a saída do Egito', ic: '🌊', jogos: ['moises'], cena: 'O mar se abre', ref: 'Êxodo 14:21', lugar: 'Monte Sinai',
+      x: 'Deus usou Moisés para libertar o seu povo do Egito e guiá-lo pelo deserto até o monte Sinai.' },
+    { id: 'jerico', t: 'As muralhas de Jericó', ic: '🎺', cenas: ['Quarenta anos no deserto', 'As muralhas de Jericó'], ref: 'Josué 6:20', lugar: 'Jericó',
+      x: 'Depois de quarenta anos no deserto, Josué levou o povo para a terra prometida. A primeira cidade era Jericó.',
+      q: [['Quem liderou o povo de Israel em Jericó?', 'Josué', 'Moisés', 'Sansão'],
+        ['Quantos dias o povo marchou ao redor de Jericó?', 'Sete dias', 'Um dia', 'Quarenta dias'],
+        ['O que aconteceu quando as trombetas tocaram e o povo gritou?', 'As muralhas caíram', 'Começou a chover', 'O rio secou']] },
+    { id: 'davi', t: 'Davi e o gigante', ic: '🪨', jogos: ['davi'], cena: 'Davi e Golias', ref: '1 Samuel 17:45', lugar: 'Vale de Elá',
+      x: 'O jovem pastor Davi enfrentou o gigante Golias confiando no nome do Senhor.' },
+    { id: 'elias', t: 'Elias e o fogo do céu', ic: '🔥', cenas: ['Elias e o fogo do céu', 'O carro de fogo'], ref: '1 Reis 18:38', lugar: 'Monte Carmelo',
+      x: 'O povo estava seguindo o falso deus Baal. No monte Carmelo, Elias mostrou quem é o Deus verdadeiro.',
+      q: [['Onde Elias desafiou os profetas de Baal?', 'No monte Carmelo', 'No mar Vermelho', 'Em Belém'],
+        ['Como Deus respondeu à oração de Elias?', 'Mandou fogo do céu', 'Mandou um terremoto', 'Ficou em silêncio'],
+        ['Como Elias foi levado ao céu?', 'Num redemoinho, com um carro de fogo', 'Num barco', 'Num camelo']] },
+    { id: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
+      x: 'Jonas fugiu de Deus, mas Deus o salvou dentro de um grande peixe e o mandou a Nínive.' },
+    { id: 'daniel', t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
+      x: 'Longe de casa, na Babilônia, Daniel e seus amigos continuaram fiéis a Deus.',
+      q: [['Quantas vezes por dia Daniel orava a Deus?', 'Três vezes', 'Uma vez', 'Nenhuma vez'],
+        ['Quem fechou a boca dos leões?', 'Um anjo de Deus', 'O rei', 'Os soldados'],
+        ['Quantos amigos de Daniel foram jogados na fornalha?', 'Três', 'Sete', 'Doze']] },
+    { id: 'ester', t: 'A rainha Ester', ic: '👑', cenas: ['A rainha Ester'], ref: 'Ester 4:14', lugar: 'Susã',
+      x: 'Ester era uma jovem judia que se tornou rainha da Pérsia. Deus a usou para salvar o seu povo.',
+      q: [['Quem criou Ester como filha?', 'O seu primo Mardoqueu', 'O rei', 'Daniel'],
+        ['O que Ester fez antes de falar com o rei?', 'Jejuou e pediu que o povo jejuasse', 'Fugiu da cidade', 'Fez uma festa'],
+        ['Ester arriscou a vida para salvar quem?', 'O seu povo', 'Só a si mesma', 'Os soldados do rei']] },
+    { id: 'jesus', t: 'Jesus, o Salvador', ic: '⭐', jogos: ['aventura'], cena: 'Nasce Jesus', ref: 'Lucas 2:11', lugar: 'Belém',
+      x: 'Deus cumpriu a promessa: Jesus, o Salvador, nasceu em Belém. Acompanhe a vida dele, da manjedoura ao túmulo vazio.' },
+    { id: 'milagres', t: 'Os milagres de Jesus', ic: '🐟', jogos: ['pesca', 'paes-peixes'], cena: 'Pães e peixes para todos', ref: 'João 6:11', lugar: 'Mar da Galileia',
+      x: 'Jesus encheu as redes dos pescadores e multiplicou cinco pães e dois peixes. Nada é impossível para ele.' },
+    { id: 'parabolas', t: 'As parábolas de Jesus', ic: '🌱', jogos: ['parabolas'], cena: 'O semeador', ref: 'Mateus 13:3', lugar: 'Mar da Galileia',
+      x: 'Jesus ensinava com histórias do dia a dia, as parábolas, que mostram como é o reino de Deus.' },
+    { id: 'cruz', t: 'A cruz e a ressurreição', ic: '✝️', cenas: ['A cruz', 'Ele ressuscitou!'], ref: 'Lucas 24:6', lugar: 'Jerusalém',
+      x: 'Jesus deu a sua vida na cruz por nós. Mas a história não terminou ali: no terceiro dia, o túmulo estava vazio!',
+      q: [['Por que Jesus morreu na cruz?', 'Para nos salvar dos nossos pecados', 'Porque não tinha amigos', 'Porque perdeu uma batalha'],
+        ['Em que dia Jesus ressuscitou?', 'No terceiro dia', 'No mesmo dia', 'Depois de um ano'],
+        ['O que as mulheres encontraram no túmulo?', 'O túmulo vazio e um anjo', 'Uma porta trancada', 'Uma grande festa']] },
+    { id: 'paulo', t: 'Paulo leva o evangelho', ic: '⛵', jogos: ['paulo'], cena: 'Paulo leva o evangelho', ref: 'Atos 1:8', lugar: 'Roma',
+      x: 'Jesus mandou levar a boa notícia até os confins da terra. Paulo viajou por mares e cidades anunciando Jesus.' }
+  ];
+  var DE = CAPS.length;
+
+  Jogos.registrar('jornada', {
+    iniciar: function (el, c) {
+      var T = c.T, esc = c.esc, P = Progresso, g = c.guarda;
+      if (window.I18N && I18N.dados) I18N.dados();
+      var estado = g.ler('jornada', { vistos: [] }); if (!Array.isArray(estado.vistos)) estado.vistos = [];
+      var todos = !!g.ler('jornada-todos', false);
+      var nomeJogo = function (id) { var j = CATALOGO.filter(function (x) { return x.id === id; })[0]; return j ? T(j.nome) : id; };
+      var cenaPor = function (titulo) {
+        for (var i = 0; i < PARTES.length; i++) for (var k = 0; k < PARTES[i].cenas.length; k++) { var s = PARTES[i].cenas[k]; if ((s.tPt || s.t) === titulo) return s; }
+        return null;
+      };
+      var feito = function (cap) {
+        if (cap.jogos) return cap.jogos.every(function (id) { var j = P.jogo(id); return j && j.vezes > 0; });
+        return (P.dados().marcas || []).indexOf('jornada-' + cap.id) >= 0;
+      };
+      var atual = function () { for (var i = 0; i < DE; i++) if (!feito(CAPS[i])) return i; return DE; };
+      var aberto = function (i) { return todos || i <= atual() || feito(CAPS[i]); };
+      var guardar = function () { var a = atual(); estado.n = Math.min(a + 1, DE); estado.de = DE; estado.fim = a >= DE; g.por('jornada', estado); };
+      var parado = false;
+
+      /* ---------- caminho com as estações e o explorador ---------- */
+      var PASSO = 92, ALT = 150;
+      var pos = function (i) { return [46 + i * PASSO, i % 2 ? 104 : 58]; };
+      function trilha(de, para) {
+        var w = 46 * 2 + (DE - 1) * PASSO, d = 'M' + pos(0).join(' ');
+        for (var i = 1; i < DE; i++) { var a = pos(i - 1), b = pos(i); d += ' C' + (a[0] + PASSO / 2) + ' ' + a[1] + ' ' + (b[0] - PASSO / 2) + ' ' + b[1] + ' ' + b.join(' '); }
+        var s = '<path d="' + d + '" fill="none" stroke="#c9a46a" stroke-width="12" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#fbf3dc" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round"/>';
+        CAPS.forEach(function (cap, i) {
+          var p = pos(i), f = feito(cap), ab = aberto(i), cur = i === atual();
+          s += '<g class="jn-est' + (cur ? ' atual' : '') + '" data-cap="' + i + '" tabindex="-1">' +
+            (cur ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="27" fill="none" stroke="#ffc83a" stroke-width="4" class="jn-pulso"/>' : '') +
+            '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="21" fill="' + (f ? '#ffc83a' : ab ? '#fffaf0' : '#cfc6b4') + '" stroke="#22303c" stroke-width="3"/>' +
+            '<text x="' + p[0] + '" y="' + (p[1] + 7) + '" text-anchor="middle" font-size="19"' + (ab ? '' : ' opacity=".45"') + '>' + cap.ic + '</text>' +
+            (f ? '<circle cx="' + (p[0] + 16) + '" cy="' + (p[1] - 16) + '" r="8" fill="#3b8a3b" stroke="#22303c" stroke-width="2"/><path d="M' + (p[0] + 12) + ' ' + (p[1] - 16) + ' l3 3 l5 -6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : '') +
+            '<text x="' + p[0] + '" y="' + (p[1] + (i % 2 ? 40 : -30)) + '" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">' + (i + 1) + '</text></g>';
+        });
+        var ex = pos(Math.min(de, DE - 1)), fim = pos(Math.min(para, DE - 1));
+        s += '<g class="jn-ex" style="transform:translate(' + (ex[0] - 33) + 'px,' + (ex[1] + 20) + 'px)" data-para="' + (fim[0] - 33) + ',' + (fim[1] + 20) + '">' + Explorador.desenho(null, 0, 0, { s: .62 }) + '</g>';
+        return '<div class="jn-trilha" tabindex="0" aria-label="' + esc(T('Caminho da Jornada')) + '"><svg viewBox="0 0 ' + w + ' ' + ALT + '" width="' + w + '" height="' + ALT + '" aria-hidden="true">' + s + '</svg></div>';
+      }
+
+      /* ---------- tela principal: caminho e capítulos ---------- */
+      function inicio() {
+        c.voz && c.voz.parar && c.voz.parar();
+        if (!Explorador.tem()) {
+          el.innerHTML = '<div class="jn"><h3>' + esc(T('Antes de partir, monte o seu explorador')) + '</h3><p>' + esc(T('Ele vai andar com você pelo caminho da Jornada, de Gênesis a Atos.')) + '</p><div id="jn-ex"></div></div>';
+          Explorador.editor(el.querySelector('#jn-ex'), function () { inicio(); });
+          return;
+        }
+        var a = atual(), novos = CAPS.map(function (x, i) { return i; }).filter(function (i) { return feito(CAPS[i]) && estado.vistos.indexOf(CAPS[i].id) < 0; });
+        /* o explorador sai do último capítulo que ele já tinha visto concluído e anda até o atual */
+        var anda = novos.length && estado.ja, de = anda ? Math.min.apply(null, novos) : a;
+        var pct = Math.round(CAPS.filter(feito).length / DE * 100);
+        var celebra = anda ? '<div class="jn-selo" role="status"><span aria-hidden="true">🏅</span><div><b>' + esc(T(novos.length > 1 ? '{n} capítulos concluídos!' : 'Capítulo concluído!', { n: novos.length })) + '</b><small>' + esc(novos.map(function (i) { return T(CAPS[i].t); }).join(' · ')) + '</small></div></div>' : '';
+        el.innerHTML = '<div class="jn">' +
+          '<div class="jn-topo"><span class="jn-fig">' + Explorador.svg(null, { rotulo: T('O seu explorador') }) + '</span><div><b>' + esc(a >= DE ? T('Jornada completa!') : T('Capítulo {n} de {t}', { n: a + 1, t: DE })) + '</b>' +
+          '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>' + esc(a >= DE ? T('Você viajou por toda a Bíblia, de Gênesis a Atos.') : T('Próximo: {c}', { c: T(CAPS[a].t) })) + '</small></div></div>' +
+          celebra + trilha(de, a) +
+          (a >= DE ? fimDaJornada() : '<div class="btns"><button class="btn azul" type="button" data-jn-abrir="' + a + '">▶ ' + esc(T('Continuar: {c}', { c: T(CAPS[a].t) })) + '</button></div>') +
+          '<h3>' + esc(T('Os capítulos')) + '</h3><ol class="jn-caps">' + CAPS.map(function (cap, i) {
+            var f = feito(cap), ab = aberto(i);
+            return '<li class="' + (f ? 'feito' : i === a ? 'atual' : ab ? '' : 'fechado') + '"><button type="button" data-jn-abrir="' + i + '"' + (ab ? '' : ' disabled') + '>' +
+              '<span class="jn-ic" aria-hidden="true">' + (ab ? cap.ic : '🔒') + '</span><span class="jn-tx"><small>' + esc(T('Capítulo {n}', { n: i + 1 })) + ' · ' + esc(c.ref(cap.ref.replace(/:.*$/, ''))) + '</small><b>' + esc(T(cap.t)) + '</b>' +
+              '<small>' + esc(f ? T('Concluído') : i === a ? T('Agora') : ab ? (cap.jogos ? T('Jogo: {j}', { j: cap.jogos.map(nomeJogo).join(' + ') }) : T('História e perguntas')) : T('Termine o capítulo anterior para abrir')) + '</small></span>' + (f ? '<span class="jn-ok" aria-hidden="true">✓</span>' : '') + '</button></li>';
+          }).join('') + '</ol>' +
+          '<div class="jn-prof"><button class="chip" type="button" data-jn-todos aria-pressed="' + todos + '">' + (todos ? '🔒 ' + esc(T('Voltar à ordem da Jornada')) : '🔓 ' + esc(T('Ver todos os capítulos'))) + '</button><small>' + esc(T('Para professores e famílias: abre qualquer capítulo, fora da ordem.')) + '</small></div></div>';
+        /* animação: o explorador anda pelo caminho até o capítulo atual */
+        var ro = el.querySelector('.jn-trilha'), exg = el.querySelector('.jn-ex');
+        var centrar = function (i) { if (ro) ro.scrollLeft = pos(Math.min(i, DE - 1))[0] - ro.clientWidth / 2; };
+        centrar(de);
+        if (de !== a && exg) setTimeout(function () {
+          if (parado) return;
+          exg.style.transform = 'translate(' + exg.dataset.para.split(',').map(function (n) { return n + 'px'; }).join(',') + ')';
+          if (ro && ro.scrollTo) ro.scrollTo({ left: pos(Math.min(a, DE - 1))[0] - ro.clientWidth / 2, behavior: BD.guarda.ler('calmo', false) ? 'auto' : 'smooth' });
+          c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(50);
+        }, 450);
+        CAPS.forEach(function (x) { if (feito(x) && estado.vistos.indexOf(x.id) < 0) estado.vistos.push(x.id); });
+        estado.ja = true;
+        guardar();
+        if (a >= DE && !P.fez('jornada')) P.concluir('jornada', { estrelas: 3 });
+      }
+      function fimDaJornada() {
+        return '<div class="jn-fim"><p class="jn-verso">“' + esc(T('Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.')) + '” <b>' + esc(c.ref('João 3:16')) + '</b></p>' +
+          '<p>' + esc(T('Do jardim do Éden até Roma, a Bíblia conta uma história só: Deus ama você e mandou Jesus para salvar. Agora é a sua vez de contar essa boa notícia!')) + '</p></div>';
+      }
+
+      /* ---------- abertura de um capítulo ---------- */
+      function capitulo(i) {
+        var cap = CAPS[i], f = feito(cap), cena = cenaPor(cap.cena || cap.cenas[0]);
+        el.innerHTML = '<div class="jn"><div class="btns"><button class="btn clara" type="button" data-jn-inicio>← ' + esc(T('Caminho da Jornada')) + '</button></div>' +
+          '<p class="jn-sobre">' + esc(T('Capítulo {n} de {t}', { n: i + 1, t: DE })) + (f ? ' · ✓ ' + esc(T('Concluído')) : '') + '</p><h3 class="jn-tit">' + cap.ic + ' ' + esc(T(cap.t)) + '</h3>' +
+          (cena ? '<div class="jn-cena">' + D.cena(cena.s, esc(cena.t)) + '</div>' : '') +
+          '<p class="jn-intro">' + esc(T(cap.x)) + '</p>' +
+          '<div class="jn-acoes">' + c.biblia(cap.ref) + (cap.lugar ? '<span class="chip jn-lugar">📍 ' + esc(T(cap.lugar)) + '</span>' : '') + '</div>' +
+          '<div class="btns">' + (cap.jogos ? cap.jogos.map(function (id) {
+            var j = P.jogo(id), ok = j && j.vezes > 0;
+            return '<a class="btn ' + (ok ? 'clara' : 'azul') + '" href="#' + id + '" data-jn-jogo="' + cap.jogos.join(',') + '">' + (ok ? '✓ ' : '▶ ') + esc(T(ok ? 'Jogar de novo: {j}' : 'Jogar: {j}', { j: nomeJogo(id) })) + '</a>';
+          }).join('') : '<button class="btn azul" type="button" data-jn-historia="' + i + '">📖 ' + esc(T(f ? 'Ver a história de novo' : 'Começar a história')) + '</button>') + '</div>' +
+          (cap.jogos ? '<p class="pequeno">' + esc(T(cap.jogos.length > 1 ? 'Termine os dois jogos para ganhar o selo deste capítulo. Depois, volte à Jornada pelo botão lá em cima.' : 'Termine o jogo para ganhar o selo deste capítulo. Depois, volte à Jornada pelo botão lá em cima.')) + '</p>' : '') + '</div>';
+        var t = el.querySelector('.jn-tit'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
+        el.scrollIntoView({ block: 'start' });
+      }
+
+      /* ---------- capítulo curto: cenas da história e 3 perguntas ---------- */
+      function historia(i) {
+        var cap = CAPS[i], cenas = cap.cenas.map(cenaPor).filter(Boolean), passo = 0, erros = 0;
+        var pequenos = c.idade() === 'pequenos';
+        function texto(s) { return pequenos && window.HISTORIA_PEQUENOS && HISTORIA_PEQUENOS[s.t] ? HISTORIA_PEQUENOS[s.t] : s.x; }
+        function mostrarCena() {
+          var s = cenas[passo];
+          el.innerHTML = '<div class="jn"><div class="btns"><button class="btn clara" type="button" data-jn-abrir="' + i + '">← ' + esc(T(cap.t)) + '</button></div>' +
+            '<p class="jn-sobre">' + esc(T('Parte {n} de {t}', { n: passo + 1, t: cenas.length + 1 })) + ' · ' + esc(s.r) + '</p><h3 class="jn-tit">' + esc(s.t) + '</h3>' +
+            '<div class="jn-cena">' + D.cena(s.s, esc(s.t)) + '</div><p class="jn-texto">' + esc(texto(s)) + '</p>' +
+            '<div class="btns">' + (c.voz && c.voz.temVoz && c.voz.temVoz() ? '<button class="btn clara" type="button" data-jn-ouvir>🔊 ' + esc(T('Ouvir')) + '</button>' : '') +
+            '<button class="btn azul" type="button" data-jn-proxima>' + esc(T('Continuar')) + ' →</button></div></div>';
+          var t = el.querySelector('.jn-tit'); t.tabIndex = -1; t.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' });
+        }
+        var qi = 0;
+        function pergunta() {
+          var q = cap.q[qi], ops = c.embaralhar(q.slice(1));
+          el.innerHTML = '<div class="jn"><p class="jn-sobre">' + esc(T('Parte {n} de {t}', { n: cenas.length + 1, t: cenas.length + 1 })) + ' · ' + esc(T('Pergunta {n} de {t}', { n: qi + 1, t: cap.q.length })) + '</p>' +
+            '<h3 class="jn-tit">' + esc(T(q[0])) + '</h3><div class="jn-ops">' + ops.map(function (o) { return '<button class="btn clara" type="button" data-jn-resp="' + (o === q[1] ? 1 : 0) + '">' + esc(T(o)) + '</button>'; }).join('') + '</div><p class="jn-retorno" role="status"></p></div>';
+          var t = el.querySelector('.jn-tit'); t.tabIndex = -1; t.focus({ preventScroll: true });
+        }
+        function fim() {
+          var primeira = !feito(cap);
+          if (window.Progresso) { P.marcar('jornada-' + cap.id); if (cap.lugar) P.lugar(cap.lugar); }
+          var est = Math.max(1, 3 - erros);
+          el.innerHTML = '<div class="jn jn-final"><span class="jn-medalha" aria-hidden="true">🏅</span><h3 class="jn-tit">' + esc(T('Selo conquistado: {c}', { c: T(cap.t) })) + '</h3>' +
+            '<p class="jn-estrelas" aria-label="' + esc(T('{n} de 3 estrelas', { n: est })) + '">' + '⭐'.repeat(est) + '<span class="apagada">' + '⭐'.repeat(3 - est) + '</span></p>' +
+            '<p>' + esc(T(erros ? 'Muito bem! Você terminou o capítulo.' : 'Perfeito! Você acertou tudo de primeira.')) + '</p>' +
+            '<div class="btns"><button class="btn azul" type="button" data-jn-inicio>🧭 ' + esc(T('Continuar a Jornada')) + '</button></div></div>';
+          c.som('pessoa'); if (primeira && c.voz && c.voz.confete) c.voz.confete(70);
+          var t = el.querySelector('.jn-tit'); t.tabIndex = -1; t.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' });
+        }
+        acoes.ouvir = function () { if (c.voz.falando && c.voz.falando()) c.voz.parar(); else c.voz.narrar([cenas[passo].t, texto(cenas[passo])]); };
+        acoes.proxima = function () { c.voz.parar && c.voz.parar(); passo++; if (passo < cenas.length) mostrarCena(); else pergunta(); };
+        acoes.resp = function (b) {
+          var ret = el.querySelector('.jn-retorno');
+          if (b.dataset.jnResp === '1') {
+            b.classList.add('certa'); el.querySelectorAll('[data-jn-resp]').forEach(function (x) { x.disabled = true; });
+            ret.textContent = T('Isso mesmo!'); c.som('pomba');
+            setTimeout(function () { if (parado || !c.vivo()) return; qi++; if (qi < cap.q.length) pergunta(); else fim(); }, 1100);
+          } else { b.classList.add('errada'); b.disabled = true; erros++; ret.textContent = T('Quase! Tente de novo.'); }
+        };
+        mostrarCena();
+      }
+
+      var acoes = {};
+      el.onclick = function (e) {
+        var est = e.target.closest('.jn-est'); if (est && aberto(+est.dataset.cap)) { capitulo(+est.dataset.cap); return; }
+        var b = e.target.closest('button, a'); if (!b || !el.contains(b)) return;
+        if (b.dataset.jnAbrir != null) { var i = +b.dataset.jnAbrir; if (aberto(i)) capitulo(i); return; }
+        if (b.hasAttribute('data-jn-inicio')) { inicio(); el.scrollIntoView({ block: 'start' }); return; }
+        if (b.hasAttribute('data-jn-todos')) { todos = !todos; g.por('jornada-todos', todos); inicio(); var x = el.querySelector('[data-jn-todos]'); if (x) x.focus(); return; }
+        if (b.dataset.jnJogo) { try { sessionStorage.setItem('bd-jornada', b.dataset.jnJogo); } catch (x) { } return; }
+        if (b.dataset.jnHistoria != null) { historia(+b.dataset.jnHistoria); return; }
+        if (b.hasAttribute('data-jn-ouvir') && acoes.ouvir) acoes.ouvir();
+        if (b.hasAttribute('data-jn-proxima') && acoes.proxima) acoes.proxima();
+        if (b.dataset.jnResp != null && acoes.resp) acoes.resp(b);
+      };
+      el.querySelector && inicio();
+      this._parar = function () { parado = true; };
+    },
+    parar: function () { if (this._parar) this._parar(); }
+  });
+})();

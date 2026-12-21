@@ -73,7 +73,7 @@ Plano aprovado pelo dono em 20/12/2026, em 4 partes: (1) explorador, v71; (2) ma
 
 - ✅ D03 Crie seu explorador, v71 (`js/nucleo/explorador.js`; sem foto e sem nome)
 - ✅ E16 Mapa bíblico: o mapa geral que liga os mundos (as aventuras das fases 2 e 3) e mostra o passaporte, v72 (`js/nucleo/mapa.js`)
-- ⬜ A01 A Jornada: capítulos de Gênesis a Atos, desbloqueados em ordem, cada um sendo uma aventura existente
+- ✅ A01 A Jornada: capítulos de Gênesis a Atos, desbloqueados em ordem, cada um sendo uma aventura existente, v73 (`js/jogos/jornada.js`: 16 capítulos, 10 com jogos e 6 curtos)
 - ⬜ Álbum completo de personagens e conquistas finais (Grande explorador)
 
 ## Fase 6 — Expansão contínua

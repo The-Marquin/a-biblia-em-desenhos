@@ -54,7 +54,10 @@
   function cartaoNivel() {
     var n = P.nivel(), pct = n.ate > n.de ? Math.round((n.xp - n.de) / (n.ate - n.de) * 100) : 100, d = P.dados();
     var ex = window.Explorador && Explorador.tem();
-    $('#vt-ex').innerHTML = ex || !window.Explorador ? '' : '<a class="ex-convite" href="#explorador"><span aria-hidden="true">🎒</span><span><b>' + esc(T('Crie seu explorador')) + '</b><small>' + esc(T('Monte o personagem que vai com você pelas histórias da Bíblia.')) + '</small></span></a>';
+    /* entrada da Grande Jornada Bíblica, no topo (o capítulo atual vem do que a Jornada guardou) */
+    var jn = BD.guarda.ler('jornada', {}) || {};
+    $('#vt-ex').innerHTML = !window.Explorador ? '' : '<a class="ex-convite jn-entrada" href="#jornada"><span aria-hidden="true">🧭</span><span><b>' + esc(T('A Grande Jornada Bíblica')) + '</b><small>' +
+      esc(!ex ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Atos.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Atos, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>';
     $('#vt-meu').innerHTML = (ex ? '<span class="vt-ex">' + Explorador.svg(null, { fundo: false }) + '</span>' : '') + '<span class="vt-nivel">' + n.n + '</span><span class="vt-meu-txt"><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b>' +
       '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>⭐ ' + P.totalEstrelas() + ' · 🏅 ' + d.conquistas.length + '/' + CONQUISTAS.filter(function (c) { return c[4]; }).length + ' · 🛂 ' + d.lugares.length + ' · ' + esc(T('Meu progresso')) + ' →</small></span>';
   }
@@ -125,6 +128,11 @@
     sec.hidden = false;
     barra(j, sec);
     P.abriu(j.id);
+    /* jogo aberto a partir da Jornada: botão para voltar a ela */
+    var cap = ''; try { cap = sessionStorage.getItem('bd-jornada') || ''; } catch (e) { }
+    var volta = sec.querySelector('.vt-volta-jornada'), daJornada = j.id !== 'jornada' && cap.split(',').indexOf(j.id) >= 0;
+    if (daJornada && !volta) sec.querySelector('.vt-barra-jogo').insertAdjacentHTML('afterbegin', '<a class="btn azul vt-volta-jornada" href="#jornada">🧭 ' + esc(T('Voltar à Jornada')) + '</a>');
+    if (!daJornada && volta) volta.remove();
     var aviso = sec.querySelector('.vt-carregando');
     var fila = j.carregar.slice(), dados = false;
     (function proximo() {
@@ -186,6 +194,8 @@
     var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso' || h === 'explorador' || h === 'mapa';
     var agora = j ? j.id : noMeu ? h : '';
     if (!j) sairApresentacao();
+    /* voltou para a vitrine: o jogo que abrir depois já não veio da Jornada */
+    if (!agora) try { sessionStorage.removeItem('bd-jornada'); } catch (e) { }
     topo.hidden = !!agora;
     meu.hidden = !noMeu;
     CATALOGO.forEach(function (x) { var s = $('#' + x.id); if (s) s.hidden = x !== j; });
