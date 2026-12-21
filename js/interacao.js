@@ -78,7 +78,9 @@ var Interacao = (function () {
     acerto: function () { sino([[698, 0, .5], [1047, .09, .7]], .11); },
     erro: function () { madeira(330, 180, .22, .14); setTimeout(function () { madeira(260, 140, .26, .12); }, 140); },
     vitoria: function () { sino([[587, 0, .45], [880, .13, .45], [784, .26, .4], [1175, .42, .6], [1397, .6, 1.1]], .1); },
-    toque: function () { madeira(880, 520, .07, .09); }
+    toque: function () { madeira(880, 520, .07, .09); },
+    /* trombeta de chifre de carneiro (shofar): duas notas graves e um toque longo */
+    trombeta: function () { tom([233, 233, 349], .24, 'sawtooth', .045); }
   };
 
   /* ---------- reações ao toque ---------- */

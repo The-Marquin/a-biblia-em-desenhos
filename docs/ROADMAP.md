@@ -80,6 +80,18 @@ Plano aprovado pelo dono em 20/12/2026, em 4 partes: (1) explorador, v71; (2) ma
 
 O restante do catálogo, em lotes de 3 a 5 jogos por versão, sempre por um motor já existente: A06, A09–A13, B04, B07, C05, C08, C09, C12, D07, D11, D12, E07, E11, E13–E15, E17–E20, F02, F03, F08, F10, G02, G04, G05, G10, H01, H04–H06, I14.
 
+Plano aprovado pelo dono em 20/12/2026, em 9 lotes (D11 já existe desde a v68, no modo apresentar do estúdio):
+
+- ✅ Lote 1, v75: A06 As muralhas de Jericó, A09 A jornada de Abraão, A10 Daniel na Babilônia (os capítulos da Jornada ganham o jogo completo)
+- ⬜ Lote 2, v76: A11 Ester e o reino, A12 A história de Rute, A13 A reconstrução de Jerusalém
+- ⬜ Lote 3, v77: E11 Os doze apóstolos (álbum), E13 Milagres de Jesus, E14 Parábolas e ensinamentos, E07 Antigo ou Novo Testamento, E20 Desafio de referências
+- ⬜ Lote 4, v78: F02 Encontre no Éden, F03 Objetos escondidos em Jerusalém, C08 Complete a imagem, F08 Arqueólogo bíblico, F10 O personagem misterioso
+- ⬜ Lote 5, v79: C05 Sudoku bíblico, C09 Dominó bíblico, D07 Ligue os pontos, C12 Escape room bíblico
+- ⬜ Lote 6, v80: E17 Profissões, E18 Animais, E19 Objetos, E15 Linha do tempo completa
+- ⬜ Lote 7, v81: G02 Templo de Salomão, G04 Tabernáculo, G05 Cidade bíblica, G10 Jardim da criação
+- ⬜ Lote 8, v82: H01 Instrumento virtual, H04 Identifique os instrumentos, H05 Memória musical, H06 Aprenda melodias (só domínio público ou originais)
+- ⬜ Lote 9, v83: B04 Corrida pelo deserto, B07 O bom pastor, D12 Livro ilustrado, I14 Diário de oração (só no aparelho)
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.

@@ -9,7 +9,7 @@
       x: 'No princípio, Deus criou os céus e a terra. Descubra o que ele fez em cada um dos sete dias.' },
     { id: 'noe', pers: 'noe', t: 'Noé e a arca', ic: '🚢', jogos: ['missao-noe'], cena: 'A arca de Noé', ref: 'Gênesis 6:14', lugar: 'Monte Ararate',
       x: 'Deus mandou Noé construir uma arca para salvar a família e os animais do dilúvio.' },
-    { id: 'abraao', pers: 'abraao', t: 'A promessa a Abraão', ic: '✨', cenas: ['A promessa a Abraão', 'Deus provê o cordeiro'], ref: 'Gênesis 12:1', lugar: 'Harã',
+    { id: 'abraao', pers: 'abraao', jogos: ['abraao'], t: 'A promessa a Abraão', ic: '✨', cenas: ['A promessa a Abraão', 'Deus provê o cordeiro'], ref: 'Gênesis 12:1', lugar: 'Harã',
       x: 'Deus chamou Abraão para deixar a sua terra e prometeu fazer dele uma grande família.',
       q: [['O que Deus pediu que Abraão olhasse para entender a promessa?', 'As estrelas do céu', 'Os peixes do mar', 'As árvores do campo'],
         ['Como se chamava o filho que Deus deu a Abraão e Sara?', 'Isaque', 'Moisés', 'Davi'],
@@ -18,7 +18,7 @@
       x: 'José foi vendido pelos irmãos, mas Deus estava com ele e o fez governador do Egito.' },
     { id: 'moises', pers: 'moises', t: 'Moisés e a saída do Egito', ic: '🌊', jogos: ['moises'], cena: 'O mar se abre', ref: 'Êxodo 14:21', lugar: 'Monte Sinai',
       x: 'Deus usou Moisés para libertar o seu povo do Egito e guiá-lo pelo deserto até o monte Sinai.' },
-    { id: 'jerico', pers: 'josue', t: 'As muralhas de Jericó', ic: '🎺', cenas: ['Quarenta anos no deserto', 'As muralhas de Jericó'], ref: 'Josué 6:20', lugar: 'Jericó',
+    { id: 'jerico', pers: 'josue', jogos: ['jerico'], t: 'As muralhas de Jericó', ic: '🎺', cenas: ['Quarenta anos no deserto', 'As muralhas de Jericó'], ref: 'Josué 6:20', lugar: 'Jericó',
       x: 'Depois de quarenta anos no deserto, Josué levou o povo para a terra prometida. A primeira cidade era Jericó.',
       q: [['Quem liderou o povo de Israel em Jericó?', 'Josué', 'Moisés', 'Sansão'],
         ['Quantos dias o povo marchou ao redor de Jericó?', 'Sete dias', 'Um dia', 'Quarenta dias'],
@@ -32,7 +32,7 @@
         ['Como Elias foi levado ao céu?', 'Num redemoinho, com um carro de fogo', 'Num barco', 'Num camelo']] },
     { id: 'jonas', pers: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
       x: 'Jonas fugiu de Deus, mas Deus o salvou dentro de um grande peixe e o mandou a Nínive.' },
-    { id: 'daniel', pers: 'daniel', t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
+    { id: 'daniel', pers: 'daniel', jogos: ['daniel'], t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
       x: 'Longe de casa, na Babilônia, Daniel e seus amigos continuaram fiéis a Deus.',
       q: [['Quantas vezes por dia Daniel orava a Deus?', 'Três vezes', 'Uma vez', 'Nenhuma vez'],
         ['Quem fechou a boca dos leões?', 'Um anjo de Deus', 'O rei', 'Os soldados'],
@@ -69,9 +69,10 @@
         for (var i = 0; i < PARTES.length; i++) for (var k = 0; k < PARTES[i].cenas.length; k++) { var s = PARTES[i].cenas[k]; if ((s.tPt || s.t) === titulo) return s; }
         return null;
       };
+      /* feito: o selo do capítulo (pela história curta) ou todos os jogos dele terminados */
       var feito = function (cap) {
-        if (cap.jogos) return cap.jogos.every(function (id) { var j = P.jogo(id); return j && j.vezes > 0; });
-        return (P.dados().marcas || []).indexOf('jornada-' + cap.id) >= 0;
+        if ((P.dados().marcas || []).indexOf('jornada-' + cap.id) >= 0) return true;
+        return !!cap.jogos && cap.jogos.every(function (id) { var j = P.jogo(id); return j && j.vezes > 0; });
       };
       var atual = function () { for (var i = 0; i < DE; i++) if (!feito(CAPS[i])) return i; return DE; };
       var aberto = function (i) { return todos || i <= atual() || feito(CAPS[i]); };
@@ -121,7 +122,7 @@
             var f = feito(cap), ab = aberto(i);
             return '<li class="' + (f ? 'feito' : i === a ? 'atual' : ab ? '' : 'fechado') + '"><button type="button" data-jn-abrir="' + i + '"' + (ab ? '' : ' disabled') + '>' +
               '<span class="jn-ic" aria-hidden="true">' + (ab ? cap.ic : '🔒') + '</span><span class="jn-tx"><small>' + esc(T('Capítulo {n}', { n: i + 1 })) + ' · ' + esc(c.ref(cap.ref.replace(/:.*$/, ''))) + '</small><b>' + esc(T(cap.t)) + '</b>' +
-              '<small>' + esc(f ? T('Concluído') : i === a ? T('Agora') : ab ? (cap.jogos ? T('Jogo: {j}', { j: cap.jogos.map(nomeJogo).join(' + ') }) : T('História e perguntas')) : T('Termine o capítulo anterior para abrir')) + '</small></span>' + (f ? '<span class="jn-ok" aria-hidden="true">✓</span>' : '') + '</button></li>';
+              '<small>' + esc(f ? T('Concluído') : i === a ? T('Agora') : ab ? (cap.jogos ? T('Jogo: {j}', { j: cap.jogos.map(nomeJogo).join(' + ') }) + (cap.cenas ? ' · ' + T('História e perguntas') : '') : T('História e perguntas')) : T('Termine o capítulo anterior para abrir')) + '</small></span>' + (f ? '<span class="jn-ok" aria-hidden="true">✓</span>' : '') + '</button></li>';
           }).join('') + '</ol>' +
           '<div class="jn-prof"><button class="chip" type="button" data-jn-todos aria-pressed="' + todos + '">' + (todos ? '🔒 ' + esc(T('Voltar à ordem da Jornada')) : '🔓 ' + esc(T('Ver todos os capítulos'))) + '</button><small>' + esc(T('Para professores e famílias: abre qualquer capítulo, fora da ordem.')) + '</small></div></div>';
         /* animação: o explorador anda pelo caminho até o capítulo atual */
@@ -200,11 +201,11 @@
           (cena ? '<div class="jn-cena">' + D.cena(cena.s, esc(cena.t)) + '</div>' : '') +
           '<p class="jn-intro">' + esc(T(cap.x)) + '</p>' +
           '<div class="jn-acoes">' + c.biblia(cap.ref) + (cap.lugar ? '<span class="chip jn-lugar">📍 ' + esc(T(cap.lugar)) + '</span>' : '') + '</div>' +
-          '<div class="btns">' + (cap.jogos ? cap.jogos.map(function (id) {
+          '<div class="btns">' + (cap.cenas ? '<button class="btn ' + (cap.jogos ? 'clara' : 'azul') + '" type="button" data-jn-historia="' + i + '">📖 ' + esc(T(f ? 'Ver a história de novo' : 'Começar a história')) + '</button>' : '') + (cap.jogos ? cap.jogos.map(function (id) {
             var j = P.jogo(id), ok = j && j.vezes > 0;
             return '<a class="btn ' + (ok ? 'clara' : 'azul') + '" href="#' + id + '" data-jn-jogo="' + cap.jogos.join(',') + '">' + (ok ? '✓ ' : '▶ ') + esc(T(ok ? 'Jogar de novo: {j}' : 'Jogar: {j}', { j: nomeJogo(id) })) + '</a>';
-          }).join('') : '<button class="btn azul" type="button" data-jn-historia="' + i + '">📖 ' + esc(T(f ? 'Ver a história de novo' : 'Começar a história')) + '</button>') + '</div>' +
-          (cap.jogos ? '<p class="pequeno">' + esc(T(cap.jogos.length > 1 ? 'Termine os dois jogos para ganhar o selo deste capítulo. Depois, volte à Jornada pelo botão lá em cima.' : 'Termine o jogo para ganhar o selo deste capítulo. Depois, volte à Jornada pelo botão lá em cima.')) + '</p>' : '') + '</div>';
+          }).join('') : '') + '</div>' +
+          (cap.jogos && cap.cenas ? '<p class="pequeno">' + esc(T('Ganhe o selo deste capítulo com a história e as perguntas ou com o jogo completo.')) + '</p>' : cap.jogos ? '<p class="pequeno">' + esc(T(cap.jogos.length > 1 ? 'Termine os dois jogos para ganhar o selo deste capítulo. Depois, volte à Jornada pelo botão lá em cima.' : 'Termine o jogo para ganhar o selo deste capítulo. Depois, volte à Jornada pelo botão lá em cima.')) + '</p>' : '') + '</div>';
         var t = el.querySelector('.jn-tit'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
         el.scrollIntoView({ block: 'start' });
       }

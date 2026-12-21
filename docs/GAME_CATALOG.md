@@ -46,11 +46,11 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A03 | A jornada de Moisés | ✅ feito (v64) | absorve B05 (maná), C02 (labirinto), F05, F07, G04 (tabernáculo), G07 (acampamento) e E12 (mandamentos), como provas | 3 |
 | A04 | Davi e o gigante | ✅ feito (v60) | absorve G09 (cuide do rebanho) | 3 |
 | A05 | A aventura de Jonas | ✅ feito (v60) | | 3 |
-| A06 | As muralhas de Jericó | 🆕 novo | | 6 |
+| A06 | As muralhas de Jericó | ✅ feito (v75) | `js/jogos/jerico.js`: Raabe, o Jordão e a marcha de sete dias | 6 |
 | A07 | As viagens de Paulo | ✅ feito (v65) | absorve B12 (navegação), B14 (mensageiro) e G08 | 3 |
 | A08 | José do Egito | ✅ feito (v64) | absorve G06 (celeiros) | 3 |
-| A09 | A jornada de Abraão | 🆕 novo | | 6 |
-| A10 | Daniel na Babilônia | 🆕 novo | | 6 |
+| A09 | A jornada de Abraão | ✅ feito (v75) | `js/jogos/abraao.js`: motor mundo (Harã → Siquém → Betel → Hebrom), estrelas, Manre e Moriá | 6 |
+| A10 | Daniel na Babilônia | ✅ feito (v75) | `js/jogos/daniel.js`: arcade (legumes e água), construir (a estátua), fornalha e cova dos leões | 6 |
 | A11 | Ester e o reino | 🆕 novo | | 6 |
 | A12 | A história de Rute | 🆕 novo | absorve B13 (colheita de Rute) | 6 |
 | A13 | A reconstrução de Jerusalém | 🆕 novo | absorve G03 | 6 |

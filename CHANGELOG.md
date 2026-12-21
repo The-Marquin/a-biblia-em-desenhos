@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 75 — 21/12/2026
+- Fase 6, lote 1: três aventuras novas do Antigo Testamento (agora são 45 jogos).
+  - **As muralhas de Jericó** (Josué 1–6): Raabe e os espias, o cordão vermelho, o Jordão que se abre, as doze pedras de Gilgal e a marcha de sete dias. Gritar antes da sétima volta não vale.
+  - **A jornada de Abraão** (Gênesis 12–22): a caravana de Harã a Canaã, com altares em Siquém, Betel e Hebrom. Também Abrão e Ló, contar as estrelas, os visitantes em Manre, o nascimento de Isaque e o monte Moriá.
+  - **Daniel na Babilônia** (Daniel 1–6): os legumes e a água, a estátua do sonho montada da cabeça aos pés, a fornalha com quatro homens no fogo e a cova dos leões.
+- Conquistas novas: Forte e corajoso, Amigo de Deus e Fiel na Babilônia.
+- Os jogos dão Josué, Abraão e Daniel no álbum e os carimbos de Jericó, Harã e Babilônia.
+- Na Grande Jornada, os capítulos de Abraão, Jericó e Daniel ganharam o jogo completo; o selo vale pela história curta ou pelo jogo. O mapa também abre os jogos novos.
+- Som novo: a trombeta de chifre de carneiro.
+
 ## 74 — 20/12/2026
 - Fase 5, parte 4 (a última): o fim da Grande Jornada Bíblica.
   - **Álbum completo**: 20 personagens, em ordem bíblica e separados em Antigo e Novo Testamento, com a contagem "x de 20". Novos: Adão e Eva, Abraão, Josué, Elias, Daniel e Ester, cada um com desenho, resumo, acontecimentos, passagens e o que aprendemos.

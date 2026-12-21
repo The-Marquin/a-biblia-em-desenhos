@@ -118,6 +118,22 @@ var CAPAS = (function () {
     'davi': function () { return d.ceu('day') + '<path d="M0 70 Q60 60 120 104 L0 110Z" fill="#a9c27c" stroke="#22303c" stroke-width="3"/><path d="M320 66 Q260 58 200 104 L320 110Z" fill="#b6b27a" stroke="#22303c" stroke-width="3"/><path d="M0 108 Q160 96 320 108 V200 H0Z" fill="#c9c48a"/>' +
       '<g transform="translate(236 188) scale(.95)"><path d="M-14 -40 H14 V-2 H-14Z" fill="#c08a3a" stroke="#22303c" stroke-width="3"/><path d="M-22 -92 Q0 -98 22 -92 L22 -40 H-22Z" fill="#b0803a" stroke="#22303c" stroke-width="3"/><circle cy="-104" r="13" fill="#d9a47c" stroke="#22303c" stroke-width="3"/><path d="M-13 -106 Q-13 -122 0 -122 Q13 -122 13 -106Z" fill="#c08a3a" stroke="#22303c" stroke-width="3"/><path d="M-34 -140 V0" stroke="#6b4423" stroke-width="7"/></g>' +
       '<g transform="translate(96 186)">' + d.P(0, 0, { c: '#d9b56a', b: '#8a5a32', h: '#b5562a', k: 1, a: 'aponta', s: 1 }) + '</g><circle cx="128" cy="134" r="5" fill="#d6d0c4" stroke="#22303c" stroke-width="2"/>'; },
+    'jerico': function () {
+      var am = ''; for (var i = 0; i < 9; i++) am += '<rect x="' + (110 + i * 18 + (i % 3) * 2) + '" y="' + (118 - (i % 3) * 6) + '" width="16" height="10" rx="2" fill="#d9b77a" stroke="#22303c" stroke-width="2" transform="rotate(' + ((i * 37) % 40 - 20) + ' ' + (118 + i * 18) + ' 120)"/>';
+      return d.ceu('day') + d.morros(100, '#c9b98a', '#b3a06e') + d.chao(140, '#d9c08a') + d.muralha(40, 140, 70, 34, '#d9b77a') + am + d.palmeira(290, 160, .7) +
+        '<g transform="translate(70 186)">' + d.P(0, 0, { c: '#f3efe4', b: '#3a6aa0', k: 1, h: 1, d: true, s: .7, u: '#f3efe4' }) + '<path d="M6 -28 Q18 -32 22 -42 Q25 -38 22 -33 Q17 -26 8 -25Z" fill="#e8d6a8" stroke="#22303c" stroke-width="1.6"/></g>' +
+        '<g transform="translate(110 188)">' + d.P(0, 0, { c: '#f3efe4', b: '#3a6aa0', k: 1, h: 1, d: true, s: .7, u: '#f3efe4' }) + '</g><g transform="translate(150 188)">' + d.P(0, 0, { c: '#6a7a5a', b: '#c94f4f', k: 1, h: 1, d: true, s: .75, a: 'cima' }) + '</g>';
+    },
+    'abraao': function () {
+      return d.ceu('night') + d.estrelas(70, 13, 140) + d.lua(270, 36) + d.chao(160, '#6b5a3e') +
+        '<g transform="translate(240 174)"><path d="M-40 0 L-34 -26 Q-14 -32 0 -26 Q14 -32 34 -26 L40 0Z" fill="#4a3a30" stroke="#22303c" stroke-width="2.5"/><path d="M-14 0 V-22 H8 V0Z" fill="#2a2018"/></g>' +
+        d.ovelha(70, 188, .6) + '<g transform="translate(140 194)">' + d.P(0, 0, { c: '#8a6a4a', b: '#c9a46a', k: 1, h: 3, d: true, u: '#e8dcc0', a: 'cima', s: .95 }) + '</g>';
+    },
+    'daniel': function () {
+      return '<rect width="320" height="200" fill="#3a2e28"/><path d="M0 0 H320 V40 Q160 70 0 40Z" fill="#5a4a3c"/><circle cx="160" cy="16" r="12" fill="#bfe0f7" stroke="#22303c" stroke-width="2"/>' +
+        d.leao(64, 188, 1.1) + d.leao(258, 186, 1.05, true) + '<g transform="translate(160 194)">' + d.P(0, 0, { c: '#3a6aa0', b: '#ffc83a', k: 1, h: 0, a: 'ora', s: 1 }) + '</g>' +
+        '<g transform="translate(206 186)">' + d.P(0, 0, { c: '#fffaf0', k: 0, l: 1, w: 1, s: .7 }) + '</g>';
+    },
     'jonas': function () { return d.ceu('storm') + '<rect y="96" width="320" height="104" fill="#2c5f8f"/><path d="M-20 104 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#9cc3e0" stroke-width="3"/>' +
       '<g transform="translate(160 150) scale(.75)"><path d="M-120 0 L-150 -34 L-146 0 L-150 34Z" fill="#4f6f80" stroke="#22303c" stroke-width="3"/><path d="M-124 0 C-100 -50 40 -64 96 -18 Q110 -6 112 0 Q110 6 96 18 C40 64 -100 50 -124 0Z" fill="#5f8496" stroke="#22303c" stroke-width="3"/><path d="M112 0 L84 -12 L84 14Z" fill="#7a2f2a" stroke="#22303c" stroke-width="2"/><circle cx="78" cy="-14" r="6" fill="#fff" stroke="#22303c" stroke-width="2"/><circle cx="79.5" cy="-14" r="3" fill="#22303c"/></g>' +
       '<g transform="translate(262 96) rotate(-25)">' + d.P(0, 0, { c: '#6c8fb3', k: 1, a: 'abertos', s: .6 }) + '</g>'; },

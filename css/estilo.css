@@ -2032,3 +2032,20 @@ html.calmo .jn-pulso { animation: none }
 .jn-cert-ex { position: absolute; left: 2.5cqw; bottom: 1.6cqw; width: 8cqw; height: 10cqw }
 .jn-cert-ex svg { width: 100%; height: 100% }
 .jn-cert .pf-cert-ass { padding-left: 9cqw }
+
+/* ---------- Jericó e Abraão (v75) ---------- */
+.jr-palco, .ab-palco { max-width: 760px; margin: 10px auto; border: 3px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 var(--sombra) }
+.jr-palco svg, .ab-palco svg { display: block; width: 100%; height: auto }
+.jr-msg { text-align: center; font-weight: 800; min-height: 1.4em; margin: 8px 0 }
+.jr-bts { justify-content: center }
+.jr-bts .btn { white-space: normal }
+.jr-bts .pisca { animation: jr-pulsa 1s ease-in-out infinite }
+@keyframes jr-pulsa { 50% { transform: scale(1.06) } }
+.jr-treme { animation: treme .22s 4 }
+.ab-estrela { cursor: pointer }
+.ab-estrela path { animation: ab-brilha 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center }
+.ab-estrela:focus-visible { outline: none }
+.ab-estrela:focus-visible circle { opacity: .35; stroke: var(--gold); stroke-width: 2 }
+.ab-estrela.ok { pointer-events: none; opacity: .3; transition: opacity .3s }
+@keyframes ab-brilha { 50% { transform: scale(1.35) } }
+html.calmo .jr-bts .pisca, html.calmo .jr-treme, html.calmo .ab-estrela path { animation: none }

@@ -115,11 +115,20 @@ var CATALOGO = (function () {
     { id: 'missao-noe', nome: 'A missão de Noé', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Construa a arca peça por peça, ande pelo mapa levando os animais de dois em dois e a comida, e veja a promessa do arco-íris.', refs: 'Gênesis 6–9', arquivo: 'js/jogos/missao-noe.js', motores: ['js/nucleo/construir.js', 'js/nucleo/mundo.js'],
     },
+    { id: 'abraao', nome: 'A jornada de Abraão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Leve a caravana de Harã até Canaã levantando altares, conte as estrelas da promessa, receba os visitantes em Manre e suba o monte Moriá.', refs: 'Gênesis 12–22', arquivo: 'js/jogos/abraao.js', motores: ['js/nucleo/mundo.js']
+    },
+    { id: 'jerico', nome: 'As muralhas de Jericó', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ajude Raabe a esconder os espias, atravesse o Jordão com a arca e rodeie a cidade durante sete dias até as muralhas caírem.', refs: 'Josué 1–6', arquivo: 'js/jogos/jerico.js'
+    },
     { id: 'davi', nome: 'Davi e o gigante', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Cuide do rebanho e livre as ovelhas do leão e do urso, escolha cinco pedras lisas no ribeiro e enfrente Golias com a funda, confiando em Deus.', refs: '1 Samuel 16–17', arquivo: 'js/jogos/davi.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
     },
     { id: 'jonas', nome: 'A aventura de Jonas', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Fuja da tempestade jogando a carga ao mar, ore dentro do grande peixe e leve a mensagem de Deus pela grande cidade de Nínive.', refs: 'Jonas 1–4', arquivo: 'js/jogos/jonas.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/mundo.js']
+    },
+    { id: 'daniel', nome: 'Daniel na Babilônia', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Escolha os legumes e a água, monte a estátua do sonho do rei, veja quem anda no meio do fogo e confie em Deus na cova dos leões.', refs: 'Daniel 1–6', arquivo: 'js/jogos/daniel.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
     },
     { id: 'jose', nome: 'José do Egito', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do poço ao palácio: descubra os sonhos, encha os celeiros do Egito nos anos de fartura e veja José perdoar os irmãos.', refs: 'Gênesis 37–50', arquivo: 'js/jogos/jose.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
@@ -198,6 +207,9 @@ var CONQUISTAS = [
   ['guia-no-deserto', 'Guia no deserto', 'Siga a coluna de nuvem até o monte Sinai com Moisés.', '⛰️', function (p) { return p.fez('moises'); }],
   ['viajante-missionario', 'Viajante missionário', 'Leve o evangelho até Roma com Paulo.', '⛵', function (p) { return p.fez('paulo'); }],
   ['conhecedor-das-parabolas', 'Conhecedor das parábolas', 'Ouça todas as parábolas de Jesus.', '🌱', function (p) { return p.fez('parabolas'); }],
+  ['forte-e-corajoso', 'Forte e corajoso', 'Derrube as muralhas de Jericó com Josué.', '🎺', function (p) { return p.fez('jerico'); }],
+  ['amigo-de-deus', 'Amigo de Deus', 'Siga a jornada de Abraão até o monte Moriá.', '⭐', function (p) { return p.fez('abraao'); }],
+  ['fiel-na-babilonia', 'Fiel na Babilônia', 'Passe pela cova dos leões com Daniel.', '🦁', function (p) { return p.fez('daniel'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
