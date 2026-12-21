@@ -138,7 +138,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | E13 | Milagres de Jesus | 🆕 novo | `escolha` com as cenas | 6 |
 | E14 | Parábolas e ensinamentos | 🆕 novo | `pares` (história ↔ mensagem) | 6 |
 | E15 | Linha do tempo bíblica | 🟡 parcial | a Ordem da história com todas as 72 cenas e eras | 6 |
-| E16 | Mapa bíblico interativo | 🆕 novo | também é a tela do passaporte | 5 |
+| E16 | Mapa bíblico interativo | ✅ feito (v72) | `js/nucleo/mapa.js`, em Meu progresso (`atividades#mapa`); é a tela do passaporte | 5 |
 | E17 | Profissões bíblicas | 🆕 novo | | 6 |
 | E18 | Animais da Bíblia | 🆕 novo | absorve H07 (sons da criação) | 6 |
 | E19 | Objetos da Bíblia | 🆕 novo | | 6 |

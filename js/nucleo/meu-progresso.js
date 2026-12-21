@@ -100,10 +100,12 @@ var MeuProgresso = (function () {
         return '<li class="' + (tem ? 'tem' : c[4] ? '' : 'breve') + '"><span class="mp-ico" aria-hidden="true">' + c[3] + '</span><b>' + esc(T(c[1])) + '</b><small>' + esc(T(c[2])) + '</small>' + ok(tem) + '</li>';
       }).join('') + '</ul>' +
 
-      '<h3>' + esc(T('Passaporte bíblico')) + '</h3><p class="pequeno">' + esc(T('Cada lugar visitado nas aventuras ganha um carimbo.')) + '</p><ul class="mp-pass">' + LUGARES.map(function (l) {
+      '<h3 id="mp-passaporte">' + esc(T('Passaporte bíblico')) + '</h3><p class="pequeno">' + esc(T('Cada lugar visitado nas aventuras ganha um carimbo no mapa. Toque nos lugares para saber o que aconteceu ali.')) + '</p>' +
+      '<div id="mp-mapa" class="mapa"><p class="vt-carregando" role="status">' + esc(T('Carregando...')) + '</p></div>' +
+      '<details class="mp-lista"><summary>' + esc(T('Ver os carimbos em lista')) + '</summary><ul class="mp-pass">' + LUGARES.map(function (l) {
         var tem = d.lugares.indexOf(l[0]) >= 0;
         return '<li class="' + (tem ? 'tem' : l[2] ? 'breve' : '') + '"><b>' + esc(T(l[0])) + '</b><small>' + (tem ? esc(window.I18N ? I18N.ref(l[1]) : l[1]) : esc(T(l[2] ? 'em breve' : 'ainda não visitado'))) + '</small></li>';
-      }).join('') + '</ul>' +
+      }).join('') + '</ul></details>' +
 
       '<h3>' + esc(T('Álbum de personagens')) + '</h3><p class="pequeno">' + esc(T('Os personagens entram no álbum quando você os encontra nas aventuras.')) + '</p><ul class="mp-album">' + ALBUM.map(function (a) {
         var c = FICHAS.filter(function (f) { return f.id === a.id; })[0] || a;
@@ -129,6 +131,9 @@ var MeuProgresso = (function () {
       '<label class="btn clara" for="mp-importar">' + esc(T('Trazer uma cópia')) + '</label><input type="file" id="mp-importar" accept="application/json,.json" hidden>' +
       '<button class="btn" type="button" id="mp-apagar">' + esc(T('Apagar meu progresso')) + '</button></div><p class="pequeno" id="mp-dados-msg" role="status"></p>';
     if (editando) abrirEditor();
+    var irMapa = location.hash === '#mapa';
+    var mapa = function () { var c = document.getElementById('mp-mapa'); if (c && window.Mapa) Mapa.montar(c); if (irMapa) { history.replaceState(history.state, '', '#meu-progresso'); var h = document.getElementById('mp-passaporte'); if (h) h.scrollIntoView(); } };
+    if (window.Mapa) mapa(); else BD.script('js/nucleo/mapa.js').then(mapa, function () { var c = document.getElementById('mp-mapa'); if (c) c.innerHTML = ''; });
   }
   meu.addEventListener('change', function (e) {
     if (e.target.id === 'mp-sons') Interacao.definirSons(e.target.checked);

@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 72 — 20/12/2026
+- Fase 5, parte 2: **Mapa bíblico**, que agora é a tela do **passaporte** em Meu progresso (`atividades#mapa`).
+  - Um mapa desenhado das terras da Bíblia, da Itália à Mesopotâmia, com os lugares na posição real: mares, o Nilo, o Jordão, o Eufrates e o Tigre, montes e desertos.
+  - Duas vistas: o **mapa inteiro** e a **Terra de Israel** de perto (Belém, Nazaré, Jerusalém, Jericó, o mar da Galileia e outros, que no mapa inteiro ficariam um em cima do outro).
+  - Os lugares carimbados ficam vermelhos, com o desenho do carimbo; os que faltam ficam tracejados.
+  - Tocar num lugar mostra o que aconteceu ali, a passagem com o botão "ler na Bíblia" e o jogo que passa por ali.
+  - Os caminhos de Abraão, da saída do Egito e das viagens de Paulo, que dá para ligar e desligar.
+  - O explorador aparece no último lugar carimbado.
+  - Lugares novos, só para conhecer: Ur, Harã, Damasco, Antioquia, Tarso, Éfeso, Corinto, Filipos, Malta e o monte Carmelo.
+  - No celular, o mapa rola de lado e começa mostrando Israel e o Egito. A lista dos carimbos continua, em "Ver os carimbos em lista".
+
 ## 71 — 20/12/2026
 - Começo da **Fase 5 (A Grande Jornada Bíblica)**: **Crie seu explorador**.
   - A criança monta o personagem dela com os desenhos do site: menino ou menina, cor da pele, só o cabelo, véu ou turbante, a cor do cabelo ou do tecido, a túnica, a faixa na cintura e o que leva na viagem (cajado, bolsa de viagem ou mãos livres). Tem também o botão "Surpresa", que sorteia tudo.

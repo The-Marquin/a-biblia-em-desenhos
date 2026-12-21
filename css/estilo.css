@@ -1929,3 +1929,33 @@ textarea.pf-input { resize: vertical; min-height: 90px }
 .ex-convite:hover { border-style: solid }
 .vt-ex { flex: none; width: 46px; height: 58px }
 @media (max-width: 520px) { .ex-previa { position: static; flex-basis: 100%; max-width: 170px } }
+
+/* ---------- Mapa bíblico e passaporte (v72) ---------- */
+.mapa { margin: 10px 0 12px }
+.mapa-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; margin-bottom: 10px }
+.mapa-vistas, .mapa-rotas { display: flex; flex-wrap: wrap; gap: 8px }
+.mapa-rotas .chip { font-size: 13px; white-space: normal; text-align: left }
+.mapa-rotas i { display: inline-block; width: 18px; height: 0; border-top: 4px dashed var(--rc); margin-right: 6px; vertical-align: middle }
+.mapa-rotas .chip[aria-pressed=false] { opacity: .6 }
+.mapa-rotas .chip[aria-pressed=false] i { border-top-style: dotted; opacity: .5 }
+.mapa-rolo { overflow-x: auto; border: 3px solid var(--line); border-radius: var(--r); background: #8fc8e8; box-shadow: 0 5px 0 var(--sombra); scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
+.mapa-rolo::-webkit-scrollbar { height: 10px }
+.mapa-rolo::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; border: 2px solid #2a2350 }
+.mapa-rolo::-webkit-scrollbar-track { background: transparent }
+.mapa-rolo::-webkit-scrollbar-button { display: none }
+.mapa-svg { display: block; width: 100%; height: auto; font-family: Nunito, system-ui, sans-serif }
+.mapa-svg.mundo { min-width: 640px }
+.mapa-svg.israel { max-width: 620px; min-width: 440px; margin: 0 auto; background: #efdcaa }
+.mapa-l { cursor: pointer; outline: none }
+.mapa-l:hover > circle:nth-child(2), .mapa-l:focus-visible > circle:nth-child(2) { stroke: #ffc83a }
+.mapa-l:focus-visible text { text-decoration: underline }
+.mapa-ficha { margin-top: 12px; padding: 12px 16px; background: var(--card); border: 3px solid var(--line); border-radius: var(--r); min-height: 3em }
+.mapa-ficha h4 { margin: 0 0 6px; font: 800 20px/1.25 "Baloo 2", sans-serif }
+.mapa-ficha p { margin: 0 0 8px }
+.mapa-acoes { display: flex; flex-wrap: wrap; gap: 8px }
+.mapa-acoes .chip { white-space: normal; text-align: left; text-decoration: none }
+.mapa-selo { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 10px; border: 2px dashed var(--soft); border-radius: 999px; font: 800 12px/1.6 Nunito, sans-serif; color: var(--soft) }
+.mapa-selo.tem { border: 2px solid #c0392b; color: #c0392b; transform: rotate(-3deg) }
+.mapa-selo.breve { opacity: .7 }
+.mp-lista { margin: 8px 0 4px }
+.mp-lista summary { cursor: pointer; font-weight: 800; margin-bottom: 10px }

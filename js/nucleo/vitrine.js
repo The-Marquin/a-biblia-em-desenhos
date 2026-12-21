@@ -183,7 +183,7 @@
   /* ---------- rotas: atividades (vitrine), atividades#id (jogo), atividades#meu-progresso ---------- */
   var antes = null;
   function rota() {
-    var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso' || h === 'explorador';
+    var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso' || h === 'explorador' || h === 'mapa';
     var agora = j ? j.id : noMeu ? h : '';
     if (!j) sairApresentacao();
     topo.hidden = !!agora;
