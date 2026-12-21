@@ -83,7 +83,7 @@ O restante do catálogo, em lotes de 3 a 5 jogos por versão, sempre por um moto
 Plano aprovado pelo dono em 20/12/2026, em 9 lotes (D11 já existe desde a v68, no modo apresentar do estúdio):
 
 - ✅ Lote 1, v75: A06 As muralhas de Jericó, A09 A jornada de Abraão, A10 Daniel na Babilônia (os capítulos da Jornada ganham o jogo completo)
-- ⬜ Lote 2, v76: A11 Ester e o reino, A12 A história de Rute, A13 A reconstrução de Jerusalém
+- ✅ Lote 2, v76: A11 Ester e o reino, A12 A história de Rute (com a colheita, B13), A13 A reconstrução de Jerusalém
 - ⬜ Lote 3, v77: E11 Os doze apóstolos (álbum), E13 Milagres de Jesus, E14 Parábolas e ensinamentos, E07 Antigo ou Novo Testamento, E20 Desafio de referências
 - ⬜ Lote 4, v78: F02 Encontre no Éden, F03 Objetos escondidos em Jerusalém, C08 Complete a imagem, F08 Arqueólogo bíblico, F10 O personagem misterioso
 - ⬜ Lote 5, v79: C05 Sudoku bíblico, C09 Dominó bíblico, D07 Ligue os pontos, C12 Escape room bíblico

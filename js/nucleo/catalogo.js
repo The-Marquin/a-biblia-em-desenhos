@@ -121,6 +121,9 @@ var CATALOGO = (function () {
     { id: 'jerico', nome: 'As muralhas de Jericó', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ajude Raabe a esconder os espias, atravesse o Jordão com a arca e rodeie a cidade durante sete dias até as muralhas caírem.', refs: 'Josué 1–6', arquivo: 'js/jogos/jerico.js'
     },
+    { id: 'rute', nome: 'A história de Rute', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Volte com Noemi para Belém, recolha as espigas no campo de Boaz durante a colheita da cevada e veja Deus colocar Rute na família do rei Davi.', refs: 'Rute 1–4', arquivo: 'js/jogos/rute.js', motores: ['js/nucleo/arcade.js']
+    },
     { id: 'davi', nome: 'Davi e o gigante', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Cuide do rebanho e livre as ovelhas do leão e do urso, escolha cinco pedras lisas no ribeiro e enfrente Golias com a funda, confiando em Deus.', refs: '1 Samuel 16–17', arquivo: 'js/jogos/davi.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
     },
@@ -129,6 +132,12 @@ var CATALOGO = (function () {
     },
     { id: 'daniel', nome: 'Daniel na Babilônia', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escolha os legumes e a água, monte a estátua do sonho do rei, veja quem anda no meio do fogo e confie em Deus na cova dos leões.', refs: 'Daniel 1–6', arquivo: 'js/jogos/daniel.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
+    },
+    { id: 'ester', nome: 'Ester e o reino', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Descubra com Mardoqueu o plano contra o rei, ajude Ester a ter coragem diante do cetro de ouro e veja o dia de tristeza virar a festa de Purim.', refs: 'Ester 2–9', arquivo: 'js/jogos/ester.js', motores: ['js/nucleo/mundo.js']
+    },
+    { id: 'neemias', nome: 'A reconstrução de Jerusalém', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ore com Neemias diante do rei, reconstrua as portas da muralha de Jerusalém com cada família e não desista diante dos inimigos.', refs: 'Neemias 1–8', arquivo: 'js/jogos/neemias.js', motores: ['js/nucleo/construir.js']
     },
     { id: 'jose', nome: 'José do Egito', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do poço ao palácio: descubra os sonhos, encha os celeiros do Egito nos anos de fartura e veja José perdoar os irmãos.', refs: 'Gênesis 37–50', arquivo: 'js/jogos/jose.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
@@ -174,11 +183,11 @@ var CATEGORIAS = [
 ];
 
 /* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
-/* em ordem bíblica: os 11 primeiros são do Antigo Testamento (ALBUM_AT) */
-var ALBUM = [['adao-eva', 'Adão e Eva'], ['noe', 'Noé'], ['abraao', 'Abraão'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['josue', 'Josué'], ['davi', 'Davi'], ['elias', 'Elias'], ['jonas', 'Jonas'], ['daniel', 'Daniel'], ['ester', 'Ester'],
+/* em ordem bíblica: os 13 primeiros são do Antigo Testamento (ALBUM_AT) */
+var ALBUM = [['adao-eva', 'Adão e Eva'], ['noe', 'Noé'], ['abraao', 'Abraão'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['josue', 'Josué'], ['rute', 'Rute'], ['davi', 'Davi'], ['elias', 'Elias'], ['jonas', 'Jonas'], ['daniel', 'Daniel'], ['ester', 'Ester'], ['neemias', 'Neemias'],
   ['jose', 'José de Nazaré'], ['pastores', 'Os pastores'], ['magos', 'Os magos'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['jesus', 'Jesus'], ['paulo', 'Paulo']]
   .map(function (a) { return { id: a[0], nome: a[1] }; });
-var ALBUM_AT = 11;
+var ALBUM_AT = 13;
 
 /* conquistas: id, nome, como ganhar, ícone, teste (recebe o progresso) */
 var CONQUISTAS = [
@@ -210,6 +219,9 @@ var CONQUISTAS = [
   ['forte-e-corajoso', 'Forte e corajoso', 'Derrube as muralhas de Jericó com Josué.', '🎺', function (p) { return p.fez('jerico'); }],
   ['amigo-de-deus', 'Amigo de Deus', 'Siga a jornada de Abraão até o monte Moriá.', '⭐', function (p) { return p.fez('abraao'); }],
   ['fiel-na-babilonia', 'Fiel na Babilônia', 'Passe pela cova dos leões com Daniel.', '🦁', function (p) { return p.fez('daniel'); }],
+  ['momento-como-este', 'Para um momento como este', 'Ajude a rainha Ester a salvar o seu povo.', '👑', function (p) { return p.fez('ester'); }],
+  ['colheita-de-rute', 'A colheita de Rute', 'Recolha as espigas no campo de Boaz com Rute.', '🧺', function (p) { return p.fez('rute'); }],
+  ['construtor-de-muralhas', 'Construtor de muralhas', 'Reconstrua a muralha de Jerusalém com Neemias.', '🧱', function (p) { return p.fez('neemias'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],

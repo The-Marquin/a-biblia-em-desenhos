@@ -134,6 +134,28 @@ var CAPAS = (function () {
         d.leao(64, 188, 1.1) + d.leao(258, 186, 1.05, true) + '<g transform="translate(160 194)">' + d.P(0, 0, { c: '#3a6aa0', b: '#ffc83a', k: 1, h: 0, a: 'ora', s: 1 }) + '</g>' +
         '<g transform="translate(206 186)">' + d.P(0, 0, { c: '#fffaf0', k: 0, l: 1, w: 1, s: .7 }) + '</g>';
     },
+    'ester': function () {
+      return '<rect width="320" height="200" fill="#e8d9b8"/><rect y="150" width="320" height="50" fill="#c9a46a"/><path d="M0 150 H320" stroke="#22303c" stroke-width="3"/>' +
+        [30, 290].map(function (x) { return R(x - 9, 24, 18, 126, '#efe3c8', 2) + '<path d="M' + (x - 22) + ' 24 q0 -12 12 -12 h20 q12 0 12 12Z" fill="#c9a46a" stroke="#22303c" stroke-width="3"/>'; }).join('') +
+        '<path d="M110 20 H210 V120 H110Z" fill="#3a6aa0" stroke="#22303c" stroke-width="3"/><path d="M118 30 H202 M118 110 H202" stroke="#ffc83a" stroke-width="3"/>' +
+        '<g transform="translate(200 160)">' + d.P(0, 0, { c: '#7a2f8a', b: '#d9b13b', k: 1, h: 1, d: true, r: 1, a: 'aponta', s: .95, f: true }) + '</g>' +
+        '<g transform="translate(160 130) rotate(-40)"><path d="M0 0 V-40" stroke="#d9b13b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-42" r="6" fill="#ffd54a" stroke="#22303c" stroke-width="2"/></g>' +
+        '<g transform="translate(118 194)">' + d.P(0, 0, { c: '#9a4ab0', b: '#ffc83a', m: 1, k: 1, h: 0, r: 1, a: 'segura', s: 1.1 }) + '</g>';
+    },
+    'rute': function () {
+      var esp = ''; for (var i = 0; i < 24; i++) esp += '<path d="M' + (i * 14) + ' 120 q3 -20 6 -26 M' + (i * 14 + 7) + ' 124 q-2 -18 -1 -22" stroke="#c9a24a" stroke-width="3" fill="none"/>';
+      return d.ceu('sunset') + d.morros(110, '#c9b98a', '#b8a678') + '<rect y="116" width="320" height="84" fill="#e2c46a"/>' + esp +
+        '<g transform="translate(240 178)">' + d.P(0, 0, { c: '#5a7a4a', b: '#c9a46a', k: 1, h: 1, d: true, u: '#efe3c8', a: 'aponta', s: 1, f: true }) + '</g>' +
+        '<g transform="translate(120 196)">' + d.P(0, 0, { c: '#c9774a', m: 1, v: '#e9d8b4', k: 2, h: 1, a: 'segura', s: 1.15 }) + '</g>' +
+        '<g transform="translate(150 160)"><path d="M-10 16 L-5 -12 M-2 16 L0 -14 M6 16 L3 -12 M12 16 L6 -10" stroke="#c9a24a" stroke-width="3"/><path d="M-8 4 H8" stroke="#8a5a32" stroke-width="4"/></g>';
+    },
+    'neemias': function () {
+      var m = ''; for (var x = 0; x < 320; x += 40) m += R(x, 70, 40, 90, '#e2d3ae', 0) + R(x + 4, 58, 14, 12, '#e2d3ae', 0) + '<path d="M' + x + ' 100 H' + (x + 40) + ' M' + x + ' 130 H' + (x + 40) + '" stroke="#c9b68a" stroke-width="3"/>';
+      return d.ceu('day') + d.morros(100, '#c9b98a', '#b8a678') + m + '<path d="M140 160 V118 a20 20 0 0 1 40 0 V160Z" fill="#8a5a32" stroke="#22303c" stroke-width="3"/>' +
+        '<rect y="160" width="320" height="40" fill="#c9b27a"/>' +
+        '<g transform="translate(70 196)">' + d.P(0, 0, { c: '#2f6f6a', b: '#d9b13b', k: 1, h: 1, d: true, u: '#efe3c8', a: 'aponta', s: 1.1 }) + '</g>' +
+        '<g transform="translate(250 196)">' + d.P(0, 0, { c: '#8a5a32', k: 2, h: 0, d: true, a: 'segura', s: 1 }) + '</g>' + R(234, 156, 30, 14, '#e2d3ae', 2);
+    },
     'jonas': function () { return d.ceu('storm') + '<rect y="96" width="320" height="104" fill="#2c5f8f"/><path d="M-20 104 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#9cc3e0" stroke-width="3"/>' +
       '<g transform="translate(160 150) scale(.75)"><path d="M-120 0 L-150 -34 L-146 0 L-150 34Z" fill="#4f6f80" stroke="#22303c" stroke-width="3"/><path d="M-124 0 C-100 -50 40 -64 96 -18 Q110 -6 112 0 Q110 6 96 18 C40 64 -100 50 -124 0Z" fill="#5f8496" stroke="#22303c" stroke-width="3"/><path d="M112 0 L84 -12 L84 14Z" fill="#7a2f2a" stroke="#22303c" stroke-width="2"/><circle cx="78" cy="-14" r="6" fill="#fff" stroke="#22303c" stroke-width="2"/><circle cx="79.5" cy="-14" r="3" fill="#22303c"/></g>' +
       '<g transform="translate(262 96) rotate(-25)">' + d.P(0, 0, { c: '#6c8fb3', k: 1, a: 'abertos', s: .6 }) + '</g>'; },

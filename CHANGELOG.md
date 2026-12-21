@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 76 — 21/12/2026
+- Fase 6, lote 2: mais três aventuras do Antigo Testamento (agora são 48 jogos).
+  - **Ester e o reino** (Ester 2–9): Mardoqueu ouve o plano dos guardas na porta do rei, o plano de Hamã, o jejum, o cetro de ouro, a noite sem sono do rei, o banquete e a festa de Purim.
+  - **A história de Rute** (Rute 1–4): Rute fica com Noemi, recolhe espigas no campo de Boaz durante a colheita da cevada, o acordo da sandália na porta da cidade e Obede, avô de Davi.
+  - **A reconstrução de Jerusalém** (Neemias 1–8): Neemias ora diante do rei, cada família reconstrói uma porta da muralha, o povo trabalha e vigia, a obra fica pronta em 52 dias e Esdras lê a Lei.
+- O álbum ganhou Rute e Neemias (agora 22 personagens, 13 do Antigo Testamento).
+- Conquistas novas: Para um momento como este, A colheita de Rute e Construtor de muralhas.
+- A Jornada ganhou o jogo completo da Ester; o mapa abre os jogos novos em Susã, Belém e Jerusalém.
+
 ## 75 — 21/12/2026
 - Fase 6, lote 1: três aventuras novas do Antigo Testamento (agora são 45 jogos).
   - **As muralhas de Jericó** (Josué 1–6): Raabe e os espias, o cordão vermelho, o Jordão que se abre, as doze pedras de Gilgal e a marcha de sete dias. Gritar antes da sétima volta não vale.

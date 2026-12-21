@@ -73,12 +73,12 @@ var Mapa = (function () {
   /* lugares: n nome (o mesmo do passaporte), p posição, s 1 carimbo (2: carimbo em breve), il na Terra de Israel,
      j jogos que passam por ali, l lado do nome (l, o, n, s), ic desenho do carimbo */
   var LUGARES_MAPA = [
-    { n: 'Belém', p: [35.19, 31.65], s: 1, il: 1, l: 's', ic: '⭐', j: ['aventura'], ref: 'Lucas 2:4', t: 'Jesus nasceu em Belém, a cidade de Davi, e foi deitado numa manjedoura.' },
+    { n: 'Belém', p: [35.19, 31.65], s: 1, il: 1, l: 's', ic: '⭐', j: ['aventura', 'rute'], ref: 'Lucas 2:4', t: 'Jesus nasceu em Belém, a cidade de Davi, e foi deitado numa manjedoura.' },
     { n: 'Nazaré', p: [35.3, 32.7], s: 1, il: 1, l: 's', ic: '🏠', j: ['aventura'], ref: 'Lucas 2:51', t: 'Jesus cresceu em Nazaré, na Galileia, com Maria e José.' },
     { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
     { n: 'Mar da Galileia', p: [35.59, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'pesca', 'parabolas'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
     { n: 'O monte', p: [35.42, 32.95], s: 1, il: 1, l: 'o', ic: '⛰️', j: ['aventura', 'paes-peixes'], ref: 'João 6:3', t: 'Num monte perto do mar da Galileia, Jesus ensinou o povo e alimentou a multidão.' },
-    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'n', dx: -1.6, ic: '🏛️', j: ['aventura'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
+    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'n', dx: -1.6, ic: '🏛️', j: ['aventura', 'neemias'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
     { n: 'Jericó', p: [35.44, 31.87], s: 1, il: 1, ic: '🎺', j: ['jerico', 'jornada'], ref: 'Josué 6:20', t: 'As muralhas de Jericó caíram quando o povo obedeceu a Deus e gritou.' },
     { n: 'Vale de Elá', p: [34.96, 31.69], s: 1, il: 1, l: 'o', ic: '🪨', j: ['davi'], ref: '1 Samuel 17:2', t: 'Neste vale, o jovem Davi venceu o gigante Golias confiando no Senhor.' },
     { n: 'Monte Carmelo', p: [35.05, 32.73], s: 1, il: 1, l: 'o', ic: '🔥', j: ['jornada'], ref: '1 Reis 18:38', t: 'No monte Carmelo, Deus respondeu à oração de Elias com fogo do céu.' },
@@ -89,7 +89,7 @@ var Mapa = (function () {
     { n: 'Monte Sinai', p: [33.97, 28.54], s: 1, ic: '📜', j: ['moises'], ref: 'Êxodo 19:2', t: 'No monte Sinai, Deus deu a Moisés os dez mandamentos.' },
     { n: 'Atenas', p: [23.73, 37.98], s: 1, l: 's', ic: '🏺', j: ['paulo'], ref: 'Atos 17:22', t: 'Em Atenas, Paulo falou do Deus que fez o mundo e tudo o que nele há.' },
     { n: 'Roma', p: [12.5, 41.9], s: 1, ic: '⛵', j: ['paulo'], ref: 'Atos 28:16', t: 'Paulo chegou a Roma e ali anunciava o reino de Deus a todos que o visitavam.' },
-    { n: 'Susã', p: [48.25, 32.19], s: 1, l: 's', dx: -.8, ic: '👑', j: ['jornada'], ref: 'Ester 4:16', t: 'Em Susã, a rainha Ester teve coragem de falar com o rei para salvar o seu povo.' },
+    { n: 'Susã', p: [48.25, 32.19], s: 1, l: 's', dx: -.8, ic: '👑', j: ['ester', 'jornada'], ref: 'Ester 4:16', t: 'Em Susã, a rainha Ester teve coragem de falar com o rei para salvar o seu povo.' },
     { n: 'Ur dos caldeus', p: [46.1, 30.96], l: 'o', ref: 'Gênesis 11:31', t: 'Abraão morava em Ur quando Deus o chamou para uma terra nova.' },
     { n: 'Harã', p: [39.03, 36.87], s: 1, l: 'n', ic: '✨', j: ['abraao', 'jornada'], ref: 'Gênesis 12:4', t: 'De Harã, Abraão partiu para Canaã, como o Senhor lhe tinha dito.' },
     { n: 'Damasco', p: [36.3, 33.51], ref: 'Atos 9:3', t: 'No caminho de Damasco, Saulo viu uma luz do céu e ouviu a voz de Jesus.' },

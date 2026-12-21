@@ -51,9 +51,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A08 | José do Egito | ✅ feito (v64) | absorve G06 (celeiros) | 3 |
 | A09 | A jornada de Abraão | ✅ feito (v75) | `js/jogos/abraao.js`: motor mundo (Harã → Siquém → Betel → Hebrom), estrelas, Manre e Moriá | 6 |
 | A10 | Daniel na Babilônia | ✅ feito (v75) | `js/jogos/daniel.js`: arcade (legumes e água), construir (a estátua), fornalha e cova dos leões | 6 |
-| A11 | Ester e o reino | 🆕 novo | | 6 |
-| A12 | A história de Rute | 🆕 novo | absorve B13 (colheita de Rute) | 6 |
-| A13 | A reconstrução de Jerusalém | 🆕 novo | absorve G03 | 6 |
+| A11 | Ester e o reino | ✅ feito (v76) | `js/jogos/ester.js`: mundo (a porta do rei), o cetro, a noite sem sono e Purim | 6 |
+| A12 | A história de Rute | ✅ feito (v76) | `js/jogos/rute.js`: arcade (a colheita no campo de Boaz), a porta da cidade e Obede | 6 |
+| A13 | A reconstrução de Jerusalém | ✅ feito (v76) | `js/jogos/neemias.js`: construir (as portas da muralha), trabalhar e vigiar, Esdras lê a Lei | 6 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 

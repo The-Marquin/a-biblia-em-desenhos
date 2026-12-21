@@ -37,7 +37,7 @@
       q: [['Quantas vezes por dia Daniel orava a Deus?', 'Três vezes', 'Uma vez', 'Nenhuma vez'],
         ['Quem fechou a boca dos leões?', 'Um anjo de Deus', 'O rei', 'Os soldados'],
         ['Quantos amigos de Daniel foram jogados na fornalha?', 'Três', 'Sete', 'Doze']] },
-    { id: 'ester', pers: 'ester', t: 'A rainha Ester', ic: '👑', cenas: ['A rainha Ester'], ref: 'Ester 4:14', lugar: 'Susã',
+    { id: 'ester', pers: 'ester', jogos: ['ester'], t: 'A rainha Ester', ic: '👑', cenas: ['A rainha Ester'], ref: 'Ester 4:14', lugar: 'Susã',
       x: 'Ester era uma jovem judia que se tornou rainha da Pérsia. Deus a usou para salvar o seu povo.',
       q: [['Quem criou Ester como filha?', 'O seu primo Mardoqueu', 'O rei', 'Daniel'],
         ['O que Ester fez antes de falar com o rei?', 'Jejuou e pediu que o povo jejuasse', 'Fugiu da cidade', 'Fez uma festa'],
