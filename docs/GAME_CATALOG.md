@@ -129,20 +129,20 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | E04 | Verdadeiro ou falso | ✅ existe | | — |
 | E05 | Complete o versículo | ✅ existe | | — |
 | E06 | Livros da Bíblia | ✅ existe | | — |
-| E07 | Antigo ou Novo Testamento | 🆕 novo | arrastar para dois lados | 6 |
+| E07 | Antigo ou Novo Testamento | ✅ feito (v77) | arrastar para dois lados | 6 |
 | E08 | Sete dias da criação | 🆕 novo | `montar` com desenho que vai se formando | 2 |
 | E09 | Armadura de Deus | 🆕 novo | `construir` (vestir a peça e ler o versículo de Efésios 6) | 2 |
 | E10 | Frutos do Espírito | 🆕 novo | absorve B18 | 2 |
-| E11 | Os doze apóstolos | 🆕 novo | `pares`; alimenta o álbum | 6 |
+| E11 | Os doze apóstolos | ✅ feito (v77) | `pares`; alimenta o álbum | 6 |
 | E12 | Os dez mandamentos | 🔀 → A03 | também sozinho, como `montar` | 3 |
-| E13 | Milagres de Jesus | 🆕 novo | `escolha` com as cenas | 6 |
-| E14 | Parábolas e ensinamentos | 🆕 novo | `pares` (história ↔ mensagem) | 6 |
+| E13 | Milagres de Jesus | ✅ feito (v77) | `escolha` com as cenas | 6 |
+| E14 | Parábolas e ensinamentos | ✅ feito (v77) | `pares` (história ↔ mensagem) | 6 |
 | E15 | Linha do tempo bíblica | 🟡 parcial | a Ordem da história com todas as 72 cenas e eras | 6 |
 | E16 | Mapa bíblico interativo | ✅ feito (v72) | `js/nucleo/mapa.js`, em Meu progresso (`atividades#mapa`); é a tela do passaporte | 5 |
 | E17 | Profissões bíblicas | 🆕 novo | | 6 |
 | E18 | Animais da Bíblia | 🆕 novo | absorve H07 (sons da criação) | 6 |
 | E19 | Objetos da Bíblia | 🆕 novo | | 6 |
-| E20 | Desafio de referências | 🆕 novo | usa a Bíblia completa que já está no site | 6 |
+| E20 | Desafio de referências | ✅ feito (v77) | usa a Bíblia completa que já está no site | 6 |
 
 ## F. Investigação e exploração (motor `cena-busca` ou `mundo`)
 

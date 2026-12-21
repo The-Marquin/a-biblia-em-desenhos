@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 77 — 21/12/2026
+- Fase 6, lote 3: cinco jogos novos de conhecimento bíblico (agora são 53 jogos).
+  - **Os doze apóstolos** (Lucas 6, Marcos 1 e 3, Atos 1): ligar cada apóstolo ao que a Bíblia conta dele, o chamado dos pescadores e a escolha de Matias. Dá os doze no álbum.
+  - **Milagres de Jesus**: um desenho para cada milagre (Caná, a tempestade, o andar sobre as águas, os pães, o cego, Lázaro, o paralítico do telhado, os dez leprosos, a pesca, a filha de Jairo, o servo do centurião e a mulher que tocou no manto).
+  - **Parábolas e ensinamentos**: ligar a parábola ao que Jesus quis ensinar, com o amor de Deus e o Sermão do Monte.
+  - **Antigo ou Novo Testamento?**: arrastar cada carta para o lado certo (também por toque ou pelas setas do teclado).
+  - **Desafio de referências**: versículos famosos tirados da Bíblia completa do site, no idioma escolhido (português, inglês, espanhol ou francês).
+- O álbum ganhou Os doze apóstolos (agora 23 personagens).
+- Conquistas novas: Pescador de gente, Testemunha dos milagres, Casa na rocha, Dois testamentos e Pesquisador da Palavra.
+- O mapa abre os jogos dos apóstolos e dos milagres no mar da Galileia.
+
 ## 76 — 21/12/2026
 - Fase 6, lote 2: mais três aventuras do Antigo Testamento (agora são 48 jogos).
   - **Ester e o reino** (Ester 2–9): Mardoqueu ouve o plano dos guardas na porta do rei, o plano de Hamã, o jejum, o cetro de ouro, a noite sem sono do rei, o banquete e a festa de Purim.

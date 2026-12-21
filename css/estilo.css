@@ -2049,3 +2049,35 @@ html.calmo .jn-pulso { animation: none }
 .ab-estrela.ok { pointer-events: none; opacity: .3; transition: opacity .3s }
 @keyframes ab-brilha { 50% { transform: scale(1.35) } }
 html.calmo .jr-bts .pisca, html.calmo .jr-treme, html.calmo .ab-estrela path { animation: none }
+
+/* ---------- Fase 6, lote 3 (v77): ligar os pares e Antigo ou Novo Testamento ---------- */
+.jg-ligar .pares { margin-top: 14px }
+.par-bt { overflow-wrap: anywhere; hyphens: auto }
+.par-bt.errado { animation: treme-bt .4s; border-color: #d23f2f }
+.atnt .corpo > p { margin-top: 0 }
+.atnt-mesa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 8px; align-items: stretch }
+.atnt-meio { grid-column: 1 / -1; order: -1; display: grid; gap: 0; min-width: 0 }
+.atnt-msg .explica { margin-top: 10px; padding: 10px 14px }
+.atnt-msg .explica b { font-size: 18px }
+@media (min-width: 720px) { .atnt-mesa { grid-template-columns: minmax(0, 1fr) minmax(260px, 1.25fr) minmax(0, 1fr) } .atnt-meio { grid-column: auto; order: 0 } .atnt-lado { min-height: 180px } }
+.atnt-carta { justify-self: center; width: min(100%, 340px); min-height: 128px; display: grid; place-items: center; align-content: center; gap: 8px; padding: 18px 16px;
+  background: #fffaf0; color: #22303c; border: 3px solid var(--line); border-radius: 20px; box-shadow: 0 6px 0 var(--line); text-align: center;
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transition: transform .35s ease, opacity .35s ease }
+.atnt-carta.pega { cursor: grabbing; transition: none }
+.atnt-carta b { font: 800 clamp(18px, 4.6vw, 22px)/1.2 "Baloo 2", sans-serif; overflow-wrap: anywhere }
+.atnt-ic { font-size: 44px; line-height: 1 }
+.atnt-carta.errado { animation: treme-bt .4s; border-color: #d23f2f }
+.atnt-carta.vai-at { transform: translateX(-60%) scale(.6); opacity: 0 }
+.atnt-carta.vai-nt { transform: translateX(60%) scale(.6); opacity: 0 }
+.atnt-lado { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 118px; padding: 12px 14px; text-align: left; cursor: pointer;
+  font: inherit; color: #22303c; border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 5px 0 var(--line); transition: transform .1s }
+.atnt-lado:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--line) }
+.atnt-lado.at { background: #e3f1fb }
+.atnt-lado.nt { background: #fde7e4 }
+.atnt-lado b { font: 800 17px/1.2 "Baloo 2", sans-serif; overflow-wrap: anywhere }
+.atnt-lado small { font-size: 13px; line-height: 1.3; color: #46525c }
+.atnt-pilha { display: flex; flex-wrap: wrap; gap: 2px; margin-top: auto; font-size: 20px; line-height: 1.1 }
+.atnt-pilha i { font-style: normal }
+@media (max-width: 420px) { .atnt-lado { padding: 10px; } .atnt-lado b { font-size: 15px } .atnt-ic { font-size: 38px } }
+html.calmo .atnt-carta { transition: none }
+html.calmo .atnt-carta.errado, html.calmo .par-bt.errado { animation: none }

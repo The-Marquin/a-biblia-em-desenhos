@@ -106,6 +106,21 @@ var CATALOGO = (function () {
     { id: 'quem-disse', nome: 'Quem disse isso?', cat: 'conhecimento', idades: 'ct', novo: '2026-12',
       desc: 'Frases famosas da Bíblia: descubra quem falou cada uma.', refs: 'Gênesis a Filipenses', arquivo: 'js/jogos/quem-disse.js',
     },
+    { id: 'apostolos', nome: 'Os doze apóstolos', cat: 'conhecimento', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Conheça os doze que Jesus escolheu: ligue cada apóstolo ao que a Bíblia conta dele, de Pedro, o pescador, a Matias.', refs: 'Marcos 3:13-19 · Lucas 6:12-16 · Atos 1', arquivo: 'js/jogos/apostolos.js'
+    },
+    { id: 'milagres', nome: 'Milagres de Jesus', cat: 'conhecimento', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Olhe a cena e descubra o milagre: a água que virou vinho, a tempestade que se acalmou, Lázaro saindo do túmulo e muitos outros.', refs: 'Mateus · Marcos · Lucas · João', arquivo: 'js/jogos/milagres.js'
+    },
+    { id: 'ensinamentos', nome: 'Parábolas e ensinamentos', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
+      desc: 'Ligue cada história que Jesus contou ao que ela ensina: o semeador, o filho que voltou, a casa na rocha, o Pai Nosso e outras.', refs: 'Mateus 5–7, 13, 25 · Lucas 10–18', arquivo: 'js/jogos/ensinamentos.js'
+    },
+    { id: 'at-nt', nome: 'Antigo ou Novo Testamento?', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
+      desc: 'Arraste cada história para o lado certo da Bíblia: antes de Jesus ou depois que ele veio?', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/at-nt.js'
+    },
+    { id: 'referencias', nome: 'Desafio de referências', cat: 'conhecimento', idades: 'ct', novo: '2026-12',
+      desc: 'Aprenda a achar versículos na Bíblia: o livro, o capítulo e o versículo, com o texto da Bíblia completa na sua língua.', refs: 'Salmos 119:105', arquivo: 'js/jogos/referencias.js'
+    },
     { id: 'ovelha-perdida', nome: 'Encontre a ovelha perdida', cat: 'raciocinio', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Uma ovelhinha se perdeu! Procure por ela no pasto, entre as pedras, perto do rio e de noite.', refs: 'Lucas 15:3-7', arquivo: 'js/jogos/ovelha-perdida.js', motores: ['js/nucleo/cena-busca.js'],
     },
@@ -185,7 +200,7 @@ var CATEGORIAS = [
 /* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
 /* em ordem bíblica: os 13 primeiros são do Antigo Testamento (ALBUM_AT) */
 var ALBUM = [['adao-eva', 'Adão e Eva'], ['noe', 'Noé'], ['abraao', 'Abraão'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['josue', 'Josué'], ['rute', 'Rute'], ['davi', 'Davi'], ['elias', 'Elias'], ['jonas', 'Jonas'], ['daniel', 'Daniel'], ['ester', 'Ester'], ['neemias', 'Neemias'],
-  ['jose', 'José de Nazaré'], ['pastores', 'Os pastores'], ['magos', 'Os magos'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['jesus', 'Jesus'], ['paulo', 'Paulo']]
+  ['jose', 'José de Nazaré'], ['pastores', 'Os pastores'], ['magos', 'Os magos'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['doze', 'Os doze apóstolos'], ['menino', 'O menino do lanche'], ['maria-madalena', 'Maria Madalena'], ['jesus', 'Jesus'], ['paulo', 'Paulo']]
   .map(function (a) { return { id: a[0], nome: a[1] }; });
 var ALBUM_AT = 13;
 
@@ -222,6 +237,11 @@ var CONQUISTAS = [
   ['momento-como-este', 'Para um momento como este', 'Ajude a rainha Ester a salvar o seu povo.', '👑', function (p) { return p.fez('ester'); }],
   ['colheita-de-rute', 'A colheita de Rute', 'Recolha as espigas no campo de Boaz com Rute.', '🧺', function (p) { return p.fez('rute'); }],
   ['construtor-de-muralhas', 'Construtor de muralhas', 'Reconstrua a muralha de Jerusalém com Neemias.', '🧱', function (p) { return p.fez('neemias'); }],
+  ['pescador-de-gente', 'Pescador de gente', 'Conheça os doze apóstolos de Jesus.', '🛶', function (p) { return p.fez('apostolos'); }],
+  ['testemunha-dos-milagres', 'Testemunha dos milagres', 'Descubra os milagres de Jesus.', '✨', function (p) { return p.fez('milagres'); }],
+  ['casa-na-rocha', 'Casa na rocha', 'Ligue as parábolas e os ensinamentos ao que Jesus quis dizer.', '🏠', function (p) { return p.fez('ensinamentos'); }],
+  ['dois-testamentos', 'Os dois Testamentos', 'Separe as histórias do Antigo e do Novo Testamento.', '📚', function (p) { return p.fez('at-nt'); }],
+  ['pesquisador-da-palavra', 'Pesquisador da Palavra', 'Complete o desafio de referências da Bíblia.', '🔎', function (p) { return p.fez('referencias'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],

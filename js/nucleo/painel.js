@@ -95,6 +95,45 @@ var Painel = (function () {
     });
   }
 
+  /* ligar os pares: toque num item da esquerda e depois no par dele à direita (ou o contrário).
+     o.pares: [[esquerda, direita, explicação?, referência?]]. Resolve com os erros quando a pessoa toca em Continuar. */
+  var CORES_PAR = ['#bfe3f7', '#ffe1a8', '#cdeccd', '#f6cde0', '#ded4f5', '#ffd6c2'];
+  function ligar(el, o) {
+    return new Promise(function (ok) {
+      var n = o.pares.length, erros = 0, feitos = 0, sel = null;
+      var esq = BD.embaralhar(o.pares.map(function (p, i) { return i; })), dir = BD.embaralhar(esq.slice());
+      var bt = function (lado, i) { return '<button type="button" class="par-bt' + (lado === 'd' ? ' dir' : '') + '" data-' + lado + '="' + i + '">' + esc(o.pares[i][lado === 'e' ? 0 : 1]) + '</button>'; };
+      el.innerHTML = '<div class="painel-jogo jg-ligar">' + (o.topo || '') + arte(o.arte, o.titulo) + '<div class="corpo">' + sub(o) +
+        (o.titulo ? '<h3>' + esc(o.titulo) + '</h3>' : '') + (o.texto ? '<p>' + esc(o.texto) + '</p>' : '') +
+        '<div class="pares"><div class="pares-col">' + esq.map(function (i) { return bt('e', i); }).join('') + '</div>' +
+        '<div class="pares-meio" aria-hidden="true">' + esq.map(function () { return '<span>→</span>'; }).join('') + '</div>' +
+        '<div class="pares-col">' + dir.map(function (i) { return bt('d', i); }).join('') + '</div></div>' +
+        '<div class="jg-explica" aria-live="polite"></div></div></div>';
+      var caixa = el.querySelector('.pares'), ex = el.querySelector('.jg-explica');
+      caixa.addEventListener('click', function (e) {
+        var b = e.target.closest('.par-bt'); if (!b || b.disabled) return;
+        var lado = b.dataset.e !== undefined ? 'e' : 'd', i = +(b.dataset.e !== undefined ? b.dataset.e : b.dataset.d);
+        if (!sel || sel.lado === lado) {
+          caixa.querySelectorAll('.par-bt.sel').forEach(function (x) { x.classList.remove('sel'); });
+          sel = { lado: lado, i: i, b: b }; b.classList.add('sel'); som('toque'); return;
+        }
+        if (sel.i === i) {
+          var cor = CORES_PAR[feitos % CORES_PAR.length]; feitos++;
+          [sel.b, b].forEach(function (x) { x.classList.remove('sel'); x.classList.add('feito'); x.disabled = true; x.style.setProperty('--cor', cor); });
+          som('acerto'); sel = null;
+          var p = o.pares[i];
+          ex.innerHTML = '<div class="explica"><b>' + esc(p[0]) + '</b>' + (p[2] ? '<p>' + esc(p[2]) + '</p>' : '') +
+            '<div class="btns">' + (p[3] ? Jogos.biblia(p[3]) : '') + (feitos === n ? '<button class="btn sol" type="button" data-seguir>' + esc(o.seguir || T('Continuar')) + '</button>' : '') + '</div></div>';
+          if (feitos === n) { var s = ex.querySelector('[data-seguir]'); s.onclick = function () { if (VOZ) VOZ.parar(); ok(erros); }; s.focus({ preventScroll: true }); ex.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('calmo') ? 'auto' : 'smooth' }); }
+        } else {
+          erros++; som('erro'); var a = sel.b; sel = null;
+          [a, b].forEach(function (x) { x.classList.remove('sel'); x.classList.add('errado'); setTimeout(function () { x.classList.remove('errado'); }, 500); });
+        }
+      });
+      foco(el);
+    });
+  }
+
   /* tela final padrão: estrelas, mensagem, referência bíblica, jogar de novo */
   function final(el, o) {
     var n = Math.max(0, Math.min(3, o.estrelas | 0));
@@ -118,5 +157,5 @@ var Painel = (function () {
     return '<div class="contador jg-placar">' + itens.map(function (x) { return '<span>' + esc(x[0]) + ' <b' + (x[2] ? ' id="' + x[2] + '"' : '') + '>' + esc(x[1]) + '</b></span>'; }).join('') + '</div>';
   }
 
-  return { conversa: conversa, escolha: escolha, montar: montar, final: final, estrelas: estrelas, placar: placar, arte: arte };
+  return { conversa: conversa, escolha: escolha, montar: montar, ligar: ligar, final: final, estrelas: estrelas, placar: placar, arte: arte };
 })();

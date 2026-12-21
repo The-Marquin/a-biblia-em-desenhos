@@ -180,6 +180,27 @@ var CAPAS = (function () {
     'leituras': function () { return fundo('#f3e6c8', '#e7d2a2') + '<path d="M40 60 Q100 44 160 70 Q220 44 280 60 V170 Q220 154 160 180 Q100 154 40 170Z" fill="#fff" stroke="#22303c" stroke-width="4" stroke-linejoin="round"/><path d="M160 70V180" stroke="#22303c" stroke-width="3"/><path d="M62 86h70M62 104h60M62 122h70M188 86h70M188 104h56M188 122h66" stroke="#9fc7e0" stroke-width="5" stroke-linecap="round"/>' + d.fogo(272, 44, .6); },
     'sete-dias': function () { return d.ceu('day') + '<rect width="106" height="200" fill="#1b2340"/><circle cx="53" cy="80" r="26" fill="#fff8dc" stroke="#ffc83a" stroke-width="5"/>' + d.mar(150, '#3a9bd8') + d.arvore(180, 150, .9, true) + d.pomba(250, 60, .7) + d.peixe(240, 178, 1, '#f08a3a') + TX(53, 160, '1–7', 34, '#fff'); },
     'detetive': function () { return fundo('#3b3170', '#4b3f8a') + R(60, 46, 130, 110, '#f3e6c8', 10) + R(78, 70, 80, 10, '#c9b48a', 5) + R(78, 92, 96, 10, '#c9b48a', 5) + R(78, 114, 60, 10, '#c9b48a', 5) + '<circle cx="210" cy="118" r="36" fill="#bfe6ff" fill-opacity=".8" stroke="#22303c" stroke-width="8"/><path d="M236 144 L272 180" stroke="#22303c" stroke-width="14" stroke-linecap="round"/>' + TX(210, 132, '?', 40, '#3b3170'); },
+    'apostolos': function () {
+      var g = ''; for (var i = 0; i < 12; i++) g += '<g transform="translate(' + (22 + i * 25 + (i > 5 ? 10 : 0)) + ' ' + (184 - (i % 2) * 8) + ')">' + d.P(0, 0, { c: ['#5a7a9a', '#a0784a', '#c94f4f', '#3a6aa0', '#7a9a5a', '#c9a24a', '#6a5a8a', '#8a6a4a', '#4f8a7a', '#b06a4a', '#7a7a7a', '#5e4a3c'][i], k: i % 4, h: i % 4, d: i % 3 !== 0, s: .62 }) + '</g>';
+      return d.ceu('dawn') + d.mar(96, '#3a8ac0') + d.barco(80, 112, .8) + d.morros(118, '#9fcf7a', '#7cb85f') + d.chao(140, '#8fc46a') + d.J(160, 128, { a: 'abertos', s: .8 }) + g;
+    },
+    'milagres': function () {
+      var t = ''; [70, 104, 138, 182, 216, 250].forEach(function (x) { t += '<g transform="translate(' + x + ' 182)"><path d="M-13 0 Q-17 -22 -11 -36 H11 Q17 -22 13 0Z" fill="#cfc4ae" stroke="#22303c" stroke-width="3"/><path d="M-11 -36 H11 V-41 H-11Z" fill="#8a2a4a" stroke="#22303c" stroke-width="2.5"/></g>'; });
+      return '<rect width="320" height="200" fill="#efe1c2"/><rect y="170" width="320" height="30" fill="#c9a46a"/>' + t + d.J(160, 140, { a: 'abertos', s: 1 }) + estrelinha(110, 50, 9) + estrelinha(214, 40, 7) + estrelinha(240, 76, 5);
+    },
+    'ensinamentos': function () {
+      return d.ceu('day') + d.chao(150, '#c9b27a') + '<path d="M150 150 Q210 128 270 150 L280 172 H140Z" fill="#9a8a70" stroke="#22303c" stroke-width="3"/>' + d.casa(176, 136, 70, 46, '#e7d2a0') +
+        d.ovelha(84, 190, 1) + d.J(56, 196, { a: 'aponta', s: .9 }) + '<g transform="translate(120 70)"><circle r="26" fill="#fff" stroke="#22303c" stroke-width="3"/>' + TX(0, 11, '?', 34, '#e39a3b') + '</g>';
+    },
+    'at-nt': function () {
+      return fundo('#3a6aa0', '#5a8ac0') + R(26, 40, 126, 120, '#eaf5fc', 14) + R(168, 40, 126, 120, '#fdeceb', 14) + TX(89, 116, 'AT', 46, '#3a6aa0') + TX(231, 116, 'NT', 46, '#c94f4f') +
+        '<g transform="translate(160 100) rotate(-8)">' + R(-28, -36, 56, 72, '#fffaf0', 8) + TX(0, 14, '?', 40, '#e39a3b') + '</g>';
+    },
+    'referencias': function () {
+      return fundo('#2f9a8a', '#4fb8a8') + '<path d="M40 50 Q100 34 160 50 Q220 34 280 50 V170 Q220 154 160 170 Q100 154 40 170Z" fill="#fffaf0" stroke="#22303c" stroke-width="4"/><path d="M160 50 V170" stroke="#22303c" stroke-width="3"/>' +
+        [72, 88, 104, 120, 136].map(function (y) { return '<path d="M58 ' + y + ' H140 M180 ' + y + ' H262" stroke="#c9b48a" stroke-width="4" stroke-linecap="round"/>'; }).join('') +
+        '<g transform="translate(232 128)"><circle r="26" fill="#bfe6ff" fill-opacity=".55" stroke="#22303c" stroke-width="6"/><path d="M18 18 L38 38" stroke="#22303c" stroke-width="9" stroke-linecap="round"/></g>' + TX(100, 30, '3:16', 22, '#fff');
+    },
     'quem-disse': function () { return fundo('#e8503a', '#f07a62') + '<path d="M50 40 H270 Q286 40 286 56 V120 Q286 136 270 136 H130 L96 166 L104 136 H50 Q34 136 34 120 V56 Q34 40 50 40Z" fill="#fff" stroke="#22303c" stroke-width="4"/>' + TX(160, 108, '“ ? ”', 52, '#e8503a'); },
     'ovelha-perdida': function () { return d.ceu('day') + d.morros(100, '#a9d692', '#86bb6c') + d.chao(130, '#8cc56b') + d.ovelha(200, 168, 1.3) + d.arbusto(232, 178, 1.3) + '<circle cx="110" cy="100" r="34" fill="#bfe6ff" fill-opacity=".5" stroke="#22303c" stroke-width="7"/><path d="M134 124 L166 156" stroke="#22303c" stroke-width="12" stroke-linecap="round"/>'; },
     'pesca': function () { return d.ceu('day') + d.mar(90, '#2f86c6') + '<rect y="100" width="320" height="100" fill="#1f6fae" opacity=".35"/>' + d.barco(150, 96, 1.1, true) + '<path d="M120 140 Q160 190 200 140Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/>' + d.peixe(80, 160, 1.1, '#f08a3a') + d.peixe(240, 150, 1.2, '#ffd23a', true) + d.peixe(160, 176, 1, '#e8503a'); },
