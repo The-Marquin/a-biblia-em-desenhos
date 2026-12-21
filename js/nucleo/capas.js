@@ -267,6 +267,30 @@ var CAPAS = (function () {
         '<path d="M146 96 V80 Q160 62 174 80 V96" fill="none" stroke="#22303c" stroke-width="6"/><rect x="136" y="94" width="48" height="40" rx="6" fill="#ffc83a" stroke="#22303c" stroke-width="4"/>' +
         TX(160, 122, '5 3 7', 15, '#22303c') + d.rolo(60, 160, 1.2) + '<g transform="translate(262 168)"><path d="M-9 -44 H9 L6 -36 Q20 -26 20 -12 Q20 0 0 0 Q-20 0 -20 -12 Q-20 -26 -6 -36Z" fill="#c9774a" stroke="#22303c" stroke-width="3"/></g>';
     },
+    'templo': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return d.ceu('day') + d.sol(40, 36, 14) + d.morros(160, '#c9d6a0', '#a8c27e') + '<path d="M0 180 Q160 166 320 180 V200 H0Z" fill="#d9c08a" ' + k + '/>' +
+        R(70, 112, 180, 60, '#f1e6cc', 0) + '<rect x="70" y="112" width="180" height="60" fill="none" ' + k + '/>' + '<rect x="90" y="80" width="140" height="34" fill="#f1e6cc" ' + k + '/><rect x="86" y="72" width="148" height="10" fill="#8a5a33" ' + k + '/>' +
+        '<rect x="132" y="50" width="56" height="122" fill="#f6eed8" ' + k + '/><rect x="128" y="44" width="64" height="8" fill="#8a5a33" ' + k + '/><path d="M146 172 V128 Q160 116 174 128 V172Z" fill="#e3b23c" ' + k + '/>' +
+        [112, 208].map(function (x) { return '<rect x="' + (x - 7) + '" y="92" width="14" height="80" fill="#b87333" ' + k + '/><path d="M' + (x - 12) + ' 92 Q' + x + ' 70 ' + (x + 12) + ' 92Z" fill="#b87333" ' + k + '/>'; }).join('') +
+        '<rect x="58" y="170" width="204" height="10" fill="#d8c8a2" ' + k + '/>';
+    },
+    'tabernaculo': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      return '<rect width="320" height="200" fill="#ecd9a8"/><rect x="20" y="30" width="280" height="140" fill="#f3e6c4" stroke="#fffaf0" stroke-width="7"/>' +
+        '<rect x="40" y="70" width="150" height="60" fill="#fbf3dd" stroke="#e3b23c" stroke-width="6"/><path d="M90 73 V127" stroke="#7f3f9a" stroke-width="6"/>' +
+        '<rect x="294" y="74" width="10" height="52" fill="#3a5fb0"/><rect x="294" y="87" width="10" height="13" fill="#7f3f9a"/><rect x="294" y="100" width="10" height="13" fill="#b5352a"/>' +
+        R(52, 92, 26, 16, '#e3b23c', 2) + '<path d="M54 92 q-2 -10 8 -12 M76 92 q2 -10 -8 -12" stroke="#22303c" stroke-width="2" fill="#f2cf5b"/>' +
+        '<path d="M140 116 V90 M128 116 h24" stroke="#e3b23c" stroke-width="4"/>' + [126, 133, 140, 147, 154].map(function (x) { return '<circle cx="' + x + '" cy="88" r="3" fill="#ffb23a"/>'; }).join('') +
+        '<ellipse cx="226" cy="100" rx="12" ry="5" fill="#7cc6f2" ' + k + '/>' + R(250, 86, 28, 28, '#b87333', 3) + d.fogo(264, 88, .5);
+    },
+    'cidade': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      return d.ceu('day') + d.nuvem(60, 30, .8) + d.morros(160, '#c9d6a0', '#a8c27e') + '<path d="M0 196 Q50 190 80 150 L100 120 H240 L260 150 Q290 190 320 196 V200 H0Z" fill="#c9a86a" ' + k + '/>' +
+        [[108, 72, 30, 30], [142, 64, 26, 38], [196, 70, 30, 32], [230, 78, 22, 24]].map(function (h) { return '<rect x="' + h[0] + '" y="' + h[1] + '" width="' + h[2] + '" height="' + h[3] + '" fill="#eadbb8" ' + k + '/><rect x="' + (h[0] + h[2] / 2 - 4) + '" y="' + (h[1] + 10) + '" width="8" height="9" fill="#3b2a20"/>'; }).join('') +
+        '<rect x="96" y="100" width="152" height="22" fill="#d9c9a3" ' + k + '/><rect x="154" y="88" width="36" height="34" fill="#d9c9a3" ' + k + '/><path d="M164 122 V106 Q172 98 180 106 V122Z" fill="#3b2a20"/>' +
+        '<path d="M8 188 V176 Q22 170 36 176 V188" fill="#b5a37a" ' + k + '/><ellipse cx="22" cy="176" rx="14" ry="4" fill="#3a5f80"/>' + '<path d="M286 190 V160 Q298 152 310 160 V190Z" fill="#d9c9a3" ' + k + '/>';
+    },
     'linha-tempo': function () {
       var cores = ['#3aa6dd', '#2fbf4a', '#e8a33a', '#c9774a', '#8a5ab0', '#e8503a', '#3a8a7a', '#ffc83a', '#5a7acb'];
       return fundo('#2a2350', '#3b3170') + '<path d="M20 112 H300" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/>' +

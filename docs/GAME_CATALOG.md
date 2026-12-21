@@ -130,7 +130,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | E05 | Complete o versículo | ✅ existe | | — |
 | E06 | Livros da Bíblia | ✅ existe | | — |
 | E07 | Antigo ou Novo Testamento | ✅ feito (v77) | arrastar para dois lados | 6 |
-| E08 | Sete dias da criação | 🆕 novo | `montar` com desenho que vai se formando | 2 |
+| E08 | Sete dias da criação | ✅ feito (v57; desenho que se forma na v81) | `montar` com desenho que vai se formando | 2 |
 | E09 | Armadura de Deus | 🆕 novo | `construir` (vestir a peça e ler o versículo de Efésios 6) | 2 |
 | E10 | Frutos do Espírito | 🆕 novo | absorve B18 | 2 |
 | E11 | Os doze apóstolos | ✅ feito (v77) | `pares`; alimenta o álbum | 6 |
@@ -164,15 +164,15 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
 | G01 | Construa a arca de Noé | 🔀 → A02 | também sozinho | 2 |
-| G02 | Construa o templo de Salomão | 🆕 novo | | 6 |
+| G02 | Construa o templo de Salomão | ✅ feito (v81) | | 6 |
 | G03 | Reconstrua Jerusalém | 🔀 → A13 | | — |
-| G04 | Monte o tabernáculo | 🔀 → A03 | também sozinho | 6 |
-| G05 | Construa uma cidade bíblica | 🆕 novo | | 6 |
+| G04 | Monte o tabernáculo | ✅ feito (v81) | também sozinho | 6 |
+| G05 | Construa uma cidade bíblica | ✅ feito (v81) | | 6 |
 | G06 | Celeiros do Egito | 🔀 → A08 | | — |
 | G07 | Acampamento no deserto | 🔀 → A03 | | — |
 | G08 | Construa uma embarcação | 🔀 → A07 | | — |
 | G09 | Cuide do rebanho | 🔀 → A04 | | — |
-| G10 | Jardim da criação | 🔀 → E08 | modo livre depois dos sete dias | 6 |
+| G10 | Jardim da criação | ✅ feito (v81, no E08) | modo livre depois dos sete dias | 6 |
 
 ## H. Música e sons (motor `sequencia-som`)
 

@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 81 — 21/12/2026
+- Fase 6, lote 7: jogos de construir (agora são 69 jogos).
+  - **Construa o templo de Salomão**: no monte Moriá, o templo é montado na ordem da obra (alicerce, paredes, telhado de cedro, pórtico, as colunas Jaquim e Boaz, o altar e o mar de bronze), com perguntas sobre a construção e a dedicação, quando a nuvem encheu o templo.
+  - **Monte o tabernáculo**: a planta vista de cima, montada na ordem de Êxodo 40; depois, o caminho do sacerdote da porta do pátio até a arca, e o véu rasgado quando Jesus morreu.
+  - **Construa uma cidade bíblica**: muralha, porta da cidade, casas de teto plano com parapeito, poço, eira, oliveiras e a torre de vigia da vinha, cada uma com o seu uso na Bíblia.
+  - **Sete dias da criação** renovado (é o Jardim da criação do plano): o desenho agora se forma dia após dia, o sétimo dia tem a sua tela e, no fim, o botão "Montar o meu jardim" abre o Monte seu cenário no desafio do Éden.
+- Conquistas novas: Construtor do templo, Morada no meio do povo e Cidade sobre o monte.
+
 ## 80 — 21/12/2026
 - Fase 6, lote 6: quatro jogos novos de conhecimento bíblico (agora são 66 jogos).
   - **Linha do tempo bíblica**: as 72 cenas da história em 9 épocas. Primeiro, dizer em que época aconteceu cada cena (a época acende na barra); depois, "o que aconteceu primeiro?"; no fim, a linha do tempo completa, com todas as cenas para tocar e ler.

@@ -65,6 +65,15 @@ var CATALOGO = (function () {
     { id: 'cartoes', nome: 'Estúdio de cartões', cat: 'criar', idades: 'pct', destaque: true, novo: '2027-01',
       desc: 'Faça um cartão, um marcador de Bíblia ou um pergaminho com um versículo, um desenho e a cor que quiser. Salve a imagem ou imprima para dar de presente.', refs: 'Salmos 119:105', arquivo: 'js/jogos/cartoes.js', motores: ['js/versiculo-dia.js'],
     },
+    { id: 'templo', nome: 'Construa o templo de Salomão', cat: 'criar', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'No monte Moriá, construa o templo parte por parte: o alicerce, as paredes, o pórtico, as colunas Jaquim e Boaz e o mar de bronze.', refs: '1 Reis 5–8', arquivo: 'js/jogos/templo.js', motores: ['js/nucleo/construir.js']
+    },
+    { id: 'tabernaculo', nome: 'Monte o tabernáculo', cat: 'criar', idades: 'pct', novo: '2026-12',
+      desc: 'A planta do tabernáculo vista de cima: ponha a arca, o véu, a mesa, o candelabro e os altares no lugar, na ordem que Deus mostrou a Moisés.', refs: 'Êxodo 25–40', arquivo: 'js/jogos/tabernaculo.js', motores: ['js/nucleo/construir.js']
+    },
+    { id: 'cidade', nome: 'Construa uma cidade bíblica', cat: 'criar', idades: 'pct', novo: '2026-12',
+      desc: 'A muralha, a porta onde os anciãos julgavam, as casas de teto plano, o poço e a eira: monte uma cidade do tempo dos reis.', refs: 'Rute a Marcos', arquivo: 'js/jogos/cidade.js', motores: ['js/nucleo/construir.js']
+    },
     { id: 'cenario', nome: 'Monte seu cenário', cat: 'criar', idades: 'pct', destaque: true, novo: '2027-01',
       desc: 'Escolha um fundo e arraste pessoas, animais, árvores e casas para montar uma cena da Bíblia. Há 8 desafios com o que cada história precisa ter.', refs: 'Gênesis 2 · Lucas 2 · Mateus 28', arquivo: 'js/jogos/cenario.js', motores: ['js/nucleo/palco.js'],
     },
@@ -101,7 +110,7 @@ var CATALOGO = (function () {
     },
     /* ---------- Fase 2: jogos novos, um arquivo cada (js/jogos/) ---------- */
     { id: 'sete-dias', nome: 'Sete dias da criação', cat: 'conhecimento', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Descubra o que Deus criou em cada dia, da luz até o descanso do sétimo dia.', refs: 'Gênesis 1–2', arquivo: 'js/jogos/sete-dias.js',
+      desc: 'Descubra o que Deus criou em cada dia: o desenho vai se formando, da luz até o descanso do sétimo dia. No fim, monte o seu jardim do Éden.', refs: 'Gênesis 1–2', arquivo: 'js/jogos/sete-dias.js',
     },
     { id: 'detetive', nome: 'Detetive bíblico', cat: 'raciocinio', idades: 'ct', novo: '2026-12',
       desc: 'Abra as pistas uma de cada vez e descubra quem é. Com menos pistas, você ganha mais pontos!', refs: 'Gênesis a Marcos', arquivo: 'js/jogos/detetive.js',
@@ -293,6 +302,9 @@ var CONQUISTAS = [
   ['animais-da-criacao', 'Animais da criação', 'Complete Animais da Bíblia.', '🐑', function (p) { return p.fez('animais'); }],
   ['trabalho-para-deus', 'Trabalho para Deus', 'Complete Profissões bíblicas.', '🔨', function (p) { return p.fez('profissoes'); }],
   ['guardiao-do-museu', 'Guardião do museu', 'Complete Objetos da Bíblia.', '🏺', function (p) { return p.fez('objetos'); }],
+  ['construtor-do-templo', 'Construtor do templo', 'Construa o templo de Salomão.', '🏛️', function (p) { return p.fez('templo'); }],
+  ['morada-de-deus', 'Morada no meio do povo', 'Monte o tabernáculo.', '⛺', function (p) { return p.fez('tabernaculo'); }],
+  ['cidade-sobre-o-monte', 'Cidade sobre o monte', 'Construa uma cidade bíblica.', '🏘️', function (p) { return p.fez('cidade'); }],
   ['detetive-da-biblia', 'Detetive da Bíblia', 'Descubra os personagens misteriosos.', '🕵️', function (p) { return p.fez('misterioso'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],
