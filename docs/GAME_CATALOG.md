@@ -108,7 +108,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 |---|---|---|---|---|
 | D01 | Desenhos para colorir | ✅ ampliado (v67) | balde, pincel, borracha, carimbos, desfazer e tela em branco | 4 |
 | D02 | Estúdio de quadrinhos | ✅ feito (v68) | `js/jogos/quadrinhos.js`: 1 a 4 quadros, balões, 4 histórias prontas, apresentar; usa `js/nucleo/palco.js` | 4 |
-| D03 | Crie seu explorador | 🆕 novo | o explorador da Jornada (A01); sem foto, sem nome obrigatório | 5 |
+| D03 | Crie seu explorador | ✅ feito (v71) | `js/nucleo/explorador.js`, em Meu progresso (`atividades#explorador`); sem foto e sem nome | 5 |
 | D04 | Monte seu cenário bíblico | ✅ feito (v68) | `js/jogos/cenario.js` com o palco comum `js/nucleo/palco.js` (11 fundos, 55 figuras, 8 desafios); base do D02 e do D11 | 4 |
 | D05 | Cartões bíblicos | ✅ feito (v67) | "Estúdio de cartões" (`js/jogos/cartoes.js`), com D09 e D10 | 4 |
 | D06 | Pintura por números | ✅ v67 → D01 | modo do Colorir, em 6 desenhos (`NUMEROS` em `js/jogos.js`) | 4 |

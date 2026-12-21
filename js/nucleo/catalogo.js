@@ -182,6 +182,7 @@ var CONQUISTAS = [
   ['familia-reunida', 'Família reunida', 'Termine uma partida do Tabuleiro bíblico.', '🎲', function (p) { return p.fez('tabuleiro'); }],
   ['turma-unida', 'Turma unida', 'Termine uma partida em equipes: Quiz em equipes, Roleta, Mímica ou Gincana.', '🤝', function (p) { return p.fez('quiz-equipes') || p.fez('roleta') || p.fez('mimica') || p.fez('gincana'); }],
   ['animador-da-ebd', 'Animador da EBD', 'Faça um Bingo bíblico e uma Gincana bíblica.', '🎉', function (p) { return p.fez('bingo') && p.fez('gincana'); }],
+  ['pronto-para-a-jornada', 'Pronto para a jornada', 'Crie o seu explorador.', '🎒', function (p) { return p.marcou('explorador'); }],
   ['amigo-dos-animais', 'Amigo dos animais', 'Leve todos os animais para a arca na Missão de Noé.', '🦁', function (p) { return p.marcou('animais-na-arca'); }],
   ['construtor-da-arca', 'Construtor da arca', 'Construa a arca na Missão de Noé.', '🚢', function (p) { return p.marcou('arca-construida'); }],
   ['soldado-da-fe', 'Soldado da fé', 'Vista toda a armadura de Deus.', '🛡️', function (p) { return p.fez('armadura'); }],

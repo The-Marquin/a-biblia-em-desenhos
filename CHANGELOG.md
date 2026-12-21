@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 71 — 20/12/2026
+- Começo da **Fase 5 (A Grande Jornada Bíblica)**: **Crie seu explorador**.
+  - A criança monta o personagem dela com os desenhos do site: menino ou menina, cor da pele, só o cabelo, véu ou turbante, a cor do cabelo ou do tecido, a túnica, a faixa na cintura e o que leva na viagem (cajado, bolsa de viagem ou mãos livres). Tem também o botão "Surpresa", que sorteia tudo.
+  - Sem foto e sem nome: ficam guardadas só as escolhas, dentro do progresso, neste aparelho (e vão junto na cópia do progresso).
+  - O explorador aparece no cartão do nível, nas Atividades, e em Meu progresso. Quem ainda não tem vê o convite "Crie seu explorador" (`atividades#explorador`).
+  - Nova conquista: **Pronto para a jornada**.
+- Os desenhos de pessoas ganharam o turbante e a bolsa de viagem a tiracolo.
+
 ## 70 — 20/12/2026
 - **Ferramentas para o professor**, na página Professores (fim da Fase 4):
   - **Atividades e provas**: monta uma folha de atividades ou uma prova com as perguntas do site, em até 6 partes (múltipla escolha, verdadeiro ou falso, complete o versículo, ligue os pares, quem sou eu e caça-palavras), com o título, o tema e a quantidade de questões. As questões mudam a cada vez, e o **gabarito** sai numa folha separada.

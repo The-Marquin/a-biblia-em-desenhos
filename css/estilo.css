@@ -1898,3 +1898,34 @@ textarea.pf-input { resize: vertical; min-height: 90px }
   #pf-impressao .pf-cert:last-child { break-after: auto }
   #pf-impressao a { color: inherit; text-decoration: none }
 }
+
+/* ---------- Explorador da Grande Jornada (v71) ---------- */
+.ex-svg { display: block; width: 100%; height: 100%; overflow: visible }
+.ex-cartao { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 18px 0 6px; padding: 14px 16px; background: var(--card); border: 3px solid var(--line); border-radius: var(--r); box-shadow: 0 5px 0 var(--sombra) }
+.ex-cartao > div { flex: 1 1 220px; min-width: 0; display: grid; gap: 4px }
+.ex-cartao b { font: 800 20px/1.2 "Baloo 2", sans-serif }
+.ex-cartao small { color: var(--soft); font-weight: 700 }
+.ex-cartao .btns { margin-top: 6px }
+.ex-cartao.aberto { display: block }
+.ex-cartao.aberto h3 { margin: 0 0 10px }
+.ex-fig { flex: none; width: 96px; height: 118px; padding: 6px; border-radius: 16px; background: light-dark(#e8f4ff, #22384c) }
+.ex-fig.falta svg { filter: grayscale(1) brightness(.6); opacity: .55 }
+.ex-editor { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start }
+.ex-previa { flex: 0 0 150px; height: 184px; padding: 8px; margin: 0 auto; border-radius: 18px; background: linear-gradient(light-dark(#bfe3ff, #1d3a55), light-dark(#fff4d8, #2b3346)); border: 3px solid var(--line); position: sticky; top: 76px }
+.ex-opcoes { flex: 1 1 260px; min-width: 0; display: grid; gap: 12px }
+.ex-grupo { display: grid; gap: 6px; min-width: 0 }
+.ex-grupo > b { font: 800 16px/1.2 "Baloo 2", sans-serif }
+.ex-chips, .ex-cores { display: flex; flex-wrap: wrap; gap: 8px }
+.ex-chips .chip { white-space: normal; text-align: left }
+.ex-cor { width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 3px solid var(--line); background: var(--c); cursor: pointer; box-shadow: 0 3px 0 var(--sombra) }
+.ex-cor:hover { transform: translateY(-2px) }
+.ex-cor:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.ex-cor[aria-pressed=true] { outline: 4px solid var(--gold); outline-offset: 2px; transform: scale(1.08) }
+.ex-convite { display: flex; align-items: center; gap: 12px; margin: -4px 0 14px; padding: 10px 14px; border: 3px dashed var(--line); border-radius: var(--r); color: var(--ink); background: var(--card); text-decoration: none }
+.ex-convite > span:first-child { font-size: 30px }
+.ex-convite > span:last-child { display: grid; gap: 2px; min-width: 0 }
+.ex-convite b { font: 800 17px/1.2 "Baloo 2", sans-serif }
+.ex-convite small { color: var(--soft); font-weight: 700 }
+.ex-convite:hover { border-style: solid }
+.vt-ex { flex: none; width: 46px; height: 58px }
+@media (max-width: 520px) { .ex-previa { position: static; flex-basis: 100%; max-width: 170px } }

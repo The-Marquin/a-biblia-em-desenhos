@@ -43,7 +43,7 @@
   /* ---------- vitrine ---------- */
   function montar() {
     raiz.innerHTML =
-      '<a class="vt-meu" href="#meu-progresso" id="vt-meu"></a>' +
+      '<a class="vt-meu" href="#meu-progresso" id="vt-meu"></a><div id="vt-ex"></div>' +
       '<div class="filtro-idade"><span class="idade-tit">' + esc(T('Para quem?')) + '</span><div class="idade-chips">' + Interacao.chipsIdade() + '</div></div>' +
       '<div class="vt-busca"><label class="vt-lupa"><span class="sr">' + esc(T('Buscar atividade')) + '</span><input type="search" id="vt-q" placeholder="' + esc(T('Buscar atividade')) + '" autocomplete="off"></label></div>' +
       '<div class="vt-cats" role="group" aria-label="' + esc(T('Categorias')) + '"><button class="chip" type="button" data-cat="" aria-pressed="true">' + esc(T('Todas')) + '</button><button class="chip" type="button" data-cat="fav" aria-pressed="false">★ ' + esc(T('Favoritas')) + '</button>' +
@@ -53,7 +53,9 @@
   }
   function cartaoNivel() {
     var n = P.nivel(), pct = n.ate > n.de ? Math.round((n.xp - n.de) / (n.ate - n.de) * 100) : 100, d = P.dados();
-    $('#vt-meu').innerHTML = '<span class="vt-nivel">' + n.n + '</span><span class="vt-meu-txt"><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b>' +
+    var ex = window.Explorador && Explorador.tem();
+    $('#vt-ex').innerHTML = ex || !window.Explorador ? '' : '<a class="ex-convite" href="#explorador"><span aria-hidden="true">🎒</span><span><b>' + esc(T('Crie seu explorador')) + '</b><small>' + esc(T('Monte o personagem que vai com você pelas histórias da Bíblia.')) + '</small></span></a>';
+    $('#vt-meu').innerHTML = (ex ? '<span class="vt-ex">' + Explorador.svg(null, { fundo: false }) + '</span>' : '') + '<span class="vt-nivel">' + n.n + '</span><span class="vt-meu-txt"><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b>' +
       '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>⭐ ' + P.totalEstrelas() + ' · 🏅 ' + d.conquistas.length + '/' + CONQUISTAS.filter(function (c) { return c[4]; }).length + ' · 🛂 ' + d.lugares.length + ' · ' + esc(T('Meu progresso')) + ' →</small></span>';
   }
   function listas() {
@@ -181,7 +183,7 @@
   /* ---------- rotas: atividades (vitrine), atividades#id (jogo), atividades#meu-progresso ---------- */
   var antes = null;
   function rota() {
-    var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso';
+    var h = decodeURIComponent(location.hash.slice(1)), j = porId[h], noMeu = h === 'meu-progresso' || h === 'explorador';
     var agora = j ? j.id : noMeu ? h : '';
     if (!j) sairApresentacao();
     topo.hidden = !!agora;

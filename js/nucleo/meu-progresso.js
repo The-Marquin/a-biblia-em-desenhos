@@ -57,12 +57,31 @@ var FICHAS = [
 var MeuProgresso = (function () {
   var T = BD.T, esc = BD.esc, $ = BD.$, P = Progresso;
   var meu = document.getElementById('meu-progresso');
-  var el = null, porId = {}, estrelas = function () { return ''; };
+  var el = null, porId = {}, estrelas = function () { return ''; }, editando = false;
+  /* o explorador: cartão com o desenho, ou o editor aberto (atividades#explorador abre direto no editor) */
+  function cartaoExplorador() {
+    if (!window.Explorador) return '';
+    if (editando) return '<section class="ex-cartao aberto" id="ex-cartao"><h3>' + esc(T(Explorador.tem() ? 'Mudar o explorador' : 'Crie seu explorador')) + '</h3><div id="ex-area"></div></section>';
+    var tem = Explorador.tem();
+    return '<section class="ex-cartao" id="ex-cartao"><span class="ex-fig' + (tem ? '' : ' falta') + '">' + Explorador.svg(null, { rotulo: tem ? T('O seu explorador') : '' }) + '</span><div>' +
+      '<b>' + esc(T(tem ? 'Meu explorador' : 'Crie seu explorador')) + '</b><small>' + esc(T(tem ? 'Ele vai com você pelas histórias da Bíblia.' : 'Monte o personagem que vai com você pelas histórias da Bíblia.')) + '</small>' +
+      '<div class="btns"><button class="btn ' + (tem ? 'clara' : 'azul') + '" type="button" data-ex-abrir>' + esc(T(tem ? 'Mudar o explorador' : 'Criar meu explorador')) + '</button></div></div></section>';
+  }
+  function abrirEditor() {
+    var area = document.getElementById('ex-area'); if (!area) return;
+    Explorador.editor(area, function () {
+      editando = false;
+      if (location.hash === '#explorador') history.replaceState(history.state, '', '#meu-progresso');
+      desenhar(el, { porId: porId, estrelas: estrelas });
+      var c = document.getElementById('ex-cartao'); if (c) { c.scrollIntoView({ block: 'nearest' }); var b = c.querySelector('button'); if (b) b.focus({ preventScroll: true }); }
+    });
+  }
   function figura(c) {
     return '<svg viewBox="-21 -60 42 62" aria-hidden="true">' + (c.jesus ? D.J(0, 0, {}) : D.P(0, 0, c.p)) + '</svg>';
   }
   function desenhar(alvo, o) {
     el = alvo; porId = o.porId; estrelas = o.estrelas;
+    if (location.hash === '#explorador') editando = true;
     var d = P.dados(), n = P.nivel(), pct = n.ate > n.de ? Math.round((n.xp - n.de) / (n.ate - n.de) * 100) : 100;
     var feitas = CATALOGO.filter(function (j) { return P.jogo(j.id) && P.jogo(j.id).vezes; }).length;
     var data = function (t) { return new Date(t).toLocaleDateString(window.I18N ? I18N.html() : 'pt-BR', { day: 'numeric', month: 'short' }); };
@@ -75,6 +94,7 @@ var MeuProgresso = (function () {
       '<small>' + esc(T('{x} pontos de experiência', { x: n.xp })) + (n.ate > n.de ? ' · ' + esc(T('faltam {f} para o próximo nível', { f: n.ate - n.xp })) : '') + '</small></div>' +
       '<ul class="mp-numeros"><li><b>' + feitas + '/' + CATALOGO.length + '</b>' + esc(T('atividades feitas')) + '</li><li><b>⭐ ' + P.totalEstrelas() + '</b>' + esc(T('estrelas')) + '</li><li><b>🏅 ' + d.conquistas.length + '</b>' + esc(T('conquistas')) + '</li><li><b>🛂 ' + d.lugares.length + '</b>' + esc(T('lugares')) + '</li></ul></div>' +
 
+      cartaoExplorador() +
       '<h3>' + esc(T('Conquistas')) + '</h3><ul class="mp-conq">' + CONQUISTAS.map(function (c) {
         var tem = d.conquistas.indexOf(c[0]) >= 0;
         return '<li class="' + (tem ? 'tem' : c[4] ? '' : 'breve') + '"><span class="mp-ico" aria-hidden="true">' + c[3] + '</span><b>' + esc(T(c[1])) + '</b><small>' + esc(T(c[2])) + '</small>' + ok(tem) + '</li>';
@@ -108,6 +128,7 @@ var MeuProgresso = (function () {
       '<div class="btns"><button class="btn clara" type="button" id="mp-exportar">' + esc(T('Guardar uma cópia')) + '</button>' +
       '<label class="btn clara" for="mp-importar">' + esc(T('Trazer uma cópia')) + '</label><input type="file" id="mp-importar" accept="application/json,.json" hidden>' +
       '<button class="btn" type="button" id="mp-apagar">' + esc(T('Apagar meu progresso')) + '</button></div><p class="pequeno" id="mp-dados-msg" role="status"></p>';
+    if (editando) abrirEditor();
   }
   meu.addEventListener('change', function (e) {
     if (e.target.id === 'mp-sons') Interacao.definirSons(e.target.checked);
@@ -119,6 +140,11 @@ var MeuProgresso = (function () {
     }
   });
   meu.addEventListener('click', function (e) {
+    if (e.target.closest('[data-ex-abrir]')) {
+      editando = true; desenhar(el, { porId: porId, estrelas: estrelas });
+      var c = document.getElementById('ex-cartao'); c.scrollIntoView({ block: 'start' }); var p = c.querySelector('.ex-opcoes button'); if (p) p.focus({ preventScroll: true });
+      return;
+    }
     if (e.target.closest('#mp-exportar')) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([P.exportar()], { type: 'application/json' }));

@@ -115,7 +115,8 @@ var D = (function () {
   /* P(x, y, opções): x,y = pés.
      c roupa, b faixa, k pele (0-3), h cabelo (0-3), s escala, f espelhar,
      a pose: baixo | cima | abertos | cajado | ora | aponta | segura
-     m mulher, v véu (cor), d barba, l auréola de luz, r coroa, w asas, o olhos fechados */
+     m mulher, v véu (cor), d barba, l auréola de luz, r coroa, w asas, o olhos fechados,
+     u turbante (cor), g bolsa de viagem a tiracolo (cor) */
   function P(x, y, o) {
     o = o || {};
     var s = o.s || 1, c = o.c || '#3aa6dd';
@@ -146,6 +147,8 @@ var D = (function () {
     g += '<path d="M-9.5 0.2 q0 -3.2 4.2 -3 q2.4 .2 2.4 3Z M2.9 0.2 q0 -3.2 4.2 -3 q2.6 .2 2.6 3Z" fill="#7a4a24" ' + K + ' stroke-width="1.4"/>';
     g += '<path d="M-6 -36 L-9 -6" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>';
     if (o.b) g += '<path d="M-10 -22 L10 -24" stroke="' + o.b + '" stroke-width="4" stroke-linecap="round"/>';
+    if (o.g) g += '<path d="M-6 -37 L9 -15" stroke="' + L + '" stroke-width="4.5" stroke-linecap="round"/><path d="M-6 -37 L9 -15" stroke="#8a5a32" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M4 -17 H16 Q17 -17 17 -15 V-8 Q17 -6 15 -6 H5 Q3 -6 3 -8 V-15 Q3 -17 4 -17Z" fill="' + o.g + '" ' + K + ' stroke-width="2"/><path d="M3.5 -14 H16.5" stroke="' + L + '" stroke-width="1.4" opacity=".6"/>';
     g += braco(ae, c) + braco(ad, c);
     var pe = function (d) { var p = d.split(' L')[1].split(' '); return mao(+p[0], +p[1], k); };
     g += pe(ae) + pe(ad);
@@ -160,6 +163,8 @@ var D = (function () {
     g += '<path d="M-2.5 -42.5 q2.5 2 5 0" stroke="' + L + '" stroke-width="1.3" fill="none"/>';
     g += '<circle cx="-5.5" cy="-44" r="1.8" fill="#ff8a7a" opacity=".45"/><circle cx="5.5" cy="-44" r="1.8" fill="#ff8a7a" opacity=".45"/>';
     if (o.v) g += '<path d="M-10.5 -48 Q0 -62 10.5 -48 Q8 -56 0 -56 Q-8 -56 -10.5 -48Z" fill="' + o.v + '" ' + K + ' stroke-width="1.8"/>';
+    else if (o.u) g += '<path d="M-10.8 -48 Q-13 -63 0 -63 Q13 -63 10.8 -48 Q6 -52.5 0 -52.5 Q-6 -52.5 -10.8 -48Z" fill="' + o.u + '" ' + K + ' stroke-width="1.8"/>' +
+      '<path d="M-10 -53 Q0 -60 10 -55 M-9 -57.5 Q1 -63 9 -58.5" stroke="' + L + '" stroke-width="1.2" fill="none" opacity=".45"/>';
     else if (o.m) g += '<path d="M-9.5 -48 Q-6 -58 0 -57 Q6 -58 9.5 -48 Q5 -53 0 -53 Q-5 -53 -9.5 -48Z" fill="' + h + '"/>';
     else g += '<path d="M-9.5 -48 Q-8 -58 0 -57.5 Q8 -58 9.5 -48 Q6 -52 0 -52 Q-6 -52 -9.5 -48Z" fill="' + h + '" ' + K + ' stroke-width="1.6"/>' +
       '<path d="M-5 -55 q4 -2.2 8 -.6" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".3"/>';

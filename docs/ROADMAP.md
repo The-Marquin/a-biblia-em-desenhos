@@ -69,7 +69,9 @@ A "Sequência dos acontecimentos" (C06), pedida na lista original, já existe (O
 
 ## Fase 5 — A Grande Jornada Bíblica
 
-- ⬜ D03 Crie seu explorador
+Plano aprovado pelo dono em 20/12/2026, em 4 partes: (1) explorador, v71; (2) mapa bíblico e passaporte no mapa, v72; (3) a Jornada, com capítulos em ordem (um aberto por vez, com o botão "ver todos os capítulos" para o professor) e capítulos curtos (desenhos, narração e 3 perguntas) para as histórias que ainda não têm jogo: Abraão, Jericó, Elias, Daniel, Ester, a cruz e a ressurreição, v73; (4) álbum completo, conquistas finais, tela final com João 3:16 e certificado da Jornada (nome só na hora de imprimir), v74.
+
+- ✅ D03 Crie seu explorador, v71 (`js/nucleo/explorador.js`; sem foto e sem nome)
 - ⬜ E16 Mapa bíblico: o mapa geral que liga os mundos (as aventuras das fases 2 e 3) e mostra o passaporte
 - ⬜ A01 A Jornada: capítulos de Gênesis a Atos, desbloqueados em ordem, cada um sendo uma aventura existente
 - ⬜ Álbum completo de personagens e conquistas finais (Grande explorador)
