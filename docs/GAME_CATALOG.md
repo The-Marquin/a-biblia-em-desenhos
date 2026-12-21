@@ -64,10 +64,10 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | B01 | Pesca milagrosa | 🟡 parcial | hoje é coleta na Aventura; vira arcade com rede | 2 |
 | B02 | Cinco pães e dois peixes | 🟡 parcial | hoje é coleta na Aventura; vira jogo de distribuir | 2 |
 | B03 | Encontre a ovelha perdida | 🟡 parcial | `cena-busca`; absorve o C03 novo (o labirinto já existe) | 2 |
-| B04 | Corrida pelo deserto | 🆕 novo | | 6 |
+| B04 | Corrida pelo deserto | ✅ feito (v83) | `js/jogos/corrida-deserto.js` (motor arcade): três trechos de Êxodo 15–17 | 6 |
 | B05 | Colheita de maná | 🔀 → A03 | também jogável sozinho, como arcade | 3 |
 | B06 | Animais da arca | 🔀 → A02 | | — |
-| B07 | O bom pastor | 🆕 novo | conduzir ovelhas | 6 |
+| B07 | O bom pastor | ✅ feito (v83) | `js/jogos/bom-pastor.js`: rebanho que segue o pastor, lobo e aprisco (João 10, Salmo 23) | 6 |
 | B08 | A moeda perdida | 🔀 → A15 | `cena-busca` | 3 |
 | B09 | O semeador | 🔀 → A15 | | 3 |
 | B10 | A casa sobre a rocha | 🔀 → A15 | `construir` | 3 |
@@ -117,7 +117,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | D09 | Marcador de Bíblia | ✅ v67 → D05 | | 4 |
 | D10 | Pergaminho | ✅ v67 → D05 | | 4 |
 | D11 | Teatro bíblico | 🔀 → D02 | modo "apresentar" do estúdio (feito na v68) | 6 |
-| D12 | Livro ilustrado | 🔀 → D02 | várias páginas do estúdio, imprimir | 6 |
+| D12 | Livro ilustrado | ✅ feito (v83), dentro de D02 | modo "Livro ilustrado" do Estúdio de quadrinhos: até 8 páginas com texto, capa, imprimir | 6 |
 
 ## E. Conhecimento (motor `escolha`, `montar` ou `pares`)
 
@@ -204,7 +204,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | I11 | Modo apresentação | ✅ feito (v69) | botão na barra de todos os jogos (`js/nucleo/vitrine.js`): tela cheia, zoom A−/A+ | 4 |
 | I12 | Certificados | ✅ feito (v70) | pelo professor, nomes só para imprimir (não guardados) | 4 |
 | I13 | Plano de aula | ✅ feito (v70) | por história, idade e tempo da aula | 4 |
-| I14 | Diário de oração | 🆕 novo | só no aparelho; exportar e apagar | 6 |
+| I14 | Diário de oração | ✅ feito (v83) | `js/jogos/diario.js`: só no aparelho (bd-diario), fora da cópia de segurança; baixar em texto, imprimir e apagar | 6 |
 | I15 | Desafio bíblico em família | ✅ feito (v70) | folha da semana (imprimir ou WhatsApp) e a mini EBD | 4 |
 
 ## Resumo

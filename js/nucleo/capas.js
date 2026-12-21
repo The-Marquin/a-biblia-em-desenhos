@@ -332,6 +332,29 @@ var CAPAS = (function () {
     },
     'quem-disse': function () { return fundo('#e8503a', '#f07a62') + '<path d="M50 40 H270 Q286 40 286 56 V120 Q286 136 270 136 H130 L96 166 L104 136 H50 Q34 136 34 120 V56 Q34 40 50 40Z" fill="#fff" stroke="#22303c" stroke-width="4"/>' + TX(160, 108, '“ ? ”', 52, '#e8503a'); },
     'ovelha-perdida': function () { return d.ceu('day') + d.morros(100, '#a9d692', '#86bb6c') + d.chao(130, '#8cc56b') + d.ovelha(200, 168, 1.3) + d.arbusto(232, 178, 1.3) + '<circle cx="110" cy="100" r="34" fill="#bfe6ff" fill-opacity=".5" stroke="#22303c" stroke-width="7"/><path d="M134 124 L166 156" stroke="#22303c" stroke-width="12" stroke-linecap="round"/>'; },
+    'corrida-deserto': function () {
+      var k = 'stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"';
+      return d.ceu('day') + d.sol(60, 36, 14) + d.deserto(120) +
+        '<g transform="translate(240 70) scale(.62)"><path d="M-18 70 C-26 40 -14 20 -20 -6 C-26 -30 -6 -50 0 -64 C8 -48 24 -30 18 -6 C14 18 26 42 18 70Z" fill="#f4f6fa" ' + k + '/></g>' +
+        '<path d="M20 150 h40 M34 168 h50 M10 184 h30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>' +
+        '<g transform="translate(120 186)">' + d.P(0, 0, { c: '#c98a4a', b: '#7a4a24', k: 1, h: 1, u: '#efe3c8', g: '#8a5a33', a: 'cajado', s: .75 }) + '</g>' +
+        '<g transform="translate(200 150)"><circle cx="-4" cy="1" r="5" fill="#fbf7ea" ' + k + '/><circle cx="5" cy="-1" r="5.4" fill="#fffdf4" ' + k + '/><circle cx="0" cy="-7" r="4.6" fill="#f5efdc" ' + k + '/></g>' +
+        '<g transform="translate(250 176) scale(.7)">' + d.serpente(0, 0, 1, '#c9a24a') + '</g>';
+    },
+    'bom-pastor': function () {
+      return d.ceu('dawn') + d.morros(90, '#b9cf8a', '#9cc47a') + '<rect y="96" width="320" height="104" fill="#a9cf7f"/>' +
+        '<ellipse cx="236" cy="150" rx="70" ry="30" fill="#7cc05a"/><path d="M320 160 Q280 170 262 182 Q270 196 320 192Z" fill="#7cc6f2" stroke="#22303c" stroke-width="2.5"/>' +
+        [[40, 150], [70, 160], [56, 136]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="9" ry="7" fill="#b7ab98" stroke="#22303c" stroke-width="2"/>'; }).join('') +
+        d.ovelha(190, 156, .8) + d.ovelha(222, 168, .8, true) + d.ovelha(246, 146, .7) + d.ovelha(170, 178, .7) +
+        '<g transform="translate(128 176)">' + d.P(0, 0, { c: '#8a6a4a', b: '#c9a46a', k: 1, h: 3, d: true, u: '#efe3c8', a: 'cajado', s: .8 }) + '</g>';
+    },
+    'diario': function () {
+      var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"';
+      return fundo('#f3d9b0', '#ffe9c4') + '<path d="M60 40 H156 Q160 40 160 44 V170 Q110 160 60 170Z" fill="#fffaf0" ' + k + '/><path d="M260 40 H164 Q160 40 160 44 V170 Q210 160 260 170Z" fill="#fffaf0" ' + k + '/>' +
+        '<path d="M160 44 V170" stroke="#22303c" stroke-width="3"/>' + [64, 82, 100, 118, 136].map(function (y) { return '<path d="M74 ' + y + ' H146 M174 ' + y + ' H' + (y === 136 ? 214 : 246) + '" stroke="#c9b48a" stroke-width="3" stroke-linecap="round"/>'; }).join('') +
+        '<path d="M222 150 l40 -60 l10 7 l-40 60 l-12 6Z" fill="#ffc83a" ' + k + '/><path d="M262 90 l10 7" stroke="#22303c" stroke-width="3"/>' +
+        '<path d="M110 30 q-10 -14 0 -18 q10 4 0 18Z" fill="#e8503a" stroke="#22303c" stroke-width="2"/><text x="290" y="60" font-size="30">🙏</text>';
+    },
     'pesca': function () { return d.ceu('day') + d.mar(90, '#2f86c6') + '<rect y="100" width="320" height="100" fill="#1f6fae" opacity=".35"/>' + d.barco(150, 96, 1.1, true) + '<path d="M120 140 Q160 190 200 140Z" fill="#fff" fill-opacity=".35" stroke="#f3e6c8" stroke-width="3"/>' + d.peixe(80, 160, 1.1, '#f08a3a') + d.peixe(240, 150, 1.2, '#ffd23a', true) + d.peixe(160, 176, 1, '#e8503a'); },
     'missao-noe': function () { var k = 'stroke="#22303c" stroke-width="3" stroke-linejoin="round"'; return d.ceu('day') + d.arcoiris(160, 150, 130) + d.mar(140, '#3a9bd8') + '<path d="M40 112 Q160 94 280 112 V118 H40Z" fill="#7d5130" ' + k + '/><rect x="46" y="116" width="228" height="8" fill="#1b130d" ' + k + '/><path d="M46 124 H274 Q286 124 284 134 L280 160 H40 L36 134 Q34 124 46 124Z" fill="#3a2a1e" ' + k + '/><path d="M38 136 H283 M39 148 H282" stroke="#8a6440" stroke-width="3"/><rect x="198" y="128" width="21" height="28" fill="#8a5a32" ' + k + '/>' + d.pomba(262, 50, .7, true); },
     'armadura': function () { return fundo('#3aa6dd', '#6cc1ef') + '<ellipse cx="120" cy="112" rx="44" ry="58" fill="#e8f4ff" stroke="#22303c" stroke-width="4"/><path d="M120 62 V162 M88 104 H152" stroke="#e8503a" stroke-width="10" stroke-linecap="round"/><path d="M196 166 L250 54" stroke="#c7ced6" stroke-width="12" stroke-linecap="round"/><path d="M196 166 L250 54" stroke="#22303c" stroke-width="2"/><path d="M182 150 L214 166" stroke="#a66a3a" stroke-width="9" stroke-linecap="round"/>'; },

@@ -91,10 +91,10 @@ var Progresso = (function () {
     totalEstrelas: function () { return Object.keys(p.jogos).reduce(function (s, k) { return s + (p.jogos[k].estrelas || 0); }, 0); },
     aviso: aviso,
     funciona: g.funciona,
-    /* cópia de segurança: o progresso e o que cada jogo guardou (sem idioma nem preferências) */
+    /* cópia de segurança: o progresso e o que cada jogo guardou (sem idioma nem preferências; o diário de oração fica de fora) */
     exportar: function () {
       var dados = {};
-      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^bd-/.test(k)) dados[k] = localStorage.getItem(k); } } catch (e) { }
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^bd-/.test(k) && k !== 'bd-diario') dados[k] = localStorage.getItem(k); } } catch (e) { }
       return JSON.stringify({ app: 'a-biblia-em-desenhos', versao: VERSAO, data: new Date().toISOString(), dados: dados });
     },
     importar: function (texto) {

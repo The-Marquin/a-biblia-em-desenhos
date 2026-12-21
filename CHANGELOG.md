@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 83 — 21/12/2026
+
+Fase 6, lote 9, o último da Fase 6. Três atividades novas (76 no total) e o livro ilustrado:
+
+- **Corrida pelo deserto**: o povo de Israel segue a coluna de nuvem em três trechos (rumo a Elim, deserto de Sim e Refidim). É preciso recolher a água, o maná e as codornizes e desviar das serpentes, dos escorpiões e das pedras (Deuteronômio 8:15).
+- **O bom pastor**: as ovelhas seguem o pastor. É preciso levá-las aos pastos verdes, espantar o lobo e trazê-las de volta ao aprisco de pedra, onde são contadas pelo nome.
+- **Livro ilustrado**, um modo novo do Estúdio de quadrinhos: até 8 páginas, cada uma com um desenho e um texto. Ele imprime com capa, uma página por folha, e também dá para apresentar e salvar a imagem. As histórias prontas ganharam o texto de cada página.
+- **Diário de oração**: pedidos, agradecimentos e louvores, com a marca "Deus respondeu". Fica só no aparelho, não vai na cópia de segurança do progresso e dá para baixar em texto, imprimir e apagar.
+- Quatro conquistas novas: Nada faltou, Pastos verdes, Autor de livro e Coração que ora.
+
 ## 82 — 21/12/2026
 
 Fase 6, lote 8: música. Quatro atividades novas (73 jogos no total), com sons feitos pelo próprio navegador, sem gravações:

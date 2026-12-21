@@ -84,7 +84,7 @@ var CATALOGO = (function () {
       desc: 'Escolha um fundo e arraste pessoas, animais, árvores e casas para montar uma cena da Bíblia. Há 8 desafios com o que cada história precisa ter.', refs: 'Gênesis 2 · Lucas 2 · Mateus 28', arquivo: 'js/jogos/cenario.js', motores: ['js/nucleo/palco.js'],
     },
     { id: 'quadrinhos', nome: 'Estúdio de quadrinhos', cat: 'criar', idades: 'ct', destaque: true, novo: '2027-01',
-      desc: 'Crie uma história em até 4 quadros, com figuras e balões de fala, ou comece de uma história pronta da Bíblia. Depois apresente para a turma, salve ou imprima.', refs: 'Lucas 2 · Marcos 4 · Lucas 19 · Jonas 1–3', arquivo: 'js/jogos/quadrinhos.js', motores: ['js/nucleo/palco.js'],
+      desc: 'Crie uma história em até 4 quadros, com figuras e balões de fala, ou um livro ilustrado de até 8 páginas, com texto em cada página. Comece do zero ou de uma história pronta da Bíblia; depois apresente, salve ou imprima.', refs: 'Lucas 2 · Marcos 4 · Lucas 19 · Jonas 1–3', arquivo: 'js/jogos/quadrinhos.js', motores: ['js/nucleo/palco.js'],
     },
     { id: 'quiz-equipes', nome: 'Quiz em equipes', cat: 'familia', idades: 'ct', destaque: true, novo: '2027-01',
       desc: 'De 2 a 4 equipes respondem às perguntas do Quiz, uma de cada vez, com placar. Se a equipe errar, a pergunta passa para a próxima. Ótimo para a sala da EBD.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/quiz-equipes.js', motores: ['js/nucleo/sorteio.js'],
@@ -113,6 +113,9 @@ var CATALOGO = (function () {
     },
     { id: 'leituras', nome: 'Leituras', cat: 'leitura', idades: 'pct',
       desc: 'Planos para ler a Bíblia um pouco por dia e textos curtos para refletir.', arquivos: ['js/leituras-dados.js', 'js/leituras.js'],
+    },
+    { id: 'diario', nome: 'Diário de oração', cat: 'leitura', idades: 'ct', novo: '2026-12',
+      desc: 'Escreva os seus pedidos, agradecimentos e louvores e marque quando Deus responder. Fica só neste aparelho: nada é enviado.', refs: 'Filipenses 4:6', arquivo: 'js/jogos/diario.js'
     },
     /* ---------- Fase 2: jogos novos, um arquivo cada (js/jogos/) ---------- */
     { id: 'sete-dias', nome: 'Sete dias da criação', cat: 'conhecimento', idades: 'pct', novo: '2026-12', destaque: true,
@@ -150,6 +153,12 @@ var CATALOGO = (function () {
     },
     { id: 'jerusalem', nome: 'Objetos escondidos em Jerusalém', cat: 'raciocinio', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'A última semana de Jesus em quatro cenas: a entrada na cidade, o templo, a última ceia e o túmulo vazio. Ache os objetos de cada uma.', refs: 'Mateus 21–28 · João 13 e 20', arquivo: 'js/jogos/jerusalem.js', motores: ['js/nucleo/cena-busca.js'],
+    },
+    { id: 'corrida-deserto', nome: 'Corrida pelo deserto', cat: 'agilidade', idades: 'pct', novo: '2026-12',
+      desc: 'Siga a coluna de nuvem com o povo de Israel: recolha a água, o maná e as codornizes e desvie das serpentes, dos escorpiões e das pedras.', refs: 'Êxodo 13–17', arquivo: 'js/jogos/corrida-deserto.js', motores: ['js/nucleo/arcade.js']
+    },
+    { id: 'bom-pastor', nome: 'O bom pastor', cat: 'agilidade', idades: 'pct', novo: '2026-12',
+      desc: 'As ovelhas conhecem a voz do pastor. Leve o rebanho aos pastos verdes, espante o lobo e traga todas de volta ao aprisco.', refs: 'João 10 · Salmo 23', arquivo: 'js/jogos/bom-pastor.js'
     },
     { id: 'pesca', nome: 'Pesca milagrosa', cat: 'agilidade', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Pedro não pegou nada a noite toda. Agora, obedecendo a Jesus, mova a rede e pegue o máximo de peixes!', refs: 'Lucas 5:1-11', arquivo: 'js/jogos/pesca.js', motores: ['js/nucleo/arcade.js'],
@@ -320,6 +329,10 @@ var CONQUISTAS = [
   ['harpa-de-davi', 'Harpa de Davi', 'Toque um instrumento.', '🎵', function (p) { return p.fez('instrumento'); }],
   ['ouvido-de-musico', 'Ouvido de músico', 'Complete Identifique os instrumentos.', '👂', function (p) { return p.fez('instrumentos'); }],
   ['memoria-de-musico', 'Memória de músico', 'Complete a Memória musical.', '🥁', function (p) { return p.estrelas('memoria-musical') >= 2; }],
+  ['nada-faltou', 'Nada faltou', 'Termine a Corrida pelo deserto.', '☁️', function (p) { return p.fez('corrida-deserto'); }],
+  ['pastos-verdes', 'Pastos verdes', 'Leve o rebanho ao pasto e de volta ao aprisco em O bom pastor.', '🌿', function (p) { return p.fez('bom-pastor'); }],
+  ['autor-de-livro', 'Autor de livro', 'Apresente, salve ou imprima um livro ilustrado.', '📖', function (p) { return p.marcou('livro-ilustrado'); }],
+  ['coracao-que-ora', 'Coração que ora', 'Escreva uma oração no diário.', '🙏', function (p) { return p.fez('diario'); }],
   ['primeira-melodia', 'Primeira melodia', 'Toque uma melodia inteira.', '🎼', function (p) { return p.fez('melodias'); }],
   ['detetive-da-biblia', 'Detetive da Bíblia', 'Descubra os personagens misteriosos.', '🕵️', function (p) { return p.fez('misterioso'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],

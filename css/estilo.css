@@ -2266,3 +2266,56 @@ html.calmo .anm-q { animation: none }
 .mel-barra i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s }
 .mel-msg { color: #fff; text-align: center; font-weight: 700; min-height: 1.4em; margin: 0 }
 html.calmo .mus-n.toca::before, html.calmo .mus-n.toca, html.calmo .mus-pad.toca, html.calmo .mus-n.toca span { animation: none }
+
+/* ===== Fase 6, lote 9 (v83) ===== */
+/* corrida pelo deserto: o chão passa; para quando o jogo está em pausa */
+.cd .cd-rola { animation: cd-rola 7s linear infinite }
+.cd .cd-rola.lento { animation-duration: 16s }
+.cd .cd-rola.rapido { animation-duration: 3.2s }
+.cd .ar.parado .cd-rola { animation-play-state: paused }
+.cd .cd-nuvem { transition: transform .2s linear }
+@keyframes cd-rola { to { transform: translateX(-320px) } }
+html.calmo .cd .cd-rola { animation-duration: 30s }
+/* o bom pastor */
+.bp-hud { margin-bottom: 10px }
+.bp-palco { position: relative; max-width: 920px; margin: 0 auto; border: 3px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 6px 0 var(--sombra) }
+.bp-svg { display: block; width: 100%; height: auto; max-height: 68vh; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer }
+.bp-aviso { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: calc(100% - 20px); padding: 6px 12px; border-radius: 12px; background: rgba(34, 48, 60, .88); color: #fff; font-weight: 800; text-align: center; font-size: clamp(13px, 2.6vw, 16px) }
+.bp-pastor.anda > g { animation: bp-passo .4s ease-in-out infinite }
+@keyframes bp-passo { 50% { translate: 0 -1.5px } }
+html.calmo .bp-pastor.anda > g { animation: none }
+/* diário de oração */
+.dr { max-width: 720px; margin: 0 auto; display: grid; gap: 14px }
+.dr .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.dr-aviso { padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, .1); border: 2px dashed rgba(255, 255, 255, .45); color: #fff; font-weight: 700; font-size: 15px }
+.dr-ideia, .dr-novo, .dr-item, .dr-mais { padding: 14px; border: 2.5px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--sombra); min-width: 0 }
+.dr-ideia { background: #fff3c4; color: #22303c }
+.dr-rot { margin: 0 0 6px; font-weight: 900; font-size: 17px }
+.dr-ideia-t { margin: 0 0 8px; font-style: italic }
+.dr-ideia .btns, .dr-item .btns, .dr-mais .btns { margin: 0; justify-content: flex-start }
+.dr-tipos, .dr-filtros { display: flex; flex-wrap: wrap; gap: 8px }
+.dr-tipos { margin: 0 0 10px }
+.dr-tipos [aria-checked="true"], .dr-filtros [aria-selected="true"] { background: var(--gold); color: #22303c }
+.dr-campo textarea { width: 100%; box-sizing: border-box; min-height: 110px; padding: 12px; border: 2.5px solid var(--line); border-radius: 14px; font: 17px/1.45 Nunito, sans-serif; resize: vertical; background: #fffdf6; color: #22303c }
+.dr-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px }
+.dr-conta { opacity: .7 }
+.dr-lista { display: grid; gap: 10px }
+.dr-resumo { color: #fff; margin: 0; font-weight: 700; text-align: center }
+.dr-item header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 14px; opacity: .85; font-weight: 800 }
+.dr-t { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 17px }
+.dr-item.respondida { border-color: #4fae6a; box-shadow: 0 4px 0 #2f7d32 }
+.dr-resp { margin: 0 0 8px; color: #2f7d32; font-weight: 800; overflow-wrap: anywhere }
+.dr-vazio { color: #fff; text-align: center; margin: 8px 0 }
+.dr-mais summary { cursor: pointer; font-weight: 900 }
+.dr-mais p { margin: 10px 0 }
+.dr-verso { color: #fff; text-align: center; font-style: italic; margin: 4px 0 0 }
+.dr-verso .chip { font-style: normal; margin: 6px auto 0 }
+/* livro ilustrado (modo do estúdio de quadrinhos) */
+.qd-modo { margin-bottom: 10px }
+.qd-modo [aria-selected="true"] { background: var(--gold); color: #22303c }
+.qd-pg { display: block; margin-top: 10px; background: #fffaf0; color: #22303c; border: 2.5px solid var(--line); border-radius: 14px; padding: 10px 12px }
+.qd-pg textarea { width: 100%; box-sizing: border-box; min-width: 0; font: 16px/1.4 Georgia, "Times New Roman", serif; padding: 8px 10px; border: 2.5px solid var(--line); border-radius: 12px; background: #fff; color: #22303c; resize: vertical }
+.qd-tela:has(.qd-tela-tx) { grid-template-rows: auto minmax(0, 1fr) auto auto }
+.qd-tela:has(.qd-tela-tx) .qd-tela-q svg { width: min(100%, calc((100vh - 260px) * 1.6)) }
+.qd-tela-tx { margin: 0 auto; max-width: 900px; text-align: center; font: clamp(18px, 2.6vw, 28px)/1.4 Georgia, "Times New Roman", serif; overflow-wrap: anywhere }
+.qd-livro .qd-quadros { grid-template-columns: repeat(4, minmax(0, 1fr)) }
