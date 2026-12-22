@@ -217,7 +217,7 @@ var MeuProgresso = (function () {
     }
     if (e.target.closest('#mp-apagar') && confirm(T('Apagar todo o progresso dos jogos neste aparelho? Isso não pode ser desfeito.'))) { P.apagar(); desenhar(el, { porId: porId, estrelas: estrelas }); $('#mp-dados-msg').textContent = T('Progresso apagado.'); }
     if (e.target.closest('#mp-baixar')) {
-      var msg = $('#mp-baixar-msg'), arqs = { 'js/nucleo/capas.js': 1, 'js/nucleo/conquistas.js': 1, 'js/nucleo/meu-progresso.js': 1 }; CATALOGO.forEach(function (j) { j.carregar.forEach(function (f) { arqs[f] = 1; }); });
+      var msg = $('#mp-baixar-msg'), arqs = { 'js/nucleo/capas.js': 1, 'js/nucleo/mapa.js': 1, 'js/nucleo/conquistas.js': 1, 'js/nucleo/meu-progresso.js': 1 }; CATALOGO.forEach(function (j) { j.carregar.forEach(function (f) { arqs[f] = 1; }); });
       var lista = Object.keys(arqs), feitos = 0; msg.textContent = T('Baixando...');
       Promise.all(lista.map(function (f) { return fetch(f + (BD.V ? '?v=' + BD.V : '')).then(function (r) { if (r.ok) feitos++; }).catch(function () { }); }))
         .then(function () { msg.textContent = feitos === lista.length ? T('Pronto! Todas as atividades funcionam sem internet neste aparelho.') : T('Não deu para baixar tudo. Confira a internet e tente de novo.'); });

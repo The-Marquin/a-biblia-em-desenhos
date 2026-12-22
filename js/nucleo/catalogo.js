@@ -5,11 +5,11 @@
    arquivos (carregados quando o jogo abre), refs, novo (aaaa-mm), destaque. */
 var CATALOGO = (function () {
   /* o que quase todo jogo usa (carregado uma vez): o estilo dos jogos, os desenhos e os dados */
-  var COMUM = ['css/jogos.css', 'js/desenhos.js', 'js/historia.js', 'js/livros.js', 'js/historia-criancas.js', 'js/atividades-dados.js'];
+  var COMUM = (window.I18N && I18N.dosJogos ? I18N.dosJogos() : []).concat(['css/jogos.css', 'js/desenhos.js', 'js/historia.js', 'js/livros.js', 'js/historia-criancas.js', 'js/atividades-dados.js']);
 
   var JOGOS = [
     { id: 'jornada', nome: 'A Grande Jornada Bíblica', cat: 'aventuras', idades: 'pct', destaque: true, novo: '2026-12',
-      desc: 'Viaje pela Bíblia de Gênesis a Atos com o seu explorador: um capítulo de cada vez, com histórias, jogos e selos.', refs: 'Gênesis 1 · Atos 28', arquivo: 'js/jogos/jornada.js',
+      desc: 'Viaje pela Bíblia de Gênesis a Atos com o seu explorador: um capítulo de cada vez, com histórias, jogos e selos.', refs: 'Gênesis 1 · Atos 28', arquivo: 'js/jogos/jornada.js', motores: ['js/nucleo/explorador.js'],
     },
     { id: 'trilhas', nome: 'Trilhas por tema', cat: 'aventuras', idades: 'pct', novo: '2026-12',
       desc: 'Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.', refs: 'Gênesis 1 · Lucas 2 · Mateus 28', arquivo: 'js/jogos/trilhas.js'

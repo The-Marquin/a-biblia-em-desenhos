@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '96';
+  var V = '97';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -49,7 +49,8 @@ var I18N = (function () {
   /* carrega a tradução antes dos outros scripts */
   window.TRAD = window.TRAD || {};
   if (lingua !== 'pt' && document.currentScript) {
-    document.write('<script src="js/i18n/' + lingua + '.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-biblia.js?v=' + V + '"><\/script><script src="js/i18n/' + lingua + '-historia.js?v=' + V + '"><\/script>' + (/atividades/.test(location.pathname) ? '<script src="js/i18n/' + lingua + '-atividades.js?v=' + V + '"><\/script>' : ''));
+    /* na página Atividades, as histórias e os textos dos jogos (-historia, -jogos, -atividades) chegam ao abrir um jogo: I18N.dosJogos() */
+    ['', '-biblia'].concat(/atividades/.test(location.pathname) ? [] : ['-historia']).forEach(function (x) { document.write('<script src="js/i18n/' + lingua + x + '.js?v=' + V + '"><\/script>'); });
   }
   var D = function () { return (window.TRAD && TRAD[lingua]) || {}; };
 
@@ -298,6 +299,8 @@ var I18N = (function () {
     biblia: function () { return lingua === 'pt' || !D().biblia ? 'js/biblia.js?v=21' : 'js/biblia-' + lingua + '.js?v=' + V; },
     nomeBiblia: function () { return lingua === 'pt' || !D().biblia ? 'Bíblia Livre' : D().biblia; },
     ir: irPara,
+    /* arquivos de idioma que os jogos precisam, para carregar antes deles */
+    dosJogos: function () { return lingua === 'pt' ? [] : ['-jogos', '-historia', '-atividades'].map(function (x) { return 'js/i18n/' + lingua + x + '.js'; }); },
     escolher: function () { escolha(false); }
   };
 })();

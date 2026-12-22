@@ -26,7 +26,7 @@
   /* depois da vitrine: os desenhos, as capas e as conquistas (fora do carregamento inicial, para abrir mais rápido) */
   function pintarCapas() {
     if (!window.CAPAS) {
-      BD.script('js/desenhos.js').then(function () { if (!topo.hidden) cartaoNivel(); return BD.script('js/nucleo/capas.js'); }).then(pintarCapas, function () { });
+      BD.script('js/desenhos.js').then(function () { return P.dados().explorador ? BD.script('js/nucleo/explorador.js') : null; }).then(function () { if (!topo.hidden) cartaoNivel(); return BD.script('js/nucleo/capas.js'); }).then(pintarCapas, function () { });
       BD.script('js/nucleo/conquistas.js').then(function () { if (!topo.hidden) cartaoNivel(); }, function () { });
       return;
     }
@@ -75,11 +75,11 @@
   }
   function cartaoNivel() {
     var n = P.nivel(), pct = n.ate > n.de ? Math.round((n.xp - n.de) / (n.ate - n.de) * 100) : 100, d = P.dados();
-    var ex = window.Explorador && window.D && Explorador.tem();
+    var tem = !!d.explorador, ex = tem && window.Explorador && window.D;
     /* entrada da Grande Jornada Bíblica, no topo (o capítulo atual vem do que a Jornada guardou) */
     var jn = BD.guarda.ler('jornada', {}) || {};
-    $('#vt-ex').innerHTML = !window.Explorador ? '' : '<a class="ex-convite jn-entrada" href="#jornada"><span aria-hidden="true">🧭</span><span><b>' + esc(T('A Grande Jornada Bíblica')) + '</b><small>' +
-      esc(!ex ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Atos.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Atos, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>' + entradaTrilha();
+    $('#vt-ex').innerHTML = '<a class="ex-convite jn-entrada" href="#jornada"><span aria-hidden="true">🧭</span><span><b>' + esc(T('A Grande Jornada Bíblica')) + '</b><small>' +
+      esc(!tem ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Atos.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Atos, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>' + entradaTrilha();
     $('#vt-meu').innerHTML = (ex ? '<span class="vt-ex">' + Explorador.svg(null, { fundo: false }) + '</span>' : '') + '<span class="vt-nivel">' + n.n + '</span><span class="vt-meu-txt"><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b>' +
       '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>⭐ ' + P.totalEstrelas() + ' · 🏅 ' + d.conquistas.length + (window.CONQUISTAS ? '/' + CONQUISTAS.filter(function (c) { return c[4]; }).length : '') + ' · 🛂 ' + d.lugares.length + ' · ' + esc(T('Meu progresso')) + ' →</small></span>';
   }
@@ -146,6 +146,10 @@
     meu.parentNode.insertBefore(sec, meu);
     return sec;
   }
+  function adiantar(f) {
+    if (prontos[f] || /\.css$/.test(f) || document.querySelector('[href^="' + f + '"], script[src^="' + f + '"]')) return;
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = f + (BD.V ? '?v=' + BD.V : ''); document.head.appendChild(l);
+  }
   function abrir(j) {
     var sec = secao(j); if (!sec) return;
     sec.hidden = false;
@@ -165,6 +169,8 @@
     var fila = j.carregar.slice();
     /* traduz os dados (livros, histórias, perguntas) antes dos scripts dos jogos; cada parte só uma vez, quando o arquivo dela já chegou */
     var traduzir = function () { if (window.I18N && I18N.dados) I18N.dados(); };
+    /* pede tudo de uma vez e roda na ordem: sem esperar um arquivo chegar para pedir o próximo */
+    fila.forEach(adiantar);
     (function proximo() {
       if (!fila.length) {
         if (aviso) aviso.remove();
@@ -245,7 +251,7 @@
     var el = $('#mp-app');
     if (window.MeuProgresso) { MeuProgresso.desenhar(el, { porId: porId, estrelas: estrelas }); return; }
     el.innerHTML = '<p class="vt-carregando" role="status">' + esc(T('Carregando...')) + '</p>';
-    ['css/jogos.css', 'js/desenhos.js', 'js/nucleo/conquistas.js', 'js/nucleo/meu-progresso.js'].reduce(function (a, f) { return a.then(function () { return BD.script(f); }); }, Promise.resolve()).then(function () { if (!meu.hidden) paginaMeu(); }, function () {
+    (window.I18N ? I18N.dosJogos().slice(0, 1) : []).concat(['css/jogos.css', 'js/desenhos.js', 'js/nucleo/explorador.js', 'js/nucleo/conquistas.js', 'js/nucleo/meu-progresso.js']).reduce(function (a, f) { return a.then(function () { return BD.script(f); }); }, Promise.resolve()).then(function () { if (!meu.hidden) paginaMeu(); }, function () {
       el.innerHTML = '<p class="vt-carregando">' + esc(T('Não deu para abrir esta atividade. Confira a internet e tente de novo.')) + '</p>';
     });
   }

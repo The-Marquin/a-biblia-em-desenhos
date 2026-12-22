@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 97 — 22/12/2026
+
+Fase 10, parte 1: site mais leve em inglês, espanhol e francês.
+
+- **Textos divididos**: os textos que só aparecem dentro dos jogos e em "Meu progresso" saíram do arquivo inicial do idioma e chegam ao abrir um jogo. O arquivo inicial em francês caiu de ~605 para ~191 KB (de ~212 para ~69 KB compactado). O mesmo em inglês e espanhol. Nenhuma tradução mudou.
+- **Atividades**: as histórias e as perguntas traduzidas também esperam o primeiro jogo. O código do explorador só carrega para quem já criou um, na Jornada ou em "Meu progresso". Ao abrir um jogo, os arquivos são pedidos todos de uma vez.
+- **Usar sem internet**: "Baixar" agora inclui também o mapa bíblico.
+
 ## 96 — 22/12/2026
 
 Fase 9, parte 4: as histórias novas entram na Jornada, no álbum e no passaporte. A Fase 9 está concluída.

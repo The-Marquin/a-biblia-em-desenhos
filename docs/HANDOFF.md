@@ -4,13 +4,16 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 96. Na v96 saiu a Parte 4 e **a Fase 9 terminou**:
+- **Versão no ar:** 97. Fase 10 aprovada (4 partes no ROADMAP). Na v97 saiu a Parte 1:
+  - `js/i18n/<l>.js` ficou com os textos iniciais; `<l>-jogos.js` tem os que só aparecem em arquivos carregados ao abrir um jogo ou "Meu progresso". Quem separa é `ferramentas/traducao/gen.js`, lendo o código: **ao mudar um texto de lugar (de um jogo para uma página, por exemplo), gere de novo**.
+  - `I18N.dosJogos()` dá os arquivos de idioma dos jogos; eles são os primeiros do `COMUM` em `catalogo.js`.
+  - `explorador.js` não carrega mais com a vitrine: está em `motores` da Jornada e na fila de "Meu progresso".
+  - Próximo: Parte 2 (Débora, Davi e Jônatas, o azeite da viúva), v98.
+- Na v96 saiu a Parte 4 e **a Fase 9 terminou**:
   - Jornada: 26 capítulos (novos: jaco, salomao, naama, tempestade, prodigo, filipe). Capítulo sem cena em `js/historia.js` (naama, filipe) usa a capa do jogo.
   - Álbum: 30 personagens, `ALBUM_AT = 18`. O filho pródigo não entra: é personagem de parábola.
   - Passaporte: 22 lugares (novos Betel e Gaza); a conquista `passaporte-cheio` usa 22. No mapa, `dy` sobe ou desce o nome do lugar.
   - Trilhas: 9 (novas `perdao` e `missoes`); `todas-as-trilhas` usa 9.
-  - Velocidade: o JS da vitrine está em ~117 KB, perto da meta de 120. Antes de crescer o catálogo, tirar algo do carregamento inicial. O arquivo de idioma (`js/i18n/fr.js`, ~605 KB, ~212 KB compactado) é o maior peso para quem não lê em português: dividir por página é a melhor melhoria futura.
-  - Próximo: a próxima fase é decisão do dono.
 - Na v95 saiu a Parte 3 da Fase 9:
   - Aventuras novas: `js/jogos/filho-prodigo.js`, `js/jogos/acalma-mar.js` e `js/jogos/filipe.js` (cena-busca na estrada de Gaza). Total: 91 jogos.
   - Peça nova `Painel.tocar` (em `js/nucleo/painel.js`, CSS `.pt-palco`): tocar em partes do desenho, com teclado e contador. Use essa nos próximos jogos, em vez de um palco próprio.
