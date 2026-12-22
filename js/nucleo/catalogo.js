@@ -208,6 +208,15 @@ var CATALOGO = (function () {
     { id: 'samuel', nome: 'Samuel, o menino que ouviu Deus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ore com Ana em Siló, encontre as coisas da casa do Senhor e ajude Samuel a responder quando Deus o chama de noite.', refs: '1 Samuel 1–3', arquivo: 'js/jogos/samuel.js', motores: ['js/nucleo/cena-busca.js']
     },
+    { id: 'zaqueu', nome: 'Zaqueu encontra Jesus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Encontre Zaqueu no sicômoro na rua de Jericó, ouça Jesus chamá-lo pelo nome e ajude Zaqueu a devolver quatro vezes mais.', refs: 'Lucas 19:1-10', arquivo: 'js/jogos/zaqueu.js', motores: ['js/nucleo/cena-busca.js']
+    },
+    { id: 'pentecostes', nome: 'O dia de Pentecostes', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Espere com os discípulos em Jerusalém, veja o vento e as línguas como de fogo, descubra de onde vinha a multidão e ouça Pedro anunciar Jesus.', refs: 'Atos 1–2', arquivo: 'js/jogos/pentecostes.js'
+    },
+    { id: 'pedro-anjo', nome: 'Pedro e o anjo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'A igreja ora, as correntes caem e o portão de ferro se abre sozinho. Siga o anjo para fora da prisão e bata à porta da casa de Maria.', refs: 'Atos 12', arquivo: 'js/jogos/pedro-anjo.js'
+    },
     { id: 'jose', nome: 'José do Egito', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do poço ao palácio: descubra os sonhos, encha os celeiros do Egito nos anos de fartura e veja José perdoar os irmãos.', refs: 'Gênesis 37–50', arquivo: 'js/jogos/jose.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
     },

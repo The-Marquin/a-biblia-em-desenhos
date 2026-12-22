@@ -4,7 +4,13 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 90. Na v90 saiu a Parte 2 da Fase 8:
+- **Versão no ar:** 91. Na v91 saiu a Parte 3 da Fase 8:
+  - Aventuras novas: `js/jogos/zaqueu.js` (cena-busca na rua de Jericó e contas de "quatro vezes mais"), `js/jogos/pentecostes.js` (Painel.ligar com os povos de Atos 2:9-11) e `js/jogos/pedro-anjo.js` (toques próprios em SVG `.pa-palco`: as guardas e o portão). Total: 84 jogos.
+  - Conquistas `desce-depressa`, `linguas-de-fogo`, `correntes-cairam`; capas em `capas.js`.
+  - No desenho de pessoas (`D.P`), o alto da cabeça fica em `-60 × escala` a partir dos pés: use isso para pôr algo sobre a cabeça.
+  - Para testar no navegador local: os jogos carregam com `?v=N`; ao mudar um arquivo, recarregue também `arquivo.js?v=N` com `cache: 'reload'`.
+  - Próximo: Parte 4 (Jornada, álbum, passaporte e trilhas "Heróis da fé" e "Pentecostes"), v92. Gideão e Samuel ainda não chamam `Progresso.personagem` (entram no álbum na Parte 4).
+- Na v90 saiu a Parte 2 da Fase 8:
   - Aventuras novas: `js/jogos/elias.js` (arcade dos corvos, construir do altar, a chuva em 7 toques), `js/jogos/gideao.js` (toques próprios em SVG `.gd-palco`: o ribeiro e os três grupos) e `js/jogos/samuel.js` (cena-busca na casa do Senhor em Siló). Total: 81 jogos.
   - Conquistas `fogo-do-ceu`, `homem-valente`, `fala-senhor`; capas em `capas.js`.
   - Atenção ao escrever jogos: `som('vitoria')` conta como jogo concluído (`Progresso.vitoria`). Use só no fim; no meio, use `acerto`.

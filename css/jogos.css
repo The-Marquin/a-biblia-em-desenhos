@@ -888,3 +888,7 @@ html.calmo .bp-pastor.anda > g { animation: none }
 .gd-palco .gd-h, .gd-palco .gd-g { cursor: pointer; outline: none }
 .gd-palco .gd-h:focus-visible > rect, .gd-palco .gd-g:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
 .gd-palco .gd-h.feito { cursor: default }
+
+/* ---------- Pedro e o anjo (v91) ---------- */
+.pa-palco .pa-alvo { cursor: pointer; outline: none }
+.pa-palco .pa-alvo:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }

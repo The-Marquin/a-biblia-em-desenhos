@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 91 — 22/12/2026
+
+Fase 8, parte 3: três aventuras novas do Novo Testamento. Agora são 84 jogos.
+
+- **Zaqueu encontra Jesus** (Lucas 19:1-10): encontrar na rua de Jericó Zaqueu no sicômoro, Jesus, a mesa de impostos, as palmeiras e o cego à beira do caminho; ouvir Jesus chamar Zaqueu pelo nome; ajudar Zaqueu a fazer as contas para devolver quatro vezes mais; montar "O Filho do Homem veio buscar e salvar o que estava perdido".
+- **O dia de Pentecostes** (Atos 1–2): a promessa de Jesus, a oração em Jerusalém, o vento e as línguas como de fogo, ligar cada povo da multidão ao lugar de onde vinha, a pregação de Pedro, os três mil batizados e o que a primeira igreja fazia todos os dias.
+- **Pedro e o anjo** (Atos 12:1-17): a igreja ora, o anjo acorda Pedro e as correntes caem, ele se veste na ordem que o anjo mandou, passa pelas duas guardas, o portão de ferro se abre sozinho e Rode, de tanta alegria, esquece de abrir a porta.
+- Cada uma tem capa, conquista ("Desça depressa", "Línguas como de fogo", "As correntes caíram") e textos em português, inglês, espanhol e francês.
+
 ## 90 — 22/12/2026
 
 Fase 8, parte 2: três aventuras novas do Antigo Testamento. Agora são 81 jogos.
