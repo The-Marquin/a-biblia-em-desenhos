@@ -21,7 +21,7 @@ var Construir = (function () {
     el.innerHTML = '<div class="cs">' +
       '<div class="contador cs-hud"><span>' + esc(T('Peças')) + ' <b class="cs-n">0/' + est.total + '</b></span></div>' +
       '<p class="cs-pedido" aria-live="polite"></p>' +
-      '<div class="cs-area"><svg class="cs-svg" viewBox="0 0 320 200" role="img" aria-label="' + esc(o.titulo || '') + '">' + (o.cena || '') +
+      '<div class="cs-area"><svg class="cs-svg" viewBox="0 0 320 200" ' + (o.titulo ? 'role="img" aria-label="' + esc(o.titulo) + '"' : 'aria-hidden="true"') + '>' + (o.cena || '') +
       '<g class="cs-alvos">' + o.pecas.map(function (p, i) { return '<circle class="cs-alvo" data-i="' + i + '" cx="' + p.x + '" cy="' + p.y + '" r="' + (p.r || 24) + '"/>'; }).join('') + '</g>' +
       '<g class="cs-postas"></g></svg></div>' +
       '<p class="cs-msg" aria-live="polite" hidden></p>' +

@@ -4,12 +4,20 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 84. **Fase 7 aprovada (4 partes, ver ROADMAP); a Parte 1 saiu na v84.**
+- **Versão no ar:** 85. Na v85 saiu a Parte 2 da Fase 7 (revisão e acessibilidade):
+  - O robô `ferramentas/teste/revisao.js` está em docs/TESTING.md. Rode-o antes de publicar um jogo novo, nos dois temas.
+  - Regras novas no DESIGN_SYSTEM:
+    - nada de `color: #fff` em texto solto na página;
+    - botões com `#cf3f2b`, `#1f78b8` ou `#2b8044`;
+    - texto coral com `var(--coral-t)`.
+  - O `html.calmo` agora também liga com o "reduzir movimento" do aparelho.
+  - O `cena-busca` tem lupa pelo teclado.
+  - Próximo: Parte 3 (memória de versículos e associação de símbolos).
+- Na v84 (Fase 7, Parte 1):
   - O estilo dos jogos agora fica em `css/jogos.css`: o CSS de um jogo novo vai no fim desse arquivo, nunca no `estilo.css`.
   - O `jogos.css` entra pelo `COMUM` do catálogo, que também carrega `js/desenhos.js`. O `BD.script` também carrega `.css`.
   - As conquistas foram para `js/nucleo/conquistas.js`, e o `Progresso` carrega esse arquivo se ainda não chegou.
   - A página dos professores tem um link direto para o `jogos.css` (as aulas de domingo e os certificados usam esse estilo).
-  - Próximo: Parte 2 (revisão geral e acessibilidade).
 - Na v83 saiu o lote 9 e **a Fase 6 terminou**. Os jogos novos:
   - `js/jogos/corrida-deserto.js`: motor arcade com o chão rolando (classes `cd-rola`, que param com `.ar.parado`).
   - `bom-pastor.js`: campo próprio de uma tela; as ovelhas seguem o pastor a menos de 80 de distância; o muro do aprisco bloqueia, menos a entrada à direita.

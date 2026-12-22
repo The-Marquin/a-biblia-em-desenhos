@@ -105,8 +105,9 @@
   function cacaPalavras() {
     const t = CRUZADINHAS.find((x) => x.id === ccTema) || CRUZADINHAS[0];
     const dificil = ccDif !== 'facil', desafio = ccDif === 'desafio';
-    const tam = desafio ? 14 : dificil ? 12 : 10;
-    const palavras = embaralhar(t.palavras.filter((p) => p[0].length <= tam)).slice(0, desafio ? 12 : dificil ? 10 : 7);
+    /* em tela estreita (celular) o desafio usa a grade de 12, para as letras não ficarem pequenas demais para o dedo */
+    const tam = desafio && window.innerWidth >= 480 ? 14 : (dificil || desafio) ? 12 : 10;
+    const palavras = embaralhar(t.palavras.filter((p) => p[0].length <= tam)).slice(0, tam === 14 ? 12 : tam === 12 ? 10 : 7);
     const dirs = desafio ? [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [1, -1], [-1, -1], [-1, 1]] : dificil ? [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [1, -1]] : [[1, 0], [0, 1]];
     const r = gerarCaca(palavras.map((p) => p[0]), tam, dirs);
     ccGrade = r.g; ccPal = r.pos.map((p) => Object.assign(p, { dica: palavras.find((x) => x[0] === p.w), achou: false })); ccIni = null; ccAchou = 0;

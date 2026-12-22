@@ -15,9 +15,9 @@ var Busca = (function () {
     var est = { achados: 0, erros: 0, ajudas: 0, total: o.alvos.length };
     var dif = !!o.cena2;
     function figura(cena, alvos, frente, lado) {
-      return '<svg class="bs-svg" data-lado="' + lado + '" viewBox="0 0 320 200" role="img" aria-label="' + esc(o.titulo || '') + '">' + cena +
+      return '<svg class="bs-svg" data-lado="' + lado + '" viewBox="0 0 320 200" tabindex="0" role="img" aria-label="' + esc((o.titulo ? o.titulo + '. ' : '') + T('No teclado: as setas movem a lupa e Enter procura.')) + '">' + cena +
         (alvos || []).map(function (a) { return a.svg || ''; }).join('') + (frente || '') +
-        '<g class="bs-marcas"></g></svg>';
+        '<g class="bs-marcas"></g><g class="bs-mira" transform="translate(160 100)"><circle r="13"/><path d="M-4 0h8M0-4v8"/></g></svg>';
     }
     el.innerHTML = '<div class="bs' + (dif ? ' bs-dif' : '') + '">' +
       '<div class="contador bs-hud"><span>' + esc(T('Encontrados')) + ' <b class="bs-n">0/' + est.total + '</b></span>' +
@@ -43,8 +43,22 @@ var Busca = (function () {
       return p.matrixTransform(m.inverse());
     }
     el.querySelector('.bs-figuras').addEventListener('click', function (e) {
-      var svg = e.target.closest('.bs-svg'); if (!svg || est.achados === est.total) return;
-      var p = ponto(svg, e); if (!p) return;
+      var svg = e.target.closest('.bs-svg'); if (!svg) return;
+      procurar(svg, ponto(svg, e));
+    });
+    /* teclado: a lupa anda com as setas (Shift anda mais) e Enter ou espaço procura onde ela está */
+    var mira = { x: 160, y: 100 };
+    el.querySelector('.bs-figuras').addEventListener('keydown', function (e) {
+      var svg = e.target.closest('.bs-svg'); if (!svg) return;
+      var passo = e.shiftKey ? 30 : 10, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (d) {
+        e.preventDefault();
+        mira.x = Math.max(6, Math.min(314, mira.x + d[0] * passo)); mira.y = Math.max(6, Math.min(194, mira.y + d[1] * passo));
+        el.querySelectorAll('.bs-mira').forEach(function (g) { g.setAttribute('transform', 'translate(' + mira.x + ' ' + mira.y + ')'); });
+      } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); procurar(svg, { x: mira.x, y: mira.y }); }
+    });
+    function procurar(svg, p) {
+      if (!p || est.achados === est.total) return;
       var melhor = -1, dist = 1e9;
       o.alvos.forEach(function (a, i) {
         if (achado[i]) return;
@@ -65,7 +79,7 @@ var Busca = (function () {
         var x = svg.querySelector('.bs-marcas .bs-x:last-child');
         setTimeout(function () { if (x) x.remove(); }, 600);
       }
-    });
+    }
     lupa.onclick = function () {
       var i = achado.indexOf(false); if (i < 0) return;
       est.ajudas++; som('brilho'); marca(i, 'bs-pista');

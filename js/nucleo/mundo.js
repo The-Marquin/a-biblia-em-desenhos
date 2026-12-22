@@ -21,7 +21,7 @@ var Mundo = (function () {
   function criar(el, o) {
     var W = o.largura, H = o.altura, VW = 320, VH = 200, vivo = true, pausa = false;
     el.innerHTML = '<div class="mu"><div class="mu-palco">' +
-      '<svg class="mu-svg" viewBox="0 0 320 200" role="img" aria-label="' + esc(o.rotulo || '') + '">' + o.fundo +
+      '<svg class="mu-svg" viewBox="0 0 320 200" ' + (o.rotulo ? 'role="img" aria-label="' + esc(o.rotulo) + '"' : 'aria-hidden="true"') + '>' + o.fundo +
       '<g class="mu-objs"></g><g class="mu-jog"><g class="mu-seta"><path d="M0 -40 L9 -28 H3 V-20 H-3 V-28 H-9 Z" fill="#ffc83a" stroke="#22303c" stroke-width="2"/></g>' + '<g class="mu-eu"><g class="mu-pe">' + o.jogador.svg + '</g></g></g></svg>' +
       '<div class="mu-painel" hidden></div></div>' + '<div class="dpad" role="group" aria-label="' + esc(T('Andar')) + '">' + [['c', '▲', 'Para cima'], ['e', '◀', 'Para a esquerda'], ['d', '▶', 'Para a direita'], ['b', '▼', 'Para baixo']].map(function (b) { return '<button class="btn clara dpad-' + b[0] + '" type="button" data-k="' + b[0] + '" aria-label="' + esc(T(b[2])) + '">' + b[1] + '</button>'; }).join('') + '</div>' +
       '<p class="mu-dica">' + esc(T('Toque e segure no mapa, ou use os botões, para andar (no computador, setas ou W A S D).')) + '</p></div>';

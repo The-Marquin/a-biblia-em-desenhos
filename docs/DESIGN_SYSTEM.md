@@ -15,10 +15,17 @@ O tema segue o aparelho (claro ou escuro) com `light-dark()`.
 | `--line` | `#22303c` | | contorno grosso (marca do site) |
 | `--sky` / `--sky-d` | `#2f9be0` | | cabeçalho, links |
 | `--gold` | `#ffc83a` | | destaque, botão principal, barras de rolagem |
-| `--coral` | `#e8503a` | | alerta, "novo" |
+| `--coral` | `#e8503a` | | alerta, "novo" (fundo de desenho, borda) |
+| `--coral-t` | `#c4381f` | `#ff7a63` | **texto** em coral (contraste 4.5:1 nos dois temas) |
 | `--sand` | `#f4c66a` | | areia, cartões quentes |
 | `--sombra` | `#22303c` | `#05090d` | sombra sólida embaixo (`0 6px 0 var(--sombra)`) |
 | `--r` | `22px` | | raio dos cantos |
+
+**Contraste (v85).** Texto branco só vai sobre fundo escuro o bastante:
+- os botões usam `#cf3f2b` (o padrão), `#1f78b8` (`.azul`) e `#2b8044` (`.verde`), e não `--coral`, `--sky` ou o verde claro;
+- etiquetas sobre a cor de uma categoria levam uma camada escura por cima: `linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)), var(--c)`.
+
+**Nunca pôr `color: #fff` em texto solto na página** (títulos, dicas, legendas). No tema claro o fundo da página é creme, e o texto some. Use `var(--ink)` ou `var(--soft)`. O branco fica só dentro de um cartão ou de uma barra com fundo escuro próprio.
 
 Faixas (`section.band`) têm cor própria. Quando a faixa é clara e o cartão é escuro (ou o contrário), o cartão define a própria cor de texto (`color: var(--ink)`).
 

@@ -2,6 +2,23 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 85 — 22/12/2026
+
+Fase 7, parte 2: revisão geral dos jogos e acessibilidade.
+
+- **Tema claro**: em cerca de 30 jogos, títulos e dicas apareciam em branco sobre o fundo creme e quase sumiam. Agora usam a cor normal do texto. No tema escuro, o começo do Tabuleiro bíblico tinha letra clara sobre amarelo.
+- **Contraste**:
+  - os botões vermelhos, azuis e verdes ficaram um tom mais escuros, para o texto branco ser bem legível;
+  - o texto em coral tem um tom para o fundo claro e outro para o escuro;
+  - etiquetas, estrelas e os nomes da memória musical também foram ajustados.
+- **Teclado**:
+  - nos jogos de "encontre na cena" (ovelha perdida, diferenças, Éden, Jerusalém), uma lupa anda com as setas e o Enter procura;
+  - alguns botões ganharam o contorno de foco.
+- **Celular**: no caça-palavras difícil, a grade fica com 12 letras por linha, e as letras ficam do tamanho certo para o dedo.
+- **Leitor de tela**: desenhos que só enfeitam ficam de fora, e os que têm nome são anunciados.
+- **"Reduzir animações"**: a opção do próprio aparelho agora também acalma as animações dos jogos.
+- Robô de revisão para o servidor local: `ferramentas/teste/revisao.js` (ver docs/TESTING.md).
+
 ## 84 — 22/12/2026
 
 Fase 7, parte 1: site mais leve.

@@ -3716,4 +3716,6 @@ UI = [
     ("Tirar todas as figuras e balões desta página?", "Remove all the figures and balloons from this page?", "¿Quitar todas las figuras y globos de esta página?", "Retirer tous les personnages et les bulles de cette page ?"),
     # ---------- Fase 6, lote 9 (v83), d ----------
     ("Toque numa figura ou num balão para pôr na página. Depois arraste para mudar de lugar.", "Tap a figure or a balloon to put it on the page. Then drag it to move it.", "Toca una figura o un globo para ponerlo en la página. Después arrástralo para moverlo.", "Touchez un personnage ou une bulle pour le mettre sur la page. Puis faites-le glisser pour le déplacer."),
+    # ---------- Fase 7, parte 2 (v85) ----------
+    ("No teclado: as setas movem a lupa e Enter procura.", "With the keyboard: the arrow keys move the magnifying glass and Enter searches.", "Con el teclado: las flechas mueven la lupa y Enter busca.", "Au clavier : les flèches déplacent la loupe et Entrée cherche."),
 ]

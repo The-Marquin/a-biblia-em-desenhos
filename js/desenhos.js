@@ -366,7 +366,7 @@ var D = (function () {
 
   /* ---------- montagem ---------- */
   function cena(conteudo, rotulo) {
-    return '<svg class="cena" viewBox="0 0 320 200" role="img" aria-label="' + rotulo + '">' + conteudo +
+    return '<svg class="cena" viewBox="0 0 320 200" ' + (rotulo ? 'role="img" aria-label="' + rotulo + '"' : 'aria-hidden="true"') + '>' + conteudo +
       '<rect width="320" height="200" fill="url(#d-luz)" pointer-events="none"/><rect width="320" height="200" fill="url(#d-vinheta)" pointer-events="none"/></svg>';
   }
 

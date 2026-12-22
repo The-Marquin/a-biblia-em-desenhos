@@ -4186,7 +4186,8 @@ Object.assign(TRAD.fr, {
   "O povo de Nínive se arrependeu e orou, e Deus teve compaixão da cidade.": "Les habitants de Ninive se repentirent et prièrent, et Dieu eut pitié de la ville.",
   "Limpar página": "Effacer la page",
   "Tirar todas as figuras e balões desta página?": "Retirer tous les personnages et les bulles de cette page ?",
-  "Toque numa figura ou num balão para pôr na página. Depois arraste para mudar de lugar.": "Touchez un personnage ou une bulle pour le mettre sur la page. Puis faites-le glisser pour le déplacer."
+  "Toque numa figura ou num balão para pôr na página. Depois arraste para mudar de lugar.": "Touchez un personnage ou une bulle pour le mettre sur la page. Puis faites-le glisser pour le déplacer.",
+  "No teclado: as setas movem a lupa e Enter procura.": "Au clavier : les flèches déplacent la loupe et Entrée cherche."
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

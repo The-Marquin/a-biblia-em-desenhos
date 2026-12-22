@@ -39,6 +39,30 @@ Um jogo só fica `estado: 'pronto'` quando:
 - [ ] Peso do arquivo dentro do orçamento ([PERFORMANCE.md](PERFORMANCE.md)).
 - [ ] Leitor de tela anuncia os botões e o resultado (`aria-live` nas mensagens).
 
+## Robô de revisão dos jogos (v85)
+
+O arquivo `ferramentas/teste/revisao.js` abre cada jogo da vitrine e olha a primeira tela e mais dois passos. Ele procura:
+- quebras (algo saindo da tela) e texto cortado;
+- texto em português nos outros idiomas;
+- botão sem nome e campo sem rótulo;
+- alvo de toque menor que 24 px;
+- contraste abaixo de 4.5:1 (ou 3:1 em letra grande);
+- coisas clicáveis que não chegam pelo teclado.
+
+No console de `http://localhost:8765/atividades`:
+
+```
+await BD.script('ferramentas/teste/revisao.js'); const r = await Revisao.rodar({ tema: 'light' }); r.resumo
+```
+
+- Rode nas larguras 360, 768 e 1280 e nos dois temas (`tema: 'light'` e `tema: 'dark'`). Para os outros idiomas, troque `bd-lingua` e recarregue.
+- Uma rodada leva uns 2 minutos e meio. Use `{ so: ['id'] }` para um jogo só.
+- O robô grava progresso de teste: faça uma cópia do `localStorage` antes e devolva depois.
+- Falsos alarmes conhecidos:
+  - `.btn` em que o texto encosta no espaçamento de dentro;
+  - nomes próprios parecidos com português;
+  - letras do caça-palavras com exatamente 24 px.
+
 ## Ganchos de teste
 
 Jogos com mapa ou laço de animação expõem um objeto de teste **só em localhost** (ex.: `window.__av`, `window.__tb`), para completar provas sem precisar andar pelo mapa. Nunca expor fora de `location.hostname === 'localhost'`.

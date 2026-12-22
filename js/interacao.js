@@ -6,7 +6,7 @@ var Interacao = (function () {
   var NS = 'http://www.w3.org/2000/svg';
   /* menos movimento: pelo aparelho (prefers-reduced-motion) ou pelo ajuste "Reduzir animações" do site */
   var calmo = !!(ler('calmo', false) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
-  if (ler('calmo', false)) document.documentElement.classList.add('calmo');
+  if (calmo) document.documentElement.classList.add('calmo');
 
   /* ---------- sons ---------- */
   var sonsLigados = ler('sons', true), ctx = null;
@@ -271,7 +271,7 @@ var Interacao = (function () {
     temVoz: function () { return !!fala; },
     voz: function () { return voz; }, definirVoz: definirVoz,
     velocidade: function () { return velocidade; }, definirVelocidade: definirVelocidade,
-    calmo: function () { return calmo; }, definirCalmo: function (v) { guardar('calmo', !!v); calmo = !!v || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); document.documentElement.classList.toggle('calmo', !!v); },
+    calmo: function () { return calmo; }, definirCalmo: function (v) { guardar('calmo', !!v); calmo = !!v || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); document.documentElement.classList.toggle('calmo', calmo); },
     sons: function () { return sonsLigados; }, definirSons: function (v) { sonsLigados = v; guardar('sons', v); }
   };
 })();

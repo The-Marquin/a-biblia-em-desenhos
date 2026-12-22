@@ -25,7 +25,7 @@ var Arcade = (function () {
       (o.tempo ? '<span>⏱ <b class="ar-tempo">' + o.tempo + '</b></span>' : '') +
       (o.vidas ? '<span class="ar-vidas" aria-label="' + esc(T('Vidas')) + '"></span>' : '') +
       '<button class="chip ar-pausa" type="button" aria-pressed="false">⏸ ' + esc(T('Pausa')) + '</button></div>' +
-      '<div class="ar-palco"><svg class="ar-svg" viewBox="0 0 320 200" role="img" aria-label="' + esc(o.rotulo || '') + '">' + (o.fundo || '') +
+      '<div class="ar-palco"><svg class="ar-svg" viewBox="0 0 320 200" ' + (o.rotulo ? 'role="img" aria-label="' + esc(o.rotulo) + '"' : 'aria-hidden="true"') + '>' + (o.fundo || '') +
       '<g class="ar-itens"></g>' + (jg.topo ? '<g class="ar-topo">' + jg.topo + '</g>' : '') + (jg.corda != null ? '<line class="ar-corda" stroke="#7a4a24" stroke-width="2"/>' : '') + '<g class="ar-jog">' + jg.svg + '</g><g class="ar-fx"></g></svg>' +
       '<div class="ar-aviso" hidden></div></div>' +
       '<div class="ar-bts"><button class="btn clara ar-esq" type="button" aria-label="' + esc(T('Para a esquerda')) + '">◀</button>' +
