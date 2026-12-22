@@ -883,3 +883,8 @@ html.calmo .bp-pastor.anda > g { animation: none }
   .tr-num { width: 40px; height: 40px }
   .tr-passos .btn { grid-column: 1 / -1; justify-content: center }
 }
+
+/* ---------- Gideão (v90) ---------- */
+.gd-palco .gd-h, .gd-palco .gd-g { cursor: pointer; outline: none }
+.gd-palco .gd-h:focus-visible > rect, .gd-palco .gd-g:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
+.gd-palco .gd-h.feito { cursor: default }

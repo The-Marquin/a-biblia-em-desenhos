@@ -60,7 +60,7 @@ Jogos.registrar('neemias', (() => {
       await Painel.conversa(el, { arte: D.ceu('night') + D.estrelas(26, 9, 90) + D.lua(270, 34) + D.chao(160, '#6b5a3e') + RUINAS(160) + '<g transform="translate(80 192)">' + D.jumento(0, 0, .7) + '</g><g transform="translate(80 176)">' + NEEMIAS(.6) + '</g>',
         titulo: T('Uma noite nas ruínas'), quem: T('Neemias'), fala: T('Vocês estão vendo a desgraça em que estamos: Jerusalém está em ruínas. Venham, vamos reconstruir a muralha! A mão bondosa do meu Deus está sobre mim.'), ref: 'Neemias 2:13-18', botao: T('Vamos construir') });
       if (!c.vivo()) return;
-      erros += await muralha();
+      await muralha();
       if (!c.vivo()) return;
       await Painel.conversa(el, { arte: D.ceu('dusk') + D.chao(150, '#c9b27a') + '<rect y="86" width="320" height="64" fill="' + PEDRA + '" ' + K + '/>' +
           '<g transform="translate(60 196)">' + D.P(0, 0, { c: '#3d6b3a', k: 1, h: 0, d: true, s: .7, a: 'aponta' }) + '</g><g transform="translate(100 196)">' + D.P(0, 0, { c: '#7a4a2a', k: 2, h: 1, d: true, s: .7, a: 'abertos' }) + '</g>' +

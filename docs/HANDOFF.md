@@ -4,7 +4,13 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 89. Na v89 saiu a Parte 1 da Fase 8:
+- **Versão no ar:** 90. Na v90 saiu a Parte 2 da Fase 8:
+  - Aventuras novas: `js/jogos/elias.js` (arcade dos corvos, construir do altar, a chuva em 7 toques), `js/jogos/gideao.js` (toques próprios em SVG `.gd-palco`: o ribeiro e os três grupos) e `js/jogos/samuel.js` (cena-busca na casa do Senhor em Siló). Total: 81 jogos.
+  - Conquistas `fogo-do-ceu`, `homem-valente`, `fala-senhor`; capas em `capas.js`.
+  - Atenção ao escrever jogos: `som('vitoria')` conta como jogo concluído (`Progresso.vitoria`). Use só no fim; no meio, use `acerto`.
+  - Atenção: `erros += await etapa()` guarda o valor de `erros` antes do `await`. Se a etapa soma erros por dentro, use só `await etapa()`; se não, ela tem de devolver um número. Isso fazia Daniel, Neemias e Rute darem sempre 1 estrela (corrigido).
+  - Próximo: Parte 3 (Zaqueu, Pentecostes, Pedro e o anjo), v91.
+- Na v89 saiu a Parte 1 da Fase 8:
   - O robô `ferramentas/teste/referencias.js` está em docs/TESTING.md. Rode-o antes de publicar.
   - `NUMERACAO` em `js/idioma.js` traz os versículos com outra numeração por língua (por enquanto, só Jonas 1:17 → 2:1 em es e fr).
   - O `abrirCap` (`js/app.js`) passa para o capítulo seguinte quando o versículo passa do fim. Versículos vazios no fim do capítulo não contam.

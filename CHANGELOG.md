@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 90 — 22/12/2026
+
+Fase 8, parte 2: três aventuras novas do Antigo Testamento. Agora são 81 jogos.
+
+- **Elias e o fogo do céu** (1 Reis 17–19; 2 Reis 2): pegar o pão e a carne que os corvos trazem no ribeiro de Querite, a farinha e o azeite da viúva de Sarepta, montar o altar de doze pedras no monte Carmelo e ver o fogo do Senhor cair, mandar o servo olhar o mar sete vezes até a nuvem pequena, o vento, o terremoto, o fogo e o murmúrio suave no Horebe, e o carro de fogo.
+- **Gideão e os trezentos** (Juízes 6–7): o anjo no lagar, o sinal da lã (molhada e depois seca), escolher no ribeiro os homens que levam a água à boca com a mão, as trombetas e os jarros com tochas, e cercar o acampamento de noite com os três grupos.
+- **Samuel, o menino que ouviu Deus** (1 Samuel 1–3): a oração de Ana em Siló, encontrar as coisas da casa do Senhor (a lâmpada, a arca, o éfode, a túnica que a mãe fazia), as três vezes em que Samuel corre até Eli e a resposta: "Fala, porque o teu servo ouve".
+- Cada uma tem capa, conquista ("Fogo do céu", "Homem valente", "Fala, Senhor") e textos em português, inglês, espanhol e francês.
+- **Correção nas estrelas**: em Daniel, Neemias e Rute, a conta de erros de uma etapa se perdia e o jogo terminava sempre com 1 estrela. Agora conta certo.
+
 ## 89 — 22/12/2026
 
 Fase 8, parte 1: revisão das referências bíblicas.

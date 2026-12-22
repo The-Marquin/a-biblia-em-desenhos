@@ -134,6 +134,30 @@ var CAPAS = (function () {
         d.leao(64, 188, 1.1) + d.leao(258, 186, 1.05, true) + '<g transform="translate(160 194)">' + d.P(0, 0, { c: '#3a6aa0', b: '#ffc83a', k: 1, h: 0, a: 'ora', s: 1 }) + '</g>' +
         '<g transform="translate(206 186)">' + d.P(0, 0, { c: '#fffaf0', k: 0, l: 1, w: 1, s: .7 }) + '</g>';
     },
+    'elias': function () {
+      var pedras = ''; for (var f = 0; f < 3; f++) for (var i = 0; i < 4; i++) pedras += R(128 + i * 16 + (f % 2) * 4, 160 - f * 11, 16, 11, '#b0a690', 2);
+      return d.ceu('dusk') + d.mar(150, '#3a8ac0') + '<path d="M0 150 L70 64 L130 96 L200 70 L320 150Z" fill="#7a8a5a" stroke="#22303c" stroke-width="2.5"/><rect y="150" width="320" height="50" fill="#a39a7a"/>' +
+        pedras + d.raios(164, 60, '#ffd54a', .25) + d.fogo(164, 128, 1.8) +
+        '<g transform="translate(250 196)">' + d.P(0, 0, { c: '#7a5a3a', b: '#4a3020', k: 1, h: 2, d: true, a: 'cima', s: 1 }) + '</g>';
+    },
+    'gideao': function () {
+      var homem = function (x, i) {
+        return '<g transform="translate(' + x + ' 150)">' + d.P(0, 0, { c: ['#9a7a4a', '#6b8a5a', '#8a5a3a', '#5a7a8a'][i], b: '#4a3020', k: i % 3, h: i % 4, d: i % 2 === 0, a: 'cima', s: .55 }) + '</g>' +
+          '<g transform="translate(' + (x + 11) + ' 104)">' + d.fogo(0, 0, .55) + '<rect x="-2" y="0" width="4" height="14" fill="#8a5a32" stroke="#22303c" stroke-width="1.4"/></g>';
+      };
+      return d.ceu('night') + d.estrelas(50, 21, 100) + d.lua(272, 30) + d.morros(140, '#3b4a5a', '#2f3d4a') + '<rect y="150" width="320" height="50" fill="#4a4030"/>' +
+        [70, 150, 230].map(function (x, i) { return d.tenda(x, 186 + (i % 2) * 4, .5, '#5a4030'); }).join('') + homem(30, 0) + homem(84, 1) + homem(236, 2) + homem(290, 3) +
+        '<g transform="translate(160 160)">' + d.P(0, 0, { c: '#8a6a3a', b: '#c94f4f', k: 1, h: 3, d: true, a: 'cima', s: .85 }) + '</g>';
+    },
+    'samuel': function () {
+      return '<rect width="320" height="200" fill="#2a2440"/><rect y="150" width="320" height="50" fill="#3b3170"/><rect x="200" y="30" width="120" height="120" fill="#3a2a5a" stroke="#22303c" stroke-width="2.5"/>' +
+        '<path d="M224 30 V150 M252 30 V150 M280 30 V150 M306 30 V150" stroke="#2a1e44" stroke-width="3"/>' +
+        '<circle cx="90" cy="96" r="46" fill="#ffd27a" opacity=".1"/><g transform="translate(90 104)"><path d="M0 34 V-4 M-16 -4 Q-16 12 0 12 Q16 12 16 -4 M-8 -4 Q-8 5 0 5 Q8 5 8 -4" stroke="#d9a72a" stroke-width="3.5" fill="none"/><path d="M-10 34 H10" stroke="#d9a72a" stroke-width="5"/>' +
+        [-16, -8, 0, 8, 16].map(function (x) { return d.fogo(x, -6, .28); }).join('') + '</g>' +
+        '<rect x="128" y="176" width="92" height="12" rx="5" fill="#8a6a4a" stroke="#22303c" stroke-width="2.5"/>' +
+        '<text x="160" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#ffe9a8">“Samuel!”</text>' +
+        '<g transform="translate(170 182)">' + d.P(0, 0, { c: '#f2ead6', b: '#3a6aa0', k: 1, h: 1, a: 'abertos', s: .85 }) + '</g>';
+    },
     'ester': function () {
       return '<rect width="320" height="200" fill="#e8d9b8"/><rect y="150" width="320" height="50" fill="#c9a46a"/><path d="M0 150 H320" stroke="#22303c" stroke-width="3"/>' +
         [30, 290].map(function (x) { return R(x - 9, 24, 18, 126, '#efe3c8', 2) + '<path d="M' + (x - 22) + ' 24 q0 -12 12 -12 h20 q12 0 12 12Z" fill="#c9a46a" stroke="#22303c" stroke-width="3"/>'; }).join('') +

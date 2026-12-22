@@ -43,7 +43,7 @@ Jogos.registrar('rute', (() => {
       await Painel.conversa(el, { arte: D.ceu('day') + BELEM(120) + CAMPO(140) + CEIFEIRO(60, 176, .5) + CEIFEIRO(100, 180, .5, true) + '<g transform="translate(200 196)">' + NOEMI(.75) + '</g><g transform="translate(236 196)">' + RUTE(.75, 'aponta') + '</g>',
         titulo: T('Em Belém'), quem: T('Rute'), fala: T('Deixe-me ir ao campo recolher as espigas que os ceifeiros deixarem para trás.'), ref: 'Rute 1:22; 2:2', botao: T('Ir para o campo') });
       if (!c.vivo()) return;
-      erros += await colheita();
+      await colheita();
       if (!c.vivo()) return;
       await Painel.conversa(el, { arte: D.ceu('day') + CAMPO(130) + CEIFEIRO(250, 176, .5, true) + '<g transform="translate(120 196)">' + BOAZ(.9, 'aponta') + '</g><g transform="translate(180 196)">' + RUTE(.8, 'ora', true) + '</g>',
         titulo: T('Boaz'), quem: T('Boaz'), fala: T('Contaram-me tudo o que você fez pela sua sogra. Que o Senhor, o Deus de Israel, debaixo de cujas asas você veio buscar refúgio, recompense você por isso!'), ref: 'Rute 2:11-12', botao: T('Continuar') });

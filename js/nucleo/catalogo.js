@@ -199,6 +199,15 @@ var CATALOGO = (function () {
     { id: 'neemias', nome: 'A reconstrução de Jerusalém', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ore com Neemias diante do rei, reconstrua as portas da muralha de Jerusalém com cada família e não desista diante dos inimigos.', refs: 'Neemias 1–8', arquivo: 'js/jogos/neemias.js', motores: ['js/nucleo/construir.js']
     },
+    { id: 'elias', nome: 'Elias e o fogo do céu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Pegue o pão que os corvos trazem, monte o altar no monte Carmelo e veja o fogo do Senhor cair, a chuva voltar e o carro de fogo levar Elias.', refs: '1 Reis 17–19 · 2 Reis 2', arquivo: 'js/jogos/elias.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
+    },
+    { id: 'gideao', nome: 'Gideão e os trezentos', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Veja o sinal da lã, escolha os homens que bebem a água com a mão e cerque o acampamento com trombetas, jarros e tochas.', refs: 'Juízes 6–7', arquivo: 'js/jogos/gideao.js'
+    },
+    { id: 'samuel', nome: 'Samuel, o menino que ouviu Deus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ore com Ana em Siló, encontre as coisas da casa do Senhor e ajude Samuel a responder quando Deus o chama de noite.', refs: '1 Samuel 1–3', arquivo: 'js/jogos/samuel.js', motores: ['js/nucleo/cena-busca.js']
+    },
     { id: 'jose', nome: 'José do Egito', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do poço ao palácio: descubra os sonhos, encha os celeiros do Egito nos anos de fartura e veja José perdoar os irmãos.', refs: 'Gênesis 37–50', arquivo: 'js/jogos/jose.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
     },

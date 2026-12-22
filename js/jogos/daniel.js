@@ -45,7 +45,7 @@ Jogos.registrar('daniel', (() => {
           D.cesto(90, 130, .8) + '<path d="M150 128 q10 -14 20 0Z" fill="#b5562a" ' + K + ' stroke-width="2"/><path d="M210 128 v-14 h8 v14Z" fill="#7a2f2a" ' + K + ' stroke-width="2"/>' + '<g transform="translate(160 198)">' + DANIEL(.8, 'ora') + '</g>',
         titulo: T('Daniel decidiu ser fiel'), quem: T('Daniel'), fala: T('Faça uma prova com os seus servos durante dez dias: dê-nos apenas legumes para comer e água para beber.'), ref: 'Daniel 1:12', botao: T('Começar a prova') });
       if (!c.vivo()) return;
-      erros += await comida();
+      await comida();
       if (!c.vivo()) return;
       await Painel.conversa(el, { arte: CEU + BABILONIA(150) + [0, 1, 2, 3].map((i) => '<g transform="translate(' + (118 + i * 26) + ' 196)">' + (i ? AMIGO(i - 1, .55, 'cima') : DANIEL(.6, 'cima')) + '</g>').join(''),
         titulo: T('Dez dias depois'), fala: T('Depois de dez dias, Daniel e os amigos pareciam mais saudáveis e mais fortes do que os outros jovens. E Deus lhes deu sabedoria e entendimento.'), ref: 'Daniel 1:15, 17', botao: T('Continuar') });
@@ -55,7 +55,7 @@ Jogos.registrar('daniel', (() => {
       await Painel.conversa(el, { arte: QUARTO + '<g transform="translate(250 150) rotate(-80)">' + REI(.55, 'baixo', '#8b2a5a') + '</g><g transform="translate(90 196)">' + DANIEL(.8, 'ora') + '</g>',
         titulo: T('O sonho do rei'), fala: T('O rei Nabucodonosor teve um sonho que o deixou perturbado, e nenhum sábio conseguia dizer o que ele tinha sonhado. Daniel orou com os amigos, e Deus lhe mostrou o sonho de noite.'), ref: 'Daniel 2:1, 18-19', botao: T('Montar a estátua do sonho') });
       if (!c.vivo()) return;
-      erros += await estatua();
+      await estatua();
       if (!c.vivo()) return;
       await Painel.conversa(el, { arte: D.ceu('day') + D.chao(176, '#c9b27a') + '<path d="M60 176 Q160 60 260 176Z" fill="#a39a8a" ' + K + '/>' + D.pedra(160, 100, 16, '#8a8270') +
           '<path d="M120 176 l6 -10 l8 4 M190 174 l6 -8 l8 6" stroke="#ffd54a" stroke-width="3" fill="none"/>',
