@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 92 — 22/12/2026
+
+Fase 8, parte 4: as aventuras novas entram na Grande Jornada, no álbum, no passaporte e nas trilhas. **A Fase 8 terminou.**
+
+- **Grande Jornada Bíblica**: agora são 20 capítulos. Entraram "Gideão e os trezentos", "O menino Samuel", "Zaqueu encontra Jesus" e "A igreja nasce" (Pentecostes e Pedro e o anjo). O capítulo de Elias agora também se ganha com o jogo de Elias.
+- **Álbum**: três figurinhas novas, com ficha: Gideão, Samuel e Zaqueu (agora são 26).
+- **Passaporte e mapa**: dois carimbos novos, Siló e a fonte de Harode (agora são 20). No mapa, Jericó, Jerusalém e o monte Carmelo mostram também os jogos novos.
+- **Trilhas por tema**: duas trilhas novas, "Trilha dos heróis da fé" (Hebreus 11) e "Trilha de Pentecostes". Perto de Pentecostes, essa trilha aparece em destaque na página das atividades. A conquista "Caminhante fiel" das trilhas agora pede as 7.
+- Textos em português, inglês, espanhol e francês.
+
 ## 91 — 22/12/2026
 
 Fase 8, parte 3: três aventuras novas do Novo Testamento. Agora são 84 jogos.

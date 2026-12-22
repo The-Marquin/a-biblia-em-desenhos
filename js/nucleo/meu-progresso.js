@@ -6,7 +6,7 @@ var LUGARES = [
   ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
   ['Monte Ararate', 'Gênesis 8:4'], ['Vale de Elá', '1 Samuel 17:2'], ['Nínive', 'Jonas 3:3'],
   ['Egito', 'Gênesis 41:41'], ['Monte Sinai', 'Êxodo 19:2'], ['Atenas', 'Atos 17:22'], ['Roma', 'Atos 28:16'], ['Jericó', 'Josué 6:20'], ['Babilônia', 'Daniel 6:22'],
-  ['Harã', 'Gênesis 12:4'], ['Monte Carmelo', '1 Reis 18:38'], ['Susã', 'Ester 4:16']
+  ['Harã', 'Gênesis 12:4'], ['Monte Carmelo', '1 Reis 18:38'], ['Susã', 'Ester 4:16'], ['Siló', '1 Samuel 3:3'], ['Fonte de Harode', 'Juízes 7:1']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -79,7 +79,16 @@ var FICHAS = [
     ensino: 'Jesus muda a vida de quem o encontra, e o evangelho é para todos os povos.' },
   { id: 'jesus', nome: 'Jesus', jesus: true, resumo: 'O Filho de Deus, que nasceu em Belém, ensinou, curou, morreu na cruz por nós e ressuscitou.',
     fatos: ['Nasceu em Belém', 'Foi batizado no rio Jordão', 'Morreu na cruz e ressuscitou ao terceiro dia'], refs: 'Lucas 2:7 · Mateus 3:16 · Mateus 28:6',
-    ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' }
+    ensino: 'Deus amou o mundo de tal maneira que deu o seu Filho.' },
+  { id: 'gideao', nome: 'Gideão', p: { c: '#8a6a3a', b: '#c94f4f', k: 1, h: 3, d: true }, resumo: 'Homem que se achava o menor da família, mas Deus o chamou de homem valente e livrou Israel dos midianitas.',
+    fatos: ['Malhava o trigo escondido no lagar quando o anjo apareceu', 'Pediu a Deus o sinal da lã molhada e da lã seca', 'Venceu com trezentos homens, trombetas, jarros e tochas'], refs: 'Juízes 6–7',
+    ensino: 'Deus usa quem confia nele, mesmo quando a pessoa se acha pequena.' },
+  { id: 'samuel', nome: 'Samuel', p: { c: '#f2ead6', b: '#3a6aa0', k: 1, h: 1 }, resumo: 'Filho da oração de Ana. Cresceu servindo na casa do Senhor e se tornou profeta de Israel.',
+    fatos: ['Ana pediu um filho a Deus e o entregou para servir ao Senhor', 'Quando menino, ouviu Deus chamar o seu nome de noite', 'Respondeu: “Fala, porque o teu servo ouve”'], refs: '1 Samuel 1–3',
+    ensino: 'Desde pequenos podemos ouvir a voz de Deus e obedecer.' },
+  { id: 'zaqueu', nome: 'Zaqueu', p: { c: '#2f8a7a', b: '#d9b13b', k: 1, h: 0, d: true, u: '#e8dcc0' }, resumo: 'Chefe dos cobradores de impostos de Jericó. Era rico e baixo, e a sua vida mudou quando encontrou Jesus.',
+    fatos: ['Subiu num sicômoro para ver Jesus passar', 'Jesus o chamou pelo nome e foi à sua casa', 'Deu metade dos bens aos pobres e devolveu quatro vezes mais'], refs: 'Lucas 19:1-10',
+    ensino: 'Jesus veio buscar e salvar quem estava perdido, e quem o encontra muda de vida.' }
 ];
 
 var MeuProgresso = (function () {

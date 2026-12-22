@@ -41,7 +41,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
-| A01 | A Grande Jornada Bíblica | ✅ feito (v73) | `js/jogos/jornada.js`: 16 capítulos de Gênesis a Atos; 10 abrem jogos que já existem e 6 são capítulos curtos (cenas de `historia.js` + 3 perguntas); v74: tela final, certificado e álbum de 20 personagens | 5 |
+| A01 | A Grande Jornada Bíblica | ✅ feito (v73) | `js/jogos/jornada.js`: 16 capítulos de Gênesis a Atos (20 desde a v92, com Gideão, Samuel, Zaqueu e a igreja); 10 abrem jogos que já existem e 6 são capítulos curtos (cenas de `historia.js` + 3 perguntas); v74: tela final, certificado e álbum de 20 personagens | 5 |
 | A02 | A missão de Noé | ✅ feito (v58) | `js/jogos/missao-noe.js`: absorve B06, F04 e G01 (arca, pares de animais, construção) | 2 |
 | A03 | A jornada de Moisés | ✅ feito (v64) | absorve B05 (maná), C02 (labirinto), F05, F07, G04 (tabernáculo), G07 (acampamento) e E12 (mandamentos), como provas | 3 |
 | A04 | Davi e o gigante | ✅ feito (v60) | absorve G09 (cuide do rebanho) | 3 |

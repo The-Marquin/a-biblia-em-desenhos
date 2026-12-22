@@ -69,6 +69,7 @@ Jogos.registrar('gideao', (() => {
       await Painel.conversa(el, { arte: VALE('dawn') + '<g transform="translate(160 194)">' + GIDEAO(.8, 'cima') + '</g>' + [0, 1, 2, 3].map((i) => '<g transform="translate(' + (60 + i * 66) + ' 196)">' + SOLDADO(i, .45, 'cima') + '</g>').join(''),
         titulo: T('A vitória era do Senhor'), fala: T('Cada um ficou no seu lugar em volta do acampamento. O Senhor fez os midianitas se atacarem uns aos outros, e todo o exército fugiu. Israel teve paz durante quarenta anos, enquanto Gideão viveu.'), ref: 'Juízes 7:21-22; 8:28', botao: T('Continuar') });
       if (!c.vivo()) return;
+      if (window.Progresso) { Progresso.personagem('gideao'); Progresso.lugar('Fonte de Harode'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: VALE('sunset') + '<g transform="translate(160 194)">' + GIDEAO(.85, 'cima') + '</g>' + TROMBETA(110, 150, 1.3) + JARRO(212, 156, 1.2, true),
         titulo: T('Com a força de Deus'), texto: T('Gideão se achava o menor da sua família, mas Deus estava com ele. Com trezentos homens, trombetas e jarros, Deus mostrou que a vitória vem dele, e não do tamanho do exército.'),
         verso: T('O Senhor está com você, homem valente.'), ref: 'Juízes 6:12', deNovo: () => iniciar(el, c) });

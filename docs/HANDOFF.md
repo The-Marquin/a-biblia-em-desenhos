@@ -4,12 +4,17 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 91. Na v91 saiu a Parte 3 da Fase 8:
+- **Versão no ar:** 92. Na v92 saiu a Parte 4 e **a Fase 8 terminou**:
+  - Jornada (`js/jogos/jornada.js`): 20 capítulos (novos: gideao, samuel, zaqueu, igreja; o de Elias ganhou `jogos: ['elias']`).
+  - Álbum: `ALBUM` em `catalogo.js` tem 26 personagens, `ALBUM_AT = 15`; fichas novas em `meu-progresso.js` (gideao, samuel, zaqueu).
+  - Passaporte: 20 lugares (`LUGARES` em `meu-progresso.js` e `LUGARES_MAPA` em `mapa.js`, novos Siló e Fonte de Harode). A conquista `passaporte-cheio` usa 20: se entrar lugar novo, mude esse número.
+  - Trilhas: 7 (novas `herois` e `pentecostes`); `todas-as-trilhas` usa 7. `epocaTrilha()` agora também diz 'pentecostes' (de 39 a 56 dias depois da Páscoa).
+  - Próximo: a Fase 9 é decisão do dono.
+- Na v91 saiu a Parte 3 da Fase 8:
   - Aventuras novas: `js/jogos/zaqueu.js` (cena-busca na rua de Jericó e contas de "quatro vezes mais"), `js/jogos/pentecostes.js` (Painel.ligar com os povos de Atos 2:9-11) e `js/jogos/pedro-anjo.js` (toques próprios em SVG `.pa-palco`: as guardas e o portão). Total: 84 jogos.
   - Conquistas `desce-depressa`, `linguas-de-fogo`, `correntes-cairam`; capas em `capas.js`.
   - No desenho de pessoas (`D.P`), o alto da cabeça fica em `-60 × escala` a partir dos pés: use isso para pôr algo sobre a cabeça.
   - Para testar no navegador local: os jogos carregam com `?v=N`; ao mudar um arquivo, recarregue também `arquivo.js?v=N` com `cache: 'reload'`.
-  - Próximo: Parte 4 (Jornada, álbum, passaporte e trilhas "Heróis da fé" e "Pentecostes"), v92. Gideão e Samuel ainda não chamam `Progresso.personagem` (entram no álbum na Parte 4).
 - Na v90 saiu a Parte 2 da Fase 8:
   - Aventuras novas: `js/jogos/elias.js` (arcade dos corvos, construir do altar, a chuva em 7 toques), `js/jogos/gideao.js` (toques próprios em SVG `.gd-palco`: o ribeiro e os três grupos) e `js/jogos/samuel.js` (cena-busca na casa do Senhor em Siló). Total: 81 jogos.
   - Conquistas `fogo-do-ceu`, `homem-valente`, `fala-senhor`; capas em `capas.js`.
@@ -27,9 +32,9 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
     - `{ av: [...] }`: o passo conta pelas provas da Aventura;
     - `{ cena: 'id' }`: escolhe o desafio do Monte seu cenário antes de abrir.
   - Progresso em `bd-trilhas`: `b` guarda as vezes de cada jogo quando a trilha foi aberta; o passo conta quando `vezes` passa disso. Também há `p` ([feitos, total], lido pela vitrine) e `ok`. A trilha completa recebe a marca `trilha-<id>`.
-  - A conquista `todas-as-trilhas` usa o número 5. Se entrar trilha nova, mude esse número.
+  - A conquista `todas-as-trilhas` usa o número de trilhas (7 desde a v92). Se entrar trilha nova, mude esse número.
   - Na vitrine:
-    - `window.epocaTrilha()` diz 'natal', 'pascoa' ou '';
+    - `window.epocaTrilha()` diz 'natal', 'pascoa', 'pentecostes' ou '';
     - a entrada `.tr-entrada` fica abaixo da Jornada;
     - `data-trilha` grava `bd-trilha-abrir` (sessionStorage) para abrir a trilha direto;
     - o botão "Voltar à trilha" usa `bd-trilha` = 'trilha:jogo'.

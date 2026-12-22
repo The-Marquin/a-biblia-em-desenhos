@@ -64,11 +64,11 @@
     var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
       h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30, l = (32 + 2 * e + 2 * Math.floor(c / 4) - h - c % 4) % 7, k = Math.floor((a + 11 * h + 22 * l) / 451),
       pascoa = new Date(y, Math.floor((h + l - 7 * k + 114) / 31) - 1, (h + l - 7 * k + 114) % 31 + 1), dif = (new Date(y, m, d.getDate()) - pascoa) / 864e5;
-    return dif >= -42 && dif <= 7 ? 'pascoa' : '';
+    return dif >= -42 && dif <= 7 ? 'pascoa' : dif >= 39 && dif <= 56 ? 'pentecostes' : '';
   };
   function entradaTrilha() {
     var ep = epocaTrilha(); if (!ep) return '';
-    var tr = { natal: ['🎄', 'Trilha de Natal', 'Atividades para celebrar o nascimento de Jesus.'], pascoa: ['✝️', 'Trilha da Páscoa', 'Atividades sobre a cruz e o túmulo vazio.'] }[ep];
+    var tr = { natal: ['🎄', 'Trilha de Natal', 'Atividades para celebrar o nascimento de Jesus.'], pascoa: ['✝️', 'Trilha da Páscoa', 'Atividades sobre a cruz e o túmulo vazio.'], pentecostes: ['🕊️', 'Trilha de Pentecostes', 'Atividades sobre o Espírito Santo e o começo da igreja.'] }[ep];
     var pr = ((BD.guarda.ler('trilhas', {}) || {}).p || {})[ep];
     return '<a class="ex-convite jn-entrada tr-entrada" href="#trilhas" data-trilha="' + ep + '"><span aria-hidden="true">' + tr[0] + '</span><span><b>' + esc(T(tr[1])) + '</b><small>' +
       esc(pr && pr[0] >= pr[1] ? T('Trilha completa!') : pr ? T('{n} de {t} atividades', { n: pr[0], t: pr[1] }) : T(tr[2])) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>';

@@ -67,7 +67,7 @@ var CONQUISTAS = [
   ['autor-de-livro', 'Autor de livro', 'Apresente, salve ou imprima um livro ilustrado.', '📖', function (p) { return p.marcou('livro-ilustrado'); }],
   ['coracao-que-ora', 'Coração que ora', 'Escreva uma oração no diário.', '🙏', function (p) { return p.fez('diario'); }],
   ['primeira-trilha', 'Na trilha certa', 'Complete uma das Trilhas por tema.', '🧩', function (p) { return p.marcas('trilha-') >= 1; }],
-  ['todas-as-trilhas', 'Caminhante fiel', 'Complete as 5 Trilhas por tema.', '🏞️', function (p) { return p.marcas('trilha-') >= 5; }],
+  ['todas-as-trilhas', 'Caminhante fiel', 'Complete as 7 Trilhas por tema.', '🏞️', function (p) { return p.marcas('trilha-') >= 7; }],
   ['palavra-no-coracao', 'Palavra no coração', 'Complete a Memória de versículos.', '📜', function (p) { return p.fez('memoria-versiculos'); }],
   ['leitor-de-simbolos', 'Leitor de símbolos', 'Complete a Associação de símbolos.', '🕊️', function (p) { return p.fez('simbolos'); }],
   ['primeira-melodia', 'Primeira melodia', 'Toque uma melodia inteira.', '🎼', function (p) { return p.fez('melodias'); }],
@@ -75,6 +75,6 @@ var CONQUISTAS = [
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
-  ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 18; /* os 18 lugares de LUGARES, em meu-progresso.js */ }],
+  ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 20; /* os 20 lugares de LUGARES, em meu-progresso.js */ }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]
 ];

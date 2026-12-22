@@ -1,5 +1,5 @@
 /* Trilhas por tema e por data (Fase 7, parte 4): uma sequência de jogos que já existem, com uma dica em cada passo.
-   Natal e Páscoa aparecem em destaque na época (epocaTrilha, em js/nucleo/vitrine.js).
+   Natal, Páscoa e Pentecostes aparecem em destaque na época (epocaTrilha, em js/nucleo/vitrine.js).
    Progresso: ao abrir uma trilha, guarda quantas vezes cada jogo já tinha sido concluído (b); um passo conta quando o jogo
    é concluído de novo depois disso. Exceção: { av: [...] } conta as provas feitas da Aventura no tempo de Jesus.
    { cena: 'id' } escolhe o desafio do Monte seu cenário antes de abrir.
@@ -48,7 +48,24 @@ Jogos.registrar('trilhas', (() => {
         ['memoria', 'Vire as cartas e encontre os pares.'],
         ['animais', 'Descubra os animais da Bíblia.'],
         ['pontos', 'Ligue os pontos e veja o desenho aparecer.'],
-        ['colorir', 'Pinte o desenho que você mais gostar.']] }
+        ['colorir', 'Pinte o desenho que você mais gostar.']] },
+    { id: 'herois', t: 'Trilha dos heróis da fé', ic: '🛡️', ref: 'Hebreus 11:6', verso: 'Sem fé é impossível agradar a Deus.',
+      x: 'Seis aventuras com pessoas que confiaram em Deus, as mesmas que a carta aos Hebreus lembra no capítulo 11.',
+      passos: [
+        ['abraao', 'Pela fé, Abraão saiu sem saber para onde ia. Viaje com ele até a terra que Deus prometeu.'],
+        ['moises', 'Pela fé, Moisés deixou o palácio do Egito. Ajude-o a guiar o povo pelo mar e pelo deserto.'],
+        ['jerico', 'Pela fé, as muralhas de Jericó caíram. Marche em volta da cidade com Josué.'],
+        ['gideao', 'Gideão confiou em Deus com apenas trezentos homens. Cerque o acampamento com trombetas e tochas.'],
+        ['samuel', 'Samuel ouviu Deus desde menino. Responda com ele: “Fala, porque o teu servo ouve”.'],
+        ['daniel', 'Pela fé, alguns fecharam a boca de leões. Fique fiel com Daniel na Babilônia.']] },
+    { id: 'pentecostes', t: 'Trilha de Pentecostes', ic: '🕊️', ref: 'Atos 1:8', verso: 'Vocês vão receber poder quando o Espírito Santo descer sobre vocês, e serão minhas testemunhas.',
+      x: 'O Espírito Santo vem sobre os discípulos e a igreja começa a levar Jesus a todos os povos.',
+      passos: [
+        ['pentecostes', 'Viva o dia de Pentecostes: o vento, as línguas como de fogo e gente de muitas nações.'],
+        ['simbolos', 'Descubra o que querem dizer a pomba e as línguas de fogo, entre outros símbolos da Bíblia.'],
+        ['pedro-anjo', 'A igreja orava, e Deus mandou um anjo para tirar Pedro da prisão.'],
+        ['paulo', 'Leve o evangelho com Paulo pelas cidades até Roma.'],
+        ['cartoes', 'Faça um cartão com Atos 1:8 para contar a alguém que Jesus quer chegar a todos os povos.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

@@ -75,6 +75,7 @@ Jogos.registrar('samuel', (() => {
           [0, 1, 2, 3].map((i) => '<g transform="translate(' + (40 + i * 30 + (i > 1 ? 150 : 0)) + ' 196)">' + D.P(0, 0, { c: ['#9a8a70', '#b5562a', '#6b8a5a', '#8a6a9a'][i], k: i % 3, h: i % 4, s: .42 }) + '</g>').join(''),
         titulo: T('Profeta do Senhor'), fala: T('Samuel cresceu, e o Senhor estava com ele. Nenhuma das palavras que Deus lhe dava deixava de se cumprir. Todo o Israel, de Dã até Berseba, ficou sabendo que Samuel era profeta do Senhor.'), ref: '1 Samuel 3:19-20', botao: T('Continuar') });
       if (!c.vivo()) return;
+      if (window.Progresso) { Progresso.personagem('samuel'); Progresso.lugar('Siló'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: DENTRO(false) + LAMPADA(110, 110, 1) + '<g transform="translate(250 150)">' + ARCA(0, 0, .9) + '</g><g transform="translate(170 196)">' + SAMUEL(.5, 'cima') + '</g>',
         titulo: T('Pronto para ouvir'), texto: T('Samuel era só um menino, mas aprendeu a ouvir Deus. Hoje Deus fala com a gente pela Bíblia. Quando você ler, também pode dizer: fala, Senhor, que eu estou ouvindo.'),
         verso: T('Fala, porque o teu servo ouve.'), ref: '1 Samuel 3:10', deNovo: () => iniciar(el, c) });
