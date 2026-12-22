@@ -223,6 +223,15 @@ var CATALOGO = (function () {
     { id: 'pentecostes', nome: 'O dia de Pentecostes', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Espere com os discípulos em Jerusalém, veja o vento e as línguas como de fogo, descubra de onde vinha a multidão e ouça Pedro anunciar Jesus.', refs: 'Atos 1–2', arquivo: 'js/jogos/pentecostes.js'
     },
+    { id: 'filho-prodigo', nome: 'O filho pródigo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Acompanhe o filho que saiu de casa e gastou tudo. Faça o pai correr ao encontro dele, entregue a melhor roupa, o anel e as sandálias e descubra o que Jesus ensinou.', refs: 'Lucas 15:11-32', arquivo: 'js/jogos/filho-prodigo.js'
+    },
+    { id: 'acalma-mar', nome: 'Jesus acalma a tempestade', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Tire a água do barco com os discípulos, acorde Jesus no meio da tempestade e veja o vento e o mar obedecerem à sua palavra.', refs: 'Marcos 4:35-41', arquivo: 'js/jogos/acalma-mar.js'
+    },
+    { id: 'filipe', nome: 'Filipe e o etíope', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Encontre a carruagem na estrada de Gaza, leia o rolo de Isaías com Filipe e descubra como o profeta já falava de Jesus.', refs: 'Atos 8:26-40', arquivo: 'js/jogos/filipe.js', motores: ['js/nucleo/cena-busca.js']
+    },
     { id: 'ressurreicao', nome: 'A cruz e a ressurreição', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'A última semana de Jesus: prepare o caminho com ramos, descubra o que a ceia ensina, ore no Getsêmani, fique junto à cruz e veja o túmulo vazio na manhã de domingo.', refs: 'Mateus 21–28 · João 13–20', arquivo: 'js/jogos/ressurreicao.js'
     },

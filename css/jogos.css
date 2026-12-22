@@ -902,3 +902,13 @@ html.calmo .bp-pastor.anda > g { animation: none }
 .jc-palco .jc-anjo, .nm-palco .nm-alvo { cursor: pointer; outline: none }
 .jc-palco .jc-anjo:focus-visible > rect, .nm-palco .nm-alvo:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
 .jc-palco .jc-anjo.feito { cursor: default }
+
+/* ---------- Painel.tocar: tocar nas peças do desenho (v95) ---------- */
+.pt-palco .pt-alvo { cursor: pointer; outline: none }
+.pt-palco .pt-alvo:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
+/* texto solto dentro do cartão (jogos de tocar no desenho): a mesma margem das outras telas */
+.painel-jogo > .jg-sub, .painel-jogo > h3, .painel-jogo > .jg-fala, .painel-jogo > .pequeno, .painel-jogo > .btns { margin-inline: clamp(18px, 3vw, 32px) }
+.painel-jogo > .jg-sub:first-child { margin-top: 18px }
+.painel-jogo > .pequeno:last-child, .painel-jogo > .btns:last-child { margin-top: 14px; margin-bottom: 20px }
+/* o quadro tem a proporção da cena, para nada aparecer fora do desenho */
+.painel-jogo > .jg-arte > svg.cena { overflow: hidden; aspect-ratio: 320 / 200; width: min(100%, 73.6vh); margin-inline: auto }

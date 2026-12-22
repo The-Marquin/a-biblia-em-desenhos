@@ -171,6 +171,24 @@ var CAPAS = (function () {
         '<g transform="translate(70 194)">' + d.P(0, 0, { c: '#c9774a', b: '#d9b13b', m: 1, k: 3, h: 1, r: 1, a: 'abertos', s: .75 }) + '</g>' +
         '<g transform="translate(250 190)">' + [[-10, 0], [0, 0], [10, 0], [-5, -7], [5, -7], [0, -14]].map(function (p) { return '<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 6) + '" width="10" height="6" rx="1" fill="#ffd54a" stroke="#22303c" stroke-width="1.4"/>'; }).join('') + '</g>';
     },
+    'filho-prodigo': function () {
+      return d.ceu('gold') + d.morros(118, '#c9d49a', '#a8bf74') + d.chao(150, '#c9b27a') + d.casa(232, 152, 66, 52, '#e9d5a8') + d.arvore(306, 158, .8) +
+        d.P(136, 196, { c: '#a89a7a', b: '#6b5a3a', k: 1, h: 0, a: 'abertos', s: 1.5 }) + d.P(196, 196, { c: '#3a6a8a', b: '#d9b13b', k: 1, h: 3, d: true, u: '#efe3c8', a: 'abertos', s: 1.62, f: true });
+    },
+    'acalma-mar': function () {
+      return d.ceu('storm') + d.nuvemEscura(10, 30, 1.2) + d.nuvemEscura(226, 26, 1.3) + '<path d="M-10 116 q30 -26 64 -8 t70 -4 t70 4 t70 -6 t70 8 V204 H-10Z" fill="#3a6484" stroke="#8fb4c9" stroke-width="3"/>' +
+        '<path d="M160 150 V20" stroke="#22303c" stroke-width="7"/><path d="M100 30 Q160 48 220 30 Q212 44 160 48 Q108 44 100 30Z" fill="#f4e8cf" stroke="#22303c" stroke-width="2.4"/>' +
+        d.P(92, 158, { c: '#8a6a4a', k: 1, h: 0, d: true, a: 'ora', s: .95 }) + d.J(196, 160, { a: 'abertos', s: 1.4 }) +
+        '<path d="M36 114 Q44 146 72 146 H252 Q280 142 288 106 Q296 154 262 182 H76 Q40 166 36 114Z" fill="#a66a3a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 162 H270" stroke="#7a4a24" stroke-width="2.4"/>' +
+        '<path d="M-10 182 q30 -22 62 -6 t70 -2 t70 2 t70 -4 t70 6 V204 H-10Z" fill="#2c5270" stroke="#a9cbdc" stroke-width="3"/>';
+    },
+    'filipe': function () {
+      var roda = function (x) { return '<circle cx="' + x + '" cy="172" r="19" fill="#d9b98a" stroke="#22303c" stroke-width="4"/>' + [0, 45, 90, 135].map(function (a) { return '<path d="M' + (x - 19) + ' 172 H' + (x + 19) + '" stroke="#6b4a2c" stroke-width="3" transform="rotate(' + a + ' ' + x + ' 172)"/>'; }).join('') + '<circle cx="' + x + '" cy="172" r="5" fill="#d9a62b" stroke="#22303c" stroke-width="2"/>'; };
+      return d.ceu('day') + d.deserto(128) + d.palmeira(30, 150, .9) + '<path d="M134 62 Q206 38 278 62 L270 74 H142Z" fill="#a8322a" stroke="#22303c" stroke-width="2.5"/><path d="M146 74 V134 M266 74 V134" stroke="#22303c" stroke-width="7"/><path d="M146 74 V134 M266 74 V134" stroke="#d9a62b" stroke-width="3.4"/>' +
+        d.P(204, 160, { c: '#f2ead6', b: '#d9a62b', k: '#6f4528', h: '#1c1410', u: '#c0532b', a: 'segura', s: 1.25 }) + d.rolo(204, 122, .75) +
+        '<path d="M132 130 H280 L270 166 H142Z" fill="#8a4a2a" stroke="#22303c" stroke-width="2.5"/><path d="M138 140 H275" stroke="#d9a62b" stroke-width="4"/>' + roda(170) + roda(242) +
+        d.P(88, 194, { c: '#3a7a8a', b: '#c9a46a', k: 1, h: 0, d: true, a: 'aponta', s: 1.45 });
+    },
     'samuel': function () {
       return '<rect width="320" height="200" fill="#2a2440"/><rect y="150" width="320" height="50" fill="#3b3170"/><rect x="200" y="30" width="120" height="120" fill="#3a2a5a" stroke="#22303c" stroke-width="2.5"/>' +
         '<path d="M224 30 V150 M252 30 V150 M280 30 V150 M306 30 V150" stroke="#2a1e44" stroke-width="3"/>' +

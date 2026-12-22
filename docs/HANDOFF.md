@@ -4,11 +4,16 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 94. Na v94 saiu a Parte 2 da Fase 9:
+- **Versão no ar:** 95. Na v95 saiu a Parte 3 da Fase 9:
+  - Aventuras novas: `js/jogos/filho-prodigo.js`, `js/jogos/acalma-mar.js` e `js/jogos/filipe.js` (cena-busca na estrada de Gaza). Total: 91 jogos.
+  - Peça nova `Painel.tocar` (em `js/nucleo/painel.js`, CSS `.pt-palco`): tocar em partes do desenho, com teclado e contador. Use essa nos próximos jogos, em vez de um palco próprio.
+  - `css/jogos.css`: margem do texto solto em `.painel-jogo` e quadro da cena na proporção 320×200 (nada vaza pelos lados).
+  - Conquistas `de-volta-para-casa`, `grande-calmaria`, `estrada-de-gaza`; capas em `capas.js`.
+  - Próximo: Parte 4 (Jornada, álbum, passaporte, trilhas "Perdão" e "Missões", revisão de velocidade e acessibilidade), v96.
+- Na v94 saiu a Parte 2 da Fase 9:
   - Aventuras novas: `js/jogos/jaco.js` (toques próprios `.jc-palco .jc-anjo` na escada de Betel), `js/jogos/naama.js` (toques próprios `.nm-palco .nm-alvo`: sete mergulhos com contador) e `js/jogos/salomao.js` (cena-busca no salão do trono). Total: 88 jogos.
   - Conquistas `casa-de-deus`, `sete-vezes`, `coracao-sabio`; capas em `capas.js`.
   - Ainda não estão na Jornada, no álbum nem no passaporte: isso é a Parte 4 (v96). Se entrar Betel ou Harã no passaporte, mude também o número da conquista `passaporte-cheio`.
-  - Próximo: Parte 3 (filho pródigo, Jesus acalma a tempestade, Filipe e o etíope), v95.
 - Na v93 saiu a Parte 1 da Fase 9:
   - Aventura nova `js/jogos/ressurreicao.js` (toques próprios em SVG `.rs-palco`: o povo estende capas e ramos; `Painel.ligar` na ceia). A cruz é mostrada como no resto do site: cruzes vazias no monte, sem figura.
   - Conquista `ele-vive`; capa em `capas.js`; Jornada `cruz` com `jogos: ['ressurreicao']`; primeiro passo da Trilha da Páscoa.

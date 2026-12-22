@@ -157,5 +157,30 @@ var Painel = (function () {
     return '<div class="contador jg-placar">' + itens.map(function (x) { return '<span>' + esc(x[0]) + ' <b' + (x[2] ? ' id="' + x[2] + '"' : '') + '>' + esc(x[1]) + '</b></span>'; }).join('') + '</div>';
   }
 
-  return { conversa: conversa, escolha: escolha, montar: montar, ligar: ligar, final: final, estrelas: estrelas, placar: placar, arte: arte };
+  /* tocar nas peças do desenho. o.total: toques que faltam; o.desenho(n, feitos): { fundo, frente, alvos },
+     com cada alvo { i, nome, area: [x, y, largura, altura], svg }. o.fim: { titulo, texto }. Não conta erros. */
+  function tocar(el, o) {
+    return new Promise(function (ok) {
+      var feitos = [];
+      function pinta() {
+        var n = feitos.length, fim = n >= o.total, d = o.desenho(n, feitos), f = fim && o.fim || {};
+        el.innerHTML = '<div class="painel-jogo jg-tocar"><p class="jg-sub">' + esc(o.sub || '') + ' ' + (o.ref ? Jogos.biblia(o.ref) : '') + '</p><h3>' + esc(f.titulo || o.titulo) + '</h3>' +
+          '<p class="jg-fala">' + esc(f.texto || o.texto) + '</p><div class="jg-arte"><svg class="cena pt-palco" viewBox="0 0 320 200" role="group" aria-label="' + esc(o.titulo) + '">' + d.fundo +
+          (fim ? '' : d.alvos.map(function (a) {
+            return '<g class="pt-alvo" data-i="' + a.i + '" tabindex="0" role="button" aria-label="' + esc(a.nome) + '"><rect x="' + a.area[0] + '" y="' + a.area[1] + '" width="' + a.area[2] + '" height="' + a.area[3] + '" rx="8" fill="transparent"/>' + a.svg + '</g>';
+          }).join('')) + (d.frente ? '<g pointer-events="none">' + d.frente + '</g>' : '') + '</svg></div>' +
+          (fim ? '<div class="btns"><button class="btn sol" type="button" data-ok>' + esc(T('Continuar')) + '</button></div>' : '<p class="pequeno" aria-live="polite">' + esc(T('{n} de {t}', { n: n, t: o.total })) + '</p>') + '</div>';
+        el.querySelectorAll('.pt-alvo').forEach(function (g) {
+          function ir() { feitos.push(+g.dataset.i); som(feitos.length >= o.total ? 'brilho' : 'toque'); pinta(); }
+          g.addEventListener('click', ir);
+          g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
+        });
+        if (n) { var b = el.querySelector('[data-ok], .pt-alvo'); if (b) b.focus({ preventScroll: true }); }
+        if (fim) el.querySelector('[data-ok]').onclick = function () { ok(0); };
+      }
+      pinta();
+    });
+  }
+
+  return { tocar: tocar, conversa: conversa, escolha: escolha, montar: montar, ligar: ligar, final: final, estrelas: estrelas, placar: placar, arte: arte };
 })();

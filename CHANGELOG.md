@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 95 — 22/12/2026
+
+Fase 9, parte 3: três aventuras novas do Novo Testamento. Agora são 91 jogos.
+
+- **O filho pródigo** (Lucas 15:11-32): o pedido da herança, a terra distante, os porcos, montar o que o filho resolveu dizer, fazer o pai correr ao encontro dele, entregar a melhor roupa, o anel e as sandálias, a conversa com o irmão mais velho e o que Jesus ensinou sobre Deus.
+- **Jesus acalma a tempestade** (Marcos 4:35-41): o barco ao entardecer, tirar a água que entra, Jesus dormindo na popa, montar "Silêncio! Fique quieto!", a pergunta sobre a fé e ligar cada momento difícil a uma promessa da Bíblia.
+- **Filipe e o etíope** (Atos 8:26-40): a ordem do anjo, encontrar as coisas na estrada de Gaza, a carruagem e o rolo, montar o texto de Isaías 53, ligar a profecia ao que aconteceu com Jesus, a água no caminho e o batismo.
+- Com capas, conquistas ("De volta para casa", "Grande calmaria" e "Na estrada de Gaza") e textos em português, inglês, espanhol e francês.
+- **Acabamento**: nos jogos de tocar no desenho (Gideão, Pedro e o anjo, a cruz e a ressurreição, Jacó e Naamã), o texto ganhou a mesma margem das outras telas. As cenas dos jogos não vazam mais para fora do quadro.
+
 ## 94 — 22/12/2026
 
 Fase 9, parte 2: três aventuras novas do Antigo Testamento. Agora são 88 jogos.
