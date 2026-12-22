@@ -147,6 +147,8 @@ var Interacao = (function () {
   function tocar(e) {
     var svg = e.target.closest && e.target.closest('svg.cena');
     if (!svg) return;
+    /* peças de jogo que se tocam (role=button) não ganham balão: ele ficaria debaixo do dedo e roubaria o clique */
+    if (e.target.closest('[role="button"]')) return;
     var p = ponto(svg, e);
     var alvo = e.target.closest('[class^="an-"]');
     while (alvo && alvo.parentNode && alvo.parentNode.closest && alvo.parentNode.closest('[class^="an-"]') && tipoDe(alvo) === null) alvo = alvo.parentNode.closest('[class^="an-"]');

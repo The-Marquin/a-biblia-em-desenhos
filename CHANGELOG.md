@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 93 — 22/12/2026
+
+Fase 9, parte 1: a aventura da Páscoa. Agora são 85 jogos.
+
+- **A cruz e a ressurreição** (Mateus 21–28; Lucas 22–24; João 13–20): preparar o caminho de Jesus com capas e ramos na entrada em Jerusalém, ligar o pão, o cálice, a bacia e o cordeiro ao que ensinam na última ceia, a oração no Getsêmani, a prisão e o galo, a cruz contada com respeito (cruzes vazias no monte e o céu escuro) e "Pai, perdoa-lhes", o túmulo novo, a pedra removida no domingo, o anjo e Jesus chamando Maria Madalena pelo nome. Termina com um convite simples a crer em Jesus (João 3:16).
+- Com capa, conquista ("Ele está vivo!") e textos em português, inglês, espanhol e francês.
+- Na Grande Jornada, o capítulo "A cruz e a ressurreição" agora também se ganha pelo jogo: todos os 20 capítulos têm jogo. A Trilha da Páscoa começa por essa aventura.
+- **Correção no toque**: nos jogos em que se toca nas pessoas do desenho (Gideão, Pedro e o anjo e a entrada em Jerusalém), o balão de "Amém!" aparecia debaixo do dedo e o toque não contava. Agora conta.
+- No tema escuro, o aviso "Capítulo concluído!" da Jornada ficou mais legível.
+
 ## 92 — 22/12/2026
 
 Fase 8, parte 4: as aventuras novas entram na Grande Jornada, no álbum, no passaporte e nas trilhas. **A Fase 8 terminou.**

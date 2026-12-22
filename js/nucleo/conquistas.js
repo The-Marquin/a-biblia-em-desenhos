@@ -38,6 +38,7 @@ var CONQUISTAS = [
   ['fala-senhor', 'Fala, Senhor', 'Ouça a voz de Deus com o menino Samuel.', '👂', function (p) { return p.fez('samuel'); }],
   ['desce-depressa', 'Desça depressa', 'Ajude Zaqueu a encontrar Jesus em Jericó.', '🌳', function (p) { return p.fez('zaqueu'); }],
   ['linguas-de-fogo', 'Línguas como de fogo', 'Viva o dia de Pentecostes com os discípulos.', '🕊️', function (p) { return p.fez('pentecostes'); }],
+  ['ele-vive', 'Ele está vivo!', 'Termine a aventura A cruz e a ressurreição.', '✝️', function (p) { return p.fez('ressurreicao'); }],
   ['correntes-cairam', 'As correntes caíram', 'Saia da prisão com Pedro e o anjo.', '⛓️', function (p) { return p.fez('pedro-anjo'); }],
   ['pescador-de-gente', 'Pescador de gente', 'Conheça os doze apóstolos de Jesus.', '🛶', function (p) { return p.fez('apostolos'); }],
   ['testemunha-dos-milagres', 'Testemunha dos milagres', 'Descubra os milagres de Jesus.', '✨', function (p) { return p.fez('milagres'); }],

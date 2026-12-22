@@ -519,7 +519,7 @@ html.calmo .jn-pulso { animation: none }
 .jn-selo { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 3px solid #c0392b; border-radius: var(--r); background: light-dark(#fff1ee, #3a2222) }
 .jn-selo > span { font-size: 34px }
 .jn-selo > div { display: grid; gap: 2px; min-width: 0 }
-.jn-selo b { font: 800 18px/1.2 "Baloo 2", sans-serif; color: #c0392b }
+.jn-selo b { font: 800 18px/1.2 "Baloo 2", sans-serif; color: light-dark(#c0392b, #ff9a8a) }
 .jn-caps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)) }
 .jn-caps button { position: relative; width: 100%; height: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 3px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--sombra); cursor: pointer }
 .jn-caps button:hover:not(:disabled) { transform: translateY(-2px) }
@@ -892,3 +892,8 @@ html.calmo .bp-pastor.anda > g { animation: none }
 /* ---------- Pedro e o anjo (v91) ---------- */
 .pa-palco .pa-alvo { cursor: pointer; outline: none }
 .pa-palco .pa-alvo:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
+
+/* ---------- A cruz e a ressurreição (v93) ---------- */
+.rs-palco .rs-p { cursor: pointer; outline: none }
+.rs-palco .rs-p:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
+.rs-palco .rs-p.feito { cursor: default }

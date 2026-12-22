@@ -18,6 +18,7 @@ Jogos.registrar('trilhas', (() => {
     { id: 'pascoa', t: 'Trilha da Páscoa', ic: '✝️', ref: 'Mateus 28:6', verso: 'Ele não está aqui; ressuscitou, como tinha dito.',
       x: 'A última semana de Jesus: a entrada em Jerusalém, a ceia, a cruz e o túmulo vazio.',
       passos: [
+        ['ressurreicao', 'Viva a última semana de Jesus: a entrada em Jerusalém, a ceia, a cruz e a manhã em que ele ressuscitou.'],
         ['jerusalem', 'Encontre os objetos da última semana de Jesus: os ramos da entrada, o cálice da ceia e os panos do túmulo vazio.'],
         ['simbolos', 'Descubra o que querem dizer os símbolos da Bíblia, como o cordeiro, o pão e o cálice.'],
         ['cenario', 'Monte a cena do desafio “O túmulo vazio”.', { cena: 'tumulo' }],

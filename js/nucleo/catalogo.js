@@ -214,6 +214,9 @@ var CATALOGO = (function () {
     { id: 'pentecostes', nome: 'O dia de Pentecostes', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Espere com os discípulos em Jerusalém, veja o vento e as línguas como de fogo, descubra de onde vinha a multidão e ouça Pedro anunciar Jesus.', refs: 'Atos 1–2', arquivo: 'js/jogos/pentecostes.js'
     },
+    { id: 'ressurreicao', nome: 'A cruz e a ressurreição', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'A última semana de Jesus: prepare o caminho com ramos, descubra o que a ceia ensina, ore no Getsêmani, fique junto à cruz e veja o túmulo vazio na manhã de domingo.', refs: 'Mateus 21–28 · João 13–20', arquivo: 'js/jogos/ressurreicao.js'
+    },
     { id: 'pedro-anjo', nome: 'Pedro e o anjo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'A igreja ora, as correntes caem e o portão de ferro se abre sozinho. Siga o anjo para fora da prisão e bata à porta da casa de Maria.', refs: 'Atos 12', arquivo: 'js/jogos/pedro-anjo.js'
     },

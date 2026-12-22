@@ -54,7 +54,7 @@
       x: 'Jesus ensinava com histórias do dia a dia, as parábolas, que mostram como é o reino de Deus.' },
     { id: 'zaqueu', pers: 'zaqueu', t: 'Zaqueu encontra Jesus', ic: '🌳', jogos: ['zaqueu'], cena: 'Zaqueu na árvore', ref: 'Lucas 19:10', lugar: 'Jericó',
       x: 'Em Jericó, Zaqueu subiu numa árvore para ver Jesus, mas foi Jesus quem foi procurar Zaqueu.' },
-    { id: 'cruz', pers: 'maria-madalena', t: 'A cruz e a ressurreição', ic: '✝️', cenas: ['A cruz', 'Ele ressuscitou!'], ref: 'Lucas 24:6', lugar: 'Jerusalém',
+    { id: 'cruz', pers: 'maria-madalena', jogos: ['ressurreicao'], t: 'A cruz e a ressurreição', ic: '✝️', cenas: ['A cruz', 'Ele ressuscitou!'], ref: 'Lucas 24:6', lugar: 'Jerusalém',
       x: 'Jesus deu a sua vida na cruz por nós. Mas a história não terminou ali: no terceiro dia, o túmulo estava vazio!',
       q: [['Por que Jesus morreu na cruz?', 'Para nos salvar dos nossos pecados', 'Porque não tinha amigos', 'Porque perdeu uma batalha'],
         ['Em que dia Jesus ressuscitou?', 'No terceiro dia', 'No mesmo dia', 'Depois de um ano'],

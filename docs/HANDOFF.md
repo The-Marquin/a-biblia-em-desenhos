@@ -4,12 +4,17 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 92. Na v92 saiu a Parte 4 e **a Fase 8 terminou**:
+- **Versão no ar:** 93. Na v93 saiu a Parte 1 da Fase 9:
+  - Aventura nova `js/jogos/ressurreicao.js` (toques próprios em SVG `.rs-palco`: o povo estende capas e ramos; `Painel.ligar` na ceia). A cruz é mostrada como no resto do site: cruzes vazias no monte, sem figura.
+  - Conquista `ele-vive`; capa em `capas.js`; Jornada `cruz` com `jogos: ['ressurreicao']`; primeiro passo da Trilha da Páscoa.
+  - `js/interacao.js`: o toque de brincadeira (balão e faíscas) não age mais em peças com `role="button"`. Antes, o balão ficava debaixo do dedo e o clique não chegava à peça (afetava Gideão e Pedro e o anjo).
+  - Para revisar as artes de um jogo de uma vez, dá para trocar as funções do `Painel` por versões que só guardam `o.arte` e montar uma galeria.
+  - Próximo: Parte 2 (Jacó, Naamã e Salomão), v94.
+- Na v92 saiu a Parte 4 e **a Fase 8 terminou**:
   - Jornada (`js/jogos/jornada.js`): 20 capítulos (novos: gideao, samuel, zaqueu, igreja; o de Elias ganhou `jogos: ['elias']`).
   - Álbum: `ALBUM` em `catalogo.js` tem 26 personagens, `ALBUM_AT = 15`; fichas novas em `meu-progresso.js` (gideao, samuel, zaqueu).
   - Passaporte: 20 lugares (`LUGARES` em `meu-progresso.js` e `LUGARES_MAPA` em `mapa.js`, novos Siló e Fonte de Harode). A conquista `passaporte-cheio` usa 20: se entrar lugar novo, mude esse número.
   - Trilhas: 7 (novas `herois` e `pentecostes`); `todas-as-trilhas` usa 7. `epocaTrilha()` agora também diz 'pentecostes' (de 39 a 56 dias depois da Páscoa).
-  - Próximo: a Fase 9 é decisão do dono.
 - Na v91 saiu a Parte 3 da Fase 8:
   - Aventuras novas: `js/jogos/zaqueu.js` (cena-busca na rua de Jericó e contas de "quatro vezes mais"), `js/jogos/pentecostes.js` (Painel.ligar com os povos de Atos 2:9-11) e `js/jogos/pedro-anjo.js` (toques próprios em SVG `.pa-palco`: as guardas e o portão). Total: 84 jogos.
   - Conquistas `desce-depressa`, `linguas-de-fogo`, `correntes-cairam`; capas em `capas.js`.
