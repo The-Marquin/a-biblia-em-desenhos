@@ -897,3 +897,8 @@ html.calmo .bp-pastor.anda > g { animation: none }
 .rs-palco .rs-p { cursor: pointer; outline: none }
 .rs-palco .rs-p:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
 .rs-palco .rs-p.feito { cursor: default }
+
+/* ---------- Jacó e Naamã (v94) ---------- */
+.jc-palco .jc-anjo, .nm-palco .nm-alvo { cursor: pointer; outline: none }
+.jc-palco .jc-anjo:focus-visible > rect, .nm-palco .nm-alvo:focus-visible > rect { stroke: #ffc83a; stroke-width: 3; stroke-dasharray: 5 4 }
+.jc-palco .jc-anjo.feito { cursor: default }

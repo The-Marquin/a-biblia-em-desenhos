@@ -61,6 +61,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A20 | O dia de Pentecostes | ✅ feito (v91) | `js/jogos/pentecostes.js`: o vento e as línguas de fogo, ligar os povos de Atos 2, a pregação de Pedro e a primeira igreja | 6 |
 | A21 | Pedro e o anjo | ✅ feito (v91) | `js/jogos/pedro-anjo.js`: a cela, a ordem do anjo, as guardas, o portão de ferro e Rode | 6 |
 | A22 | A cruz e a ressurreição | ✅ feito (v93) | `js/jogos/ressurreicao.js`: a entrada em Jerusalém, a ceia, o Getsêmani, a cruz, o túmulo vazio e Maria Madalena | 9 |
+| A23 | Jacó e a escada de Betel | ✅ feito (v94) | `js/jogos/jaco.js`: as lentilhas, o sonho da escada com os anjos, Raquel, a família de Jacó e o abraço de Esaú | 9 |
+| A24 | Naamã e Eliseu | ✅ feito (v94) | `js/jogos/naama.js`: a menina de Israel, o conselho dos servos, os sete mergulhos no Jordão e Eliseu recusando presentes | 9 |
+| A25 | A sabedoria de Salomão | ✅ feito (v94) | `js/jogos/salomao.js`: o pedido em Gibeom, as duas mães, os provérbios e cena-busca no salão do trono com a rainha de Sabá | 9 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
@@ -219,6 +222,6 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 - **Itens propostos:** 125 (A15, B20, C15, D12, E20, F10, G10, H8, I15)
 - **Situação na v86:** todos os 125 itens estão resolvidos: **94 feitos** (jogos próprios, modos ou ferramentas) e **31 fundidos** em outro item. Não sobrou nenhum parcial nem novo.
 - Fase 8 (v90 e v91): entraram A16 a A21 (Elias, Gideão, Samuel, Zaqueu, Pentecostes e Pedro e o anjo), fora da lista original.
-- Fase 9 (v93): entrou A22 (A cruz e a ressurreição).
-- No ar: **85 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
+- Fase 9 (v93 e v94): entraram A22 (A cruz e a ressurreição) e A23 a A25 (Jacó, Naamã e Salomão).
+- No ar: **88 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
 - O plano original (v55) era: 13 existentes, 12 parciais, 42 fundidos e 57 novos; alguns fundidos viraram jogos próprios depois.

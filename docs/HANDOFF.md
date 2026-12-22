@@ -4,12 +4,16 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 93. Na v93 saiu a Parte 1 da Fase 9:
+- **Versão no ar:** 94. Na v94 saiu a Parte 2 da Fase 9:
+  - Aventuras novas: `js/jogos/jaco.js` (toques próprios `.jc-palco .jc-anjo` na escada de Betel), `js/jogos/naama.js` (toques próprios `.nm-palco .nm-alvo`: sete mergulhos com contador) e `js/jogos/salomao.js` (cena-busca no salão do trono). Total: 88 jogos.
+  - Conquistas `casa-de-deus`, `sete-vezes`, `coracao-sabio`; capas em `capas.js`.
+  - Ainda não estão na Jornada, no álbum nem no passaporte: isso é a Parte 4 (v96). Se entrar Betel ou Harã no passaporte, mude também o número da conquista `passaporte-cheio`.
+  - Próximo: Parte 3 (filho pródigo, Jesus acalma a tempestade, Filipe e o etíope), v95.
+- Na v93 saiu a Parte 1 da Fase 9:
   - Aventura nova `js/jogos/ressurreicao.js` (toques próprios em SVG `.rs-palco`: o povo estende capas e ramos; `Painel.ligar` na ceia). A cruz é mostrada como no resto do site: cruzes vazias no monte, sem figura.
   - Conquista `ele-vive`; capa em `capas.js`; Jornada `cruz` com `jogos: ['ressurreicao']`; primeiro passo da Trilha da Páscoa.
   - `js/interacao.js`: o toque de brincadeira (balão e faíscas) não age mais em peças com `role="button"`. Antes, o balão ficava debaixo do dedo e o clique não chegava à peça (afetava Gideão e Pedro e o anjo).
   - Para revisar as artes de um jogo de uma vez, dá para trocar as funções do `Painel` por versões que só guardam `o.arte` e montar uma galeria.
-  - Próximo: Parte 2 (Jacó, Naamã e Salomão), v94.
 - Na v92 saiu a Parte 4 e **a Fase 8 terminou**:
   - Jornada (`js/jogos/jornada.js`): 20 capítulos (novos: gideao, samuel, zaqueu, igreja; o de Elias ganhou `jogos: ['elias']`).
   - Álbum: `ALBUM` em `catalogo.js` tem 26 personagens, `ALBUM_AT = 15`; fichas novas em `meu-progresso.js` (gideao, samuel, zaqueu).

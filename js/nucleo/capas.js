@@ -149,6 +149,28 @@ var CAPAS = (function () {
         [70, 150, 230].map(function (x, i) { return d.tenda(x, 186 + (i % 2) * 4, .5, '#5a4030'); }).join('') + homem(30, 0) + homem(84, 1) + homem(236, 2) + homem(290, 3) +
         '<g transform="translate(160 160)">' + d.P(0, 0, { c: '#8a6a3a', b: '#c94f4f', k: 1, h: 3, d: true, a: 'cima', s: .85 }) + '</g>';
     },
+    'jaco': function () {
+      var deg = ''; for (var i = 0; i < 12; i++) { var t = i / 11; deg += '<path d="M' + (150 + t * 20) + ' ' + (166 - t * 150) + ' H' + (182 + t * 20) + '" stroke="#ffe9a8" stroke-width="3"/>'; }
+      return '<rect width="320" height="200" fill="url(#g-night)"/>' + d.estrelas(36, 5, 140) + '<circle cx="188" cy="6" r="76" fill="#ffe9a8" opacity=".12"/><circle cx="188" cy="6" r="42" fill="#fff3b0" opacity=".25"/><rect y="160" width="320" height="40" fill="#4a5a3a"/>' +
+        '<path d="M150 166 L170 16 M182 166 L202 16" stroke="#ffe9a8" stroke-width="4"/>' + deg +
+        [[170, 120], [186, 70]].map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ')">' + d.P(0, 0, { c: '#fffaf0', k: 0, l: 1, w: 1, a: 'cima', s: .42 }) + '</g>'; }).join('') +
+        '<ellipse cx="40" cy="186" rx="12" ry="7" fill="#9a8a70" stroke="#22303c" stroke-width="2"/><g transform="translate(94 186) rotate(-82)">' + d.P(0, 0, { c: '#6b8a5a', b: '#c9a46a', k: 1, h: 1, d: true, u: '#e8dcc0', o: 1, s: .8 }) + '</g>';
+    },
+    'naama': function () {
+      return '<rect width="320" height="200" fill="url(#g-day)"/><path d="M0 110 C80 80 200 90 320 104 V130 H0Z" fill="#9ab86a"/><rect y="128" width="320" height="72" fill="#5a9ac8"/>' +
+        '<path d="M0 136 Q80 128 160 136 T320 134" stroke="#cfe8f6" stroke-width="3" fill="none"/>' + d.palmeira(286, 128, .6) +
+        '<g transform="translate(160 176)">' + d.P(0, 0, { c: '#8a3a2a', b: '#d9b13b', k: 2, h: 0, d: true, u: '#c9a24a', a: 'cima', s: 1 }) + '</g><rect x="96" y="156" width="128" height="44" fill="#5a9ac8" opacity=".85"/><path d="M96 158 Q160 148 224 158" stroke="#cfe8f6" stroke-width="3" fill="none"/>' +
+        [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<circle cx="' + (112 + i * 16) + '" cy="20" r="6" fill="#ffc83a" stroke="#22303c" stroke-width="1.6"/>'; }).join('');
+    },
+    'salomao': function () {
+      var trono = [0, 1, 2].map(function (i) { return '<rect x="' + (126 + i * 6) + '" y="' + (142 - i * 8) + '" width="' + (68 - i * 12) + '" height="8" fill="#f2ead6" stroke="#22303c" stroke-width="1.8"/>'; }).join('') +
+        '<path d="M142 126 V72 q18 -12 36 0 V126z" fill="#f2ead6" stroke="#22303c" stroke-width="2.4"/><path d="M148 120 V80 q12 -8 24 0 V120z" fill="#d9b13b" stroke="#22303c" stroke-width="1.8"/>' + d.leao(126, 126, .36, true) + d.leao(194, 126, .36);
+      return '<rect width="320" height="200" fill="#efe0c0"/><rect y="150" width="320" height="50" fill="#b99a6a"/><path d="M60 20 H260" stroke="#c9a46a" stroke-width="6"/>' +
+        [30, 290].map(function (x) { return '<rect x="' + (x - 9) + '" y="24" width="18" height="126" fill="#efe3c8" stroke="#22303c" stroke-width="2"/>'; }).join('') + trono +
+        '<g transform="translate(160 132)">' + d.P(0, 0, { c: '#3a4fa0', b: '#d9b13b', k: 1, h: 1, d: true, r: 1, a: 'abertos', s: .72 }) + '</g>' +
+        '<g transform="translate(70 194)">' + d.P(0, 0, { c: '#c9774a', b: '#d9b13b', m: 1, k: 3, h: 1, r: 1, a: 'abertos', s: .75 }) + '</g>' +
+        '<g transform="translate(250 190)">' + [[-10, 0], [0, 0], [10, 0], [-5, -7], [5, -7], [0, -14]].map(function (p) { return '<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 6) + '" width="10" height="6" rx="1" fill="#ffd54a" stroke="#22303c" stroke-width="1.4"/>'; }).join('') + '</g>';
+    },
     'samuel': function () {
       return '<rect width="320" height="200" fill="#2a2440"/><rect y="150" width="320" height="50" fill="#3b3170"/><rect x="200" y="30" width="120" height="120" fill="#3a2a5a" stroke="#22303c" stroke-width="2.5"/>' +
         '<path d="M224 30 V150 M252 30 V150 M280 30 V150 M306 30 V150" stroke="#2a1e44" stroke-width="3"/>' +

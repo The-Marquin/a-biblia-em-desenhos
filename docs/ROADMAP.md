@@ -127,7 +127,7 @@ Plano aprovado pelo dono em 22/12/2026, em 4 partes:
 Plano aprovado pelo dono em 22/12/2026, em 4 partes:
 
 - ✅ Parte 1, v93: aventura "A cruz e a ressurreição" (entrada em Jerusalém, ceia, Getsêmani, cruz contada com respeito, túmulo vazio, Maria Madalena); o último capítulo curto da Jornada vira jogo e entra na Trilha da Páscoa.
-- ⬜ Parte 2, v94: aventuras do Antigo Testamento: Jacó (Gênesis 25–33), Naamã e Eliseu (2 Reis 5) e a sabedoria de Salomão (1 Reis 3).
+- ✅ Parte 2, v94: aventuras do Antigo Testamento: Jacó (Gênesis 25–33), Naamã e Eliseu (2 Reis 5) e a sabedoria de Salomão (1 Reis 3).
 - ⬜ Parte 3, v95: aventuras do Novo Testamento: o filho pródigo (Lucas 15), Jesus acalma a tempestade (Marcos 4) e Filipe e o etíope (Atos 8).
 - ⬜ Parte 4, v96: os jogos novos entram na Jornada, no álbum e no passaporte; trilhas "Perdão" e "Missões"; revisão de velocidade e acessibilidade.
 

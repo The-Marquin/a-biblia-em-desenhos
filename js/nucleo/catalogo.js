@@ -208,6 +208,15 @@ var CATALOGO = (function () {
     { id: 'samuel', nome: 'Samuel, o menino que ouviu Deus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ore com Ana em Siló, encontre as coisas da casa do Senhor e ajude Samuel a responder quando Deus o chama de noite.', refs: '1 Samuel 1–3', arquivo: 'js/jogos/samuel.js', motores: ['js/nucleo/cena-busca.js']
     },
+    { id: 'jaco', nome: 'Jacó e a escada de Betel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'O prato de lentilhas, a fuga para Harã, o sonho da escada com os anjos subindo e descendo, os anos com Labão e o abraço de Esaú na volta para casa.', refs: 'Gênesis 25–33', arquivo: 'js/jogos/jaco.js'
+    },
+    { id: 'naama', nome: 'Naamã e Eliseu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Uma menina fala do profeta de Israel, e o comandante Naamã viaja até Eliseu. Mergulhe com ele sete vezes no rio Jordão e veja Deus curá-lo de graça.', refs: '2 Reis 5', arquivo: 'js/jogos/naama.js'
+    },
+    { id: 'salomao', nome: 'A sabedoria de Salomão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Escolha com Salomão o que pedir a Deus, ajude o rei num caso difícil, complete os provérbios e encontre os presentes da rainha de Sabá no salão do trono.', refs: '1 Reis 3 · 1 Reis 10', arquivo: 'js/jogos/salomao.js', motores: ['js/nucleo/cena-busca.js']
+    },
     { id: 'zaqueu', nome: 'Zaqueu encontra Jesus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Encontre Zaqueu no sicômoro na rua de Jericó, ouça Jesus chamá-lo pelo nome e ajude Zaqueu a devolver quatro vezes mais.', refs: 'Lucas 19:1-10', arquivo: 'js/jogos/zaqueu.js', motores: ['js/nucleo/cena-busca.js']
     },

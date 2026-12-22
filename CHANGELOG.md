@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 94 — 22/12/2026
+
+Fase 9, parte 2: três aventuras novas do Antigo Testamento. Agora são 88 jogos.
+
+- **Jacó e a escada de Betel** (Gênesis 25–33): o prato de lentilhas, a fuga para Harã, o sonho da escada (tocar nos anjos que sobem e descem), a pedra de Betel, os sete anos por Raquel, ligar cada pessoa ao que ela era de Jacó, a oração com medo de Esaú e o abraço dos dois irmãos. Termina com a promessa "Estou com você e o guardarei por onde você for" (Gênesis 28:15).
+- **Naamã e Eliseu** (2 Reis 5): a menina de Israel que fala do profeta, a viagem do comandante, a raiva de Naamã e o conselho dos servos, os sete mergulhos no Jordão (tocar em Naamã sete vezes, com a pele limpando no fim) e Eliseu, que não aceita presente: o que Deus dá, ele dá de graça.
+- **A sabedoria de Salomão** (1 Reis 3–10): o sonho em Gibeom e o pedido de um coração sábio, o caso das duas mães, completar provérbios, a visita da rainha de Sabá e encontrar no salão o trono de marfim com os leões, o ouro, as especiarias e as pedras preciosas. Termina com Tiago 1:5.
+- Com capas, conquistas ("Casa de Deus", "Sete vezes no Jordão" e "Coração sábio") e textos em português, inglês, espanhol e francês.
+
 ## 93 — 22/12/2026
 
 Fase 9, parte 1: a aventura da Páscoa. Agora são 85 jogos.
