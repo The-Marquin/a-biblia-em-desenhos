@@ -5091,4 +5091,11 @@ UI = [
     ("Daniel, Ester, Esdras, Neemias, Lamentações, Ezequiel, Malaquias", "Daniel, Esther, Ezra, Nehemiah, Lamentations, Ezekiel, Malachi", "Daniel, Ester, Esdras, Nehemías, Lamentaciones, Ezequiel, Malaquías", "Daniel, Esther, Esdras, Néhémie, Lamentations, Ézéchiel, Malachie"),
     ("Mateus, Marcos, Lucas, João", "Matthew, Mark, Luke, John", "Mateo, Marcos, Lucas, Juan", "Matthieu, Marc, Luc, Jean"),
     ("Atos, Cartas, Apocalipse", "Acts, Letters, Revelation", "Hechos, Cartas, Apocalipsis", "Actes, Lettres, Apocalypse"),
+    # ---------- Fase 11, parte 1: cada história leva ao seu jogo ----------
+    ("Jogar esta história", "Play this story", "Jugar esta historia", "Jouer cette histoire"),
+    ("Ler a história", "Read the story", "Leer la historia", "Lire l’histoire"),
+    ("Para fechar, um jogo que conta esta mesma história:", "To finish, a game that tells this same story:", "Para terminar, un juego que cuenta esta misma historia:", "Pour finir, un jeu qui raconte cette même histoire :"),
+    ("Para fechar, um jogo que combina com esta história:", "To finish, a game that goes well with this story:", "Para terminar, un juego que combina con esta historia:", "Pour finir, un jeu qui va bien avec cette histoire :"),
+    ("a mesma história da aula, para jogar:", "the same story as the lesson, to play:", "la misma historia de la clase, para jugar:", "la même histoire que la leçon, à jouer :"),
+    ("um jogo que combina com a história:", "a game that goes well with the story:", "un juego que combina con la historia:", "un jeu qui va bien avec l’histoire :"),
 ]

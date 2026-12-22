@@ -232,7 +232,8 @@
   function htmlPlano() {
     var x = CENAS[opPlano.cena], c = x.c, a = aulaDa(x), D_ = opPlano.min, id = opPlano.idade;
     var hist = id === 'p' && window.HISTORIA_PEQUENOS && HISTORIA_PEQUENOS[c.t] ? HISTORIA_PEQUENOS[c.t] : c.x;
-    var jogos = JOGOS_IDADE[id];
+    /* primeiro o jogo da própria história, depois os que servem para a turma toda */
+    var dela = JOGO_DA_HISTORIA.jogo(c), jogos = (dela ? [[dela.id, dela.nome]] : []).concat(JOGOS_IDADE[id].filter(function (j) { return !dela || j[0] !== dela.id; }));
     var passos = [
       ['Acolhida e louvor', .12, esc(T('Receba a turma com alegria e cante um louvor.')) + ' <a href="./#criancas">' + esc(T('Músicas para as crianças')) + '</a>'],
       ['Oração', .05, esc(T('Ore com a turma, agradecendo a Deus pela aula.'))],

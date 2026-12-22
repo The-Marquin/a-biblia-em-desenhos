@@ -508,3 +508,43 @@ var PARTES = (function () {
   }
   ];
 })();
+
+/* Cada cena da história e o jogo dela (v101). Usado na página inicial ("Jogar esta história"), nas aulas dos
+   professores e no fim das aventuras ("Ler a história"). A chave é o título em português.
+   Só o id: o jogo conta aquela mesma história. Com ~ na frente: não há jogo próprio, e este combina com o tema
+   (vale só para as aulas). Jogo novo de uma cena: trocar aqui, e pôr o nome em NOMES (igual ao catalogo.js). */
+var JOGO_DA_HISTORIA = (function () {
+  var CENAS = {
+    'Deus cria o mundo': 'sete-dias', 'O jardim e a desobediência': 'eden', 'Caim e Abel': '~frutos', 'A arca de Noé': 'missao-noe', 'A torre de Babel': '~cidade',
+    'A promessa a Abraão': 'abraao', 'Deus provê o cordeiro': 'abraao', 'A escada de Jacó': 'jaco', 'José e a túnica colorida': 'jose', 'José governa o Egito': 'jose',
+    'O bebê no cesto': 'moises', 'A sarça que ardia': 'moises', 'As dez pragas': 'moises', 'A Páscoa': 'moises', 'O mar se abre': 'moises', 'Pão do céu': 'moises', 'Os Dez Mandamentos': 'moises',
+    'A tenda do encontro': 'tabernaculo', 'Quarenta anos no deserto': 'corrida-deserto',
+    'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': '~quem', 'Rute, a estrangeira fiel': 'rute',
+    'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'O rei Davi': '~instrumento', 'Salomão e o templo': 'salomao', 'O reino se divide': '~linha-tempo',
+    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': '~at-nt', 'Jerusalém cai': '~neemias',
+    'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
+    'O anjo visita Maria': '~aventura', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
+    'Venham, sigam-me': 'pesca', 'A água vira vinho': '~milagres', 'Nicodemos visita Jesus à noite': '~versiculo', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': '~ensinamentos',
+    'O semeador': 'parabolas', 'Jesus acalma a tempestade': 'acalma-mar', 'Pães e peixes para todos': 'paes-peixes', 'Jesus anda sobre as águas': '~milagres', 'Jesus cura os doentes': 'milagres',
+    'O filho que voltou': 'filho-prodigo', 'O bom samaritano': 'parabolas', 'O bom pastor': 'bom-pastor', 'Zaqueu na árvore': 'zaqueu', 'Deixem vir as crianças': '~ovelha-perdida', 'Lázaro, sai para fora': 'lazaro',
+    'A entrada em Jerusalém': 'ressurreicao', 'A última ceia': 'ressurreicao', 'A cruz': 'ressurreicao', 'Ele ressuscitou!': 'ressurreicao',
+    'Jesus sobe ao céu': '~pentecostes', 'Pentecostes': 'pentecostes', 'Saulo encontra Jesus': 'paulo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': '~paulo', 'Jesus vai voltar': '~memoria-versiculos', 'Tudo se fará novo': '~jornada'
+  };
+  var NOMES = {
+    'sete-dias': 'Sete dias da criação', 'eden': 'Encontre no Éden', 'frutos': 'Frutos do Espírito', 'missao-noe': 'A missão de Noé', 'cidade': 'Construa uma cidade bíblica', 'abraao': 'A jornada de Abraão',
+    'jaco': 'Jacó e a escada de Betel', 'jose': 'José do Egito', 'moises': 'A jornada de Moisés', 'tabernaculo': 'Monte o tabernáculo', 'corrida-deserto': 'Corrida pelo deserto', 'jerico': 'As muralhas de Jericó',
+    'debora': 'Débora, a juíza', 'gideao': 'Gideão e os trezentos', 'quem': 'Quem sou eu?', 'rute': 'A história de Rute', 'samuel': 'Samuel, o menino que ouviu Deus', 'davi': 'Davi e o gigante',
+    'davi-jonatas': 'Davi e Jônatas', 'instrumento': 'Toque um instrumento', 'salomao': 'A sabedoria de Salomão', 'linha-tempo': 'Linha do tempo bíblica', 'elias': 'Elias e o fogo do céu', 'jonas': 'A aventura de Jonas',
+    'at-nt': 'Antigo ou Novo Testamento?', 'neemias': 'A reconstrução de Jerusalém', 'daniel': 'Daniel na Babilônia', 'ester': 'Ester e o reino', 'aventura': 'Aventura no tempo de Jesus', 'pesca': 'Pesca milagrosa',
+    'milagres': 'Milagres de Jesus', 'versiculo': 'Complete o versículo', 'samaritana': 'A mulher samaritana', 'ensinamentos': 'Parábolas e ensinamentos', 'parabolas': 'As parábolas de Jesus', 'acalma-mar': 'Jesus acalma a tempestade',
+    'paes-peixes': 'Cinco pães e dois peixes', 'filho-prodigo': 'O filho pródigo', 'bom-pastor': 'O bom pastor', 'zaqueu': 'Zaqueu encontra Jesus', 'ovelha-perdida': 'Encontre a ovelha perdida', 'lazaro': 'Lázaro, venha para fora!',
+    'ressurreicao': 'A cruz e a ressurreição', 'pentecostes': 'O dia de Pentecostes', 'paulo': 'As viagens de Paulo', 'memoria-versiculos': 'Memória de versículos', 'jornada': 'A Grande Jornada Bíblica'
+  };
+  var titulo = function (c) { return c.tPt || c.t; };
+  return {
+    /* cena → { id, nome, proprio } */
+    jogo: function (c) { var v = CENAS[titulo(c)]; if (!v) return null; var id = v.replace('~', ''); return { id: id, nome: NOMES[id], proprio: v.charAt(0) !== '~' }; },
+    /* jogo → { n, t }: a primeira cena que ele conta (n é o número da cena na página inicial) */
+    cena: function (id) { var n = 0, achou = null; PARTES.forEach(function (p) { p.cenas.forEach(function (c) { n++; if (!achou && CENAS[titulo(c)] === id) achou = { n: n, t: c.t }; }); }); return achou; }
+  };
+})();

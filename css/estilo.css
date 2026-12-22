@@ -136,6 +136,8 @@ svg { display: block }
 /* ---------- história ---------- */
 .parte-cab { color: #fff; background: var(--c); border-block: 3px solid var(--line); position: relative; overflow: hidden }
 .parte-cab .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center }
+/* quem chega por "Ler a história" vê a cena inteira, abaixo do cabeçalho */
+.cena-bloco { scroll-margin-top: 48px }
 .parte-cab h2 { margin: 0 0 .2em; text-shadow: 0 3px 0 rgba(0, 0, 0, .18) }
 .parte-cab p { margin: 0; font-size: 18px }
 /* no celular o botão fica embaixo, para o texto usar a largura toda */
@@ -346,13 +348,14 @@ svg { display: block }
 /* ---------- leitor da história em tela cheia ---------- */
 dialog.livro-aberto { width: min(1100px, 96vw); max-height: 94vh; padding: 0; border: 3px solid var(--line); border-radius: 26px; background: var(--bg); color: var(--ink); box-shadow: 0 10px 0 var(--sombra) }
 dialog.livro-aberto::backdrop { background: rgba(15, 27, 38, .72) }
-dialog.livro-aberto[open] { animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1) }
+dialog.livro-aberto[open] { display: flex; flex-direction: column; overflow: hidden; animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1) }
 @keyframes abrir { from { transform: scale(.9) translateY(20px); opacity: 0 } }
+.dl-topo, .barra, .dl-baixo { flex: none }
 .dl-topo { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 3px solid var(--line); background: var(--sand); color: #22303c }
 .dl-topo b { font: 800 18px "Baloo 2", sans-serif; margin-right: auto }
 .barra { height: 10px; background: var(--bg2); border-bottom: 3px solid var(--line) }
 .barra i { display: block; height: 100%; background: var(--coral); transition: width .4s ease }
-.dl-corpo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; padding: 20px; overflow: auto; max-height: calc(94vh - 170px) }
+.dl-corpo { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; padding: 20px; overflow: auto; flex: 0 1 auto; min-height: 0 }
 .dl-corpo .quadro:hover { transform: none }
 .dl-corpo.virando { animation: virar .45s ease }
 @keyframes virar { 0% { opacity: 0; transform: translateX(30px) } }
@@ -360,7 +363,7 @@ dialog.livro-aberto[open] { animation: abrir .35s cubic-bezier(.3, 1.4, .5, 1) }
 @keyframes voltar { 0% { opacity: 0; transform: translateX(-30px) } }
 .dl-baixo { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-top: 3px solid var(--line) }
 .dl-baixo span { font-weight: 800; font-size: 15px; color: var(--soft) }
-@media (max-width: 760px) { .dl-corpo { grid-template-columns: minmax(0, 1fr); max-height: calc(94vh - 160px) } }
+@media (max-width: 760px) { .dl-corpo { grid-template-columns: minmax(0, 1fr) } }
 
 /* ---------- página de créditos ---------- */
 .doc { max-width: 860px; margin: 0 auto }
@@ -481,6 +484,8 @@ svg.cena { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-acti
 .btn.ouvindo { --c: var(--gold); --t: #22303c }
 .btn.ouvindo svg { animation: pulinho .8s ease infinite }
 .dl-baixo .meio { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center }
+/* no celular: os controles em cima, e Voltar e Avançar inteiros embaixo */
+@media (max-width: 560px) { .dl-baixo { flex-wrap: wrap } .dl-baixo .meio { order: -1; flex: 1 0 100% } .dl-baixo > .btn { flex: none } }
 .interruptor { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; cursor: pointer; min-height: 44px }
 .interruptor input { appearance: none; width: 46px; height: 28px; border-radius: 999px; background: var(--bg2); border: 2.5px solid var(--line); position: relative; cursor: pointer; transition: background .2s; margin: 0 }
 .interruptor input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 2px solid var(--line); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1) }

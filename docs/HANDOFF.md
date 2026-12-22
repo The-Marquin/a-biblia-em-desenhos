@@ -4,7 +4,13 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 100. Saiu a Parte 4 e **a Fase 10 terminou**:
+- **Versão no ar:** 101. Saiu a Parte 1 da Fase 11 (cada história leva ao seu jogo):
+  - `JOGO_DA_HISTORIA`, no fim de `js/historia.js`, é a lista única de cena e jogo. `jogo(cena)` dá `{ id, nome, proprio }`; `cena(id)` dá `{ n, t }`. Com `~` na frente, o jogo só combina com o tema: vale para as aulas, não para os botões.
+  - **Jogo novo de uma cena (Partes 2 e 3): tirar o `~`, pôr o id novo e acrescentar o nome em `NOMES`.** Faltam: Caim e Abel, A torre de Babel, Sansão, Isaías anuncia o Messias, A água vira vinho, Paulo e Silas na prisão. "Jesus cura os doentes" abre `milagres` e pode passar para o paralítico.
+  - Quem usa: `botaoJogo` e a mini EBD em `js/app.js`, `js/professores.js`, `js/professor-ferramentas.js` e `Painel.final`.
+  - Leitor em tela cheia (`dialog.livro-aberto`): coluna flex, só o `.dl-corpo` rola.
+  - Próximo: Parte 2 (Caim e Abel e a torre de Babel; Sansão; Isaías e a promessa do Messias), v102.
+- Na v100 saiu a Parte 4 e **a Fase 10 terminou**:
   - Jornada: 32 capítulos (novos: debora, jonatas, azeite, samaritana, lazaro, emaus). Capítulo feito agora também dá o carimbo do lugar dele.
   - Álbum: 36 personagens (`ALBUM_AT = 21`). Passaporte: 26 lugares. Trilhas: 10. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - Mapa: um lugar muito perto de outro usa `m: [lon, lat]` para o carimbo ficar ao lado, com uma linha até o ponto certo (Monte Tabor e Betânia).
@@ -12,7 +18,6 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
   - `js/idioma.js`: frases com negrito ou link também são achadas na lista `textos`.
   - "Meu progresso" carrega `js/livros.js`, para traduzir as referências.
   - O robô só aceita `tema: 'light'` ou `'dark'`. Antes da v100, algumas rodadas foram feitas com um nome errado e só testaram o tema do computador. O tema claro foi conferido inteiro na v100.
-  - Próximo: propor a Fase 11 ao dono.
 - Na v99 saiu a Parte 3:
   - Aventuras novas: `js/jogos/samaritana.js`, `js/jogos/lazaro.js` e `js/jogos/emaus.js` (as três só com o Painel). Total: 97 jogos.
   - Conquistas `agua-viva`, `vida-de-novo`, `coracao-ardendo`; capas em `capas.js`.

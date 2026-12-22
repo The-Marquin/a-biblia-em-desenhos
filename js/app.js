@@ -78,6 +78,8 @@
   const txt = (c) => (VOZ.idade() === 'pequenos' && window.HISTORIA_PEQUENOS && HISTORIA_PEQUENOS[c.t]) || c.x;
   /* ---------- as partes e cenas ---------- */
   const bolhas = () => [12, 28, 47, 63, 81, 92].map((x, i) => `<i style="left:${x}%;bottom:-40px;width:${18 + i * 7}px;height:${18 + i * 7}px;animation-delay:-${i * 1.6}s"></i>`).join('');
+  /* o jogo que conta a mesma história (JOGO_DA_HISTORIA, em js/historia.js) */
+  const botaoJogo = (c) => { const j = JOGO_DA_HISTORIA.jogo(c); return j && j.proprio ? `<a class="btn verde mini" href="atividades#${j.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="#fff" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/></svg>${esc(T('Jogar esta história'))}</a>` : ''; };
   let gi = 0;
   $('#partes').innerHTML = PARTES.map((p) => {
     const cenas = p.cenas.map((c) => {
@@ -98,6 +100,7 @@
             <button class="btn clara mini" type="button" data-ref="${esc(c.r.split('·')[0].trim())}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 Q8 3 12 6 Q16 3 20 5 V19 Q16 17 12 20 Q8 17 4 19Z" fill="#fbe6b4" stroke="#22303c" stroke-width="2" stroke-linejoin="round"/><path d="M12 6 V20" stroke="#22303c" stroke-width="2"/></svg>Ler na Bíblia
             </button>
+            ${botaoJogo(c)}
           </div>
         </div>
       </article>`;
@@ -170,7 +173,7 @@
     const fr = emFrases([c.t, txt(c), c.v]);
     corpo.innerHTML = `<div class="quadro">${d.cena(c.s, 'Desenho: ' + esc(c.t))}${DEDO}</div>
       <div class="cena-texto"><span class="ref">${esc(p.n)} · ${esc(c.r)}</span><h3>${fr[0]}</h3><p>${fr[1]}</p>
-      <blockquote class="versiculo">${fr[2]}<cite>${esc(c.vr)}</cite></blockquote></div>`;
+      <blockquote class="versiculo">${fr[2]}<cite>${esc(c.vr)}</cite></blockquote><div class="btns">${botaoJogo(c)}</div></div>`;
     corpo.querySelector('svg').classList.add('ativa');
     corpo.classList.remove('virando', 'voltando');
     void corpo.offsetWidth;
@@ -1325,7 +1328,7 @@
         if (cap) { pos = { l: cap.l, c: cap.c }; abrirCap(cap.l, cap.c, alvo, alvo, true); }
       }
       const el = u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1)));
-      if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30);
+      if (el) setTimeout(() => el.scrollIntoView({ block: 'start', behavior: /^#cena-/.test(u.hash) ? 'instant' : 'auto' }), 30);
     }
     const TITULO = document.title;
     document.addEventListener('click', (e) => {
@@ -1413,7 +1416,7 @@
     if (!sec || !app || !(hoje.getDay() === 0 || /[?&]ebd=1/.test(location.search))) return;
     const semana = Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(2026, 0, 4)) / 6048e5);
     const n = ((semana % CENAS.length) + CENAS.length) % CENAS.length, c = CENAS[n];
-    const aula = (window.AULAS || []).find((a) => a[0] === c.parte);
+    const aula = (window.AULAS || []).find((a) => a[0] === c.parte), jg = JOGO_DA_HISTORIA.jogo(c);
     const data = hoje.toLocaleDateString(I18N.html(), { weekday: 'long', day: 'numeric', month: 'long' });
     app.innerHTML = `<article class="dev-cartao ebd-cartao">
       <p class="dev-data">${esc(data)} · ${esc(T('Lição {n} de {t}', { n: n + 1, t: CENAS.length }))}</p>
@@ -1425,7 +1428,7 @@
         <li><b>${esc(T('Converse'))}</b><div><span>${esc(T('O que aconteceu nesta história?'))}</span><span>${esc(T('O que ela nos ensina sobre Deus?'))}</span><span>${esc(T('Como você pode viver isso nesta semana?'))}</span></div></li>
         ${aula ? `<li><b>${esc(T('Faça'))}</b><div><span>${esc(T(aula[4]))}</span></div></li>` : ''}
         <li><b>${esc(T('Ore'))}</b><div><span class="dev-oracao">${esc(T('Senhor, obrigado por esta história. Ajuda-me a viver o que aprendi hoje. Em nome de Jesus, amém.'))}</span></div></li>
-        <li><b>${esc(T('Jogue'))}</b><div><span>${esc(T('Para fechar, uma aventura no tempo de Jesus.'))}</span><a class="chip" href="atividades#aventura">🗺️ ${esc(T('Jogar a aventura'))}</a></div></li>
+        <li><b>${esc(T('Jogue'))}</b><div><span>${esc(T(jg.proprio ? 'Para fechar, um jogo que conta esta mesma história:' : 'Para fechar, um jogo que combina com esta história:'))}</span><a class="chip" href="atividades#${jg.id}">🎮 ${esc(T(jg.nome))}</a></div></li>
       </ol>
     </article>`;
     sec.hidden = false;
@@ -1448,6 +1451,18 @@
     setTimeout(() => { b.textContent = 'Copiar código'; }, 2000);
   });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* quem chega por um link para uma cena ou parte (./#cena-24, vindo de um jogo ou de uma aula) vai direto a ela.
+     O navegador se perde no caminho, porque a página ainda está crescendo. Ao voltar (histórico), fica onde estava. */
+  {
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const cena = /^#(cena|parte)-\d+$/.test(location.hash) && (!nav || nav.type === 'navigate') && document.getElementById(location.hash.slice(1));
+    if (cena) {
+      const ir = () => cena.scrollIntoView({ block: 'start', behavior: 'instant' });
+      ir();
+      if (document.readyState !== 'complete') window.addEventListener('load', () => setTimeout(ir), { once: true });
+    }
+  }
 
   /* ---------- quando a Bíblia terminar de carregar ---------- */
   const alvo = guarda.ler('alvo', 0);

@@ -1711,7 +1711,13 @@ Object.assign(TRAD.fr, {
   "Isaías a Malaquias (e 1 e 2 Reis)": "Ésaïe à Malachie (et 1 et 2 Rois)",
   "Daniel, Ester, Esdras, Neemias, Lamentações, Ezequiel, Malaquias": "Daniel, Esther, Esdras, Néhémie, Lamentations, Ézéchiel, Malachie",
   "Mateus, Marcos, Lucas, João": "Matthieu, Marc, Luc, Jean",
-  "Atos, Cartas, Apocalipse": "Actes, Lettres, Apocalypse"
+  "Atos, Cartas, Apocalipse": "Actes, Lettres, Apocalypse",
+  "Jogar esta história": "Jouer cette histoire",
+  "Ler a história": "Lire l’histoire",
+  "Para fechar, um jogo que conta esta mesma história:": "Pour finir, un jeu qui raconte cette même histoire :",
+  "Para fechar, um jogo que combina com esta história:": "Pour finir, un jeu qui va bien avec cette histoire :",
+  "a mesma história da aula, para jogar:": "la même histoire que la leçon, à jouer :",
+  "um jogo que combina com a história:": "un jeu qui va bien avec l’histoire :"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

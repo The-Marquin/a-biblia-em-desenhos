@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 101 — 22/12/2026
+
+Fase 11, parte 1: cada história leva ao seu jogo.
+
+- **Jogar esta história**: botão em 55 das 72 cenas da página inicial, também no leitor em tela cheia. Abre o jogo que conta aquela mesma história.
+- **Ler a história**: no fim das aventuras, um botão leva de volta à cena da página inicial.
+- **Aula de domingo, mini EBD e plano de aula** com o jogo da própria história. Quando a história ainda não tem jogo, aparece um que combina com ela.
+- **Leitor em tela cheia**: no celular, "Voltar" e "Avançar" apareciam cortados. No computador, sobrava um vazio embaixo do desenho. Corrigidos.
+- Um link direto para uma cena (`./#cena-24`) agora chega à cena certa. Antes, parava no começo da página.
+
 ## 100 — 22/12/2026
 
 Fase 10, parte 4 (última): as histórias novas entram em todo o site, e uma revisão geral.

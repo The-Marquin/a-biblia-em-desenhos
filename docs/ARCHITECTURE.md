@@ -37,6 +37,7 @@ Documento de referência da plataforma de jogos e atividades. Descreve **como o 
 |---|---|---|
 | `D.cena(s)` e a biblioteca de desenhos | `js/desenhos.js` | qualquer ilustração, capa de jogo, álbum de personagens |
 | `CENAS` / `PARTES` (72 cenas com título, texto, versículo, referência, desenho) | `js/historia.js` | conteúdo de quase todos os jogos |
+| `JOGO_DA_HISTORIA` (qual jogo conta cada cena, e a volta) | `js/historia.js` | "Jogar esta história", aulas de domingo, plano de aula e "Ler a história" no fim das aventuras |
 | `Interacao` (sons, confete, narração, idade, voz) | `js/interacao.js` | feedback de todos os jogos |
 | `I18N` (`t`, `ref`, `dados`) | `js/idioma.js` | traduções |
 | `QUIZ`, `QUEM_SOU`, `VERSICULOS`, `PARES`, `VF`, `CRUZADINHAS` | `js/atividades-dados.js` | banco de perguntas |

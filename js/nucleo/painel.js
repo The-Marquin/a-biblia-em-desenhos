@@ -144,6 +144,8 @@ var Painel = (function () {
   /* tela final padrão: estrelas, mensagem, referência bíblica, jogar de novo */
   function final(el, o) {
     var n = Math.max(0, Math.min(3, o.estrelas | 0));
+    /* a cena da página inicial que conta esta história */
+    var hist = window.JOGO_DA_HISTORIA && window.PARTES && o.id ? JOGO_DA_HISTORIA.cena(o.id) : null;
     el.innerHTML = '<div class="painel-jogo jg-final">' + arte(o.arte, o.titulo) + '<div class="corpo final">' + estrelas(n) +
       '<h3 class="grande">' + esc(o.titulo || T(n === 3 ? 'Incrível! Você foi muito bem!' : n === 2 ? 'Muito bem! Continue aprendendo.' : 'Bom começo! Tente de novo.')) + '</h3>' +
       (o.pontos != null ? '<p class="jg-pontos">' + esc(T('{n} pontos', { n: o.pontos })) + '</p>' : '') +
@@ -151,6 +153,7 @@ var Painel = (function () {
       (o.verso ? '<blockquote class="jg-verso">“' + esc(o.verso) + '”' + (o.ref ? ' <cite>' + esc(window.I18N && I18N.ref ? I18N.ref(o.ref) : o.ref) + '</cite>' : '') + '</blockquote>' : '') +
       '<div class="btns" style="justify-content:center">' + (o.ref ? Jogos.biblia(o.ref) : '') +
       '<button class="btn sol" type="button" data-de-novo>' + esc(T('Jogar de novo')) + '</button>' +
+      (hist ? '<a class="btn azul" href="./#cena-' + hist.n + '"><span aria-hidden="true">📖</span> ' + esc(T('Ler a história')) + '</a>' : '') +
       '<a class="btn clara" href="#">' + esc(T('Todas as atividades')) + '</a></div></div></div>';
     el.querySelector('[data-de-novo]').onclick = function () { if (o.deNovo) o.deNovo(); };
     subir(el);

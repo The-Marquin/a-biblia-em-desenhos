@@ -12,9 +12,6 @@
 
   var CENAS = [];
   PARTES.forEach(function (p, k) { p.cenas.forEach(function (c) { CENAS.push({ c: c, p: p, k: k }); }); });
-  var JOGOS = [['aventura', 'Aventura no tempo de Jesus'], ['quiz', 'Quiz'], ['ordem', 'Ordem da história'], ['davi', 'Davi e o gigante'], ['memoria', 'Memória'],
-    ['missao-noe', 'A missão de Noé'], ['quem', 'Quem sou eu?'], ['jonas', 'A aventura de Jonas'], ['montar', 'Monte o versículo'], ['pesca', 'Pesca milagrosa'],
-    ['caca', 'Caça-palavras'], ['paes-peixes', 'Cinco pães e dois peixes'], ['detetive', 'Detetive bíblico'], ['armadura', 'Armadura de Deus'], ['frutos', 'Frutos do Espírito']];
   var INICIO = Date.UTC(2026, 0, 4);
   var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   var domingo = new Date(hoje); domingo.setDate(hoje.getDate() + (7 - hoje.getDay()) % 7);   /* o domingo desta semana */
@@ -26,7 +23,7 @@
 
   function dados(sem) {
     var x = CENAS[mod(sem, CENAS.length)];
-    return { x: x, c: x.c, n: sem + 1, dia: diaDa(sem), id: 'aula-' + (sem + 1), jogo: JOGOS[mod(sem, JOGOS.length)],
+    return { x: x, c: x.c, n: sem + 1, dia: diaDa(sem), id: 'aula-' + (sem + 1), jogo: JOGO_DA_HISTORIA.jogo(x.c),
       aula: (window.AULAS || []).filter(function (a) { return a[0] === x.k; })[0] };
   }
   function corpo(a) {
@@ -39,7 +36,7 @@
       '<li><b>' + esc(T('História')) + '</b> (10 min): ' + esc(c.x) + ' <a href="./#' + a.x.p.id + '">' + esc(T('Abrir os desenhos')) + '</a></li>' +
       '<li><b>' + esc(T('Conversa')) + '</b> (10 min):<ul><li>' + esc(T('O que aconteceu nesta história?')) + '</li><li>' + esc(T('O que ela nos ensina sobre Deus?')) + '</li><li>' + esc(T('Como você pode viver isso nesta semana?')) + '</li></ul></li>' +
       (a.aula ? '<li><b>' + esc(T('Atividade')) + '</b> (15 min): ' + esc(T(a.aula[4])) + ' <a href="atividades#colorir">' + esc(T('Desenhos para colorir')) + '</a></li>' : '') +
-      '<li><b>' + esc(T('Jogo')) + '</b> (10 min): <a href="atividades#' + a.jogo[0] + '">' + esc(T(a.jogo[1])) + '</a></li>' +
+      '<li><b>' + esc(T('Jogo')) + '</b> (10 min): ' + esc(T(a.jogo.proprio ? 'a mesma história da aula, para jogar:' : 'um jogo que combina com a história:')) + ' <a href="atividades#' + a.jogo.id + '">' + esc(T(a.jogo.nome)) + '</a></li>' +
       '<li><b>' + esc(T('Para levar para casa')) + ':</b> ' + esc(T('fazer em família a mini EBD de domingo, na página inicial do site.')) + '</li>' +
       '</ol>' +
       '<div class="btns aula-bts"><button class="btn mini" type="button" data-imprimir="' + a.id + '">' + esc(T('Imprimir esta aula')) + '</button>' +
