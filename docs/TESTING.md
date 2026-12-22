@@ -41,6 +41,8 @@ Um jogo só fica `estado: 'pronto'` quando:
 
 ## Robô de revisão dos jogos (v85)
 
+Para ver todos os desenhos de um jogo feito com o Painel lado a lado, use `ferramentas/teste/galeria.js` (o modo de usar está no começo do arquivo).
+
 O arquivo `ferramentas/teste/revisao.js` abre cada jogo da vitrine e olha a primeira tela e mais dois passos. Ele procura:
 - quebras (algo saindo da tela) e texto cortado;
 - texto em português nos outros idiomas;

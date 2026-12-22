@@ -138,7 +138,7 @@ Plano aprovado pelo dono em 22/12/2026, em 4 partes:
 Plano aprovado pelo dono em 22/12/2026, em 4 partes:
 
 - ✅ Parte 1, v97: textos dos jogos separados do arquivo inicial do idioma (fr: de ~605 para ~191 KB) e vitrine mais leve (~111 KB).
-- ⬜ Parte 2, v98: aventuras do Antigo Testamento: Débora (Juízes 4–5), Davi e Jônatas (1 Samuel 18–20; 2 Samuel 9) e o azeite da viúva (2 Reis 4:1-7).
+- ✅ Parte 2, v98: aventuras do Antigo Testamento: Débora (Juízes 4–5), Davi e Jônatas (1 Samuel 18–20; 2 Samuel 9) e o azeite da viúva (2 Reis 4:1-7).
 - ⬜ Parte 3, v99: aventuras do Novo Testamento: a mulher samaritana (João 4), Lázaro (João 11) e o caminho de Emaús (Lucas 24:13-35).
 - ⬜ Parte 4, v100: os jogos novos entram na Jornada, no álbum, no passaporte e no mapa; "Trilha da amizade"; revisão geral.
 

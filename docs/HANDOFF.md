@@ -4,11 +4,17 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 97. Fase 10 aprovada (4 partes no ROADMAP). Na v97 saiu a Parte 1:
+- **Versão no ar:** 98. Fase 10 aprovada (4 partes no ROADMAP). Na v98 saiu a Parte 2:
+  - Aventuras novas: `js/jogos/debora.js`, `js/jogos/davi-jonatas.js` e `js/jogos/azeite.js` (cena-busca na rua dos vizinhos). Total: 94 jogos.
+  - Conquistas `coragem-de-debora`, `amigo-de-verdade`, `vasilhas-cheias`; capas em `capas.js`.
+  - Os jogos já marcam os personagens `debora` e `jonatas`, que ainda não têm ficha no álbum: isso é da Parte 4. O monte Tabor também ainda não é lugar do passaporte.
+  - `ferramentas/teste/galeria.js`: `Galeria.abrir('debora')` mostra todas as cenas de um jogo sem jogar.
+  - Traduções em francês: instruções com "vous" (Touchez, Reconstituez) e "l’Éternel" no Antigo Testamento.
+  - Próximo: Parte 3 (a mulher samaritana, Lázaro, o caminho de Emaús), v99.
+- Na v97 saiu a Parte 1:
   - `js/i18n/<l>.js` ficou com os textos iniciais; `<l>-jogos.js` tem os que só aparecem em arquivos carregados ao abrir um jogo ou "Meu progresso". Quem separa é `ferramentas/traducao/gen.js`, lendo o código: **ao mudar um texto de lugar (de um jogo para uma página, por exemplo), gere de novo**.
   - `I18N.dosJogos()` dá os arquivos de idioma dos jogos; eles são os primeiros do `COMUM` em `catalogo.js`.
   - `explorador.js` não carrega mais com a vitrine: está em `motores` da Jornada e na fila de "Meu progresso".
-  - Próximo: Parte 2 (Débora, Davi e Jônatas, o azeite da viúva), v98.
 - Na v96 saiu a Parte 4 e **a Fase 9 terminou**:
   - Jornada: 26 capítulos (novos: jaco, salomao, naama, tempestade, prodigo, filipe). Capítulo sem cena em `js/historia.js` (naama, filipe) usa a capa do jogo.
   - Álbum: 30 personagens, `ALBUM_AT = 18`. O filho pródigo não entra: é personagem de parábola.

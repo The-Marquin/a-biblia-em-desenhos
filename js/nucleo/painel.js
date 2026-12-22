@@ -11,6 +11,12 @@ var Painel = (function () {
   function arte(svg, rotulo) { return svg ? '<div class="jg-arte">' + (svg.indexOf('<svg') === 0 ? svg : D.cena(svg, esc(rotulo || ''))) + '</div>' : ''; }
   function sub(o) { return o.sub ? '<p class="jg-sub">' + esc(o.sub) + '</p>' : ''; }
   function foco(el) { var b = el.querySelector('button:not([disabled])'); if (b) b.focus({ preventScroll: true }); }
+  /* tela nova: se o começo dela ficou acima da parte visível (no celular, depois de um "Continuar" lá embaixo),
+     volta para o começo, logo abaixo do cabeçalho fixo */
+  function subir(el) {
+    var t = document.querySelector('.topo'), base = t ? Math.max(0, t.getBoundingClientRect().bottom) : 0, y = el.getBoundingClientRect().top;
+    if (y < base) window.scrollBy({ top: y - base - 12, behavior: 'instant' });
+  }
   function ouvir(el, textos) {
     var b = el.querySelector('.jg-ouvir');
     if (b && VOZ) b.onclick = function () { VOZ.narrar(textos); };
@@ -27,7 +33,7 @@ var Painel = (function () {
         '<div class="btns"><button class="btn sol" type="button" data-ok>' + esc(o.botao || T('Continuar')) + '</button>' + BT_OUVIR() + '</div></div></div>';
       ouvir(el, [(o.quem ? o.quem + '. ' : '') + o.fala]);
       el.querySelector('[data-ok]').onclick = function () { if (VOZ) VOZ.parar(); ok(); };
-      foco(el); som('pessoa');
+      foco(el); subir(el); som('pessoa');
     });
   }
 
@@ -64,7 +70,7 @@ var Painel = (function () {
           if (o.aoErrar) o.aoErrar(erros);
         }
       });
-      foco(el);
+      foco(el); subir(el);
     });
   }
 
@@ -82,7 +88,7 @@ var Painel = (function () {
       function desenha() {
         resp.innerHTML = partes.slice(0, pos).map(function (p) { return '<li class="ok">' + esc(p.t) + '</li>'; }).join('') + (pos < partes.length ? '<li class="vaga">?</li>' : '');
       }
-      desenha();
+      desenha(); subir(el);
       el.querySelector('.jg-pecas').addEventListener('click', function (e) {
         var b = e.target.closest('[data-i]'); if (!b) return;
         var i = +b.dataset.i;
@@ -110,6 +116,7 @@ var Painel = (function () {
         '<div class="pares-col">' + dir.map(function (i) { return bt('d', i); }).join('') + '</div></div>' +
         '<div class="jg-explica" aria-live="polite"></div></div></div>';
       var caixa = el.querySelector('.pares'), ex = el.querySelector('.jg-explica');
+      subir(el);
       caixa.addEventListener('click', function (e) {
         var b = e.target.closest('.par-bt'); if (!b || b.disabled) return;
         var lado = b.dataset.e !== undefined ? 'e' : 'd', i = +(b.dataset.e !== undefined ? b.dataset.e : b.dataset.d);
@@ -146,6 +153,7 @@ var Painel = (function () {
       '<button class="btn sol" type="button" data-de-novo>' + esc(T('Jogar de novo')) + '</button>' +
       '<a class="btn clara" href="#">' + esc(T('Todas as atividades')) + '</a></div></div></div>';
     el.querySelector('[data-de-novo]').onclick = function () { if (o.deNovo) o.deNovo(); };
+    subir(el);
     if (window.Progresso) Progresso.concluir(o.id || null, { estrelas: n });
     som('vitoria');
     if (n >= 2 && VOZ) VOZ.confete(90);
@@ -178,9 +186,9 @@ var Painel = (function () {
         if (n) { var b = el.querySelector('[data-ok], .pt-alvo'); if (b) b.focus({ preventScroll: true }); }
         if (fim) el.querySelector('[data-ok]').onclick = function () { ok(0); };
       }
-      pinta();
+      pinta(); subir(el);
     });
   }
 
-  return { tocar: tocar, conversa: conversa, escolha: escolha, montar: montar, ligar: ligar, final: final, estrelas: estrelas, placar: placar, arte: arte };
+  return { subir: subir, tocar: tocar, conversa: conversa, escolha: escolha, montar: montar, ligar: ligar, final: final, estrelas: estrelas, placar: placar, arte: arte };
 })();

@@ -217,6 +217,15 @@ var CATALOGO = (function () {
     { id: 'salomao', nome: 'A sabedoria de Salomão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escolha com Salomão o que pedir a Deus, ajude o rei num caso difícil, complete os provérbios e encontre os presentes da rainha de Sabá no salão do trono.', refs: '1 Reis 3 · 1 Reis 10', arquivo: 'js/jogos/salomao.js', motores: ['js/nucleo/cena-busca.js']
     },
+    { id: 'debora', nome: 'Débora, a juíza', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Conheça a juíza que ouvia a Deus debaixo da palmeira. Leve a mensagem a Baraque, chame as tribos ao monte Tabor e cante a vitória que Deus deu a Israel.', refs: 'Juízes 4–5', arquivo: 'js/jogos/debora.js'
+    },
+    { id: 'davi-jonatas', nome: 'Davi e Jônatas', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Uma amizade de verdade: entregue os presentes de Jônatas, atire as três flechas do sinal secreto e veja como o rei Davi cumpriu a promessa feita ao amigo.', refs: '1 Samuel 18–20 · 2 Samuel 9', arquivo: 'js/jogos/davi-jonatas.js'
+    },
+    { id: 'azeite', nome: 'O azeite da viúva', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Uma mãe tinha só um pouco de azeite em casa. Encontre as vasilhas dos vizinhos, encha todas e descubra como Deus cuidou daquela família.', refs: '2 Reis 4:1-7', arquivo: 'js/jogos/azeite.js', motores: ['js/nucleo/cena-busca.js']
+    },
     { id: 'zaqueu', nome: 'Zaqueu encontra Jesus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Encontre Zaqueu no sicômoro na rua de Jericó, ouça Jesus chamá-lo pelo nome e ajude Zaqueu a devolver quatro vezes mais.', refs: 'Lucas 19:1-10', arquivo: 'js/jogos/zaqueu.js', motores: ['js/nucleo/cena-busca.js']
     },

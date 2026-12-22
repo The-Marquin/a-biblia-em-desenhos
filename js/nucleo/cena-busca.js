@@ -25,6 +25,8 @@ var Busca = (function () {
       (o.dica ? '<p class="bs-dica">' + esc(o.dica) + '</p>' : '') +
       '<div class="bs-figuras">' + figura(o.cena, dif ? o.alvos1 : o.alvos, o.frente, 1) + (dif ? figura(o.cena2, o.alvos2, o.frente2, 2) : '') + '</div>' +
       (o.lista !== false && !dif ? '<ul class="bs-lista">' + o.alvos.map(function (a, i) { return '<li data-i="' + i + '">' + esc(a.nome || '?') + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+    /* numa aventura, a busca vem depois de outra tela: mostra desde o começo, com a explicação que fica em cima */
+    if (window.Painel && el.parentElement) Painel.subir(el.parentElement);
     var achado = o.alvos.map(function () { return false; });
     var lupa = el.querySelector('.bs-lupa'), hN = el.querySelector('.bs-n'), vivo = true;
     var espera = (o.ajuda || 20) * 1000, timer = 0;

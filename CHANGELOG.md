@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 98 — 22/12/2026
+
+Fase 10, parte 2: três aventuras novas do Antigo Testamento. Agora são 94 jogos.
+
+- **Débora, a juíza** (Juízes 4–5): a palmeira entre Ramá e Betel, os novecentos carros de ferro, montar a mensagem para Baraque, chamar as tribos ao monte Tabor, a chuva no ribeiro de Quisom e o cântico da vitória. A fuga de Sísera é contada sem cena violenta.
+- **Davi e Jônatas** (1 Samuel 18–20; 2 Samuel 9): entregar o manto, a espada, o arco e o cinto, o sinal secreto das três flechas, a promessa da despedida e Mefibosete à mesa do rei.
+- **O azeite da viúva** (2 Reis 4:1-7): encontrar as vasilhas dos vizinhos na rua, encher uma por uma de porta fechada, o conselho de Eliseu e para que servia o azeite nos tempos bíblicos.
+- **Em todos os jogos com telas em sequência**: ao tocar em "Continuar" no celular, a tela seguinte aparece desde o começo. Antes, o desenho e o título podiam ficar escondidos acima da parte visível.
+- Três conquistas novas (85 no total) e capas próprias.
+- Lista de atividades: as capas ocupam o quadro inteiro (sobrava uma faixa colorida fina nos lados), e as estrelas vazias ficaram mais visíveis no tema escuro.
+- Para quem desenvolve: `ferramentas/teste/galeria.js` mostra todas as cenas de um jogo lado a lado.
+
 ## 97 — 22/12/2026
 
 Fase 10, parte 1: site mais leve em inglês, espanhol e francês.

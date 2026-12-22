@@ -81,6 +81,9 @@ var CONQUISTAS = [
   ['detetive-da-biblia', 'Detetive da Bíblia', 'Descubra os personagens misteriosos.', '🕵️', function (p) { return p.fez('misterioso'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],
   ['de-genesis-a-atos', 'De Gênesis a Atos', 'Termine todos os capítulos da Grande Jornada Bíblica.', '🌟', function (p) { return p.fez('jornada'); }],
+  ['coragem-de-debora', 'Coragem para obedecer', 'Complete a aventura de Débora.', '🌴', function (p) { return p.fez('debora'); }],
+  ['amigo-de-verdade', 'Amigo de verdade', 'Complete a aventura de Davi e Jônatas.', '🏹', function (p) { return p.fez('davi-jonatas'); }],
+  ['vasilhas-cheias', 'Vasilhas cheias', 'Complete a aventura do azeite da viúva.', '🏺', function (p) { return p.fez('azeite'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
   ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 22; /* os 22 lugares de LUGARES, em meu-progresso.js */ }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]
