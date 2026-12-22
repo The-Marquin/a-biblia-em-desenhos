@@ -2,6 +2,13 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 88 — 22/12/2026
+
+Correção: nomes dos livros da Bíblia em inglês, espanhol e francês.
+
+- Desde a versão 84, o primeiro jogo aberto depois de entrar na página Atividades mostrava as referências com o nome do livro em português, como "João 20:31" em vez de "John 20:31". Também não traduzia os títulos das partes da história.
+- A causa: a tradução rodava antes de os dados dos livros terminarem de carregar. Agora ela roda depois de cada arquivo de dados e mais uma vez antes de o jogo abrir.
+
 ## 87 — 22/12/2026
 
 Fase 7, parte 4: Trilhas por tema. Com isso, a Fase 7 terminou.

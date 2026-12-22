@@ -162,17 +162,20 @@
     if (daTrilha && !vt) sec.querySelector('.vt-barra-jogo').insertAdjacentHTML('afterbegin', '<a class="btn azul vt-volta-jornada vt-volta-trilha" href="#trilhas">🧩 ' + esc(T('Voltar à trilha')) + '</a>');
     if (!daTrilha && vt) vt.remove();
     var aviso = sec.querySelector('.vt-carregando');
-    var fila = j.carregar.slice(), dados = false;
+    var fila = j.carregar.slice();
+    /* traduz os dados (livros, histórias, perguntas) antes dos scripts dos jogos; cada parte só uma vez, quando o arquivo dela já chegou */
+    var traduzir = function () { if (window.I18N && I18N.dados) I18N.dados(); };
     (function proximo() {
       if (!fila.length) {
         if (aviso) aviso.remove();
+        traduzir();
         if (location.hash.slice(1) !== j.id) return;
         if (j.arquivo && window.Jogos) Jogos.abrir(j.id, sec.querySelector('.jg-app'));
         else window.dispatchEvent(new CustomEvent('abaAtividade', { detail: j.id }));
         return;
       }
       var f = fila.shift();
-      if (!dados && !/historia|livros|dados/.test(f)) { dados = true; if (window.I18N) I18N.dados(); }
+      if (!/historia|livros|dados|\.css$/.test(f)) traduzir();
       BD.script(f).then(function () { prontos[f] = 1; proximo(); }, function () {
         if (aviso) aviso.innerHTML = esc(T('Não deu para abrir esta atividade. Confira a internet e tente de novo.')) + ' <button class="chip" type="button" id="vt-de-novo">' + esc(T('Tentar de novo')) + '</button>';
         var b = $('#vt-de-novo'); if (b) b.onclick = function () { aviso.textContent = T('Carregando...'); fila.unshift(f); proximo(); };

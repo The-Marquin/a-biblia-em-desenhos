@@ -4,7 +4,8 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 87. Na v87 saiu a Parte 4 e **a Fase 7 terminou**:
+- **Versão no ar:** 88. A v88 corrige a tradução dos dados no `abrir` da vitrine: o `I18N.dados()` roda antes de cada script que não é de dados e de novo no fim da fila. Antes, rodava uma vez só, antes do `css/jogos.css`, e os livros ainda não tinham chegado.
+- Na v87 saiu a Parte 4 e **a Fase 7 terminou**:
   - `js/jogos/trilhas.js` (id `trilhas`, catálogo em "aventuras"): a lista `TRILHAS` tem os passos `[jogo, dica, opções]`.
     - `{ av: [...] }`: o passo conta pelas provas da Aventura;
     - `{ cena: 'id' }`: escolhe o desafio do Monte seu cenário antes de abrir.
