@@ -94,6 +94,15 @@ Plano aprovado pelo dono em 20/12/2026, em 9 lotes (D11 já existe desde a v68, 
 
 **Fase 6 concluída na v83 (21/12/2026).** O próximo passo é o dono decidir a nova fase.
 
+## Fase 7 — Acabamento e uso na igreja
+
+Plano aprovado pelo dono em 22/12/2026, em 4 partes:
+
+- ✅ Parte 1, v84: site mais leve. O estilo dos jogos foi para `css/jogos.css`, carregado só quando um jogo ou "Meu progresso" abre. Os desenhos (`js/desenhos.js`) e as conquistas (`js/nucleo/conquistas.js`) carregam depois que a vitrine aparece. Resultado: 108 KB de JS no início (meta 120) e 130 KB de CSS (meta 150).
+- ⬜ Parte 2, v85: revisão geral dos 76 jogos. Um robô abre cada jogo em 3 larguras e nos 4 idiomas. Revisar a acessibilidade: teclado, alvos de toque, contraste, leitor de tela e "reduzir animações".
+- ⬜ Parte 3, v86: C15 Memória de versículos e C10 Associação de símbolos (modos do Ligue os pares). Pôr o GAME_CATALOG em dia.
+- ⬜ Parte 4, v87: trilhas por tema e por data (Natal, Páscoa, Criação, Jesus, pequenos), com progresso, certificado e modo apresentação. Só com os jogos que já existem.
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.

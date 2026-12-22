@@ -37,6 +37,7 @@ var Progresso = (function () {
     marcas: function (pre) { return (p.marcas || []).filter(function (m) { return m.indexOf(pre) === 0; }).length; }
   };
   function conferirConquistas() {
+    if (!window.CONQUISTAS) { BD.script('js/nucleo/conquistas.js').then(function () { if (window.CONQUISTAS) { conferirConquistas(); salvar(); } }, function () { }); return; }
     var novas = [];
     (window.CONQUISTAS || []).forEach(function (c) {
       if (c[4] && p.conquistas.indexOf(c[0]) < 0 && c[4](consulta)) { p.conquistas.push(c[0]); p.xp += 50; novas.push(c); }

@@ -2,9 +2,15 @@
 
 Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de trabalho.
 
-## Estado atual (20/12/2026)
+## Estado atual (22/12/2026)
 
-- **Versão no ar:** 83. Na v83 saiu o lote 9 e **a Fase 6 terminou**. Os jogos novos:
+- **Versão no ar:** 84. **Fase 7 aprovada (4 partes, ver ROADMAP); a Parte 1 saiu na v84.**
+  - O estilo dos jogos agora fica em `css/jogos.css`: o CSS de um jogo novo vai no fim desse arquivo, nunca no `estilo.css`.
+  - O `jogos.css` entra pelo `COMUM` do catálogo, que também carrega `js/desenhos.js`. O `BD.script` também carrega `.css`.
+  - As conquistas foram para `js/nucleo/conquistas.js`, e o `Progresso` carrega esse arquivo se ainda não chegou.
+  - A página dos professores tem um link direto para o `jogos.css` (as aulas de domingo e os certificados usam esse estilo).
+  - Próximo: Parte 2 (revisão geral e acessibilidade).
+- Na v83 saiu o lote 9 e **a Fase 6 terminou**. Os jogos novos:
   - `js/jogos/corrida-deserto.js`: motor arcade com o chão rolando (classes `cd-rola`, que param com `.ar.parado`).
   - `bom-pastor.js`: campo próprio de uma tela; as ovelhas seguem o pastor a menos de 80 de distância; o muro do aprisco bloqueia, menos a entrada à direita.
   - `diario.js`: guarda em `bd-diario`, e o `Progresso.exportar` deixa essa chave de fora de propósito.

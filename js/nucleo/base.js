@@ -14,17 +14,18 @@ var BD = (function () {
   };
   /* versão dos arquivos, lida do próprio endereço deste script (?v=N) */
   var V = (function () { var s = document.currentScript && document.currentScript.src.match(/[?&]v=(\w+)/); return s ? s[1] : ''; })();
-  /* carrega um script uma vez só; devolve uma promessa */
+  /* carrega um script (ou uma folha de estilo .css) uma vez só; devolve uma promessa */
   var carregados = {};
   function script(src) {
     if (carregados[src]) return carregados[src];
-    if (document.querySelector('script[src^="' + src + '"]')) return (carregados[src] = Promise.resolve());
+    var css = /\.css$/.test(src);
+    if (document.querySelector(css ? 'link[href^="' + src + '"]' : 'script[src^="' + src + '"]')) return (carregados[src] = Promise.resolve());
     carregados[src] = new Promise(function (ok, falha) {
-      var s = document.createElement('script');
-      s.src = src + (V ? '?v=' + V : '');
+      var s = document.createElement(css ? 'link' : 'script');
+      if (css) { s.rel = 'stylesheet'; s.href = src + (V ? '?v=' + V : ''); } else s.src = src + (V ? '?v=' + V : '');
       s.onload = function () { ok(); };
-      s.onerror = function () { delete carregados[src]; falha(new Error(src)); };
-      document.body.appendChild(s);
+      s.onerror = function () { delete carregados[src]; s.remove(); falha(new Error(src)); };
+      (css ? document.head : document.body).appendChild(s);
     });
     return carregados[src];
   }

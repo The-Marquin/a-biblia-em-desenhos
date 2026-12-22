@@ -2,6 +2,14 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 84 — 22/12/2026
+
+Fase 7, parte 1: site mais leve.
+
+- A página de Atividades abre mais rápido. Antes de abrir um jogo, carrega 106 KB de programa (antes eram 142 KB) e 127 KB de estilo (antes eram 204 KB).
+- O estilo dos jogos foi para `css/jogos.css`, que só carrega quando um jogo abre. Os desenhos e as conquistas chegam logo depois que a lista de jogos aparece.
+- Na aparência, nada muda.
+
 ## 83 — 21/12/2026
 
 Fase 6, lote 9, o último da Fase 6. Três atividades novas (76 no total) e o livro ilustrado:

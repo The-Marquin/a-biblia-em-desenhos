@@ -23,8 +23,13 @@
   var capas = {};
   function desenho(id) { var f = window.CAPAS && CAPAS[id]; return f ? (capas[id] || (capas[id] = f())) : ''; }
   function capa(j) { return '<svg class="vt-svg" data-capa="' + j.id + '" viewBox="0 0 320 200" aria-hidden="true">' + desenho(j.id) + '</svg>'; }
+  /* depois da vitrine: os desenhos, as capas e as conquistas (fora do carregamento inicial, para abrir mais rápido) */
   function pintarCapas() {
-    if (!window.CAPAS) { BD.script('js/nucleo/capas.js').then(pintarCapas, function () { }); return; }
+    if (!window.CAPAS) {
+      BD.script('js/desenhos.js').then(function () { if (!topo.hidden) cartaoNivel(); return BD.script('js/nucleo/capas.js'); }).then(pintarCapas, function () { });
+      BD.script('js/nucleo/conquistas.js').then(function () { if (!topo.hidden) cartaoNivel(); }, function () { });
+      return;
+    }
     [].forEach.call(document.querySelectorAll('.vt-svg[data-capa]'), function (s) { if (!s.firstChild) s.innerHTML = desenho(s.dataset.capa); });
   }
   var estrelas = function (n) { return '<span class="vt-est" aria-label="' + esc(T('{n} de 3 estrelas', { n: n })) + '">' + '★★★'.slice(0, n) + '<i>' + '★★★'.slice(n) + '</i></span>'; };
@@ -53,13 +58,13 @@
   }
   function cartaoNivel() {
     var n = P.nivel(), pct = n.ate > n.de ? Math.round((n.xp - n.de) / (n.ate - n.de) * 100) : 100, d = P.dados();
-    var ex = window.Explorador && Explorador.tem();
+    var ex = window.Explorador && window.D && Explorador.tem();
     /* entrada da Grande Jornada Bíblica, no topo (o capítulo atual vem do que a Jornada guardou) */
     var jn = BD.guarda.ler('jornada', {}) || {};
     $('#vt-ex').innerHTML = !window.Explorador ? '' : '<a class="ex-convite jn-entrada" href="#jornada"><span aria-hidden="true">🧭</span><span><b>' + esc(T('A Grande Jornada Bíblica')) + '</b><small>' +
       esc(!ex ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Atos.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Atos, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>';
     $('#vt-meu').innerHTML = (ex ? '<span class="vt-ex">' + Explorador.svg(null, { fundo: false }) + '</span>' : '') + '<span class="vt-nivel">' + n.n + '</span><span class="vt-meu-txt"><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b>' +
-      '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>⭐ ' + P.totalEstrelas() + ' · 🏅 ' + d.conquistas.length + '/' + CONQUISTAS.filter(function (c) { return c[4]; }).length + ' · 🛂 ' + d.lugares.length + ' · ' + esc(T('Meu progresso')) + ' →</small></span>';
+      '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>⭐ ' + P.totalEstrelas() + ' · 🏅 ' + d.conquistas.length + (window.CONQUISTAS ? '/' + CONQUISTAS.filter(function (c) { return c[4]; }).length : '') + ' · 🛂 ' + d.lugares.length + ' · ' + esc(T('Meu progresso')) + ' →</small></span>';
   }
   function listas() {
     var caixa = $('#vt-listas'), q = tira(estado.busca.trim()), html = '';
@@ -214,7 +219,7 @@
     var el = $('#mp-app');
     if (window.MeuProgresso) { MeuProgresso.desenhar(el, { porId: porId, estrelas: estrelas }); return; }
     el.innerHTML = '<p class="vt-carregando" role="status">' + esc(T('Carregando...')) + '</p>';
-    BD.script('js/nucleo/meu-progresso.js').then(function () { if (!meu.hidden) paginaMeu(); }, function () {
+    ['css/jogos.css', 'js/desenhos.js', 'js/nucleo/conquistas.js', 'js/nucleo/meu-progresso.js'].reduce(function (a, f) { return a.then(function () { return BD.script(f); }); }, Promise.resolve()).then(function () { if (!meu.hidden) paginaMeu(); }, function () {
       el.innerHTML = '<p class="vt-carregando">' + esc(T('Não deu para abrir esta atividade. Confira a internet e tente de novo.')) + '</p>';
     });
   }

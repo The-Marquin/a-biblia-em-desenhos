@@ -64,7 +64,8 @@ Princípio: **evoluir o que existe, sem reescrever**. Continua sem build, sem fr
 ```
 /
 ├── index.html, atividades.html, professores.html, creditos.html, widget.html
-├── css/estilo.css                 identidade visual (única folha de estilo)
+├── css/estilo.css                 identidade visual (páginas e vitrine)
+├── css/jogos.css                  estilo dos jogos (carregado quando um jogo abre; desde a v84)
 ├── js/
 │   ├── idioma.js, desenhos.js, interacao.js, historia.js, …   (como hoje)
 │   ├── nucleo/                    NOVO: peças compartilhadas

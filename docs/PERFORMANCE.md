@@ -10,13 +10,13 @@
 
 | O quê | Limite | Hoje |
 |---|---|---|
-| JS da página de Atividades antes de abrir um jogo | 120 KB (arquivos sem compactar) | v60: ~107 KB. As capas desenhadas (~12 KB) saíram do catálogo e carregam depois da vitrine aparecer (`js/nucleo/capas.js`); antes delas, cada capa mostra a cor da categoria. v58: ~115 KB. Antes da Fase 1: ~430 KB. "Meu progresso" e cada jogo carregam à parte. |
+| JS da página de Atividades antes de abrir um jogo | 120 KB (arquivos sem compactar) | v84: ~106 KB. `js/desenhos.js`, `js/nucleo/conquistas.js` e as capas carregam depois que a vitrine aparece. v83 tinha chegado a ~142 KB. v60: ~107 KB. As capas desenhadas (~12 KB) saíram do catálogo e carregam depois da vitrine aparecer (`js/nucleo/capas.js`); antes delas, cada capa mostra a cor da categoria. v58: ~115 KB. Antes da Fase 1: ~430 KB. "Meu progresso" e cada jogo carregam à parte. |
 | Um minijogo (código + dados) | 60 KB | jogos atuais: 12–40 KB |
 | Uma aventura (carga inicial) | 150 KB | Aventura no tempo de Jesus: 40 KB |
 | Imagens por jogo | 0 (SVG gerado) | 0 |
 | Áudio por jogo | 0 (som sintetizado) | 0 |
 | Uma ferramenta criativa | 100 KB | Colorir: ~24 KB + desenhos |
-| CSS total | 150 KB | 116 KB |
+| CSS da página (`css/estilo.css`) | 150 KB | v84: ~127 KB. O estilo dos jogos (~75 KB) fica em `css/jogos.css` e carrega só quando um jogo ou "Meu progresso" abre (v83: 204 KB num arquivo só). |
 
 As metas do plano original (minijogo < 2 MB, aventura < 5 MB) cabem com folga: o site trabalha com dezenas de KB, não de MB.
 

@@ -1,6 +1,6 @@
 # Identidade visual e componentes
 
-Tudo está em `css/estilo.css`. Jogo novo **não cria estilo próprio para o que já existe**: usa as variáveis e as classes abaixo.
+As páginas e a vitrine usam `css/estilo.css`. O estilo **dos jogos** fica em `css/jogos.css`, que só carrega quando um jogo abre (desde a v84): o CSS de um jogo novo vai no fim do `jogos.css`, nunca no `estilo.css`. Jogo novo **não cria estilo próprio para o que já existe**: usa as variáveis e as classes abaixo.
 
 ## Cores (variáveis CSS)
 
