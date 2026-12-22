@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 99 — 22/12/2026
+
+Fase 10, parte 3: três aventuras novas do Novo Testamento. Agora são 97 jogos.
+
+- **A mulher samaritana** (João 4): o poço de Jacó ao meio-dia, puxar o balde do fundo do poço, montar o que Jesus disse sobre a água viva e chamar a cidade de Sicar para conhecer Jesus.
+- **Lázaro, venha para fora!** (João 11): o recado de Marta e Maria, "Eu sou a ressurreição e a vida", Jesus que chora com os amigos, rolar a pedra e soltar as faixas de Lázaro.
+- **O caminho de Emaús** (Lucas 24:13-35): andar com os três pela estrada enquanto o dia passa, ligar as profecias ao que aconteceu com Jesus, pôr a mesa e partir o pão.
+- Três conquistas novas (88 no total) e capas próprias.
+- Ao completar uma tela de toque, o texto final aparece inteiro, sem ficar atrás do cabeçalho no celular. Estrelas vazias mais claras no tema escuro.
+
 ## 98 — 22/12/2026
 
 Fase 10, parte 2: três aventuras novas do Antigo Testamento. Agora são 94 jogos.

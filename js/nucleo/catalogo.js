@@ -241,6 +241,15 @@ var CATALOGO = (function () {
     { id: 'filipe', nome: 'Filipe e o etíope', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Encontre a carruagem na estrada de Gaza, leia o rolo de Isaías com Filipe e descubra como o profeta já falava de Jesus.', refs: 'Atos 8:26-40', arquivo: 'js/jogos/filipe.js', motores: ['js/nucleo/cena-busca.js']
     },
+    { id: 'samaritana', nome: 'A mulher samaritana', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ao meio-dia, junto ao poço de Jacó, Jesus pede água a uma mulher. Puxe o balde, descubra o que é a água viva e chame a cidade inteira para conhecer Jesus.', refs: 'João 4', arquivo: 'js/jogos/samaritana.js'
+    },
+    { id: 'lazaro', nome: 'Lázaro, venha para fora!', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Marta e Maria estão tristes, e Jesus chora com elas. Ajude a rolar a pedra, ouça Jesus chamar Lázaro e solte as faixas do amigo que voltou a viver.', refs: 'João 11', arquivo: 'js/jogos/lazaro.js'
+    },
+    { id: 'emaus', nome: 'O caminho de Emaús', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Dois amigos tristes andam pela estrada, e um viajante se junta a eles. Caminhe com os três, ligue as profecias e descubra quem ele é quando o pão é partido.', refs: 'Lucas 24:13-35', arquivo: 'js/jogos/emaus.js'
+    },
     { id: 'ressurreicao', nome: 'A cruz e a ressurreição', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'A última semana de Jesus: prepare o caminho com ramos, descubra o que a ceia ensina, ore no Getsêmani, fique junto à cruz e veja o túmulo vazio na manhã de domingo.', refs: 'Mateus 21–28 · João 13–20', arquivo: 'js/jogos/ressurreicao.js'
     },

@@ -1345,7 +1345,7 @@ html.com-barra .aviso-ytm { bottom: calc(var(--mb-h, 64px) + 12px) }
 .vt-txt b { font: 800 clamp(15px, 2.2vw, 17px)/1.2 "Baloo 2", sans-serif; overflow-wrap: anywhere; hyphens: auto }
 .vt-txt small { color: var(--soft); font-size: 12.5px; font-weight: 700; line-height: 1.2 }
 .vt-est { color: #f0a800; font-size: 15px; letter-spacing: 1px; -webkit-text-stroke: .6px light-dark(#7a5200, transparent) }
-.vt-est i { font-style: normal; color: light-dark(#d9d2c2, #71879d) }
+.vt-est i { font-style: normal; color: light-dark(#d9d2c2, #8199b0) }
 .vt-novo { position: absolute; top: 8px; left: 8px; background: #cf3f2b; color: #fff; font-size: 12px; font-weight: 800; padding: 1px 8px; border-radius: 99px; border: 2px solid var(--line) }
 .vt-fav { position: absolute; top: 6px; right: 6px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--line); background: rgba(255, 255, 255, .92); color: #f0a800; font-size: 20px; line-height: 1; cursor: pointer }
 .vt-fav[aria-pressed=true] { background: var(--gold); color: #22303c }

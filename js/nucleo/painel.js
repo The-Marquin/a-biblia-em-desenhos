@@ -184,7 +184,7 @@ var Painel = (function () {
           g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
         });
         if (n) { var b = el.querySelector('[data-ok], .pt-alvo'); if (b) b.focus({ preventScroll: true }); }
-        if (fim) el.querySelector('[data-ok]').onclick = function () { ok(0); };
+        if (fim) { el.querySelector('[data-ok]').onclick = function () { ok(0); }; subir(el); }
       }
       pinta(); subir(el);
     });

@@ -4,13 +4,18 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 98. Fase 10 aprovada (4 partes no ROADMAP). Na v98 saiu a Parte 2:
+- **Versão no ar:** 99. Fase 10 aprovada (4 partes no ROADMAP). Na v99 saiu a Parte 3:
+  - Aventuras novas: `js/jogos/samaritana.js`, `js/jogos/lazaro.js` e `js/jogos/emaus.js` (as três só com o Painel). Total: 97 jogos.
+  - Conquistas `agua-viva`, `vida-de-novo`, `coracao-ardendo`; capas em `capas.js`.
+  - Os jogos marcam os personagens `samaritana`, `lazaro` e `cleopas`, ainda sem ficha no álbum (Parte 4). Sicar, Betânia e Emaús também não são lugares do passaporte ainda.
+  - Robô de revisão mais rápido: dividir `CATALOGO` em quatro abas com `so: [...]`. Com o navegador oculto, os relógios da página ficam lentos.
+  - Próximo: Parte 4 (Jornada, álbum, passaporte, mapa, "Trilha da amizade" e revisão geral), v100.
+- Na v98 saiu a Parte 2:
   - Aventuras novas: `js/jogos/debora.js`, `js/jogos/davi-jonatas.js` e `js/jogos/azeite.js` (cena-busca na rua dos vizinhos). Total: 94 jogos.
   - Conquistas `coragem-de-debora`, `amigo-de-verdade`, `vasilhas-cheias`; capas em `capas.js`.
   - Os jogos já marcam os personagens `debora` e `jonatas`, que ainda não têm ficha no álbum: isso é da Parte 4. O monte Tabor também ainda não é lugar do passaporte.
   - `ferramentas/teste/galeria.js`: `Galeria.abrir('debora')` mostra todas as cenas de um jogo sem jogar.
   - Traduções em francês: instruções com "vous" (Touchez, Reconstituez) e "l’Éternel" no Antigo Testamento.
-  - Próximo: Parte 3 (a mulher samaritana, Lázaro, o caminho de Emaús), v99.
 - Na v97 saiu a Parte 1:
   - `js/i18n/<l>.js` ficou com os textos iniciais; `<l>-jogos.js` tem os que só aparecem em arquivos carregados ao abrir um jogo ou "Meu progresso". Quem separa é `ferramentas/traducao/gen.js`, lendo o código: **ao mudar um texto de lugar (de um jogo para uma página, por exemplo), gere de novo**.
   - `I18N.dosJogos()` dá os arquivos de idioma dos jogos; eles são os primeiros do `COMUM` em `catalogo.js`.
