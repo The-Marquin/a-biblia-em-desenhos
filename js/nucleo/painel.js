@@ -96,7 +96,7 @@ var Painel = (function () {
   }
 
   /* ligar os pares: toque num item da esquerda e depois no par dele à direita (ou o contrário).
-     o.pares: [[esquerda, direita, explicação?, referência?]]. Resolve com os erros quando a pessoa toca em Continuar. */
+     o.pares: [[esquerda, direita, explicação?, referência?, título da explicação? (sem ele, a esquerda)]]. Resolve com os erros quando a pessoa toca em Continuar. */
   var CORES_PAR = ['#bfe3f7', '#ffe1a8', '#cdeccd', '#f6cde0', '#ded4f5', '#ffd6c2'];
   function ligar(el, o) {
     return new Promise(function (ok) {
@@ -122,7 +122,7 @@ var Painel = (function () {
           [sel.b, b].forEach(function (x) { x.classList.remove('sel'); x.classList.add('feito'); x.disabled = true; x.style.setProperty('--cor', cor); });
           som('acerto'); sel = null;
           var p = o.pares[i];
-          ex.innerHTML = '<div class="explica"><b>' + esc(p[0]) + '</b>' + (p[2] ? '<p>' + esc(p[2]) + '</p>' : '') +
+          ex.innerHTML = '<div class="explica"><b>' + esc(p[4] || p[0]) + '</b>' + (p[2] ? '<p>' + esc(p[2]) + '</p>' : '') +
             '<div class="btns">' + (p[3] ? Jogos.biblia(p[3]) : '') + (feitos === n ? '<button class="btn sol" type="button" data-seguir>' + esc(o.seguir || T('Continuar')) + '</button>' : '') + '</div></div>';
           if (feitos === n) { var s = ex.querySelector('[data-seguir]'); s.onclick = function () { if (VOZ) VOZ.parar(); ok(erros); }; s.focus({ preventScroll: true }); ex.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('calmo') ? 'auto' : 'smooth' }); }
         } else {

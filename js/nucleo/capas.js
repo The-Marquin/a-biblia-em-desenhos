@@ -192,6 +192,17 @@ var CAPAS = (function () {
       return d.ceu('day') + d.chao(150, '#c9b27a') + '<path d="M150 150 Q210 128 270 150 L280 172 H140Z" fill="#9a8a70" stroke="#22303c" stroke-width="3"/>' + d.casa(176, 136, 70, 46, '#e7d2a0') +
         d.ovelha(84, 190, 1) + d.J(56, 196, { a: 'aponta', s: .9 }) + '<g transform="translate(120 70)"><circle r="26" fill="#fff" stroke="#22303c" stroke-width="3"/>' + TX(0, 11, '?', 34, '#e39a3b') + '</g>';
     },
+    'memoria-versiculos': function () {
+      return fundo('#f3e3bd', '#ead29c') + '<path d="M44 46 Q102 32 160 46 Q218 32 276 46 V164 Q218 150 160 164 Q102 150 44 164Z" fill="#fffaf0" stroke="#22303c" stroke-width="4"/><path d="M160 46 V164" stroke="#22303c" stroke-width="3"/>' +
+        [70, 88, 106, 124].map(function (y) { return '<path d="M62 ' + y + ' H144 M176 ' + y + ' H258" stroke="#c9b27a" stroke-width="5" stroke-linecap="round"/>'; }).join('') +
+        '<path d="M144 88 C150 98 170 98 176 106" fill="none" stroke="#cf3f2b" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>' +
+        '<g transform="translate(262 150)">' + C(0, 0, 22, '#ffc83a') + '<path d="M0 10 C-14 0 -14 -12 -6 -13 C-2 -13 0 -10 0 -8 C0 -10 2 -13 6 -13 C14 -12 14 0 0 10Z" fill="#cf3f2b" stroke="#22303c" stroke-width="2.5"/></g>';
+    },
+    'simbolos': function () {
+      return fundo('#dff0fa', '#c4e2f4') + d.arcoiris(160, 176, 120) + d.pomba(96, 66, 1.1) +
+        R(34, 120, 70, 52, '#fffaf0', 12) + TX(69, 156, '🐑', 30) + R(125, 120, 70, 52, '#fffaf0', 12) + TX(160, 156, '🍞', 30) + R(216, 120, 70, 52, '#fffaf0', 12) + TX(251, 156, '🍇', 30) +
+        '<path d="M104 146 H125 M195 146 H216" stroke="#22303c" stroke-width="3" stroke-dasharray="4 4"/>';
+    },
     'at-nt': function () {
       return fundo('#3a6aa0', '#5a8ac0') + R(26, 40, 126, 120, '#eaf5fc', 14) + R(168, 40, 126, 120, '#fdeceb', 14) + TX(89, 116, 'AT', 46, '#3a6aa0') + TX(231, 116, 'NT', 46, '#c94f4f') +
         '<g transform="translate(160 100) rotate(-8)">' + R(-28, -36, 56, 72, '#fffaf0', 8) + TX(0, 14, '?', 40, '#e39a3b') + '</g>';

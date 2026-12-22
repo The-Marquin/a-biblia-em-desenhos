@@ -20,7 +20,7 @@ Catálogo completo: o que já existe no site e o que foi proposto. Para cada ite
 | Livros da Bíblia | E06 | montar |
 | Salve os balões (adivinhe a palavra) | — (fora do catálogo; fica) | escolha |
 | Verdadeiro ou falso | E04 | escolha |
-| Ligue os pares | C15 (parcial), C10 | pares |
+| Ligue os pares | atalhos para C15 e C10 (jogos próprios desde a v86) | pares |
 | Quebra-cabeça | C01 | construir |
 | Cruzadinhas | — (fora do catálogo; fica) | — |
 | Jogo da memória | C14 (com cenas) | pares |
@@ -42,7 +42,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
 | A01 | A Grande Jornada Bíblica | ✅ feito (v73) | `js/jogos/jornada.js`: 16 capítulos de Gênesis a Atos; 10 abrem jogos que já existem e 6 são capítulos curtos (cenas de `historia.js` + 3 perguntas); v74: tela final, certificado e álbum de 20 personagens | 5 |
-| A02 | A missão de Noé | 🆕 novo | absorve B06, F04 e G01 (arca, pares de animais, construção) | 2 |
+| A02 | A missão de Noé | ✅ feito (v58) | `js/jogos/missao-noe.js`: absorve B06, F04 e G01 (arca, pares de animais, construção) | 2 |
 | A03 | A jornada de Moisés | ✅ feito (v64) | absorve B05 (maná), C02 (labirinto), F05, F07, G04 (tabernáculo), G07 (acampamento) e E12 (mandamentos), como provas | 3 |
 | A04 | Davi e o gigante | ✅ feito (v60) | absorve G09 (cuide do rebanho) | 3 |
 | A05 | A aventura de Jonas | ✅ feito (v60) | | 3 |
@@ -61,9 +61,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
-| B01 | Pesca milagrosa | 🟡 parcial | hoje é coleta na Aventura; vira arcade com rede | 2 |
-| B02 | Cinco pães e dois peixes | 🟡 parcial | hoje é coleta na Aventura; vira jogo de distribuir | 2 |
-| B03 | Encontre a ovelha perdida | 🟡 parcial | `cena-busca`; absorve o C03 novo (o labirinto já existe) | 2 |
+| B01 | Pesca milagrosa | ✅ feito (v57) | `js/jogos/pesca.js`: hoje é coleta na Aventura; vira arcade com rede | 2 |
+| B02 | Cinco pães e dois peixes | ✅ feito (v58) | `js/jogos/paes-peixes.js`: hoje é coleta na Aventura; vira jogo de distribuir | 2 |
+| B03 | Encontre a ovelha perdida | ✅ feito (v57) | `js/jogos/ovelha-perdida.js`: `cena-busca`; absorve o C03 novo (o labirinto já existe) | 2 |
 | B04 | Corrida pelo deserto | ✅ feito (v83) | `js/jogos/corrida-deserto.js` (motor arcade): três trechos de Êxodo 15–17 | 6 |
 | B05 | Colheita de maná | 🔀 → A03 | também jogável sozinho, como arcade | 3 |
 | B06 | Animais da arca | 🔀 → A02 | | — |
@@ -89,18 +89,18 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | C01 | Quebra-cabeças bíblicos | ✅ existe | acrescentar mais dificuldades | 6 |
 | C02 | Labirinto de Moisés | ✅ dentro de A03 (v64) | feito no motor mundo (caminhos do deserto), dentro da Jornada de Moisés; absorve B16 | 3 |
 | C03 | Labirinto da ovelha perdida | ✅ existe | é o Labirinto da ovelhinha | — |
-| C04 | Encontre as diferenças | 🆕 novo | duas cenas SVG com diferenças geradas | 2 |
+| C04 | Encontre as diferenças | ✅ feito (v58) | `js/jogos/diferencas.js`: duas cenas SVG com diferenças geradas | 2 |
 | C05 | Sudoku bíblico | ✅ feito (v79) | 4×4 (crianças) e 6×6 com símbolos | 6 |
 | C06 | Sequência dos acontecimentos | ✅ existe | é a Ordem da história | — |
 | C07 | Versículo embaralhado | ✅ existe | é o Monte o versículo | — |
 | C08 | Complete a imagem | ✅ feito (v78) | `cena-busca` | 6 |
 | C09 | Dominó bíblico | ✅ feito (v79) | `pares` | 6 |
-| C10 | Associação de símbolos | 🟡 parcial | modo do Ligue os pares | 6 |
+| C10 | Associação de símbolos | ✅ feito (v86) | `js/jogos/simbolos.js`: Painel.ligar, 3 rodadas (Jesus; o Espírito e a Palavra; sinais e promessas); atalho no Ligue os pares | 6 |
 | C11 | Enigmas bíblicos | 🔀 → F10 | mesmo mecanismo de pistas | — |
 | C12 | Escape room bíblico | ✅ feito (v79) | junta motores (`cena-busca`, `montar`, `escolha`) | 6 |
 | C13 | Memória sonora | 🔀 → H05 | mesmo motor `sequencia-som` | — |
 | C14 | Memória de personagens | ✅ existe | Jogo da memória (acrescentar baralho só de personagens) | 6 |
-| C15 | Memória de versículos | 🟡 parcial | Ligue os pares com versículo ↔ referência | 6 |
+| C15 | Memória de versículos | ✅ feito (v86) | `js/jogos/memoria-versiculos.js`: Painel.ligar: começo ↔ fim, começo ↔ referência, fim ↔ referência; atalho no Ligue os pares | 6 |
 
 ## D. Criatividade (motor `pintar` ou `construir`)
 
@@ -125,14 +125,14 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 |---|---|---|---|---|
 | E01 | Quiz bíblico | ✅ existe | acrescentar dificuldades por idade (já filtra por tema) | — |
 | E02 | Quem sou eu? | ✅ existe | | — |
-| E03 | Quem disse isso? | 🆕 novo | `escolha` | 2 |
+| E03 | Quem disse isso? | ✅ feito (v57) | `js/jogos/quem-disse.js`: `escolha` | 2 |
 | E04 | Verdadeiro ou falso | ✅ existe | | — |
 | E05 | Complete o versículo | ✅ existe | | — |
 | E06 | Livros da Bíblia | ✅ existe | | — |
 | E07 | Antigo ou Novo Testamento | ✅ feito (v77) | arrastar para dois lados | 6 |
 | E08 | Sete dias da criação | ✅ feito (v57; desenho que se forma na v81) | `montar` com desenho que vai se formando | 2 |
-| E09 | Armadura de Deus | 🆕 novo | `construir` (vestir a peça e ler o versículo de Efésios 6) | 2 |
-| E10 | Frutos do Espírito | 🆕 novo | absorve B18 | 2 |
+| E09 | Armadura de Deus | ✅ feito (v58) | `js/jogos/armadura.js`: `construir` (vestir a peça e ler o versículo de Efésios 6) | 2 |
+| E10 | Frutos do Espírito | ✅ feito (v58) | `js/jogos/frutos.js`: absorve B18 | 2 |
 | E11 | Os doze apóstolos | ✅ feito (v77) | `pares`; alimenta o álbum | 6 |
 | E12 | Os dez mandamentos | 🔀 → A03 | também sozinho, como `montar` | 3 |
 | E13 | Milagres de Jesus | ✅ feito (v77) | `escolha` com as cenas | 6 |
@@ -148,7 +148,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
-| F01 | Detetive bíblico | 🆕 novo | pistas → qual é a história | 2 |
+| F01 | Detetive bíblico | ✅ feito (v57) | `js/jogos/detetive.js`: pistas → qual é a história | 2 |
 | F02 | Encontre no Éden | ✅ feito (v78) | `cena-busca` | 6 |
 | F03 | Objetos escondidos em Jerusalém | ✅ feito (v78) | `cena-busca` | 6 |
 | F04 | Mistérios da arca | 🔀 → A02 | | — |
@@ -163,7 +163,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 
 | Id | Nome | Situação | Observação | Fase |
 |---|---|---|---|---|
-| G01 | Construa a arca de Noé | 🔀 → A02 | também sozinho | 2 |
+| G01 | Construa a arca de Noé | ✅ feito (v58) | `js/jogos/missao-noe.js`: dentro da Missão de Noé | 2 |
 | G02 | Construa o templo de Salomão | ✅ feito (v81) | | 6 |
 | G03 | Reconstrua Jerusalém | 🔀 → A13 | | — |
 | G04 | Monte o tabernáculo | ✅ feito (v81) | também sozinho | 6 |
@@ -210,5 +210,6 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 ## Resumo
 
 - **Itens propostos:** 125 (A15, B20, C15, D12, E20, F10, G10, H8, I15)
-- **Já existem:** 13 · **parciais (existe uma parte):** 12 · **fundidos em outro item:** 42 · **novos de verdade:** 57
-- Com as 19 atividades atuais, os 57 novos e os parciais completados, a plataforma chega a **cerca de 80 jogos e ferramentas distintos**, apoiados em **13 motores**.
+- **Situação na v86:** todos os 125 itens estão resolvidos: **94 feitos** (jogos próprios, modos ou ferramentas) e **31 fundidos** em outro item. Não sobrou nenhum parcial nem novo.
+- No ar: **78 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
+- O plano original (v55) era: 13 existentes, 12 parciais, 42 fundidos e 57 novos; alguns fundidos viraram jogos próprios depois.

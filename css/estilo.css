@@ -1475,3 +1475,5 @@ html.calmo *, html.calmo *::before, html.calmo *::after { animation-duration: .0
 /* foco do teclado nos botões que usam all: unset (v85) */
 .ctl-seta:focus-visible, .ct-x:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
 .pl-busca:focus-within { outline: 3px solid var(--gold); outline-offset: 2px }
+/* atalhos do Ligue os pares para as outras atividades de ligar (v86) */
+.pares-mais { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 18px auto 0; text-align: center }

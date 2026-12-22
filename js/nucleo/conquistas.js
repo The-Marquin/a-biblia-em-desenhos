@@ -60,6 +60,8 @@ var CONQUISTAS = [
   ['pastos-verdes', 'Pastos verdes', 'Leve o rebanho ao pasto e de volta ao aprisco em O bom pastor.', '🌿', function (p) { return p.fez('bom-pastor'); }],
   ['autor-de-livro', 'Autor de livro', 'Apresente, salve ou imprima um livro ilustrado.', '📖', function (p) { return p.marcou('livro-ilustrado'); }],
   ['coracao-que-ora', 'Coração que ora', 'Escreva uma oração no diário.', '🙏', function (p) { return p.fez('diario'); }],
+  ['palavra-no-coracao', 'Palavra no coração', 'Complete a Memória de versículos.', '📜', function (p) { return p.fez('memoria-versiculos'); }],
+  ['leitor-de-simbolos', 'Leitor de símbolos', 'Complete a Associação de símbolos.', '🕊️', function (p) { return p.fez('simbolos'); }],
   ['primeira-melodia', 'Primeira melodia', 'Toque uma melodia inteira.', '🎼', function (p) { return p.fez('melodias'); }],
   ['detetive-da-biblia', 'Detetive da Bíblia', 'Descubra os personagens misteriosos.', '🕵️', function (p) { return p.fez('misterioso'); }],
   ['caminhante-fiel', 'Caminhante fiel', 'Termine 8 capítulos da Grande Jornada Bíblica.', '🥾', function (p) { return p.marcas('jornada-') >= 8; }],

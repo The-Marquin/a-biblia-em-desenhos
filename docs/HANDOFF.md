@@ -4,7 +4,15 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 85. Na v85 saiu a Parte 2 da Fase 7 (revisão e acessibilidade):
+- **Versão no ar:** 86. Na v86 saiu a Parte 3 da Fase 7:
+  - `js/jogos/memoria-versiculos.js`: começo ↔ fim, começo ↔ referência, fim ↔ referência.
+  - `js/jogos/simbolos.js`: 3 rodadas temáticas.
+  - Os dois usam o `Painel.ligar`. O par ganhou um quinto item opcional, o título da explicação.
+  - Atalhos `.pares-mais` no Ligue os pares (`atividades.html`).
+  - Conquistas: `palavra-no-coracao` e `leitor-de-simbolos`.
+  - O GAME_CATALOG está em dia (125 itens: 94 feitos e 31 fundidos).
+  - Próximo: Parte 4, as trilhas por tema e data (v87), quando o dono pedir.
+- Na v85 saiu a Parte 2 da Fase 7 (revisão e acessibilidade):
   - O robô `ferramentas/teste/revisao.js` está em docs/TESTING.md. Rode-o antes de publicar um jogo novo, nos dois temas.
   - Regras novas no DESIGN_SYSTEM:
     - nada de `color: #fff` em texto solto na página;
@@ -12,7 +20,6 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
     - texto coral com `var(--coral-t)`.
   - O `html.calmo` agora também liga com o "reduzir movimento" do aparelho.
   - O `cena-busca` tem lupa pelo teclado.
-  - Próximo: Parte 3 (memória de versículos e associação de símbolos).
 - Na v84 (Fase 7, Parte 1):
   - O estilo dos jogos agora fica em `css/jogos.css`: o CSS de um jogo novo vai no fim desse arquivo, nunca no `estilo.css`.
   - O `jogos.css` entra pelo `COMUM` do catálogo, que também carrega `js/desenhos.js`. O `BD.script` também carrega `.css`.

@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 86 — 22/12/2026
+
+Fase 7, parte 3: dois jogos novos de ligar pares (agora são 78 jogos).
+
+- **Memória de versículos**: 20 versículos conhecidos, em três rodadas. Primeiro você liga o começo de cada versículo ao fim, depois o começo à referência e, por último, o fim à referência. Cada versículo tem o botão para ler na Bíblia. Em inglês, espanhol e francês, o texto segue de perto as Bíblias antigas de cada língua.
+- **Associação de símbolos**: 19 símbolos que a própria Bíblia explica, como o cordeiro, o pão, a pomba, o arco-íris, a espada e a coroa. São três rodadas, e cada par traz a explicação e a referência.
+- O tamanho das rodadas segue o nível: 3, 4 ou 5 pares.
+- O Ligue os pares ganhou atalhos para os dois jogos novos.
+- Há duas conquistas novas: "Palavra no coração" e "Leitor de símbolos".
+- No painel, um par pode ter título próprio na explicação (quinto item).
+- O catálogo de jogos (docs/GAME_CATALOG.md) foi posto em dia: dos 125 itens propostos, 94 estão feitos e 31 foram fundidos em outros.
+
 ## 85 — 22/12/2026
 
 Fase 7, parte 2: revisão geral dos jogos e acessibilidade.

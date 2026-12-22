@@ -139,6 +139,12 @@ var CATALOGO = (function () {
     { id: 'ensinamentos', nome: 'Parábolas e ensinamentos', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Ligue cada história que Jesus contou ao que ela ensina: o semeador, o filho que voltou, a casa na rocha, o Pai Nosso e outras.', refs: 'Mateus 5–7, 13, 25 · Lucas 10–18', arquivo: 'js/jogos/ensinamentos.js'
     },
+    { id: 'memoria-versiculos', nome: 'Memória de versículos', cat: 'conhecimento', idades: 'ct', novo: '2026-12',
+      desc: 'Ligue o começo de cada versículo ao fim dele e à sua referência: Salmo 23, João 3, Filipenses 4 e outros que vale a pena guardar no coração.', refs: 'Salmos 119:11', arquivo: 'js/jogos/memoria-versiculos.js'
+    },
+    { id: 'simbolos', nome: 'Associação de símbolos', cat: 'conhecimento', idades: 'ct', novo: '2026-12',
+      desc: 'O cordeiro, a pomba, o arco-íris, a videira: ligue cada símbolo da Bíblia ao que ele quer dizer.', refs: 'Gênesis 9 · João 1–15 · Efésios 6', arquivo: 'js/jogos/simbolos.js'
+    },
     { id: 'at-nt', nome: 'Antigo ou Novo Testamento?', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Arraste cada história para o lado certo da Bíblia: antes de Jesus ou depois que ele veio?', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/at-nt.js'
     },

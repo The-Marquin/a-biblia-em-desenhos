@@ -106,7 +106,7 @@ Plano aprovado pelo dono em 22/12/2026, em 4 partes:
   - "encontre na cena" pelo teclado;
   - desenhos decorativos fora do leitor de tela;
   - "reduzir animações" do aparelho.
-- ⬜ Parte 3, v86: C15 Memória de versículos e C10 Associação de símbolos (modos do Ligue os pares). Pôr o GAME_CATALOG em dia.
+- ✅ Parte 3, v86: C15 Memória de versículos (`js/jogos/memoria-versiculos.js`) e C10 Associação de símbolos (`js/jogos/simbolos.js`), jogos próprios no `Painel.ligar`, com atalho no Ligue os pares. GAME_CATALOG em dia: os 125 itens resolvidos.
 - ⬜ Parte 4, v87: trilhas por tema e por data (Natal, Páscoa, Criação, Jesus, pequenos), com progresso, certificado e modo apresentação. Só com os jogos que já existem.
 
 ## Fora do plano (decidido)
