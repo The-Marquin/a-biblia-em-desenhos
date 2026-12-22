@@ -1661,7 +1661,7 @@ Object.assign(TRAD.en, {
   "Gaza": "Gaza",
   "Naamã": "Naaman",
   "Conhecedor dos caminhos": "Knower of the paths",
-  "Complete as 9 Trilhas por tema.": "Complete the 9 theme trails.",
+  "Complete as 10 Trilhas por tema.": "Complete the 10 theme trails.",
   "Débora, a juíza": "Deborah, the judge",
   "Quarenta": "Forty",
   "O arco": "The bow",
@@ -1701,7 +1701,17 @@ Object.assign(TRAD.en, {
   "Vida de novo": "Life again",
   "Complete a aventura de Lázaro.": "Complete the adventure of Lazarus.",
   "Coração ardendo": "Burning heart",
-  "Complete O caminho de Emaús.": "Complete The road to Emmaus."
+  "Complete O caminho de Emaús.": "Complete The road to Emmaus.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship and a trail for little ones: the site’s activities in sequence, with progress and a certificate.",
+  "Emaús": "Emmaus",
+  "Cléopas": "Cleopas",
+  "Êxodo, Levítico, Números, Deuteronômio": "Exodus, Leviticus, Numbers, Deuteronomy",
+  "Josué, Juízes, Rute": "Joshua, Judges, Ruth",
+  "1 e 2 Samuel, 1 e 2 Reis, 1 e 2 Crônicas, Salmos, Provérbios": "1 and 2 Samuel, 1 and 2 Kings, 1 and 2 Chronicles, Psalms, Proverbs",
+  "Isaías a Malaquias (e 1 e 2 Reis)": "Isaiah to Malachi (and 1 and 2 Kings)",
+  "Daniel, Ester, Esdras, Neemias, Lamentações, Ezequiel, Malaquias": "Daniel, Esther, Ezra, Nehemiah, Lamentations, Ezekiel, Malachi",
+  "Mateus, Marcos, Lucas, João": "Matthew, Mark, Luke, John",
+  "Atos, Cartas, Apocalipse": "Acts, Letters, Revelation"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Official site address: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

@@ -76,7 +76,7 @@ Jogos.registrar('debora', (() => {
         sub: T('O cântico de Débora'), titulo: T('Monte o começo do cântico'), texto: T('Naquele dia, Débora e Baraque cantaram para agradecer a Deus. Toque nas partes na ordem certa.'),
         partes: nv === 0 ? [T('O povo se ofereceu'), T('de boa vontade.'), T('Louvem o Senhor!')] : [T('Os chefes tomaram a frente,'), T('o povo se ofereceu'), T('de boa vontade.'), T('Louvem o Senhor!')] });
       if (!c.vivo()) return;
-      if (window.Progresso) Progresso.personagem('debora');
+      if (window.Progresso) { Progresso.personagem('debora'); Progresso.lugar('Monte Tabor'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: FESTA + D.sol(60, 44, 20) + g(150, 194, DEBORA(1.1, 'cima')) + g(92, 192, POVO(0, .8, 'cima')) + g(208, 192, POVO(1, .8, 'cima')),
         titulo: T('Quarenta anos de paz'), texto: T('Débora ouviu a Deus e encorajou os outros a obedecer. Com ela ao lado, Baraque teve coragem. Nós também podemos animar alguém a confiar em Deus.'),
         verso: T('Os que te amam sejam como o sol quando se levanta na sua força.'), ref: 'Juízes 5:31', deNovo: () => iniciar(el, c) });

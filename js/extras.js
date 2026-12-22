@@ -102,7 +102,7 @@
       if (link.charAt(0) === '#') bt = '<a class="btn mini" href="' + link + '">' + esc(T('Assistir aqui no site')) + '</a>';
       else if (link) bt = '<a class="btn mini verde" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(T('Assistir de graça')) + '</a>';
       else bt = '<a class="btn mini clara" href="https://www.justwatch.com/' + BUSCA[L] + '?q=' + encodeURIComponent(L === 'pt' ? f[0] : f[1]) + '" target="_blank" rel="noopener">' + esc(T('Onde assistir')) + '</a>';
-      return '<article class="filme" data-orig="' + esc(f[1]) + '" style="--c:' + ({ c: '#ffc83a', j: '#8b5aa8', f: '#3aa6dd' }[f[3]]) + '">' +
+      return '<article class="filme" data-orig="' + esc(f[1]) + '" style="--c:' + ({ c: '#ffc83a', j: '#c9a3e6', f: '#3aa6dd' }[f[3]]) + '">' +
         '<div class="filme-ico" aria-hidden="true">' + (f[6] ? '📺' : '🎬') + '</div>' +
         '<div class="filme-txt"><h3>' + esc(titulo(f)) + '</h3>' +
         '<p class="filme-info"><span class="filme-para">' + esc(T(PARA[f[3]])) + '</span> ' + esc(T(f[6] ? 'Série' : 'Filme')) + ' · ' + f[2] + (L === 'pt' && f[1] !== f[0] ? ' · <i>' + esc(f[1]) + '</i>' : '') + '</p>' +

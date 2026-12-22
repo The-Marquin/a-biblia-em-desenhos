@@ -12,7 +12,7 @@ var CATALOGO = (function () {
       desc: 'Viaje pela Bíblia de Gênesis a Atos com o seu explorador: um capítulo de cada vez, com histórias, jogos e selos.', refs: 'Gênesis 1 · Atos 28', arquivo: 'js/jogos/jornada.js', motores: ['js/nucleo/explorador.js'],
     },
     { id: 'trilhas', nome: 'Trilhas por tema', cat: 'aventuras', idades: 'pct', novo: '2026-12',
-      desc: 'Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.', refs: 'Gênesis 1 · Lucas 2 · Mateus 28', arquivo: 'js/jogos/trilhas.js'
+      desc: 'Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.', refs: 'Gênesis 1 · Lucas 2 · Mateus 28', arquivo: 'js/jogos/trilhas.js'
     },
     { id: 'aventura', nome: 'Aventura no tempo de Jesus', cat: 'aventuras', idades: 'ct', destaque: true, novo: '2026-12',
       desc: 'Ande por Belém, Nazaré, o rio Jordão, o mar da Galileia e Jerusalém. Em Belém, ajude os pastores e os magos. Em cada lugar, um guia conta a história e você enfrenta provas: perguntas, versículos, coisas para juntar e a ordem dos acontecimentos.',
@@ -333,11 +333,11 @@ var CATEGORIAS = [
 ];
 
 /* nomes dos personagens do álbum (as fichas completas e o passaporte ficam em js/nucleo/meu-progresso.js) */
-/* em ordem bíblica: os 18 primeiros são do Antigo Testamento (ALBUM_AT) */
-var ALBUM = [['adao-eva', 'Adão e Eva'], ['noe', 'Noé'], ['abraao', 'Abraão'], ['jaco', 'Jacó'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['josue', 'Josué'], ['gideao', 'Gideão'], ['rute', 'Rute'], ['samuel', 'Samuel'], ['davi', 'Davi'], ['salomao', 'Salomão'], ['elias', 'Elias'], ['naama', 'Naamã'], ['jonas', 'Jonas'], ['daniel', 'Daniel'], ['ester', 'Ester'], ['neemias', 'Neemias'],
-  ['jose', 'José de Nazaré'], ['pastores', 'Os pastores'], ['magos', 'Os magos'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['doze', 'Os doze apóstolos'], ['menino', 'O menino do lanche'], ['zaqueu', 'Zaqueu'], ['maria-madalena', 'Maria Madalena'], ['jesus', 'Jesus'], ['filipe', 'Filipe'], ['paulo', 'Paulo']]
+/* em ordem bíblica: os 21 primeiros são do Antigo Testamento (ALBUM_AT) */
+var ALBUM = [['adao-eva', 'Adão e Eva'], ['noe', 'Noé'], ['abraao', 'Abraão'], ['jaco', 'Jacó'], ['jose-egito', 'José do Egito'], ['moises', 'Moisés'], ['josue', 'Josué'], ['debora', 'Débora'], ['gideao', 'Gideão'], ['rute', 'Rute'], ['samuel', 'Samuel'], ['davi', 'Davi'], ['jonatas', 'Jônatas'], ['salomao', 'Salomão'], ['elias', 'Elias'], ['eliseu', 'Eliseu'], ['naama', 'Naamã'], ['jonas', 'Jonas'], ['daniel', 'Daniel'], ['ester', 'Ester'], ['neemias', 'Neemias'],
+  ['jose', 'José de Nazaré'], ['pastores', 'Os pastores'], ['magos', 'Os magos'], ['joao-batista', 'João Batista'], ['pedro', 'Pedro'], ['doze', 'Os doze apóstolos'], ['samaritana', 'A mulher samaritana'], ['menino', 'O menino do lanche'], ['zaqueu', 'Zaqueu'], ['lazaro', 'Lázaro'], ['maria-madalena', 'Maria Madalena'], ['cleopas', 'Cléopas'], ['jesus', 'Jesus'], ['filipe', 'Filipe'], ['paulo', 'Paulo']]
   .map(function (a) { return { id: a[0], nome: a[1] }; });
-var ALBUM_AT = 18;
+var ALBUM_AT = 21;
 
 /* as conquistas ficam em js/nucleo/conquistas.js (carregado depois) */
 

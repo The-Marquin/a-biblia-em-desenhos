@@ -79,7 +79,7 @@ Jogos.registrar('emaus', (() => {
         opcoes: [T('Voltaram na mesma hora para Jerusalém'), T('Foram dormir'), T('Guardaram segredo')], certa: 0, ref: 'Lucas 24:32-33',
         explica: T('Mesmo cansados, andaram os onze quilômetros de volta. Uma notícia tão boa não podia esperar!') });
       if (!c.vivo()) return;
-      if (window.Progresso) Progresso.personagem('cleopas');
+      if (window.Progresso) { Progresso.personagem('cleopas'); Progresso.lugar('Emaús'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: SALA + g(134, 192, CLEOPAS(1.18, 'cima')) + g(186, 193, AMIGO(1.14, 'cima')) + g(42, 192, ONZE(0, 1.02, 'cima')) + g(86, 192, ONZE(1, .98, 'abertos')) + g(236, 192, ONZE(2, 1, 'abertos')) + g(282, 192, ONZE(3, 1.02, 'cima')),
         titulo: T('Jesus está vivo!'), texto: T('Os dois contaram tudo aos onze, que também tinham uma notícia: o Senhor tinha aparecido a Simão. Jesus caminha conosco, mesmo quando não percebemos.'),
         verso: T('É verdade! O Senhor ressuscitou!'), ref: 'Lucas 24:34', deNovo: () => iniciar(el, c) });

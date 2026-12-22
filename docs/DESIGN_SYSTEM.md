@@ -13,7 +13,7 @@ O tema segue o aparelho (claro ou escuro) com `light-dark()`.
 | `--ink` | `#22303c` | `#f3ead8` | texto |
 | `--soft` | `#56636e` | `#b4c0ca` | texto secundário |
 | `--line` | `#22303c` | | contorno grosso (marca do site) |
-| `--sky` / `--sky-d` | `#2f9be0` | | cabeçalho, links |
+| `--sky` / `--sky-d` | `#2f9be0` | | detalhes (não usar com texto branco: contraste 3:1). O cabeçalho usa `#1f78b8` |
 | `--gold` | `#ffc83a` | | destaque, botão principal, barras de rolagem |
 | `--coral` | `#e8503a` | | alerta, "novo" (fundo de desenho, borda) |
 | `--coral-t` | `#c4381f` | `#ff7a63` | **texto** em coral (contraste 4.5:1 nos dois temas) |

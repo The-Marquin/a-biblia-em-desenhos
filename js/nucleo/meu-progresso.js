@@ -7,7 +7,8 @@ var LUGARES = [
   ['Monte Ararate', 'Gênesis 8:4'], ['Vale de Elá', '1 Samuel 17:2'], ['Nínive', 'Jonas 3:3'],
   ['Egito', 'Gênesis 41:41'], ['Monte Sinai', 'Êxodo 19:2'], ['Atenas', 'Atos 17:22'], ['Roma', 'Atos 28:16'], ['Jericó', 'Josué 6:20'], ['Babilônia', 'Daniel 6:22'],
   ['Harã', 'Gênesis 12:4'], ['Monte Carmelo', '1 Reis 18:38'], ['Susã', 'Ester 4:16'], ['Siló', '1 Samuel 3:3'], ['Fonte de Harode', 'Juízes 7:1'],
-  ['Betel', 'Gênesis 28:19'], ['Gaza', 'Atos 8:26']
+  ['Betel', 'Gênesis 28:19'], ['Gaza', 'Atos 8:26'],
+  ['Monte Tabor', 'Juízes 4:6'], ['Sicar', 'João 4:5'], ['Betânia', 'João 11:1'], ['Emaús', 'Lucas 24:13']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -101,7 +102,25 @@ var FICHAS = [
     ensino: 'Deus pede um coração humilde, que confia e obedece.' },
   { id: 'filipe', nome: 'Filipe', p: { c: '#3a7a8a', b: '#c9a46a', k: 1, h: 0, d: true }, resumo: 'Um dos sete homens escolhidos para servir a igreja de Jerusalém. É chamado de Filipe, o evangelista (não é o apóstolo de mesmo nome).',
     fatos: ['Anunciou Jesus na Samaria', 'Explicou Isaías a um homem da Etiópia e o batizou', 'Tinha quatro filhas que profetizavam'], refs: 'Atos 6:5 · Atos 8 · Atos 21:8-9',
-    ensino: 'Quando Deus nos manda falar com alguém, vale a pena ir, mesmo que seja por uma só pessoa.' }
+    ensino: 'Quando Deus nos manda falar com alguém, vale a pena ir, mesmo que seja por uma só pessoa.' },
+  { id: 'debora', nome: 'Débora', p: { c: '#8a4a6a', b: '#d9b13b', m: 1, v: '#efe0bc', k: 1, h: 1 }, resumo: 'Profetisa e juíza de Israel. O povo ia até ela, debaixo de uma palmeira, para resolver os seus problemas.',
+    fatos: ['Levou a Baraque a mensagem de Deus', 'Foi com ele quando Baraque não quis ir sozinho', 'Cantou louvores a Deus depois da vitória'], refs: 'Juízes 4–5',
+    ensino: 'Deus chama homens e mulheres, e quem ouve a voz dele encoraja os outros.' },
+  { id: 'jonatas', nome: 'Jônatas', p: { c: '#3f6b57', b: '#d9b13b', k: 1, h: 0, d: true }, resumo: 'Filho do rei Saul e o melhor amigo de Davi. Ficou feliz com o que Deus fazia na vida do amigo, sem inveja.',
+    fatos: ['Deu a Davi o seu manto, a espada, o arco e o cinto', 'Avisou Davi do perigo com o sinal das flechas', 'Fez com Davi uma aliança diante do Senhor'], refs: '1 Samuel 18:1-4 · 1 Samuel 20 · 2 Samuel 9',
+    ensino: 'O amigo de verdade é leal e quer o bem do outro.' },
+  { id: 'eliseu', nome: 'Eliseu', p: { c: '#7a6a4a', b: '#4a3a2a', k: 1, h: 3, d: true }, resumo: 'Profeta que seguiu Elias e continuou o trabalho dele em Israel. Por meio dele, Deus ajudou muita gente.',
+    fatos: ['Arava a terra com bois quando Elias o chamou', 'Ajudou uma viúva: Deus multiplicou o azeite dela', 'Mandou Naamã mergulhar sete vezes no rio Jordão'], refs: '1 Reis 19:19-21 · 2 Reis 2–5',
+    ensino: 'Deus se importa com o problema de cada pessoa, em casa e no palácio.' },
+  { id: 'samaritana', nome: 'A mulher samaritana', p: { c: '#d98a3a', b: '#8a3a4a', m: 1, v: '#b5483a', k: 2, h: 1 }, resumo: 'Mulher da cidade de Sicar que encontrou Jesus junto ao poço de Jacó e descobriu que ele é o Messias.',
+    fatos: ['Foi buscar água ao meio-dia', 'Ouviu Jesus falar da água viva', 'Deixou o vaso e chamou a cidade para conhecer Jesus'], refs: 'João 4:1-42',
+    ensino: 'Jesus conhece toda a nossa vida e, mesmo assim, nos recebe com amor.' },
+  { id: 'lazaro', nome: 'Lázaro', p: { c: '#e9dfc6', k: 1, h: 0, d: true }, resumo: 'Irmão de Marta e Maria, da aldeia de Betânia. Era amigo de Jesus, que o chamou de volta à vida.',
+    fatos: ['Ficou doente, e as irmãs mandaram avisar Jesus', 'Estava no túmulo havia quatro dias quando Jesus o chamou', 'Depois, jantou com Jesus em Betânia'], refs: 'João 11:1-44 · João 12:1-2',
+    ensino: 'Jesus chora com quem chora e tem poder até sobre a morte.' },
+  { id: 'cleopas', nome: 'Cléopas', p: { c: '#6b8a5a', b: '#6b4a2c', k: 1, h: 0, d: true }, resumo: 'Discípulo que ia triste para Emaús com um amigo quando Jesus ressuscitado começou a andar com eles.',
+    fatos: ['Não reconheceu Jesus no caminho', 'Convidou Jesus para ficar, porque já era tarde', 'Voltou na mesma hora a Jerusalém para contar que Jesus está vivo'], refs: 'Lucas 24:13-35',
+    ensino: 'Jesus anda com a gente, mesmo quando estamos tristes e não percebemos.' }
 ];
 
 var MeuProgresso = (function () {

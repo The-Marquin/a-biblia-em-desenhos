@@ -2,6 +2,20 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 100 — 22/12/2026
+
+Fase 10, parte 4 (última): as histórias novas entram em todo o site, e uma revisão geral.
+
+- **Grande Jornada Bíblica** com 32 capítulos: entraram Débora, Davi e Jônatas, o azeite da viúva, a mulher samaritana, Lázaro e o caminho de Emaús.
+- **Álbum** com 36 personagens: Débora, Jônatas, Eliseu, a mulher samaritana, Lázaro e Cléopas.
+- **Passaporte e mapa** com 26 lugares: Monte Tabor, Sicar, Betânia e Emaús. Quem já terminou uma dessas histórias ganha o carimbo ao abrir a Jornada.
+- **Trilha da amizade**: Rute, Davi e Jônatas, Lázaro, Emaús e um cartão para um amigo. Agora são 10 trilhas.
+- **Revisão geral, agora em todas as páginas:**
+  - O menu do topo e as faixas coloridas das partes da história ficaram um pouco mais escuros, para ler melhor.
+  - No tema escuro, os versículos de "Vinda e volta" quase não apareciam. Agora aparecem.
+  - No celular, o botão "Ler esta parte" fica embaixo do texto, em vez de espremer o texto ao lado.
+  - Em inglês, espanhol e francês, os livros de cada parte da história, dois trechos dos Créditos e as referências do álbum e do passaporte apareciam em português. Corrigido.
+
 ## 99 — 22/12/2026
 
 Fase 10, parte 3: três aventuras novas do Novo Testamento. Agora são 97 jogos.

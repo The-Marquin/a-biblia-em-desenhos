@@ -74,6 +74,7 @@ Jogos.registrar('azeite', (() => {
       erros += await Painel.ligar(el, { arte: CASA(true) + VASO(90, 192, 1.5, 'jarro', '#b5673a', true, true) + VASO(150, 194, 1.2, 'tigela', '#c98a52', true) + AZEITONAS(232, 192),
         sub: T('Por que o azeite valia tanto?'), titulo: T('Ligue o uso do azeite ao exemplo'), texto: T('O azeite era feito de azeitonas amassadas e servia para muitas coisas.'), pares: pares.slice(0, [3, 4, 5][nv]) });
       if (!c.vivo()) return;
+      if (window.Progresso) Progresso.personagem('eliseu');
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: CASA(true) + g(160, 178, VIUVA(1.1, 'cima')) + g(112, 186, FILHO(0, .84, 'cima')) + g(206, 186, FILHO(1, .7, 'cima')) + VASO(42, 194, 1, 'jarro', '#b5673a', true, true) + VASO(80, 196, .8, 'pote', '#c98a52', true) + VASO(244, 196, .8, 'bilha', '#a8573a', true) + VASO(284, 195, .9, 'pote', '#c9774a', true),
         titulo: T('A família ficou junta'), texto: T('A dívida foi paga, e os filhos ficaram com a mãe. Deus vê as nossas necessidades e cuida de quem confia nele.'),
         verso: T('O meu Deus suprirá todas as necessidades de vocês.'), ref: 'Filipenses 4:19', deNovo: () => iniciar(el, c) });

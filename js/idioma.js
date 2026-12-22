@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '99';
+  var V = '100';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -82,7 +82,9 @@ var I18N = (function () {
       blocos.forEach(function (el) {
         if (el.closest(SEM)) return;
         var k = norm(el.innerHTML);
-        if (d.html[k]) el.innerHTML = d.html[k];
+        /* algumas frases com negrito ou link estão na lista dos textos */
+        var h = d.html[k] || (k.indexOf('</') > 0 && d.textos[k]);
+        if (h) el.innerHTML = h;
       });
     }
     ATR.forEach(function (a) {
@@ -153,7 +155,7 @@ var I18N = (function () {
     if (vez('partes', window.PARTES)) PARTES.forEach(function (p) {
       var dp = d.partes && d.partes[p.id];
       if (dp) { p.n = dp[0]; p.resumo = dp[1]; }
-      p.livros = ref(p.livros);
+      var lv = t(p.livros); p.livros = lv !== p.livros ? lv : ref(p.livros);
       p.cenas.forEach(function (c) {
         var tt = d.historia && d.historia[c.t];
         var verso = d.versos && d.versos[c.vr];

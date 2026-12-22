@@ -84,7 +84,7 @@ svg { display: block }
 
 /* ---------- topo ---------- */
 .topo {
-  position: sticky; top: 0; z-index: 20; background: var(--sky); color: #fff;
+  position: sticky; top: 0; z-index: 20; background: #1f78b8; color: #fff; /* azul mais escuro: contraste 4.7:1 com o texto branco (v100) */
   border-bottom: 3px solid var(--line); padding: 8px clamp(16px, 5vw, 96px);
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
 }
@@ -138,7 +138,9 @@ svg { display: block }
 .parte-cab .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center }
 .parte-cab h2 { margin: 0 0 .2em; text-shadow: 0 3px 0 rgba(0, 0, 0, .18) }
 .parte-cab p { margin: 0; font-size: 18px }
-.parte-cab .livros { font-weight: 800; opacity: .92; margin-bottom: 6px; font-size: 15px }
+/* no celular o botão fica embaixo, para o texto usar a largura toda */
+@media (max-width: 620px) { .parte-cab .in { grid-template-columns: minmax(0, 1fr); justify-items: start } }
+.parte-cab .livros { display: block; font-weight: 800; margin-bottom: 6px; font-size: 15px }
 .parte-cab .bolhas { position: absolute; inset: 0; pointer-events: none; opacity: .18 }
 .parte-cab .bolhas i { position: absolute; border-radius: 50%; background: #fff; animation: subir 9s linear infinite }
 @keyframes subir { from { transform: translateY(120px) } to { transform: translateY(-260px) } }
@@ -163,7 +165,7 @@ svg { display: block }
 .linha { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 0; border-bottom: 2px dashed color-mix(in srgb, var(--ink) 25%, transparent) }
 .linha:last-child { border-bottom: 0 }
 .linha .seta { font-weight: 800; color: var(--coral-t) }
-.linha button, .promessa button { all: unset; cursor: pointer; font-weight: 800; color: var(--sky-d); text-decoration: underline; text-underline-offset: 3px; border-radius: 6px }
+.linha button, .promessa button { all: unset; cursor: pointer; font-weight: 800; color: light-dark(#1f78b8, #7cc4f2); text-decoration: underline; text-underline-offset: 3px; border-radius: 6px }
 :root:not([data-theme=light]) .linha button { color: light-dark(#1f78b8, #8fd3f3) }
 .linha button:hover, .promessa button:hover { color: var(--coral-t) }
 .linha button:focus-visible, .promessa button:focus-visible { outline: 3px solid var(--gold) }
@@ -786,7 +788,7 @@ body.sem-rolar { overflow: hidden }
 .leitura-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px }
 .leitura-topo small { font-weight: 800; color: var(--soft) }
 .leitura-topo h3 { margin: 0 }
-.leitura h4 { font: 800 20px "Baloo 2", sans-serif; margin: 20px 0 6px; color: var(--sky-d) }
+.leitura h4 { font: 800 20px "Baloo 2", sans-serif; margin: 20px 0 6px; color: light-dark(#1f78b8, #7cc4f2) }
 .leitura .texto-b { font-size: 18px; line-height: 1.75 }
 .leitura .texto-b sup { font-weight: 800; color: var(--soft); margin-right: 3px; font-size: 11px }
 .leitura-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 18px; border-top: 2.5px dashed var(--soft) }
@@ -950,7 +952,7 @@ body.sem-rolar { overflow: hidden }
 .verso-bt { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 10px; width: 100%; padding: 8px 10px; cursor: pointer; border-radius: 12px; font: inherit; line-height: inherit; color: var(--ink) }
 .verso-bt:hover { background: var(--sand2) }
 .verso-bt:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px }
-.verso .num { justify-self: center; align-self: start; min-width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 99px; background: color-mix(in srgb, var(--coral) 14%, transparent); color: var(--coral-t); font: 800 .7em/1 Nunito, sans-serif; margin-top: .15em }
+.verso .num { justify-self: center; align-self: start; min-width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 99px; background: color-mix(in srgb, var(--coral) 14%, transparent); color: light-dark(#b8331b, #ff7a63); font: 800 .7em/1 Nunito, sans-serif; margin-top: .15em }
 .verso.alvo { background: color-mix(in srgb, var(--gold) 38%, transparent); border-color: color-mix(in srgb, var(--gold) 80%, transparent) }
 .verso.sel { background: var(--sand2); border-color: var(--line) }
 .verso.lendo { background: color-mix(in srgb, var(--gold) 55%, transparent) }
@@ -1345,6 +1347,7 @@ html.com-barra .aviso-ytm { bottom: calc(var(--mb-h, 64px) + 12px) }
 .vt-txt b { font: 800 clamp(15px, 2.2vw, 17px)/1.2 "Baloo 2", sans-serif; overflow-wrap: anywhere; hyphens: auto }
 .vt-txt small { color: var(--soft); font-size: 12.5px; font-weight: 700; line-height: 1.2 }
 .vt-est { color: #f0a800; font-size: 15px; letter-spacing: 1px; -webkit-text-stroke: .6px light-dark(#7a5200, transparent) }
+.vt-est:not(:has(i)) { color: light-dark(#7a5200, #f0a800); -webkit-text-stroke: 0 }
 .vt-est i { font-style: normal; color: light-dark(#d9d2c2, #8199b0) }
 .vt-novo { position: absolute; top: 8px; left: 8px; background: #cf3f2b; color: #fff; font-size: 12px; font-weight: 800; padding: 1px 8px; border-radius: 99px; border: 2px solid var(--line) }
 .vt-fav { position: absolute; top: 6px; right: 6px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--line); background: rgba(255, 255, 255, .92); color: #f0a800; font-size: 20px; line-height: 1; cursor: pointer }
@@ -1392,7 +1395,7 @@ html.com-barra .aviso-ytm { bottom: calc(var(--mb-h, 64px) + 12px) }
 .mp-hist span { color: var(--soft); font-size: 14px; font-weight: 700 }
 .mp-ajustes { display: grid; gap: 10px }
 .mp-ajustes label { display: flex; gap: 10px; align-items: flex-start; font-weight: 700 }
-.mp-ajustes input { width: 22px; height: 22px; flex: none; accent-color: #f0a800 }
+.mp-ajustes input { width: 26px; height: 26px; flex: none; accent-color: #f0a800 }
 /* aviso que aparece e some (conquistas, carimbos) */
 .bd-aviso { position: fixed; left: 50%; bottom: calc(18px + var(--mb-h, 0px)); transform: translateX(-50%); z-index: 4000; max-width: calc(100% - 28px); background: #22303c; color: #fff; font-weight: 800; padding: 12px 20px; border-radius: 99px; border: 3px solid var(--gold); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); animation: bd-sobe .35s ease-out; text-align: center }
 .bd-aviso.sai { opacity: 0; transition: opacity .35s }
@@ -1478,3 +1481,8 @@ html.calmo *, html.calmo *::before, html.calmo *::after { animation-duration: .0
 .pl-busca:focus-within { outline: 3px solid var(--gold); outline-offset: 2px }
 /* atalhos do Ligue os pares para as outras atividades de ligar (v86) */
 .pares-mais { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 18px auto 0; text-align: center }
+
+/* texto branco sobre a cor de cada parte: a mesma cor, um pouco mais escura, para dar para ler bem (v100) */
+@supports (color: oklch(from red l c h)) {
+  .parte-cab, .lombada { background: oklch(from var(--c) min(l, .53) c h) }
+}

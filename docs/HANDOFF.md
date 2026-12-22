@@ -4,12 +4,20 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 99. Fase 10 aprovada (4 partes no ROADMAP). Na v99 saiu a Parte 3:
+- **Versão no ar:** 100. Saiu a Parte 4 e **a Fase 10 terminou**:
+  - Jornada: 32 capítulos (novos: debora, jonatas, azeite, samaritana, lazaro, emaus). Capítulo feito agora também dá o carimbo do lugar dele.
+  - Álbum: 36 personagens (`ALBUM_AT = 21`). Passaporte: 26 lugares. Trilhas: 10. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
+  - Mapa: um lugar muito perto de outro usa `m: [lon, lat]` para o carimbo ficar ao lado, com uma linha até o ponto certo (Monte Tabor e Betânia).
+  - Cabeçalho `#1f78b8` (antes `--sky`, contraste 3:1). `.parte-cab` e `.lombada` escurecem a cor da parte com `oklch(from …)`.
+  - `js/idioma.js`: frases com negrito ou link também são achadas na lista `textos`.
+  - "Meu progresso" carrega `js/livros.js`, para traduzir as referências.
+  - O robô só aceita `tema: 'light'` ou `'dark'`. Antes da v100, algumas rodadas foram feitas com um nome errado e só testaram o tema do computador. O tema claro foi conferido inteiro na v100.
+  - Próximo: propor a Fase 11 ao dono.
+- Na v99 saiu a Parte 3:
   - Aventuras novas: `js/jogos/samaritana.js`, `js/jogos/lazaro.js` e `js/jogos/emaus.js` (as três só com o Painel). Total: 97 jogos.
   - Conquistas `agua-viva`, `vida-de-novo`, `coracao-ardendo`; capas em `capas.js`.
   - Os jogos marcam os personagens `samaritana`, `lazaro` e `cleopas`, ainda sem ficha no álbum (Parte 4). Sicar, Betânia e Emaús também não são lugares do passaporte ainda.
   - Robô de revisão mais rápido: dividir `CATALOGO` em quatro abas com `so: [...]`. Com o navegador oculto, os relógios da página ficam lentos.
-  - Próximo: Parte 4 (Jornada, álbum, passaporte, mapa, "Trilha da amizade" e revisão geral), v100.
 - Na v98 saiu a Parte 2:
   - Aventuras novas: `js/jogos/debora.js`, `js/jogos/davi-jonatas.js` e `js/jogos/azeite.js` (cena-busca na rua dos vizinhos). Total: 94 jogos.
   - Conquistas `coragem-de-debora`, `amigo-de-verdade`, `vasilhas-cheias`; capas em `capas.js`.

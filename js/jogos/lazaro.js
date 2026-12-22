@@ -79,7 +79,7 @@ Jogos.registrar('lazaro', (() => {
       erros += await Painel.ligar(el, { arte: BETANIA('gold') + g(100, 194, MARTA(1.08, 'cima')) + g(144, 194, LAZARO(1.12, 'abertos')) + g(188, 194, MARIA(1.04, 'cima')) + g(246, 192, AMIGO(1, .92, 'cima')) + g(284, 192, AMIGO(2, .9, 'cima')),
         sub: T('Naquele dia em Betânia'), titulo: T('Ligue cada um ao que fez'), pares: pares.slice(0, nv === 0 ? 3 : 4) });
       if (!c.vivo()) return;
-      if (window.Progresso) Progresso.personagem('lazaro');
+      if (window.Progresso) { Progresso.personagem('lazaro'); Progresso.lugar('Betânia'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: BETANIA('gold') + D.sol(126, 40, 18) + g(118, 194, JESUS(1.22, 'abertos')) + g(174, 194, LAZARO(1.14, 'cima')) + g(66, 194, MARTA(1.04, 'cima')) + g(224, 194, MARIA(1, 'cima')),
         titulo: T('Jesus é a vida'), texto: T('Tempos depois, o próprio Jesus venceu a morte e ressuscitou. Por isso, quem confia nele tem esperança, mesmo nos dias mais tristes.'),
         verso: T('Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá.'), ref: 'João 11:25', deNovo: () => iniciar(el, c) });

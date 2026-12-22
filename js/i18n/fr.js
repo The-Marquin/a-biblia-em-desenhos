@@ -1661,7 +1661,7 @@ Object.assign(TRAD.fr, {
   "Gaza": "Gaza",
   "Naamã": "Naaman",
   "Conhecedor dos caminhos": "Connaisseur des chemins",
-  "Complete as 9 Trilhas por tema.": "Terminez les 9 parcours par thème.",
+  "Complete as 10 Trilhas por tema.": "Terminez les 10 parcours par thème.",
   "Débora, a juíza": "Débora, la juge",
   "Quarenta": "Quarante",
   "O arco": "L’arc",
@@ -1701,7 +1701,17 @@ Object.assign(TRAD.fr, {
   "Vida de novo": "La vie retrouvée",
   "Complete a aventura de Lázaro.": "Terminez l’aventure de Lazare.",
   "Coração ardendo": "Cœur brûlant",
-  "Complete O caminho de Emaús.": "Terminez Le chemin d’Emmaüs."
+  "Complete O caminho de Emaús.": "Terminez Le chemin d’Emmaüs.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, la Pentecôte, la Création, la vie de Jésus, les héros de la foi, le pardon, les missions, l’amitié et un parcours pour les petits : les activités du site à la suite, avec progression et certificat.",
+  "Emaús": "Emmaüs",
+  "Cléopas": "Cléopas",
+  "Êxodo, Levítico, Números, Deuteronômio": "Exode, Lévitique, Nombres, Deutéronome",
+  "Josué, Juízes, Rute": "Josué, Juges, Ruth",
+  "1 e 2 Samuel, 1 e 2 Reis, 1 e 2 Crônicas, Salmos, Provérbios": "1 et 2 Samuel, 1 et 2 Rois, 1 et 2 Chroniques, Psaumes, Proverbes",
+  "Isaías a Malaquias (e 1 e 2 Reis)": "Ésaïe à Malachie (et 1 et 2 Rois)",
+  "Daniel, Ester, Esdras, Neemias, Lamentações, Ezequiel, Malaquias": "Daniel, Esther, Esdras, Néhémie, Lamentations, Ézéchiel, Malachie",
+  "Mateus, Marcos, Lucas, João": "Matthieu, Marc, Luc, Jean",
+  "Atos, Cartas, Apocalipse": "Actes, Lettres, Apocalypse"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

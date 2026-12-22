@@ -78,14 +78,18 @@ var Mapa = (function () {
     { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura', 'naama'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
     { n: 'Mar da Galileia', p: [35.59, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'acalma-mar', 'pesca', 'parabolas', 'milagres', 'apostolos'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
     { n: 'O monte', p: [35.42, 32.95], s: 1, il: 1, l: 'o', ic: '⛰️', j: ['aventura', 'paes-peixes'], ref: 'João 6:3', t: 'Num monte perto do mar da Galileia, Jesus ensinou o povo e alimentou a multidão.' },
-    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'o', dy: -.25, ic: '🏛️', j: ['aventura', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
+    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'l', dy: .6, ic: '🏛️', j: ['aventura', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
     { n: 'Jericó', p: [35.44, 31.87], s: 1, il: 1, ic: '🎺', j: ['jerico', 'zaqueu', 'jornada'], ref: 'Josué 6:20', t: 'As muralhas de Jericó caíram quando o povo obedeceu a Deus e gritou.' },
     { n: 'Vale de Elá', p: [34.96, 31.69], s: 1, il: 1, l: 'o', ic: '🪨', j: ['davi'], ref: '1 Samuel 17:2', t: 'Neste vale, o jovem Davi venceu o gigante Golias confiando no Senhor.' },
     { n: 'Monte Carmelo', p: [35.05, 32.73], s: 1, il: 1, l: 'o', ic: '🔥', j: ['elias', 'jornada'], ref: '1 Reis 18:38', t: 'No monte Carmelo, Deus respondeu à oração de Elias com fogo do céu.' },
-    { n: 'Siló', p: [35.29, 32.06], s: 1, il: 1, l: 'n', ic: '👂', j: ['samuel', 'jornada'], ref: '1 Samuel 3:3', t: 'Em Siló ficava a casa do Senhor, onde o menino Samuel ouviu Deus chamar o seu nome.' },
+    { n: 'Siló', p: [35.29, 32.06], s: 1, il: 1, l: 'o', ic: '👂', j: ['samuel', 'jornada'], ref: '1 Samuel 3:3', t: 'Em Siló ficava a casa do Senhor, onde o menino Samuel ouviu Deus chamar o seu nome.' },
     { n: 'Fonte de Harode', p: [35.38, 32.55], s: 1, il: 1, l: 'l', ic: '🏺', j: ['gideao', 'jornada'], ref: 'Juízes 7:1', t: 'Junto à fonte de Harode, Deus escolheu os trezentos homens de Gideão.' },
     { n: 'Betel', p: [35.22, 31.93], s: 1, il: 1, l: 'o', dy: -.35, ic: '🪜', j: ['jaco', 'jornada'], ref: 'Gênesis 28:19', t: 'Em Betel, Jacó sonhou com uma escada até o céu, e Deus prometeu estar com ele.' },
     { n: 'Gaza', p: [34.46, 31.5], s: 1, il: 1, l: 's', ic: '📜', j: ['filipe', 'jornada'], ref: 'Atos 8:26', t: 'Na estrada de Jerusalém a Gaza, Filipe falou de Jesus a um homem da Etiópia.' },
+    { n: 'Monte Tabor', p: [35.39, 32.69], m: [35.52, 32.68], s: 1, il: 1, ic: '🌴', j: ['debora', 'jornada'], ref: 'Juízes 4:6', t: 'Baraque reuniu dez mil homens no monte Tabor, e Débora foi com ele. Deus deu a vitória a Israel.' },
+    { n: 'Sicar', p: [35.28, 32.21], s: 1, il: 1, ic: '⛲', j: ['samaritana', 'jornada'], ref: 'João 4:5', t: 'Perto de Sicar ficava o poço de Jacó, onde Jesus falou da água viva a uma mulher de Samaria.' },
+    { n: 'Betânia', p: [35.26, 31.77], m: [35.37, 31.63], s: 1, il: 1, ic: '🌅', j: ['lazaro', 'jornada'], ref: 'João 11:1', t: 'Em Betânia moravam Marta, Maria e Lázaro, amigos de Jesus. Ali Jesus chamou Lázaro para fora do túmulo.' },
+    { n: 'Emaús', p: [34.99, 31.84], s: 1, il: 1, l: 'o', dy: .15, ic: '🥖', j: ['emaus', 'jornada'], ref: 'Lucas 24:13', t: 'No caminho de Emaús, Jesus ressuscitado andou com dois discípulos, que o reconheceram ao partir o pão. O lugar exato da aldeia não é conhecido.' },
     { n: 'Monte Ararate', p: [44.3, 39.7], s: 1, l: 'n', ic: '🌈', j: ['missao-noe'], ref: 'Gênesis 8:4', t: 'Depois do dilúvio, a arca de Noé parou sobre os montes de Ararate.' },
     { n: 'Nínive', p: [43.15, 36.36], s: 1, ic: '🐋', j: ['jonas'], ref: 'Jonas 3:3', t: 'Jonas pregou em Nínive, a grande cidade, e o povo se arrependeu.' },
     { n: 'Babilônia', p: [44.42, 32.54], s: 1, l: 'n', ic: '🦁', j: ['daniel', 'jornada'], ref: 'Daniel 1:1', t: 'Na Babilônia, Daniel orava a Deus, e Deus o livrou da cova dos leões.' },
@@ -107,7 +111,7 @@ var Mapa = (function () {
   /* nomes de regiões, mares e rios (só enfeite) */
   var NOMES = {
     mundo: [['Mar Grande', 20, 34.3], ['Mar Vermelho', 36.4, 24.6], ['Rio Nilo', 29.6, 27.6], ['Rio Eufrates', 39.3, 34.9], ['Rio Tigre', 44.3, 35.3], ['Mesopotâmia', 41.7, 35.75], ['Ásia Menor', 32.2, 38.9], ['Grécia', 21.4, 39.9], ['Itália', 15.4, 41.25], ['Deserto da Arábia', 41.5, 27]],
-    israel: [['Mar Grande', 34.15, 32.4], ['Mar Morto', 35.92, 31.25], ['Samaria', 35.2, 32.3], ['Judeia', 34.98, 31.35], ['Galileia', 35.25, 33.12]]
+    israel: [['Mar Grande', 34.15, 32.4], ['Mar Morto', 35.92, 31.25], ['Samaria', 35.1, 32.38], ['Judeia', 34.98, 31.35], ['Galileia', 35.25, 33.12]]
   };
   /* uma terra de Israel só, no mapa inteiro (os lugares ficam muito juntos) */
   var ISRAEL = { n: 'Terra de Israel', p: [35.3, 31.95], grupo: 1, ic: '🔍' };
@@ -151,11 +155,13 @@ var Mapa = (function () {
     /* lugares */
     var ultimo = tem.length ? tem[tem.length - 1] : null, posEx = null;
     visiveis(vid).forEach(function (l) {
-      var q = xy(v, l.p), e = estadoDe(l, tem), sel = estado.sel === l.n, nome = T(l.n);
+      var q = xy(v, l.m || l.p), e = estadoDe(l, tem), sel = estado.sel === l.n, nome = T(l.n);
       var rr = l.s || l.grupo ? R : R * .45;
       var rot = nome + (l.grupo ? ' · ' + T('{n} de {t} carimbos', { n: e.n, t: e.de }) : l.s === 1 ? ' · ' + T(e.tem ? 'Carimbado' : 'Ainda não visitado') : l.s === 2 ? ' · ' + T('Em breve na Jornada') : '');
       var lado = l.l || 'l', tx = q[0] + (l.dx || 0) * F + (lado === 'l' ? rr + F * .3 : lado === 'o' ? -rr - F * .3 : 0), ty = q[1] + (l.dy || 0) * F + (lado === 'n' ? -rr - F * .35 : lado === 's' ? rr + F * .95 : F * .35);
       var cor = e.tem ? '#c0392b' : l.s === 2 ? '#bdb3a0' : '#fffaf0';
+      /* lugar muito perto de outro: o carimbo fica ao lado, com uma linha até o ponto certo */
+      if (l.m) { var c0 = xy(v, l.p); s += '<path d="M' + c0.join(' ') + ' L' + q.join(' ') + '" stroke="#22303c" stroke-width="' + r1(R * .14) + '"/><circle cx="' + c0[0] + '" cy="' + c0[1] + '" r="' + r1(R * .28) + '" fill="#22303c"/>'; }
       s += '<g class="mapa-l' + (sel ? ' sel' : '') + '" tabindex="0" role="button" aria-label="' + esc(rot) + '" data-l="' + esc(l.n) + '">' +
         '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + r1(rr + F * .55) + '" fill="transparent"/>' +
         (sel ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + r1(rr * 1.45) + '" fill="none" stroke="#ffc83a" stroke-width="' + r1(R * .3) + '"/>' : '') +

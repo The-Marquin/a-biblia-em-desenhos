@@ -15,6 +15,8 @@ var Revisao = (function () {
   function cor(s) {
     var k = s.match(/color\(srgb ([^)]+)\)/); /* color-mix() chega assim */
     if (k) { var q = k[1].split(/[ \/]+/).filter(Boolean).map(Number); return [q[0] * 255, q[1] * 255, q[2] * 255, q.length > 3 ? q[3] : 1]; }
+    /* oklch() e parecidos: o canvas converte para rgb */
+    if (/^okl|^lab|^lch/.test(s)) { var x = cor.tela || (cor.tela = document.createElement('canvas').getContext('2d', { willReadFrequently: true })); x.clearRect(0, 0, 1, 1); x.fillStyle = s; x.fillRect(0, 0, 1, 1); var d = x.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; }
     var m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
   function lum(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
   function mistura(a, b) { var k = a[3]; return [a[0] * k + b[0] * (1 - k), a[1] * k + b[1] * (1 - k), a[2] * k + b[2] * (1 - k), 1]; }
@@ -103,6 +105,7 @@ var Revisao = (function () {
 
   async function rodar(op) {
     op = op || {};
+    if (op.tema && op.tema !== 'light' && op.tema !== 'dark') throw new Error('tema: use "light" ou "dark"');
     if (op.tema) document.documentElement.dataset.theme = op.tema; /* 'light' ou 'dark': força o tema durante a revisão */
     var W = document.documentElement.clientWidth, lingua = (window.I18N && I18N.lingua && I18N.lingua()) || document.documentElement.lang.slice(0, 2) || 'pt';
     var achados = [], erros = [], passos = op.passos == null ? 2 : op.passos;

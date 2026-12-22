@@ -10,7 +10,7 @@
 
 | O quê | Limite | Hoje |
 |---|---|---|
-| JS da página de Atividades antes de abrir um jogo | 120 KB (arquivos sem compactar) | v97: ~111 KB (`explorador.js` só carrega para quem já criou um). v96: ~117 KB. v84: ~106 KB. `js/desenhos.js`, `js/nucleo/conquistas.js` e as capas carregam depois que a vitrine aparece. v83 tinha chegado a ~142 KB. v60: ~107 KB. As capas desenhadas (~12 KB) saíram do catálogo e carregam depois da vitrine aparecer (`js/nucleo/capas.js`); antes delas, cada capa mostra a cor da categoria. v58: ~115 KB. Antes da Fase 1: ~430 KB. "Meu progresso" e cada jogo carregam à parte. |
+| JS da página de Atividades antes de abrir um jogo | 120 KB (arquivos sem compactar) | v100: ~113 KB. v97: ~111 KB (`explorador.js` só carrega para quem já criou um). v96: ~117 KB. v84: ~106 KB. `js/desenhos.js`, `js/nucleo/conquistas.js` e as capas carregam depois que a vitrine aparece. v83 tinha chegado a ~142 KB. v60: ~107 KB. As capas desenhadas (~12 KB) saíram do catálogo e carregam depois da vitrine aparecer (`js/nucleo/capas.js`); antes delas, cada capa mostra a cor da categoria. v58: ~115 KB. Antes da Fase 1: ~430 KB. "Meu progresso" e cada jogo carregam à parte. |
 | Um minijogo (código + dados) | 60 KB | jogos atuais: 12–40 KB |
 | Uma aventura (carga inicial) | 150 KB | Aventura no tempo de Jesus: 40 KB |
 | Imagens por jogo | 0 (SVG gerado) | 0 |

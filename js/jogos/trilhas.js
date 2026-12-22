@@ -82,7 +82,15 @@ Jogos.registrar('trilhas', (() => {
         ['pentecostes', 'Gente de muitos povos ouviu falar das grandezas de Deus na sua própria língua.'],
         ['filipe', 'Filipe anunciou Jesus a um homem da Etiópia, no caminho de volta para casa.'],
         ['paulo', 'Viaje com Paulo por mar e por terra para anunciar Jesus.'],
-        ['cartoes', 'Faça um cartão com um versículo para dar a alguém que ainda não conhece Jesus.']] }
+        ['cartoes', 'Faça um cartão com um versículo para dar a alguém que ainda não conhece Jesus.']] },
+    { id: 'amizade', t: 'Trilha da amizade', ic: '💛', ref: 'Provérbios 17:17', verso: 'O amigo ama em todo o tempo, e na angústia nasce o irmão.',
+      x: 'Amigos leais da Bíblia e Jesus, o melhor amigo de todos.',
+      passos: [
+        ['rute', 'Rute não deixou Noemi sozinha. Ajude-a a recolher as espigas.'],
+        ['davi-jonatas', 'Jônatas protegeu Davi do perigo. Dê o sinal das flechas.'],
+        ['lazaro', 'Marta, Maria e Lázaro eram amigos de Jesus. Veja o que ele fez por essa família.'],
+        ['emaus', 'Dois amigos caminhavam tristes, e Jesus foi andar com eles.'],
+        ['cartoes', 'Faça um cartão para dizer a um amigo que você ora por ele.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

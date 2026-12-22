@@ -25,12 +25,16 @@
       q: [['Quem liderou o povo de Israel em Jericó?', 'Josué', 'Moisés', 'Sansão'],
         ['Quantos dias o povo marchou ao redor de Jericó?', 'Sete dias', 'Um dia', 'Quarenta dias'],
         ['O que aconteceu quando as trombetas tocaram e o povo gritou?', 'As muralhas caíram', 'Começou a chover', 'O rio secou']] },
+    { id: 'debora', pers: 'debora', t: 'Débora, a juíza', ic: '🌴', jogos: ['debora'], cena: 'Débora, a juíza', ref: 'Juízes 4:14', lugar: 'Monte Tabor',
+      x: 'Débora julgava o povo debaixo de uma palmeira. Ela levou a mensagem de Deus a Baraque, e Deus libertou Israel.' },
     { id: 'gideao', pers: 'gideao', t: 'Gideão e os trezentos', ic: '🏺', jogos: ['gideao'], cena: 'Gideão e os trezentos', ref: 'Juízes 7:20', lugar: 'Fonte de Harode',
       x: 'No tempo dos juízes, Deus escolheu Gideão e mostrou que a vitória vem dele, e não do tamanho do exército.' },
     { id: 'samuel', pers: 'samuel', t: 'O menino Samuel', ic: '👂', jogos: ['samuel'], cena: 'O menino Samuel', ref: '1 Samuel 3:10', lugar: 'Siló',
       x: 'Na casa do Senhor em Siló, Deus chamou o menino Samuel de noite, e ele aprendeu a ouvir a voz de Deus.' },
     { id: 'davi', pers: 'davi', t: 'Davi e o gigante', ic: '🪨', jogos: ['davi'], cena: 'Davi e Golias', ref: '1 Samuel 17:45', lugar: 'Vale de Elá',
       x: 'O jovem pastor Davi enfrentou o gigante Golias confiando no nome do Senhor.' },
+    { id: 'jonatas', pers: 'jonatas', t: 'Davi e Jônatas', ic: '🏹', jogos: ['davi-jonatas'], cena: 'Davi e Jônatas', ref: '1 Samuel 20:42',
+      x: 'Jônatas era filho do rei Saul e amava Davi como a si mesmo. Os dois fizeram uma promessa de amizade diante de Deus.' },
     { id: 'salomao', pers: 'salomao', t: 'A sabedoria de Salomão', ic: '⚖️', jogos: ['salomao'], cena: 'Salomão e o templo', ref: '1 Reis 3:9', lugar: 'Jerusalém',
       x: 'O rei Salomão, filho de Davi, podia pedir qualquer coisa a Deus. Ele pediu um coração sábio para cuidar do povo.' },
     { id: 'elias', pers: 'elias', jogos: ['elias'], t: 'Elias e o fogo do céu', ic: '🔥', cenas: ['Elias e o fogo do céu', 'O carro de fogo'], ref: '1 Reis 18:38', lugar: 'Monte Carmelo',
@@ -38,6 +42,8 @@
       q: [['Onde Elias desafiou os profetas de Baal?', 'No monte Carmelo', 'No mar Vermelho', 'Em Belém'],
         ['Como Deus respondeu à oração de Elias?', 'Mandou fogo do céu', 'Mandou um terremoto', 'Ficou em silêncio'],
         ['Como Elias foi levado ao céu?', 'Num redemoinho, com um carro de fogo', 'Num barco', 'Num camelo']] },
+    { id: 'azeite', pers: 'eliseu', t: 'O azeite da viúva', ic: '🪔', jogos: ['azeite'], ref: '2 Reis 4:6',
+      x: 'Uma viúva não tinha como pagar uma dívida e pediu ajuda ao profeta Eliseu. Deus fez o pouco azeite dela encher todas as vasilhas.' },
     { id: 'naama', pers: 'naama', t: 'Naamã e Eliseu', ic: '💧', jogos: ['naama'], ref: '2 Reis 5:14', lugar: 'Rio Jordão',
       x: 'Eliseu continuou o trabalho de Elias. Por meio dele, Deus curou Naamã, um comandante da Síria, no rio Jordão.' },
     { id: 'jonas', pers: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
@@ -54,6 +60,8 @@
         ['Ester arriscou a vida para salvar quem?', 'O seu povo', 'Só a si mesma', 'Os soldados do rei']] },
     { id: 'jesus', t: 'Jesus, o Salvador', ic: '⭐', jogos: ['aventura'], cena: 'Nasce Jesus', ref: 'Lucas 2:11', lugar: 'Belém',
       x: 'Deus cumpriu a promessa: Jesus, o Salvador, nasceu em Belém. Acompanhe a vida dele, da manjedoura ao túmulo vazio.' },
+    { id: 'samaritana', pers: 'samaritana', t: 'A mulher samaritana', ic: '⛲', jogos: ['samaritana'], cena: 'A mulher junto ao poço', ref: 'João 4:14', lugar: 'Sicar',
+      x: 'Cansado da viagem, Jesus pediu água a uma mulher de Samaria. Ele lhe ofereceu a água viva, e ela chamou a cidade toda.' },
     { id: 'milagres', t: 'Os milagres de Jesus', ic: '🐟', jogos: ['pesca', 'paes-peixes'], cena: 'Pães e peixes para todos', ref: 'João 6:11', lugar: 'Mar da Galileia',
       x: 'Jesus encheu as redes dos pescadores e multiplicou cinco pães e dois peixes. Nada é impossível para ele.' },
     { id: 'tempestade', t: 'Jesus acalma a tempestade', ic: '⛈️', jogos: ['acalma-mar'], cena: 'Jesus acalma a tempestade', ref: 'Marcos 4:39', lugar: 'Mar da Galileia',
@@ -64,11 +72,15 @@
       x: 'Jesus contou a história de um filho que foi embora e gastou tudo, e de um pai que correu para abraçá-lo na volta.' },
     { id: 'zaqueu', pers: 'zaqueu', t: 'Zaqueu encontra Jesus', ic: '🌳', jogos: ['zaqueu'], cena: 'Zaqueu na árvore', ref: 'Lucas 19:10', lugar: 'Jericó',
       x: 'Em Jericó, Zaqueu subiu numa árvore para ver Jesus, mas foi Jesus quem foi procurar Zaqueu.' },
+    { id: 'lazaro', pers: 'lazaro', t: 'Lázaro volta a viver', ic: '🌅', jogos: ['lazaro'], cena: 'Lázaro, sai para fora', ref: 'João 11:25', lugar: 'Betânia',
+      x: 'Em Betânia, Jesus chorou com os amigos e chamou Lázaro para fora do túmulo. Ele é a ressurreição e a vida.' },
     { id: 'cruz', pers: 'maria-madalena', jogos: ['ressurreicao'], t: 'A cruz e a ressurreição', ic: '✝️', cenas: ['A cruz', 'Ele ressuscitou!'], ref: 'Lucas 24:6', lugar: 'Jerusalém',
       x: 'Jesus deu a sua vida na cruz por nós. Mas a história não terminou ali: no terceiro dia, o túmulo estava vazio!',
       q: [['Por que Jesus morreu na cruz?', 'Para nos salvar dos nossos pecados', 'Porque não tinha amigos', 'Porque perdeu uma batalha'],
         ['Em que dia Jesus ressuscitou?', 'No terceiro dia', 'No mesmo dia', 'Depois de um ano'],
         ['O que as mulheres encontraram no túmulo?', 'O túmulo vazio e um anjo', 'Uma porta trancada', 'Uma grande festa']] },
+    { id: 'emaus', pers: 'cleopas', t: 'O caminho de Emaús', ic: '🥖', jogos: ['emaus'], ref: 'Lucas 24:32', lugar: 'Emaús',
+      x: 'No dia da ressurreição, Jesus andou com dois amigos tristes e lhes explicou as Escrituras. Eles o reconheceram ao partir o pão.' },
     { id: 'igreja', pers: 'pedro', t: 'A igreja nasce', ic: '🕊️', jogos: ['pentecostes', 'pedro-anjo'], cena: 'Pentecostes', ref: 'Atos 2:4', lugar: 'Jerusalém',
       x: 'O Espírito Santo desceu no dia de Pentecostes, e a igreja começou em Jerusalém. Quando Pedro foi preso, a igreja orou, e Deus mandou um anjo.' },
     { id: 'filipe', pers: 'filipe', t: 'Filipe e o etíope', ic: '📜', jogos: ['filipe'], ref: 'Atos 8:35', lugar: 'Gaza',
@@ -159,8 +171,8 @@
         CAPS.forEach(function (x) { if (feito(x) && estado.vistos.indexOf(x.id) < 0) estado.vistos.push(x.id); });
         estado.ja = true;
         guardar();
-        /* cada capítulo feito vale uma marca (para as conquistas) e o personagem dele no álbum */
-        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); });
+        /* cada capítulo feito vale uma marca (para as conquistas), o personagem no álbum e o carimbo no passaporte */
+        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); if (x.lugar) P.lugar(x.lugar); });
         if (a >= DE && !(P.jogo('jornada') || {}).vezes) P.concluir('jornada', { estrelas: 3 });
         if (chegou && !parado) setTimeout(function () { if (parado) return; c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(140); }, 700);
       }

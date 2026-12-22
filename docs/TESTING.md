@@ -58,6 +58,7 @@ await BD.script('ferramentas/teste/revisao.js'); const r = await Revisao.rodar({
 ```
 
 - Rode nas larguras 360, 768 e 1280 e nos dois temas (`tema: 'light'` e `tema: 'dark'`). Para os outros idiomas, troque `bd-lingua` e recarregue.
+- As outras páginas (início, professores, créditos, Meu progresso) também podem ser olhadas: carregue `revisao.js` e chame `Revisao.olhar(document.body, innerWidth, 'fr', lista, 'inicio', 0)`. Na abertura da página inicial, o aviso de contraste é falso: o robô não enxerga o desenho atrás do texto.
 - Uma rodada leva uns 2 minutos e meio. Use `{ so: ['id'] }` para um jogo só.
 - O robô grava progresso de teste: faça uma cópia do `localStorage` antes e devolva depois.
 - Falsos alarmes conhecidos:

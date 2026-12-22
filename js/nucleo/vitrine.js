@@ -251,7 +251,8 @@
     var el = $('#mp-app');
     if (window.MeuProgresso) { MeuProgresso.desenhar(el, { porId: porId, estrelas: estrelas }); return; }
     el.innerHTML = '<p class="vt-carregando" role="status">' + esc(T('Carregando...')) + '</p>';
-    (window.I18N ? I18N.dosJogos().slice(0, 1) : []).concat(['css/jogos.css', 'js/desenhos.js', 'js/nucleo/explorador.js', 'js/nucleo/conquistas.js', 'js/nucleo/meu-progresso.js']).reduce(function (a, f) { return a.then(function () { return BD.script(f); }); }, Promise.resolve()).then(function () { if (!meu.hidden) paginaMeu(); }, function () {
+    /* livros.js: os nomes dos livros nas referências, no idioma da pessoa */
+    (window.I18N ? I18N.dosJogos().slice(0, 1) : []).concat(['css/jogos.css', 'js/livros.js', 'js/desenhos.js', 'js/nucleo/explorador.js', 'js/nucleo/conquistas.js', 'js/nucleo/meu-progresso.js']).reduce(function (a, f) { return a.then(function () { return BD.script(f); }); }, Promise.resolve()).then(function () { if (window.I18N && I18N.dados) I18N.dados(); if (!meu.hidden) paginaMeu(); }, function () {
       el.innerHTML = '<p class="vt-carregando">' + esc(T('Não deu para abrir esta atividade. Confira a internet e tente de novo.')) + '</p>';
     });
   }

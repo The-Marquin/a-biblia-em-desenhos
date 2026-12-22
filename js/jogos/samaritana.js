@@ -72,7 +72,7 @@ Jogos.registrar('samaritana', (() => {
           fundo: RUA + POCO(246, 168, .8) + g(294, 190, JESUS(1, 'abertos', true)) + g(26, 194, MULHER(.86, 'cima')) + feitos.map((i, k) => g(230 - (k + .5) * 170 / NG, 194, GENTE(i, .72, k % 2 ? 'abertos' : 'baixo'))).join(''),
           alvos: NOMES.map((nome, i) => { const x = 14 + (i + .5) * 186 / NG; return { i, nome, area: [x - 93 / NG, 106, 186 / NG, 50], svg: g(x, 150, GENTE(i, .66)) }; }).filter((a) => !feitos.includes(a.i)) }) });
       if (!c.vivo()) return;
-      if (window.Progresso) Progresso.personagem('samaritana');
+      if (window.Progresso) { Progresso.personagem('samaritana'); Progresso.lugar('Sicar'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: CAMPO('gold') + g(160, 192, JESUS(1.2, 'abertos')) + g(102, 194, MULHER(1.06, 'cima')) + g(56, 194, GENTE(0, .84, 'cima')) + g(20, 194, GENTE(1, .8)) + g(218, 194, GENTE(2, .84, 'cima')) + g(256, 194, GENTE(3, .8)) + g(290, 194, GENTE(4, .84, 'cima')),
         titulo: T('O Salvador do mundo'), texto: T('Uma mulher que ninguém valorizava foi ouvida e amada por Jesus, e levou a boa notícia a uma cidade inteira. Nós também podemos convidar alguém para conhecer Jesus.'),
         verso: T('Aquele que beber da água que eu lhe der nunca mais terá sede.'), ref: 'João 4:14', deNovo: () => iniciar(el, c) });
