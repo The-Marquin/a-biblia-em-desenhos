@@ -14,6 +14,8 @@
       q: [['O que Deus pediu que Abraão olhasse para entender a promessa?', 'As estrelas do céu', 'Os peixes do mar', 'As árvores do campo'],
         ['Como se chamava o filho que Deus deu a Abraão e Sara?', 'Isaque', 'Moisés', 'Davi'],
         ['No monte, o que Deus deu a Abraão para o sacrifício, no lugar de Isaque?', 'Um carneiro', 'Um leão', 'Uma pomba']] },
+    { id: 'jaco', pers: 'jaco', t: 'Jacó e a escada de Betel', ic: '🪜', jogos: ['jaco'], cena: 'A escada de Jacó', ref: 'Gênesis 28:15', lugar: 'Betel',
+      x: 'Jacó fugia de Esaú quando sonhou com uma escada até o céu. Deus prometeu ficar com ele e trazê-lo de volta.' },
     { id: 'jose', pers: 'jose-egito', t: 'José do Egito', ic: '🌾', jogos: ['jose'], cena: 'José governa o Egito', ref: 'Gênesis 41:41', lugar: 'Egito',
       x: 'José foi vendido pelos irmãos, mas Deus estava com ele e o fez governador do Egito.' },
     { id: 'moises', pers: 'moises', t: 'Moisés e a saída do Egito', ic: '🌊', jogos: ['moises'], cena: 'O mar se abre', ref: 'Êxodo 14:21', lugar: 'Monte Sinai',
@@ -29,11 +31,15 @@
       x: 'Na casa do Senhor em Siló, Deus chamou o menino Samuel de noite, e ele aprendeu a ouvir a voz de Deus.' },
     { id: 'davi', pers: 'davi', t: 'Davi e o gigante', ic: '🪨', jogos: ['davi'], cena: 'Davi e Golias', ref: '1 Samuel 17:45', lugar: 'Vale de Elá',
       x: 'O jovem pastor Davi enfrentou o gigante Golias confiando no nome do Senhor.' },
+    { id: 'salomao', pers: 'salomao', t: 'A sabedoria de Salomão', ic: '⚖️', jogos: ['salomao'], cena: 'Salomão e o templo', ref: '1 Reis 3:9', lugar: 'Jerusalém',
+      x: 'O rei Salomão, filho de Davi, podia pedir qualquer coisa a Deus. Ele pediu um coração sábio para cuidar do povo.' },
     { id: 'elias', pers: 'elias', jogos: ['elias'], t: 'Elias e o fogo do céu', ic: '🔥', cenas: ['Elias e o fogo do céu', 'O carro de fogo'], ref: '1 Reis 18:38', lugar: 'Monte Carmelo',
       x: 'O povo estava seguindo o falso deus Baal. No monte Carmelo, Elias mostrou quem é o Deus verdadeiro.',
       q: [['Onde Elias desafiou os profetas de Baal?', 'No monte Carmelo', 'No mar Vermelho', 'Em Belém'],
         ['Como Deus respondeu à oração de Elias?', 'Mandou fogo do céu', 'Mandou um terremoto', 'Ficou em silêncio'],
         ['Como Elias foi levado ao céu?', 'Num redemoinho, com um carro de fogo', 'Num barco', 'Num camelo']] },
+    { id: 'naama', pers: 'naama', t: 'Naamã e Eliseu', ic: '💧', jogos: ['naama'], ref: '2 Reis 5:14', lugar: 'Rio Jordão',
+      x: 'Eliseu continuou o trabalho de Elias. Por meio dele, Deus curou Naamã, um comandante da Síria, no rio Jordão.' },
     { id: 'jonas', pers: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
       x: 'Jonas fugiu de Deus, mas Deus o salvou dentro de um grande peixe e o mandou a Nínive.' },
     { id: 'daniel', pers: 'daniel', jogos: ['daniel'], t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
@@ -50,8 +56,12 @@
       x: 'Deus cumpriu a promessa: Jesus, o Salvador, nasceu em Belém. Acompanhe a vida dele, da manjedoura ao túmulo vazio.' },
     { id: 'milagres', t: 'Os milagres de Jesus', ic: '🐟', jogos: ['pesca', 'paes-peixes'], cena: 'Pães e peixes para todos', ref: 'João 6:11', lugar: 'Mar da Galileia',
       x: 'Jesus encheu as redes dos pescadores e multiplicou cinco pães e dois peixes. Nada é impossível para ele.' },
+    { id: 'tempestade', t: 'Jesus acalma a tempestade', ic: '⛈️', jogos: ['acalma-mar'], cena: 'Jesus acalma a tempestade', ref: 'Marcos 4:39', lugar: 'Mar da Galileia',
+      x: 'As ondas enchiam o barco, e Jesus dormia. Com uma palavra, ele fez o vento parar e o mar ficar calmo.' },
     { id: 'parabolas', t: 'As parábolas de Jesus', ic: '🌱', jogos: ['parabolas'], cena: 'O semeador', ref: 'Mateus 13:3', lugar: 'Mar da Galileia',
       x: 'Jesus ensinava com histórias do dia a dia, as parábolas, que mostram como é o reino de Deus.' },
+    { id: 'prodigo', t: 'O filho pródigo', ic: '💍', jogos: ['filho-prodigo'], cena: 'O filho que voltou', ref: 'Lucas 15:20',
+      x: 'Jesus contou a história de um filho que foi embora e gastou tudo, e de um pai que correu para abraçá-lo na volta.' },
     { id: 'zaqueu', pers: 'zaqueu', t: 'Zaqueu encontra Jesus', ic: '🌳', jogos: ['zaqueu'], cena: 'Zaqueu na árvore', ref: 'Lucas 19:10', lugar: 'Jericó',
       x: 'Em Jericó, Zaqueu subiu numa árvore para ver Jesus, mas foi Jesus quem foi procurar Zaqueu.' },
     { id: 'cruz', pers: 'maria-madalena', jogos: ['ressurreicao'], t: 'A cruz e a ressurreição', ic: '✝️', cenas: ['A cruz', 'Ele ressuscitou!'], ref: 'Lucas 24:6', lugar: 'Jerusalém',
@@ -61,6 +71,8 @@
         ['O que as mulheres encontraram no túmulo?', 'O túmulo vazio e um anjo', 'Uma porta trancada', 'Uma grande festa']] },
     { id: 'igreja', pers: 'pedro', t: 'A igreja nasce', ic: '🕊️', jogos: ['pentecostes', 'pedro-anjo'], cena: 'Pentecostes', ref: 'Atos 2:4', lugar: 'Jerusalém',
       x: 'O Espírito Santo desceu no dia de Pentecostes, e a igreja começou em Jerusalém. Quando Pedro foi preso, a igreja orou, e Deus mandou um anjo.' },
+    { id: 'filipe', pers: 'filipe', t: 'Filipe e o etíope', ic: '📜', jogos: ['filipe'], ref: 'Atos 8:35', lugar: 'Gaza',
+      x: 'Na estrada de Gaza, Filipe explicou o livro de Isaías a um homem da Etiópia e lhe anunciou Jesus.' },
     { id: 'paulo', pers: 'paulo', t: 'Paulo leva o evangelho', ic: '⛵', jogos: ['paulo'], cena: 'Paulo leva o evangelho', ref: 'Atos 1:8', lugar: 'Roma',
       x: 'Jesus mandou levar a boa notícia até os confins da terra. Paulo viajou por mares e cidades anunciando Jesus.' }
   ];
@@ -153,7 +165,7 @@
         if (chegou && !parado) setTimeout(function () { if (parado) return; c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(140); }, 700);
       }
       var VERSO = 'Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.';
-      /* tela final: João 3:16, os 16 selos, o certificado, o álbum e o passaporte */
+      /* tela final: João 3:16, os selos, o certificado, o álbum e o passaporte */
       function fimDaJornada() {
         return '<div class="jn-fim"><h3>🎉 ' + esc(T('Parabéns! Você chegou ao fim da Jornada.')) + '</h3>' +
           '<p class="jn-verso">“' + esc(T(VERSO)) + '” <b>' + esc(c.ref('João 3:16')) + '</b></p>' +
@@ -203,10 +215,16 @@
 
       /* ---------- abertura de um capítulo ---------- */
       function capitulo(i) {
-        var cap = CAPS[i], f = feito(cap), cena = cenaPor(cap.cena || cap.cenas[0]);
+        var cap = CAPS[i], f = feito(cap), cena = cenaPor(cap.cena || (cap.cenas || [])[0]);
+        /* sem cena na história: usa a capa do jogo (o arquivo das capas pode ainda não ter chegado) */
+        var daCapa = function () { var f = window.CAPAS && CAPAS[cap.jogos[0]]; return f ? f() : ''; };
+        if (!cena && cap.jogos) {
+          cena = { s: daCapa(), t: T(cap.t) };
+          if (!cena.s) BD.script('js/nucleo/capas.js').then(function () { var q = el.querySelector('[data-jn-capa="' + cap.id + '"]'); if (q) q.innerHTML = D.cena(daCapa(), esc(T(cap.t))); }, function () { });
+        }
         el.innerHTML = '<div class="jn"><div class="btns"><button class="btn clara" type="button" data-jn-inicio>← ' + esc(T('Caminho da Jornada')) + '</button></div>' +
           '<p class="jn-sobre">' + esc(T('Capítulo {n} de {t}', { n: i + 1, t: DE })) + (f ? ' · ✓ ' + esc(T('Concluído')) : '') + '</p><h3 class="jn-tit">' + cap.ic + ' ' + esc(T(cap.t)) + '</h3>' +
-          (cena ? '<div class="jn-cena">' + D.cena(cena.s, esc(cena.t)) + '</div>' : '') +
+          (cena ? '<div class="jn-cena" data-jn-capa="' + cap.id + '">' + D.cena(cena.s, esc(cena.t)) + '</div>' : '') +
           '<p class="jn-intro">' + esc(T(cap.x)) + '</p>' +
           '<div class="jn-acoes">' + c.biblia(cap.ref) + (cap.lugar ? '<span class="chip jn-lugar">📍 ' + esc(T(cap.lugar)) + '</span>' : '') + '</div>' +
           '<div class="btns">' + (cap.cenas ? '<button class="btn ' + (cap.jogos ? 'clara' : 'azul') + '" type="button" data-jn-historia="' + i + '">📖 ' + esc(T(f ? 'Ver a história de novo' : 'Começar a história')) + '</button>' : '') + (cap.jogos ? cap.jogos.map(function (id) {

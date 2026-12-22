@@ -74,16 +74,18 @@ var Mapa = (function () {
      j jogos que passam por ali, l lado do nome (l, o, n, s), ic desenho do carimbo */
   var LUGARES_MAPA = [
     { n: 'Belém', p: [35.19, 31.65], s: 1, il: 1, l: 's', ic: '⭐', j: ['aventura', 'rute'], ref: 'Lucas 2:4', t: 'Jesus nasceu em Belém, a cidade de Davi, e foi deitado numa manjedoura.' },
-    { n: 'Nazaré', p: [35.3, 32.7], s: 1, il: 1, l: 'n', ic: '🏠', j: ['aventura'], ref: 'Lucas 2:51', t: 'Jesus cresceu em Nazaré, na Galileia, com Maria e José.' },
-    { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
-    { n: 'Mar da Galileia', p: [35.59, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'pesca', 'parabolas', 'milagres', 'apostolos'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
+    { n: 'Nazaré', p: [35.3, 32.7], s: 1, il: 1, l: 'n', dx: -.45, ic: '🏠', j: ['aventura'], ref: 'Lucas 2:51', t: 'Jesus cresceu em Nazaré, na Galileia, com Maria e José.' },
+    { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura', 'naama'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
+    { n: 'Mar da Galileia', p: [35.59, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'acalma-mar', 'pesca', 'parabolas', 'milagres', 'apostolos'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
     { n: 'O monte', p: [35.42, 32.95], s: 1, il: 1, l: 'o', ic: '⛰️', j: ['aventura', 'paes-peixes'], ref: 'João 6:3', t: 'Num monte perto do mar da Galileia, Jesus ensinou o povo e alimentou a multidão.' },
-    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'n', dx: -1.6, ic: '🏛️', j: ['aventura', 'ressurreicao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
+    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'o', dy: -.25, ic: '🏛️', j: ['aventura', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
     { n: 'Jericó', p: [35.44, 31.87], s: 1, il: 1, ic: '🎺', j: ['jerico', 'zaqueu', 'jornada'], ref: 'Josué 6:20', t: 'As muralhas de Jericó caíram quando o povo obedeceu a Deus e gritou.' },
     { n: 'Vale de Elá', p: [34.96, 31.69], s: 1, il: 1, l: 'o', ic: '🪨', j: ['davi'], ref: '1 Samuel 17:2', t: 'Neste vale, o jovem Davi venceu o gigante Golias confiando no Senhor.' },
     { n: 'Monte Carmelo', p: [35.05, 32.73], s: 1, il: 1, l: 'o', ic: '🔥', j: ['elias', 'jornada'], ref: '1 Reis 18:38', t: 'No monte Carmelo, Deus respondeu à oração de Elias com fogo do céu.' },
     { n: 'Siló', p: [35.29, 32.06], s: 1, il: 1, l: 'n', ic: '👂', j: ['samuel', 'jornada'], ref: '1 Samuel 3:3', t: 'Em Siló ficava a casa do Senhor, onde o menino Samuel ouviu Deus chamar o seu nome.' },
     { n: 'Fonte de Harode', p: [35.38, 32.55], s: 1, il: 1, l: 'l', ic: '🏺', j: ['gideao', 'jornada'], ref: 'Juízes 7:1', t: 'Junto à fonte de Harode, Deus escolheu os trezentos homens de Gideão.' },
+    { n: 'Betel', p: [35.22, 31.93], s: 1, il: 1, l: 'o', dy: -.35, ic: '🪜', j: ['jaco', 'jornada'], ref: 'Gênesis 28:19', t: 'Em Betel, Jacó sonhou com uma escada até o céu, e Deus prometeu estar com ele.' },
+    { n: 'Gaza', p: [34.46, 31.5], s: 1, il: 1, l: 's', ic: '📜', j: ['filipe', 'jornada'], ref: 'Atos 8:26', t: 'Na estrada de Jerusalém a Gaza, Filipe falou de Jesus a um homem da Etiópia.' },
     { n: 'Monte Ararate', p: [44.3, 39.7], s: 1, l: 'n', ic: '🌈', j: ['missao-noe'], ref: 'Gênesis 8:4', t: 'Depois do dilúvio, a arca de Noé parou sobre os montes de Ararate.' },
     { n: 'Nínive', p: [43.15, 36.36], s: 1, ic: '🐋', j: ['jonas'], ref: 'Jonas 3:3', t: 'Jonas pregou em Nínive, a grande cidade, e o povo se arrependeu.' },
     { n: 'Babilônia', p: [44.42, 32.54], s: 1, l: 'n', ic: '🦁', j: ['daniel', 'jornada'], ref: 'Daniel 1:1', t: 'Na Babilônia, Daniel orava a Deus, e Deus o livrou da cova dos leões.' },
@@ -93,7 +95,7 @@ var Mapa = (function () {
     { n: 'Roma', p: [12.5, 41.9], s: 1, ic: '⛵', j: ['paulo'], ref: 'Atos 28:16', t: 'Paulo chegou a Roma e ali anunciava o reino de Deus a todos que o visitavam.' },
     { n: 'Susã', p: [48.25, 32.19], s: 1, l: 's', dx: -.8, ic: '👑', j: ['ester', 'jornada'], ref: 'Ester 4:16', t: 'Em Susã, a rainha Ester teve coragem de falar com o rei para salvar o seu povo.' },
     { n: 'Ur dos caldeus', p: [46.1, 30.96], l: 'o', ref: 'Gênesis 11:31', t: 'Abraão morava em Ur quando Deus o chamou para uma terra nova.' },
-    { n: 'Harã', p: [39.03, 36.87], s: 1, l: 'n', ic: '✨', j: ['abraao', 'jornada'], ref: 'Gênesis 12:4', t: 'De Harã, Abraão partiu para Canaã, como o Senhor lhe tinha dito.' },
+    { n: 'Harã', p: [39.03, 36.87], s: 1, l: 'n', ic: '✨', j: ['abraao', 'jaco', 'jornada'], ref: 'Gênesis 12:4', t: 'De Harã, Abraão partiu para Canaã, como o Senhor lhe tinha dito.' },
     { n: 'Damasco', p: [36.3, 33.51], ref: 'Atos 9:3', t: 'No caminho de Damasco, Saulo viu uma luz do céu e ouviu a voz de Jesus.' },
     { n: 'Antioquia', p: [36.16, 36.2], ref: 'Atos 11:26', t: 'Em Antioquia, os discípulos foram chamados de cristãos pela primeira vez.' },
     { n: 'Tarso', p: [34.9, 36.92], l: 'n', ref: 'Atos 22:3', t: 'Tarso era a cidade onde Paulo nasceu.' },
@@ -152,7 +154,7 @@ var Mapa = (function () {
       var q = xy(v, l.p), e = estadoDe(l, tem), sel = estado.sel === l.n, nome = T(l.n);
       var rr = l.s || l.grupo ? R : R * .45;
       var rot = nome + (l.grupo ? ' · ' + T('{n} de {t} carimbos', { n: e.n, t: e.de }) : l.s === 1 ? ' · ' + T(e.tem ? 'Carimbado' : 'Ainda não visitado') : l.s === 2 ? ' · ' + T('Em breve na Jornada') : '');
-      var lado = l.l || 'l', tx = q[0] + (l.dx || 0) * F + (lado === 'l' ? rr + F * .3 : lado === 'o' ? -rr - F * .3 : 0), ty = q[1] + (lado === 'n' ? -rr - F * .35 : lado === 's' ? rr + F * .95 : F * .35);
+      var lado = l.l || 'l', tx = q[0] + (l.dx || 0) * F + (lado === 'l' ? rr + F * .3 : lado === 'o' ? -rr - F * .3 : 0), ty = q[1] + (l.dy || 0) * F + (lado === 'n' ? -rr - F * .35 : lado === 's' ? rr + F * .95 : F * .35);
       var cor = e.tem ? '#c0392b' : l.s === 2 ? '#bdb3a0' : '#fffaf0';
       s += '<g class="mapa-l' + (sel ? ' sel' : '') + '" tabindex="0" role="button" aria-label="' + esc(rot) + '" data-l="' + esc(l.n) + '">' +
         '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + r1(rr + F * .55) + '" fill="transparent"/>' +

@@ -448,7 +448,7 @@ textarea.pf-input { resize: vertical; min-height: 90px }
 .pf-cert p { margin: 0; font-size: 2.1cqw }
 .pf-cert-orn { width: 14cqw; height: auto }
 .pf-cert-igreja { font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #8a6a1c; font-size: 1.8cqw !important }
-.pf-cert h1 { font: 900 6.6cqw/1 "Baloo 2", Nunito, Arial, sans-serif; margin: 0; color: #b8902a; letter-spacing: .04em }
+.pf-cert h1 { font: 900 6.6cqw/1 "Baloo 2", Nunito, Arial, sans-serif; margin: 0; color: #8a6414; letter-spacing: .04em }
 .pf-cert-nome { font: 900 4.6cqw/1.1 "Baloo 2", Nunito, Arial, sans-serif !important; color: #22303c; border-bottom: .25cqw solid #b8902a; padding: 0 3cqw .4cqw; min-width: 55%; overflow-wrap: anywhere }
 .pf-cert-motivo { font-size: 2.4cqw !important; font-weight: 700 }
 .pf-cert blockquote { margin: .6cqw 0 0; font-style: italic; font-size: 1.7cqw; max-width: 80%; color: #56636e }
@@ -492,7 +492,7 @@ textarea.pf-input { resize: vertical; min-height: 90px }
 .mapa-acoes { display: flex; flex-wrap: wrap; gap: 8px }
 .mapa-acoes .chip { white-space: normal; text-align: left; text-decoration: none }
 .mapa-selo { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 10px; border: 2px dashed var(--soft); border-radius: 999px; font: 800 12px/1.6 Nunito, sans-serif; color: var(--soft) }
-.mapa-selo.tem { border: 2px solid #c0392b; color: #c0392b; transform: rotate(-3deg) }
+.mapa-selo.tem { border: 2px solid #c0392b; color: light-dark(#b23325, #ff9c8a); transform: rotate(-3deg) }
 .mapa-selo.breve { opacity: .7 }
 .mp-lista { margin: 8px 0 4px }
 .mp-lista summary { cursor: pointer; font-weight: 800; margin-bottom: 10px }

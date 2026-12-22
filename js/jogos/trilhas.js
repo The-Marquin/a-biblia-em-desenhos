@@ -66,7 +66,23 @@ Jogos.registrar('trilhas', (() => {
         ['simbolos', 'Descubra o que querem dizer a pomba e as línguas de fogo, entre outros símbolos da Bíblia.'],
         ['pedro-anjo', 'A igreja orava, e Deus mandou um anjo para tirar Pedro da prisão.'],
         ['paulo', 'Leve o evangelho com Paulo pelas cidades até Roma.'],
-        ['cartoes', 'Faça um cartão com Atos 1:8 para contar a alguém que Jesus quer chegar a todos os povos.']] }
+        ['cartoes', 'Faça um cartão com Atos 1:8 para contar a alguém que Jesus quer chegar a todos os povos.']] },
+    { id: 'perdao', t: 'Trilha do perdão', ic: '🤝', ref: 'Efésios 4:32', verso: 'Perdoem uns aos outros, assim como Deus os perdoou em Cristo.',
+      x: 'Histórias de famílias que fizeram as pazes e de pessoas que Deus perdoou.',
+      passos: [
+        ['jose', 'Os irmãos venderam José, e ele os perdoou. Veja como Deus transformou o mal em bem.'],
+        ['jaco', 'Jacó enganou Esaú e fugiu. Anos depois, Esaú correu para abraçá-lo.'],
+        ['filho-prodigo', 'Faça o pai correr ao encontro do filho que voltou para casa.'],
+        ['zaqueu', 'Zaqueu encontrou Jesus e devolveu o que tinha tirado dos outros.'],
+        ['cartoes', 'Faça um cartão para pedir perdão a alguém ou para dizer que você perdoa.']] },
+    { id: 'missoes', t: 'Trilha das missões', ic: '🧭', ref: 'Marcos 16:15', verso: 'Vão pelo mundo todo e preguem o evangelho a todas as pessoas.',
+      x: 'De Nínive até Roma: a boa notícia de Deus é para todos os povos.',
+      passos: [
+        ['jonas', 'Deus mandou Jonas a Nínive porque também amava aquela cidade.'],
+        ['pentecostes', 'Gente de muitos povos ouviu falar das grandezas de Deus na sua própria língua.'],
+        ['filipe', 'Filipe anunciou Jesus a um homem da Etiópia, no caminho de volta para casa.'],
+        ['paulo', 'Viaje com Paulo por mar e por terra para anunciar Jesus.'],
+        ['cartoes', 'Faça um cartão com um versículo para dar a alguém que ainda não conhece Jesus.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

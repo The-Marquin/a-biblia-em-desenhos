@@ -77,7 +77,7 @@ Jogos.registrar('jaco', (() => {
         sub: T('A promessa de Deus em Betel'), titulo: T('Monte o que Deus prometeu a Jacó'), texto: T('Toque nas partes na ordem certa.'),
         partes: nv === 0 ? [T('Estou com você'), T('e o guardarei'), T('por onde você for.')] : [T('Estou com você'), T('e o guardarei'), T('por onde você for'), T('e não o abandonarei.')] });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('jaco'); Progresso.lugar('Harã'); }
+      if (window.Progresso) { Progresso.personagem('jaco'); Progresso.lugar('Harã'); Progresso.lugar('Betel'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: CAMPO('sunset') + TENDA(270, 150, .9) + D.camelo(60, 176, .6) + '<g transform="translate(140 194)">' + JACO(.72, 'abertos') + '</g><g transform="translate(184 194)">' + ESAU(.72, 'abertos', true) + '</g>',
         titulo: T('Deus esteve com Jacó'), texto: T('Jacó errou e precisou fugir, mas Deus não o abandonou. Cuidou dele em Harã, trouxe-o de volta e fez os irmãos fazerem as pazes. Deus é fiel às suas promessas.'),
         verso: T('Estou com você e o guardarei por onde você for.'), ref: 'Gênesis 28:15', deNovo: () => iniciar(el, c) });

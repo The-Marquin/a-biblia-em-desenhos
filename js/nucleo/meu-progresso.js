@@ -6,7 +6,8 @@ var LUGARES = [
   ['O monte', 'João 6:3'], ['Jerusalém', 'Mateus 21:10'],
   ['Monte Ararate', 'Gênesis 8:4'], ['Vale de Elá', '1 Samuel 17:2'], ['Nínive', 'Jonas 3:3'],
   ['Egito', 'Gênesis 41:41'], ['Monte Sinai', 'Êxodo 19:2'], ['Atenas', 'Atos 17:22'], ['Roma', 'Atos 28:16'], ['Jericó', 'Josué 6:20'], ['Babilônia', 'Daniel 6:22'],
-  ['Harã', 'Gênesis 12:4'], ['Monte Carmelo', '1 Reis 18:38'], ['Susã', 'Ester 4:16'], ['Siló', '1 Samuel 3:3'], ['Fonte de Harode', 'Juízes 7:1']
+  ['Harã', 'Gênesis 12:4'], ['Monte Carmelo', '1 Reis 18:38'], ['Susã', 'Ester 4:16'], ['Siló', '1 Samuel 3:3'], ['Fonte de Harode', 'Juízes 7:1'],
+  ['Betel', 'Gênesis 28:19'], ['Gaza', 'Atos 8:26']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -88,7 +89,19 @@ var FICHAS = [
     ensino: 'Desde pequenos podemos ouvir a voz de Deus e obedecer.' },
   { id: 'zaqueu', nome: 'Zaqueu', p: { c: '#2f8a7a', b: '#d9b13b', k: 1, h: 0, d: true, u: '#e8dcc0' }, resumo: 'Chefe dos cobradores de impostos de Jericó. Era rico e baixo, e a sua vida mudou quando encontrou Jesus.',
     fatos: ['Subiu num sicômoro para ver Jesus passar', 'Jesus o chamou pelo nome e foi à sua casa', 'Deu metade dos bens aos pobres e devolveu quatro vezes mais'], refs: 'Lucas 19:1-10',
-    ensino: 'Jesus veio buscar e salvar quem estava perdido, e quem o encontra muda de vida.' }
+    ensino: 'Jesus veio buscar e salvar quem estava perdido, e quem o encontra muda de vida.' },
+  { id: 'jaco', nome: 'Jacó', p: { c: '#6b8a5a', b: '#c9a46a', k: 1, h: 1, d: true, u: '#e8dcc0' }, resumo: 'Filho de Isaque e irmão gêmeo de Esaú. Deus mudou o seu nome para Israel, e dos seus doze filhos veio o povo de Israel.',
+    fatos: ['Sonhou em Betel com uma escada que ia até o céu', 'Trabalhou para o tio Labão, em Harã', 'Fez as pazes com Esaú, que correu para abraçá-lo'], refs: 'Gênesis 25–33 · Gênesis 35:10',
+    ensino: 'Deus não desiste de nós: ele nos acompanha, nos corrige e cumpre as suas promessas.' },
+  { id: 'salomao', nome: 'Salomão', p: { c: '#3a4fa0', b: '#d9b13b', k: 1, h: 1, d: true, r: 1 }, resumo: 'Filho de Davi e rei de Israel. Pediu a Deus um coração sábio e construiu o templo de Jerusalém.',
+    fatos: ['Pediu sabedoria, e não riquezas', 'Descobriu quem era a mãe verdadeira do bebê', 'Construiu o templo do Senhor em Jerusalém'], refs: '1 Reis 3 · 1 Reis 6 · 1 Reis 10',
+    ensino: 'A sabedoria vem de Deus, e ele a dá a quem pede.' },
+  { id: 'naama', nome: 'Naamã', p: { c: '#8a3a2a', b: '#d9b13b', k: 2, h: 0, d: true, u: '#c9a24a' }, resumo: 'Comandante do exército da Síria, curado da lepra quando obedeceu à palavra de Deus dita por Eliseu.',
+    fatos: ['Ouviu falar do profeta por uma menina de Israel', 'Mergulhou sete vezes no rio Jordão', 'Voltou para agradecer e reconheceu o Deus verdadeiro'], refs: '2 Reis 5 · Lucas 4:27',
+    ensino: 'Deus pede um coração humilde, que confia e obedece.' },
+  { id: 'filipe', nome: 'Filipe', p: { c: '#3a7a8a', b: '#c9a46a', k: 1, h: 0, d: true }, resumo: 'Um dos sete homens escolhidos para servir a igreja de Jerusalém. É chamado de Filipe, o evangelista (não é o apóstolo de mesmo nome).',
+    fatos: ['Anunciou Jesus na Samaria', 'Explicou Isaías a um homem da Etiópia e o batizou', 'Tinha quatro filhas que profetizavam'], refs: 'Atos 6:5 · Atos 8 · Atos 21:8-9',
+    ensino: 'Quando Deus nos manda falar com alguém, vale a pena ir, mesmo que seja por uma só pessoa.' }
 ];
 
 var MeuProgresso = (function () {

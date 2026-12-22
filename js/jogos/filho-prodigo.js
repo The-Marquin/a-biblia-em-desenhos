@@ -87,7 +87,6 @@ Jogos.registrar('filho-prodigo', (() => {
         opcoes: [T('Com Deus, que se alegra quando alguém se arrepende e volta'), T('Com um rei que castiga os seus servos'), T('Com um patrão que só quer trabalho')], certa: 0, ref: 'Lucas 15:7',
         explica: T('Jesus disse que há alegria no céu por um pecador que se arrepende. Deus espera por nós e nos recebe com amor.') });
       if (!c.vivo()) return;
-      if (window.Progresso) Progresso.personagem('filho-prodigo');
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: FESTA + g(224, 194, PAI(.86, 'cima')) + g(74, 194, FILHO('novo', .84, 'cima')) + g(272, 194, SERVO(1, .7, 'cima', true)),
         titulo: T('Perdido e encontrado'), texto: T('O filho achava que não merecia voltar, mas o pai o recebeu com alegria. Quando nos arrependemos, Deus nos perdoa e nos recebe como filhos.'),
         verso: T('Este meu filho estava morto e voltou à vida; estava perdido e foi encontrado.'), ref: 'Lucas 15:24', deNovo: () => iniciar(el, c) });

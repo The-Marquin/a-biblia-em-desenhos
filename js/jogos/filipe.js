@@ -69,7 +69,7 @@ Jogos.registrar('filipe', (() => {
       await Painel.conversa(el, { arte: LAGO + g(140, 194, ETIOPE(1.02, 'ora')) + g(184, 194, FILIPE(1.02, 'segura', true)) + NAAGUA,
         titulo: T('O batismo'), fala: T('Os dois desceram até a água, e Filipe o batizou. Quando saíram da água, o Espírito do Senhor levou Filipe para outro lugar. O homem não o viu mais, mas seguiu o seu caminho cheio de alegria.'), ref: 'Atos 8:38-39', botao: T('Continuar') });
       if (!c.vivo()) return;
-      if (window.Progresso) Progresso.personagem('filipe');
+      if (window.Progresso) { Progresso.personagem('filipe'); Progresso.lugar('Gaza'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: ESTRADA('gold') + CARRUAGEM(120, 188, g(-2, -20, ETIOPE(.8, 'cima'))) + CAVALO(218, 188, .95, '#8a5a3a') + CAVALO(240, 192, .95, '#b98a5a'),
         titulo: T('Cheio de alegria'), texto: T('Deus mandou Filipe a uma estrada deserta por causa de uma só pessoa. Ele ama gente de todos os povos, e nós também podemos falar de Jesus a alguém.'),
         verso: T('Então Filipe, começando por essa passagem da Escritura, anunciou-lhe as boas-novas de Jesus.'), ref: 'Atos 8:35', deNovo: () => iniciar(el, c) });

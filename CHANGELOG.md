@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 96 — 22/12/2026
+
+Fase 9, parte 4: as histórias novas entram na Jornada, no álbum e no passaporte. A Fase 9 está concluída.
+
+- **Grande Jornada**: 26 capítulos. Novos: Jacó, Salomão, Naamã, a tempestade, o filho pródigo e Filipe. Quem já tinha terminado um desses jogos ganha o selo na hora.
+- **Álbum**: 30 personagens, com fichas novas de Jacó, Salomão, Naamã e Filipe.
+- **Passaporte e mapa**: 22 lugares, com Betel e Gaza. O nome de Jerusalém mudou de lado no mapa para não encostar no de Betel.
+- **Trilhas por tema**: 9, com as novas "Trilha do perdão" (José, Jacó, filho pródigo, Zaqueu e cartões) e "Trilha das missões" (Jonas, Pentecostes, Filipe, Paulo e cartões).
+- **Conquistas**: a das trilhas pede as 9 e passou a se chamar "Conhecedor dos caminhos" (havia duas com o nome "Caminhante fiel"); a do passaporte cheio pede os 22 lugares.
+- **Revisão de velocidade e acessibilidade**: medidas novas em docs/PERFORMANCE.md e robô de revisão em todas as atividades, em 360 px. Com ele, três textos ganharam contraste: o título do certificado e os carimbos do passaporte e do mapa.
+
 ## 95 — 22/12/2026
 
 Fase 9, parte 3: três aventuras novas do Novo Testamento. Agora são 91 jogos.

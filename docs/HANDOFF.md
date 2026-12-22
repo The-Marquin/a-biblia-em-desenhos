@@ -4,16 +4,21 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 95. Na v95 saiu a Parte 3 da Fase 9:
+- **Versão no ar:** 96. Na v96 saiu a Parte 4 e **a Fase 9 terminou**:
+  - Jornada: 26 capítulos (novos: jaco, salomao, naama, tempestade, prodigo, filipe). Capítulo sem cena em `js/historia.js` (naama, filipe) usa a capa do jogo.
+  - Álbum: 30 personagens, `ALBUM_AT = 18`. O filho pródigo não entra: é personagem de parábola.
+  - Passaporte: 22 lugares (novos Betel e Gaza); a conquista `passaporte-cheio` usa 22. No mapa, `dy` sobe ou desce o nome do lugar.
+  - Trilhas: 9 (novas `perdao` e `missoes`); `todas-as-trilhas` usa 9.
+  - Velocidade: o JS da vitrine está em ~117 KB, perto da meta de 120. Antes de crescer o catálogo, tirar algo do carregamento inicial. O arquivo de idioma (`js/i18n/fr.js`, ~605 KB, ~212 KB compactado) é o maior peso para quem não lê em português: dividir por página é a melhor melhoria futura.
+  - Próximo: a próxima fase é decisão do dono.
+- Na v95 saiu a Parte 3 da Fase 9:
   - Aventuras novas: `js/jogos/filho-prodigo.js`, `js/jogos/acalma-mar.js` e `js/jogos/filipe.js` (cena-busca na estrada de Gaza). Total: 91 jogos.
   - Peça nova `Painel.tocar` (em `js/nucleo/painel.js`, CSS `.pt-palco`): tocar em partes do desenho, com teclado e contador. Use essa nos próximos jogos, em vez de um palco próprio.
   - `css/jogos.css`: margem do texto solto em `.painel-jogo` e quadro da cena na proporção 320×200 (nada vaza pelos lados).
   - Conquistas `de-volta-para-casa`, `grande-calmaria`, `estrada-de-gaza`; capas em `capas.js`.
-  - Próximo: Parte 4 (Jornada, álbum, passaporte, trilhas "Perdão" e "Missões", revisão de velocidade e acessibilidade), v96.
 - Na v94 saiu a Parte 2 da Fase 9:
   - Aventuras novas: `js/jogos/jaco.js` (toques próprios `.jc-palco .jc-anjo` na escada de Betel), `js/jogos/naama.js` (toques próprios `.nm-palco .nm-alvo`: sete mergulhos com contador) e `js/jogos/salomao.js` (cena-busca no salão do trono). Total: 88 jogos.
   - Conquistas `casa-de-deus`, `sete-vezes`, `coracao-sabio`; capas em `capas.js`.
-  - Ainda não estão na Jornada, no álbum nem no passaporte: isso é a Parte 4 (v96). Se entrar Betel ou Harã no passaporte, mude também o número da conquista `passaporte-cheio`.
 - Na v93 saiu a Parte 1 da Fase 9:
   - Aventura nova `js/jogos/ressurreicao.js` (toques próprios em SVG `.rs-palco`: o povo estende capas e ramos; `Painel.ligar` na ceia). A cruz é mostrada como no resto do site: cruzes vazias no monte, sem figura.
   - Conquista `ele-vive`; capa em `capas.js`; Jornada `cruz` com `jogos: ['ressurreicao']`; primeiro passo da Trilha da Páscoa.
