@@ -107,7 +107,9 @@ Plano aprovado pelo dono em 22/12/2026, em 4 partes:
   - desenhos decorativos fora do leitor de tela;
   - "reduzir animações" do aparelho.
 - ✅ Parte 3, v86: C15 Memória de versículos (`js/jogos/memoria-versiculos.js`) e C10 Associação de símbolos (`js/jogos/simbolos.js`), jogos próprios no `Painel.ligar`, com atalho no Ligue os pares. GAME_CATALOG em dia: os 125 itens resolvidos.
-- ⬜ Parte 4, v87: trilhas por tema e por data (Natal, Páscoa, Criação, Jesus, pequenos), com progresso, certificado e modo apresentação. Só com os jogos que já existem.
+- ✅ Parte 4, v87: Trilhas por tema (`js/jogos/trilhas.js`): Natal, Páscoa, Criação, vida de Jesus e pequenos, só com jogos que já existem. Cada passo tem uma dica, a trilha tem progresso e certificado, e o modo apresentação serve para a turma. Na época, a trilha de Natal ou de Páscoa aparece em destaque no topo da vitrine (`epocaTrilha` em `js/nucleo/vitrine.js`).
+
+**Fase 7 concluída.** A próxima fase é decisão do dono.
 
 ## Fora do plano (decidido)
 

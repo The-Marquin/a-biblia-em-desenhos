@@ -11,6 +11,9 @@ var CATALOGO = (function () {
     { id: 'jornada', nome: 'A Grande Jornada Bíblica', cat: 'aventuras', idades: 'pct', destaque: true, novo: '2026-12',
       desc: 'Viaje pela Bíblia de Gênesis a Atos com o seu explorador: um capítulo de cada vez, com histórias, jogos e selos.', refs: 'Gênesis 1 · Atos 28', arquivo: 'js/jogos/jornada.js',
     },
+    { id: 'trilhas', nome: 'Trilhas por tema', cat: 'aventuras', idades: 'pct', novo: '2026-12',
+      desc: 'Natal, Páscoa, Criação, vida de Jesus e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.', refs: 'Gênesis 1 · Lucas 2 · Mateus 28', arquivo: 'js/jogos/trilhas.js'
+    },
     { id: 'aventura', nome: 'Aventura no tempo de Jesus', cat: 'aventuras', idades: 'ct', destaque: true, novo: '2026-12',
       desc: 'Ande por Belém, Nazaré, o rio Jordão, o mar da Galileia e Jerusalém. Em Belém, ajude os pastores e os magos. Em cada lugar, um guia conta a história e você enfrenta provas: perguntas, versículos, coisas para juntar e a ordem dos acontecimentos.',
       refs: 'Lucas 2 · Mateus 2 · Mateus 3 · Lucas 5 · João 6 · Mateus 28', arquivos: ['js/aventura.js'],

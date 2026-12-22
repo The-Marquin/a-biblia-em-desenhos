@@ -1469,6 +1469,7 @@ html.calmo *, html.calmo *::before, html.calmo *::after { animation-duration: .0
 .mapa { margin: 10px 0 12px }
 .jn-entrada { border-style: solid; border-color: var(--gold); background: linear-gradient(90deg, light-dark(#fff4d8, #3a3020), var(--card)) }
 .jn-entrada .jn-seta { margin-left: auto; font: 800 24px "Baloo 2", sans-serif }
+.tr-entrada { border-color: #2b8044; background: linear-gradient(90deg, light-dark(#e3f4dc, #1f3322), var(--card)) }
 .vt-volta-jornada { order: -1 }
 @media (max-width: 480px) { .caca-grade { padding: 3px; gap: 2px } }
 .vf-bts .btn { padding: 8px 12px }

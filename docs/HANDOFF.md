@@ -4,14 +4,26 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 86. Na v86 saiu a Parte 3 da Fase 7:
+- **Versão no ar:** 87. Na v87 saiu a Parte 4 e **a Fase 7 terminou**:
+  - `js/jogos/trilhas.js` (id `trilhas`, catálogo em "aventuras"): a lista `TRILHAS` tem os passos `[jogo, dica, opções]`.
+    - `{ av: [...] }`: o passo conta pelas provas da Aventura;
+    - `{ cena: 'id' }`: escolhe o desafio do Monte seu cenário antes de abrir.
+  - Progresso em `bd-trilhas`: `b` guarda as vezes de cada jogo quando a trilha foi aberta; o passo conta quando `vezes` passa disso. Também há `p` ([feitos, total], lido pela vitrine) e `ok`. A trilha completa recebe a marca `trilha-<id>`.
+  - A conquista `todas-as-trilhas` usa o número 5. Se entrar trilha nova, mude esse número.
+  - Na vitrine:
+    - `window.epocaTrilha()` diz 'natal', 'pascoa' ou '';
+    - a entrada `.tr-entrada` fica abaixo da Jornada;
+    - `data-trilha` grava `bd-trilha-abrir` (sessionStorage) para abrir a trilha direto;
+    - o botão "Voltar à trilha" usa `bd-trilha` = 'trilha:jogo'.
+  - Atenção: o passo da Aventura continua marcado depois de "Recomeçar", porque as provas da Aventura não se repetem.
+  - Próximo: o dono decide a nova fase.
+- Na v86 saiu a Parte 3 da Fase 7:
   - `js/jogos/memoria-versiculos.js`: começo ↔ fim, começo ↔ referência, fim ↔ referência.
   - `js/jogos/simbolos.js`: 3 rodadas temáticas.
   - Os dois usam o `Painel.ligar`. O par ganhou um quinto item opcional, o título da explicação.
   - Atalhos `.pares-mais` no Ligue os pares (`atividades.html`).
   - Conquistas: `palavra-no-coracao` e `leitor-de-simbolos`.
   - O GAME_CATALOG está em dia (125 itens: 94 feitos e 31 fundidos).
-  - Próximo: Parte 4, as trilhas por tema e data (v87), quando o dono pedir.
 - Na v85 saiu a Parte 2 da Fase 7 (revisão e acessibilidade):
   - O robô `ferramentas/teste/revisao.js` está em docs/TESTING.md. Rode-o antes de publicar um jogo novo, nos dois temas.
   - Regras novas no DESIGN_SYSTEM:

@@ -2,6 +2,22 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 87 — 22/12/2026
+
+Fase 7, parte 4: Trilhas por tema. Com isso, a Fase 7 terminou.
+
+- **Trilhas por tema**: cada trilha junta atividades que já existem no site, uma depois da outra, com uma dica do que fazer em cada passo. São cinco:
+  - **Natal**: a fase de Belém da Aventura, o cenário "Nasceu Jesus", o desenho para colorir, os quadrinhos do nascimento e um cartão de Natal;
+  - **Páscoa**: os objetos da última semana em Jerusalém, os símbolos, o cenário do túmulo vazio, o desenho "Ele ressuscitou!" e um cartão;
+  - **Criação**: os sete dias, o Éden, os animais, o cenário do jardim e o desenho da criação;
+  - **Vida de Jesus**: os apóstolos, a pesca milagrosa, os milagres, os pães e peixes, as parábolas e os ensinamentos;
+  - **Pequenos**: seis atividades fáceis para quem tem de 3 a 6 anos.
+- **Progresso**: um passo fica marcado quando a atividade é concluída depois de a pessoa abrir a trilha. O botão "Recomeçar a trilha" zera tudo para outra pessoa ou outra turma. No passo do cenário, o desafio certo já vem escolhido.
+- **Voltar**: o jogo aberto pela trilha ganha o botão "Voltar à trilha".
+- **Certificado**: no fim de cada trilha há um certificado para imprimir. O nome não fica guardado.
+- **Por data**: de 1º de dezembro a 6 de janeiro, a Trilha de Natal aparece em destaque no topo das Atividades. A Trilha da Páscoa aparece nas seis semanas antes da Páscoa e na semana depois. A data da Páscoa é calculada para cada ano.
+- Há duas conquistas novas: "Na trilha certa" (completar uma trilha) e "Caminhante fiel" (completar as cinco).
+
 ## 86 — 22/12/2026
 
 Fase 7, parte 3: dois jogos novos de ligar pares (agora são 78 jogos).

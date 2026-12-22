@@ -56,13 +56,30 @@
     raiz.insertAdjacentHTML('afterend', '<div id="vt-listas" aria-live="polite"></div>');
     $('#vt-q').addEventListener('input', function (e) { estado.busca = e.target.value; listas(); });
   }
+  /* trilha da época (js/jogos/trilhas.js): Natal de 1/12 a 6/1; Páscoa nas 6 semanas antes e na semana depois */
+  window.epocaTrilha = function (d) {
+    d = d || new Date();
+    var m = d.getMonth(), y = d.getFullYear();
+    if (m === 11 || (m === 0 && d.getDate() <= 6)) return 'natal';
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+      h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30, l = (32 + 2 * e + 2 * Math.floor(c / 4) - h - c % 4) % 7, k = Math.floor((a + 11 * h + 22 * l) / 451),
+      pascoa = new Date(y, Math.floor((h + l - 7 * k + 114) / 31) - 1, (h + l - 7 * k + 114) % 31 + 1), dif = (new Date(y, m, d.getDate()) - pascoa) / 864e5;
+    return dif >= -42 && dif <= 7 ? 'pascoa' : '';
+  };
+  function entradaTrilha() {
+    var ep = epocaTrilha(); if (!ep) return '';
+    var tr = { natal: ['🎄', 'Trilha de Natal', 'Atividades para celebrar o nascimento de Jesus.'], pascoa: ['✝️', 'Trilha da Páscoa', 'Atividades sobre a cruz e o túmulo vazio.'] }[ep];
+    var pr = ((BD.guarda.ler('trilhas', {}) || {}).p || {})[ep];
+    return '<a class="ex-convite jn-entrada tr-entrada" href="#trilhas" data-trilha="' + ep + '"><span aria-hidden="true">' + tr[0] + '</span><span><b>' + esc(T(tr[1])) + '</b><small>' +
+      esc(pr && pr[0] >= pr[1] ? T('Trilha completa!') : pr ? T('{n} de {t} atividades', { n: pr[0], t: pr[1] }) : T(tr[2])) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>';
+  }
   function cartaoNivel() {
     var n = P.nivel(), pct = n.ate > n.de ? Math.round((n.xp - n.de) / (n.ate - n.de) * 100) : 100, d = P.dados();
     var ex = window.Explorador && window.D && Explorador.tem();
     /* entrada da Grande Jornada Bíblica, no topo (o capítulo atual vem do que a Jornada guardou) */
     var jn = BD.guarda.ler('jornada', {}) || {};
     $('#vt-ex').innerHTML = !window.Explorador ? '' : '<a class="ex-convite jn-entrada" href="#jornada"><span aria-hidden="true">🧭</span><span><b>' + esc(T('A Grande Jornada Bíblica')) + '</b><small>' +
-      esc(!ex ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Atos.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Atos, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>';
+      esc(!ex ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Atos.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Atos, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>' + entradaTrilha();
     $('#vt-meu').innerHTML = (ex ? '<span class="vt-ex">' + Explorador.svg(null, { fundo: false }) + '</span>' : '') + '<span class="vt-nivel">' + n.n + '</span><span class="vt-meu-txt"><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b>' +
       '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>⭐ ' + P.totalEstrelas() + ' · 🏅 ' + d.conquistas.length + (window.CONQUISTAS ? '/' + CONQUISTAS.filter(function (c) { return c[4]; }).length : '') + ' · 🛂 ' + d.lugares.length + ' · ' + esc(T('Meu progresso')) + ' →</small></span>';
   }
@@ -93,6 +110,7 @@
     var c = e.target.closest('[data-cat]');
     if (c) { estado.cat = c.dataset.cat; raiz.querySelectorAll('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', b === c); }); listas(); return; }
     if (e.target.closest('#vt-todas')) { estado.todas = true; listas(); return; }
+    var tr = e.target.closest('[data-trilha]'); if (tr) try { sessionStorage.setItem('bd-trilha-abrir', tr.dataset.trilha); } catch (x) { }
   });
   /* favoritos (na vitrine e na barra do jogo) */
   document.addEventListener('click', function (e) {
@@ -138,6 +156,11 @@
     var volta = sec.querySelector('.vt-volta-jornada'), daJornada = j.id !== 'jornada' && cap.split(',').indexOf(j.id) >= 0;
     if (daJornada && !volta) sec.querySelector('.vt-barra-jogo').insertAdjacentHTML('afterbegin', '<a class="btn azul vt-volta-jornada" href="#jornada">🧭 ' + esc(T('Voltar à Jornada')) + '</a>');
     if (!daJornada && volta) volta.remove();
+    /* jogo aberto a partir de uma trilha: botão para voltar a ela */
+    var tr = ''; try { tr = sessionStorage.getItem('bd-trilha') || ''; } catch (e) { }
+    var vt = sec.querySelector('.vt-volta-trilha'), daTrilha = j.id !== 'trilhas' && tr.split(':')[1] === j.id;
+    if (daTrilha && !vt) sec.querySelector('.vt-barra-jogo').insertAdjacentHTML('afterbegin', '<a class="btn azul vt-volta-jornada vt-volta-trilha" href="#trilhas">🧩 ' + esc(T('Voltar à trilha')) + '</a>');
+    if (!daTrilha && vt) vt.remove();
     var aviso = sec.querySelector('.vt-carregando');
     var fila = j.carregar.slice(), dados = false;
     (function proximo() {
@@ -200,7 +223,7 @@
     var agora = j ? j.id : noMeu ? h : '';
     if (!j) sairApresentacao();
     /* voltou para a vitrine: o jogo que abrir depois já não veio da Jornada */
-    if (!agora) try { sessionStorage.removeItem('bd-jornada'); } catch (e) { }
+    if (!agora) try { sessionStorage.removeItem('bd-jornada'); sessionStorage.removeItem('bd-trilha'); } catch (e) { }
     topo.hidden = !!agora;
     meu.hidden = !noMeu;
     CATALOGO.forEach(function (x) { var s = $('#' + x.id); if (s) s.hidden = x !== j; });
