@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '88';
+  var V = '89';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -121,9 +121,12 @@ var I18N = (function () {
 
   /* ---------- dados traduzidos: histórias, livros, versículos ---------- */
   var NOMES_PT = null;
+  var NUMERACAO = { es: [['Jonas 1:17', 'Jonas 2:1']], fr: [['Jonas 1:17', 'Jonas 2:1']] };
   function ref(r) {
     /* troca os nomes dos livros numa referência: "Gênesis 1:1" → "Genesis 1:1" */
     if (lingua === 'pt' || !NOMES_PT || !window.LIVROS) return r;
+    /* versículos com outra numeração na Bíblia desta língua (conferido por ferramentas/teste/referencias.js) */
+    (NUMERACAO[lingua] || []).forEach(function (x) { r = String(r).replace(new RegExp('(^|[^\\d])' + x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d)', 'g'), '$1' + x[1]); });
     var ordem = NOMES_PT.map(function (n, i) { return [n, i]; }).sort(function (a, b) { return b[0].length - a[0].length; });
     return String(r).replace(new RegExp('(' + ordem.map(function (x) { return x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=\\s+\\d|\\s*(?:·|;|$))', 'g'), function (m) {
       return LIVROS[NOMES_PT.indexOf(m)][0];

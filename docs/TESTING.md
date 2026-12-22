@@ -63,6 +63,22 @@ await BD.script('ferramentas/teste/revisao.js'); const r = await Revisao.rodar({
   - nomes próprios parecidos com português;
   - letras do caça-palavras com exatamente 24 px.
 
+## Robô das referências bíblicas (v89)
+
+Roda no computador, sem servidor e sem internet, na pasta do site:
+
+```
+node ferramentas/teste/referencias.js
+node ferramentas/teste/referencias.js --citacoes
+```
+
+- Procura toda referência ("Lucas 2:7", "Mateus 5–7", "Gn 2:8") em `js/` e nas páginas `.html` e confere na Bíblia Livre se o livro, o capítulo e o versículo existem. Se houver referência impossível, sai com erro.
+- Também avisa sobre:
+  - nome de livro diferente do `js/livros.js` (o botão "ler na Bíblia" só aparece com o nome exato; "o Salmo 23" no meio de uma frase está certo);
+  - versículo que não existe na Bíblia em inglês, espanhol ou francês, por numeração diferente. Nesse caso, ponha o par em `NUMERACAO` (`js/idioma.js`) para a referência aparecer certa naquela língua. O leitor da Bíblia (`abrirCap` em `js/app.js`) já passa para o capítulo seguinte quando o versículo passa do fim.
+- `--citacoes` compara o texto citado na mesma linha com o versículo e lista os pouco parecidos, para conferir à mão. As citações do site são em linguagem simples, e muitas linhas são perguntas ou dicas, então a lista não é de erros certos.
+- Rode antes de publicar um jogo novo. Deve terminar com "Impossíveis (0)" e "Avisos (0)".
+
 ## Ganchos de teste
 
 Jogos com mapa ou laço de animação expõem um objeto de teste **só em localhost** (ex.: `window.__av`, `window.__tb`), para completar provas sem precisar andar pelo mapa. Nunca expor fora de `location.hostname === 'localhost'`.

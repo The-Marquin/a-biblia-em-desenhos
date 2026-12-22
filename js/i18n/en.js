@@ -4190,7 +4190,7 @@ Object.assign(TRAD.en, {
   "No teclado: as setas movem a lupa e Enter procura.": "With the keyboard: the arrow keys move the magnifying glass and Enter searches.",
   "Memória de versículos": "Verse memory",
   "Associação de símbolos": "Symbol match",
-  "Ligue o começo de cada versículo ao fim dele e à sua referência: Salmo 23, João 3, Filipenses 4 e outros que vale a pena guardar no coração.": "Match the beginning of each verse to its end and to its reference: Psalm 23, John 3, Philippians 4 and others worth keeping in your heart.",
+  "Ligue o começo de cada versículo ao fim dele e à sua referência: o Salmo 23, João 3, Filipenses 4 e outros que vale a pena guardar no coração.": "Match the beginning of each verse to its end and to its reference: Psalm 23, John 3, Philippians 4 and others worth keeping in your heart.",
   "O cordeiro, a pomba, o arco-íris, a videira: ligue cada símbolo da Bíblia ao que ele quer dizer.": "The lamb, the dove, the rainbow, the vine: match each Bible symbol to what it means.",
   "Palavra no coração": "Word in the heart",
   "Complete a Memória de versículos.": "Complete Verse memory.",

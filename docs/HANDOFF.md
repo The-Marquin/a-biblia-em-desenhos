@@ -4,7 +4,12 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 88. A v88 corrige a tradução dos dados no `abrir` da vitrine: o `I18N.dados()` roda antes de cada script que não é de dados e de novo no fim da fila. Antes, rodava uma vez só, antes do `css/jogos.css`, e os livros ainda não tinham chegado.
+- **Versão no ar:** 89. Na v89 saiu a Parte 1 da Fase 8:
+  - O robô `ferramentas/teste/referencias.js` está em docs/TESTING.md. Rode-o antes de publicar.
+  - `NUMERACAO` em `js/idioma.js` traz os versículos com outra numeração por língua (por enquanto, só Jonas 1:17 → 2:1 em es e fr).
+  - O `abrirCap` (`js/app.js`) passa para o capítulo seguinte quando o versículo passa do fim. Versículos vazios no fim do capítulo não contam.
+  - Próximo: Parte 2 (Elias, Gideão e Samuel), v90.
+- Na v88: A v88 corrige a tradução dos dados no `abrir` da vitrine: o `I18N.dados()` roda antes de cada script que não é de dados e de novo no fim da fila. Antes, rodava uma vez só, antes do `css/jogos.css`, e os livros ainda não tinham chegado.
 - Na v87 saiu a Parte 4 e **a Fase 7 terminou**:
   - `js/jogos/trilhas.js` (id `trilhas`, catálogo em "aventuras"): a lista `TRILHAS` tem os passos `[jogo, dica, opções]`.
     - `{ av: [...] }`: o passo conta pelas provas da Aventura;

@@ -258,6 +258,12 @@
   const SETA_D = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function abrirCap(l, c, v, v2, rolar, ultimaPag) {
+    /* numeração diferente entre as Bíblias (ex.: Jonas 1:17 é Jonas 2:1 em espanhol e francês): o versículo que passa do fim do capítulo continua no seguinte */
+    if (pronta() && v && BIBLIA[l][c - 1] && BIBLIA[l][c]) {
+      const cap = BIBLIA[l][c - 1]; let n = cap.length;
+      while (n && !String(cap[n - 1]).trim()) n--;
+      if (v > n) { v -= n; if (v2) v2 = Math.max(v, v2 - n); c += 1; }
+    }
     pos = { l: l, c: c };
     guarda.por('cap', pos);
     sel.value = l;

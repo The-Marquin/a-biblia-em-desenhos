@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 89 — 22/12/2026
+
+Fase 8, parte 1: revisão das referências bíblicas.
+
+- **Robô das referências** (`ferramentas/teste/referencias.js`): confere as 1.631 referências do site nas quatro Bíblias (português, inglês, espanhol e francês). Nenhuma aponta para capítulo ou versículo que não existe.
+- **Jonas 1:17**: nas Bíblias em espanhol e francês, esse versículo é o Jonas 2:1, e ele aparece em 15 lugares do site. Agora, nessas línguas:
+  - a referência aparece como "Jonás 2:1" / "Jonas 2:1";
+  - o botão "ler na Bíblia" abre o capítulo 2 com o versículo destacado. Antes, abria um versículo vazio.
+- **Leitor da Bíblia**: quando um versículo passa do fim do capítulo naquela língua, o leitor continua no capítulo seguinte.
+- **Salmos 23**: no Bom pastor, a referência estava como "Salmo 23" e não era traduzida em inglês, espanhol e francês.
+- O robô também comparou 1.022 citações com o texto da Bíblia. As que se pareciam pouco foram lidas uma a uma: eram perguntas, dicas ou explicações em linguagem simples, não erros.
+
 ## 88 — 22/12/2026
 
 Correção: nomes dos livros da Bíblia em inglês, espanhol e francês.

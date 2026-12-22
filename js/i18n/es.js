@@ -4190,7 +4190,7 @@ Object.assign(TRAD.es, {
   "No teclado: as setas movem a lupa e Enter procura.": "Con el teclado: las flechas mueven la lupa y Enter busca.",
   "Memória de versículos": "Memoria de versículos",
   "Associação de símbolos": "Asociación de símbolos",
-  "Ligue o começo de cada versículo ao fim dele e à sua referência: Salmo 23, João 3, Filipenses 4 e outros que vale a pena guardar no coração.": "Une el comienzo de cada versículo con su final y con su referencia: Salmo 23, Juan 3, Filipenses 4 y otros que vale la pena guardar en el corazón.",
+  "Ligue o começo de cada versículo ao fim dele e à sua referência: o Salmo 23, João 3, Filipenses 4 e outros que vale a pena guardar no coração.": "Une el comienzo de cada versículo con su final y con su referencia: Salmo 23, Juan 3, Filipenses 4 y otros que vale la pena guardar en el corazón.",
   "O cordeiro, a pomba, o arco-íris, a videira: ligue cada símbolo da Bíblia ao que ele quer dizer.": "El cordero, la paloma, el arcoíris, la vid: une cada símbolo de la Biblia con lo que significa.",
   "Palavra no coração": "Palabra en el corazón",
   "Complete a Memória de versículos.": "Completa la Memoria de versículos.",

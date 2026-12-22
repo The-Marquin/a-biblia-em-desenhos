@@ -1,6 +1,6 @@
 /* O bom pastor (B07): conduzir o rebanho, num campo da Judeia que cabe na tela.
    As ovelhas conhecem a voz do pastor e andam atrás dele (João 10:3-4); longe dele, pastam e se espalham.
-   1. De manhã, o pastor leva as ovelhas do aprisco de pedra para os pastos verdes e as águas tranquilas (Salmo 23:2).
+   1. De manhã, o pastor leva as ovelhas do aprisco de pedra para os pastos verdes e as águas tranquilas (Salmos 23:2).
    2. Nível 1 e 2: vem o lobo; o bom pastor não foge, fica entre o lobo e as ovelhas (João 10:11-12).
       Se o lobo chega, as ovelhas se assustam e correm (ninguém se machuca), e é preciso juntá-las de novo.
    3. À tarde, o rebanho volta ao aprisco e as ovelhas são contadas uma a uma ao entrar (Jeremias 33:13).

@@ -143,7 +143,7 @@ var CATALOGO = (function () {
       desc: 'Ligue cada história que Jesus contou ao que ela ensina: o semeador, o filho que voltou, a casa na rocha, o Pai Nosso e outras.', refs: 'Mateus 5–7, 13, 25 · Lucas 10–18', arquivo: 'js/jogos/ensinamentos.js'
     },
     { id: 'memoria-versiculos', nome: 'Memória de versículos', cat: 'conhecimento', idades: 'ct', novo: '2026-12',
-      desc: 'Ligue o começo de cada versículo ao fim dele e à sua referência: Salmo 23, João 3, Filipenses 4 e outros que vale a pena guardar no coração.', refs: 'Salmos 119:11', arquivo: 'js/jogos/memoria-versiculos.js'
+      desc: 'Ligue o começo de cada versículo ao fim dele e à sua referência: o Salmo 23, João 3, Filipenses 4 e outros que vale a pena guardar no coração.', refs: 'Salmos 119:11', arquivo: 'js/jogos/memoria-versiculos.js'
     },
     { id: 'simbolos', nome: 'Associação de símbolos', cat: 'conhecimento', idades: 'ct', novo: '2026-12',
       desc: 'O cordeiro, a pomba, o arco-íris, a videira: ligue cada símbolo da Bíblia ao que ele quer dizer.', refs: 'Gênesis 9 · João 1–15 · Efésios 6', arquivo: 'js/jogos/simbolos.js'
@@ -167,7 +167,7 @@ var CATALOGO = (function () {
       desc: 'Siga a coluna de nuvem com o povo de Israel: recolha a água, o maná e as codornizes e desvie das serpentes, dos escorpiões e das pedras.', refs: 'Êxodo 13–17', arquivo: 'js/jogos/corrida-deserto.js', motores: ['js/nucleo/arcade.js']
     },
     { id: 'bom-pastor', nome: 'O bom pastor', cat: 'agilidade', idades: 'pct', novo: '2026-12',
-      desc: 'As ovelhas conhecem a voz do pastor. Leve o rebanho aos pastos verdes, espante o lobo e traga todas de volta ao aprisco.', refs: 'João 10 · Salmo 23', arquivo: 'js/jogos/bom-pastor.js'
+      desc: 'As ovelhas conhecem a voz do pastor. Leve o rebanho aos pastos verdes, espante o lobo e traga todas de volta ao aprisco.', refs: 'João 10 · Salmos 23', arquivo: 'js/jogos/bom-pastor.js'
     },
     { id: 'pesca', nome: 'Pesca milagrosa', cat: 'agilidade', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Pedro não pegou nada a noite toda. Agora, obedecendo a Jesus, mova a rede e pegue o máximo de peixes!', refs: 'Lucas 5:1-11', arquivo: 'js/jogos/pesca.js', motores: ['js/nucleo/arcade.js'],

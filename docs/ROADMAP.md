@@ -111,6 +111,15 @@ Plano aprovado pelo dono em 22/12/2026, em 4 partes:
 
 **Fase 7 concluída.** A próxima fase é decisão do dono.
 
+## Fase 8 — Novas histórias e revisão bíblica
+
+Plano aprovado pelo dono em 22/12/2026, em 4 partes:
+
+- ✅ Parte 1, v89: robô que confere todas as referências bíblicas dos jogos (livro, capítulo e versículo existem) e compara as citações com o texto da Bíblia do site; corrigir o que estiver errado.
+- ⬜ Parte 2, v90: aventuras novas do Antigo Testamento: Elias (fogo do céu no Carmelo e o carro de fogo), Gideão (os 300, tochas e jarros) e Samuel (o menino que ouve Deus no templo).
+- ⬜ Parte 3, v91: aventuras novas do Novo Testamento: Zaqueu, Pentecostes (Atos 2) e Pedro e o anjo na prisão (Atos 12).
+- ⬜ Parte 4, v92: os jogos novos entram na Grande Jornada (o capítulo de Elias vira jogo), no álbum e no passaporte; trilhas novas "Heróis da fé" e "Pentecostes".
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.
