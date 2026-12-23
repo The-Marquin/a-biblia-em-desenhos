@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 107 — 23/12/2026
+
+Fase 12, parte 3: três aventuras novas. Agora todas as 72 cenas de "A história" levam a um jogo que conta aquela história.
+
+- **Jesus anda sobre as águas** (Mateus 14; Marcos 6): os remos contra o vento, a voz de Jesus na madrugada, os passos de Pedro e "Senhor, salva-me!".
+- **Deixem vir as crianças** (Marcos 10; Lucas 18): aventura calma para os pequenos, com as famílias, a bênção de Jesus e cinco crianças da Bíblia.
+- **Jesus vai voltar** (Atos 1; João 14; Apocalipse 21–22): a subida ao céu, a missão, a promessa de Jesus e a cidade santa. Só o que a Bíblia diz, sem datas nem suposições. Atende às três últimas cenas.
+- Três conquistas novas.
+
 ## 106 — 23/12/2026
 
 Fase 12, parte 2: três aventuras do Novo Testamento.

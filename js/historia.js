@@ -525,10 +525,10 @@ var JOGO_DA_HISTORIA = (function () {
     'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
     'O anjo visita Maria': 'maria-gabriel', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
     'Venham, sigam-me': 'pesca', 'A água vira vinho': 'cana', 'Nicodemos visita Jesus à noite': 'nicodemos', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': 'sermao-monte',
-    'O semeador': 'parabolas', 'Jesus acalma a tempestade': 'acalma-mar', 'Pães e peixes para todos': 'paes-peixes', 'Jesus anda sobre as águas': '~milagres', 'Jesus cura os doentes': 'milagres',
-    'O filho que voltou': 'filho-prodigo', 'O bom samaritano': 'parabolas', 'O bom pastor': 'bom-pastor', 'Zaqueu na árvore': 'zaqueu', 'Deixem vir as crianças': '~ovelha-perdida', 'Lázaro, sai para fora': 'lazaro',
+    'O semeador': 'parabolas', 'Jesus acalma a tempestade': 'acalma-mar', 'Pães e peixes para todos': 'paes-peixes', 'Jesus anda sobre as águas': 'sobre-aguas', 'Jesus cura os doentes': 'milagres',
+    'O filho que voltou': 'filho-prodigo', 'O bom samaritano': 'parabolas', 'O bom pastor': 'bom-pastor', 'Zaqueu na árvore': 'zaqueu', 'Deixem vir as crianças': 'criancas-jesus', 'Lázaro, sai para fora': 'lazaro',
     'A entrada em Jerusalém': 'ressurreicao', 'A última ceia': 'ressurreicao', 'A cruz': 'ressurreicao', 'Ele ressuscitou!': 'ressurreicao',
-    'Jesus sobe ao céu': '~pentecostes', 'Pentecostes': 'pentecostes', 'Saulo encontra Jesus': 'paulo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': 'filipos', 'Jesus vai voltar': '~memoria-versiculos', 'Tudo se fará novo': '~jornada'
+    'Jesus sobe ao céu': 'jesus-voltara', 'Pentecostes': 'pentecostes', 'Saulo encontra Jesus': 'paulo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': 'filipos', 'Jesus vai voltar': 'jesus-voltara', 'Tudo se fará novo': 'jesus-voltara'
   };
   /* jogos que contam parte de uma cena cujo botão leva a outro jogo: só para o "Ler a história" no fim */
   var TAMBEM = { 'quatro-amigos': 'Jesus cura os doentes' };
@@ -537,6 +537,7 @@ var JOGO_DA_HISTORIA = (function () {
     'babel': 'Caim, Abel e a torre de Babel', 'sansao': 'Sansão, força que vem de Deus', 'isaias': 'Isaías e a promessa do Messias',
     'rei-davi': 'O rei Davi e a arca', 'dois-reinos': 'Um povo, dois reinos', 'jeremias': 'Jeremias e a esperança',
     'maria-gabriel': 'Maria e o anjo Gabriel', 'nicodemos': 'Nicodemos, a visita à noite', 'sermao-monte': 'O Sermão do Monte',
+    'sobre-aguas': 'Jesus anda sobre as águas', 'criancas-jesus': 'Deixem vir as crianças', 'jesus-voltara': 'Jesus vai voltar',
     'sete-dias': 'Sete dias da criação', 'eden': 'Encontre no Éden', 'missao-noe': 'A missão de Noé', 'abraao': 'A jornada de Abraão',
     'jaco': 'Jacó e a escada de Betel', 'jose': 'José do Egito', 'moises': 'A jornada de Moisés', 'tabernaculo': 'Monte o tabernáculo', 'corrida-deserto': 'Corrida pelo deserto', 'jerico': 'As muralhas de Jericó',
     'debora': 'Débora, a juíza', 'gideao': 'Gideão e os trezentos', 'rute': 'A história de Rute', 'samuel': 'Samuel, o menino que ouviu Deus', 'davi': 'Davi e o gigante',

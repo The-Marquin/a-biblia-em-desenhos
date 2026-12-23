@@ -2,11 +2,13 @@
 
 Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de trabalho.
 
-## Estado atual (22/12/2026)
+## Estado atual (23/12/2026)
 
-- **Versão no ar:** 106. Saiu a Parte 2 da **Fase 12**: `maria-gabriel`, `nicodemos` e `sermao-monte`.
+- **Versão no ar:** 107. Saiu a Parte 3 da **Fase 12**: `sobre-aguas`, `criancas-jesus` e `jesus-voltara` (este atende às três últimas cenas). Nenhuma cena de `CENAS` (js/historia.js) tem mais `~`.
+  - `criancas-jesus` não marca lugar: a Bíblia não dá o nome da cidade.
+  - Próximo: Parte 4, v108 (Jornada, álbum, passaporte e mapa; "Trilha da esperança"; "Baixar todas as atividades"; revisão geral).
+- Na v106 saiu a Parte 2 da **Fase 12**: `maria-gabriel`, `nicodemos` e `sermao-monte`.
   - `nicodemos` já marca o personagem `nicodemos`, que ainda não tem ficha: entra no álbum na Parte 4.
-  - Próximo: Parte 3, v107 (Jesus anda sobre as águas, Deixem vir as crianças, Jesus vai voltar).
 - Na v105 saiu a Parte 1 da **Fase 12** (aprovada em 23/12/2026, 4 partes no ROADMAP): `rei-davi`, `dois-reinos` e `jeremias`.
   - `jeremias` já marca o personagem `jeremias`, que ainda não tem ficha: entra no álbum na Parte 4. Decidir também se Siquém vira lugar do passaporte.
   - Dependem do dono: testar num celular de verdade e publicar a extensão.

@@ -244,6 +244,15 @@ var CATALOGO = (function () {
     { id: 'sermao-monte', nome: 'O Sermão do Monte', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Sente-se na grama para ouvir Jesus: as bem-aventuranças, o sal e a luz, o Pai Nosso, as aves e os lírios do campo.', refs: 'Mateus 5–7', arquivo: 'js/jogos/sermao-monte.js'
     },
+    { id: 'sobre-aguas', nome: 'Jesus anda sobre as águas', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Reme contra o vento, ouça a voz de Jesus na madrugada e caminhe com Pedro sobre as águas do mar da Galileia.', refs: 'Mateus 14 · Marcos 6', arquivo: 'js/jogos/sobre-aguas.js'
+    },
+    { id: 'criancas-jesus', nome: 'Deixem vir as crianças', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Uma aventura calma para os pequenos: chame as famílias, leve cada criança até Jesus e descubra como ele as recebeu.', refs: 'Marcos 10 · Lucas 18', arquivo: 'js/jogos/criancas-jesus.js'
+    },
+    { id: 'jesus-voltara', nome: 'Jesus vai voltar', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Do monte das Oliveiras à cidade santa: a missão dos discípulos, a promessa de Jesus e o dia em que Deus fará tudo novo.', refs: 'Atos 1 · João 14 · Apocalipse 21–22', arquivo: 'js/jogos/jesus-voltara.js'
+    },
     { id: 'debora', nome: 'Débora, a juíza', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça a juíza que ouvia a Deus debaixo da palmeira. Leve a mensagem a Baraque, chame as tribos ao monte Tabor e cante a vitória que Deus deu a Israel.', refs: 'Juízes 4–5', arquivo: 'js/jogos/debora.js'
     },
