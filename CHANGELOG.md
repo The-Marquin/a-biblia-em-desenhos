@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 112 — 23/12/2026
+
+Fase 13, parte 4: as histórias novas em toda parte. **A Fase 13 está completa.**
+
+- **A Grande Jornada Bíblica** agora tem 53 capítulos (eram 47), com Isaque e Rebeca, Jó, Josias, a filha de Jairo, Marta e Maria, Dorcas e Cornélio. Cinco capítulos antigos passaram a apontar para a cena própria deles na história.
+- **Álbum** com Rebeca, Jó, Josias, Jairo, Marta e Maria, Dorcas e Cornélio (51 personagens).
+- **Passaporte e mapa** com Jope e Cesareia (33 lugares).
+- **Trilha do serviço** (1 Pedro 4:10), a 13ª trilha, com certificado.
+- Revisão geral das 121 atividades nos quatro idiomas e sem internet.
+
 ## 111 — 23/12/2026
 
 Fase 13, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **84 cenas** e **121 atividades**.

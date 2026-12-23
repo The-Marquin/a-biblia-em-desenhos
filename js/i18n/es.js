@@ -1857,8 +1857,8 @@ Object.assign(TRAD.es, {
   "Complete a aventura Deixem vir as crianças.": "Completa la aventura Dejen venir a los niños.",
   "Ele vem!": "¡Él viene!",
   "Complete a aventura Jesus vai voltar.": "Completa la aventura Jesús va a volver.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Navidad, Pascua, Pentecostés, Creación, vida de Jesús, héroes de la fe, perdón, misiones, amistad, oración, esperanza y una ruta para los pequeños: actividades del sitio en secuencia, con progreso y certificado.",
-  "Complete as 12 Trilhas por tema.": "Completa las 12 rutas por tema.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Navidad, Pascua, Pentecostés, Creación, vida de Jesús, héroes de la fe, perdón, misiones, amistad, oración, esperanza, servicio y una ruta para los pequeños: actividades del sitio en secuencia, con progreso y certificado.",
+  "Complete as 13 Trilhas por tema.": "Completa las 13 rutas por tema.",
   "Aula sem internet": "Clase sin internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "¿Vas a dar clase en un lugar sin internet? Prepárate antes, con wifi: el botón guarda en este dispositivo el sitio, la Biblia y todas las actividades. Son unos 3 MB. Los videos de YouTube solo se ven con internet.",
   "Baixando: {n} de {t}": "Descargando: {n} de {t}",
@@ -1907,7 +1907,14 @@ Object.assign(TRAD.es, {
   "Complete a aventura da filha de Jairo.": "Completa la aventura de la hija de Jairo.",
   "Complete a aventura de Marta e Maria.": "Completa la aventura de Marta y María.",
   "Agulha e linha": "Aguja e hilo",
-  "Complete a aventura de Dorcas e Cornélio.": "Completa la aventura de Dorcas y Cornelio."
+  "Complete a aventura de Dorcas e Cornélio.": "Completa la aventura de Dorcas y Cornelio.",
+  "Jope": "Jope",
+  "Cesareia": "Cesarea",
+  "Rebeca": "Rebeca",
+  "Jairo": "Jairo",
+  "Dorcas": "Dorcas",
+  "Maria se sentou aos pés de Jesus para ouvir": "María se sentó a los pies de Jesús para escuchar",
+  "Servir é bom, e ouvir Jesus vem primeiro.": "Servir es bueno, y escuchar a Jesús viene primero."
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Dirección oficial del sitio: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

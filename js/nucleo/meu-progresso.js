@@ -10,7 +10,7 @@ var LUGARES = [
   ['Betel', 'Gênesis 28:19'], ['Gaza', 'Atos 8:26'],
   ['Monte Tabor', 'Juízes 4:6'], ['Sicar', 'João 4:5'], ['Betânia', 'João 11:1'], ['Emaús', 'Lucas 24:13'],
   ['Babel', 'Gênesis 11:9'], ['Caná', 'João 2:1'], ['Cafarnaum', 'Marcos 2:1'], ['Filipos', 'Atos 16:25'],
-  ['Siquém', '1 Reis 12:1']
+  ['Siquém', '1 Reis 12:1'], ['Jope', 'Atos 9:36'], ['Cesareia', 'Atos 10:1']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -146,7 +146,28 @@ var FICHAS = [
     ensino: 'Mesmo nos dias mais tristes, Deus prepara um futuro com esperança.' },
   { id: 'nicodemos', nome: 'Nicodemos', p: { c: '#5a3a8a', b: '#f4c66a', k: 1, h: 3, d: '#c4c4c4', u: '#efe6d0' }, resumo: 'Fariseu e mestre em Israel. Foi conversar com Jesus de noite e aprendeu sobre nascer de novo.',
     fatos: ['Ouviu de Jesus as palavras de João 3', 'Pediu aos líderes que ouvissem Jesus antes de julgá-lo', 'Levou mirra e aloés para o sepultamento de Jesus'], refs: 'João 3:1-21 · João 7:50-52 · João 19:39-40',
-    ensino: 'Podemos levar as nossas perguntas a Jesus.' }
+    ensino: 'Podemos levar as nossas perguntas a Jesus.' },
+  { id: 'rebeca', nome: 'Rebeca', p: { c: '#b5485a', b: '#f0d9a4', m: 1, v: '#f2e6cc', k: 1, h: 0 }, resumo: 'Moça da família de Abraão que morava perto de Harã. Casou com Isaque e foi mãe de Esaú e Jacó.',
+    fatos: ['Deu água ao servo de Abraão e a todos os camelos dele', 'Aceitou ir para uma terra que não conhecia', 'Consolou Isaque, que sentia falta da mãe'], refs: 'Gênesis 24 · Gênesis 25:20-26',
+    ensino: 'Um gesto de bondade pode fazer parte de um plano grande de Deus.' },
+  { id: 'jo', nome: 'Jó', p: { c: '#4a6a9a', b: '#d9b13b', d: '#d5d0c6', h: 3, k: 1 }, resumo: 'Homem honesto da terra de Uz, que amava a Deus. Passou por uma tristeza muito grande e continuou a falar com ele.',
+    fatos: ['Perdeu os rebanhos, os filhos e a saúde', 'Disse: “Eu sei que o meu Redentor vive”', 'Orou pelos amigos, e Deus o abençoou de novo'], refs: 'Jó 1–2 · Jó 19:25 · Jó 42:10-17',
+    ensino: 'Podemos chorar e contar a Deus o que dói. Ele não nos abandona.' },
+  { id: 'josias', nome: 'Josias', p: { c: '#3a5aa8', b: '#f4c66a', r: 1, k: 1, h: 1 }, resumo: 'Rei de Judá que começou a reinar com oito anos e buscou a Deus ainda bem jovem.',
+    fatos: ['Mandou consertar o templo', 'Leu para o povo o livro da Lei, que estava perdido', 'Celebrou uma grande Páscoa'], refs: '2 Reis 22–23 · 2 Crônicas 34–35',
+    ensino: 'Ninguém é novo demais para buscar a Deus e fazer o que é certo.' },
+  { id: 'jairo', nome: 'Jairo', p: { c: '#3f6a8a', b: '#e0c48a', d: true, h: 1, k: 1, u: '#f2ead6' }, resumo: 'Um dos chefes da sinagoga. Pediu a Jesus que ajudasse a sua única filha, de doze anos.',
+    fatos: ['Ajoelhou-se aos pés de Jesus na frente de todos', 'Ouviu de Jesus: “Não tenha medo; apenas creia”', 'Viu a filha se levantar e andar'], refs: 'Marcos 5:21-43 · Lucas 8:40-56',
+    ensino: 'Quando o medo chega, podemos continuar andando com Jesus.' },
+  { id: 'marta-maria', nome: 'Marta e Maria', p: { c: '#5a8a7a', b: '#8a5a32', m: 1, v: '#efe0bc', k: 1, h: 1 }, p2: { c: '#8b5aa8', b: '#d9c08a', m: 1, v: '#e0c8ec', k: 1, h: 0, f: true }, resumo: 'Irmãs de Lázaro, da aldeia de Betânia. Eram amigas de Jesus e o recebiam em casa.',
+    fatos: ['Maria se sentou aos pés de Jesus para ouvir', 'Marta disse: “Eu creio que tu és o Cristo, o Filho de Deus”', 'Maria derramou perfume nos pés de Jesus'], refs: 'Lucas 10:38-42 · João 11:27 · João 12:1-3',
+    ensino: 'Servir é bom, e ouvir Jesus vem primeiro.' },
+  { id: 'dorcas', nome: 'Dorcas', p: { c: '#3a8a8a', b: '#f0d9a4', m: 1, v: '#fbe9d0', k: 1, h: 1 }, resumo: 'Discípula de Jesus na cidade de Jope, também chamada de Tabita. Fazia roupas para as viúvas e ajudava os pobres.',
+    fatos: ['Fazia muitas coisas boas com as próprias mãos', 'Morreu, e Deus lhe deu vida outra vez quando Pedro orou', 'Muita gente de Jope creu em Jesus por causa disso'], refs: 'Atos 9:36-42',
+    ensino: 'O que sabemos fazer pode virar amor para quem precisa.' },
+  { id: 'cornelio', nome: 'Cornélio', p: { c: '#a8322a', b: '#d9b13b', k: 0, h: 1 }, resumo: 'Centurião romano que morava em Cesareia. Orava sempre e dava ajuda aos pobres, mesmo antes de Pedro ir falar de Jesus a ele.',
+    fatos: ['Um anjo mandou que ele chamasse Pedro', 'Juntou parentes e amigos para ouvir a palavra de Deus', 'Recebeu o Espírito Santo e foi batizado com os de sua casa'], refs: 'Atos 10 · Atos 11:12-18',
+    ensino: 'Deus recebe gente de todos os povos.' }
 ];
 
 var MeuProgresso = (function () {

@@ -1857,8 +1857,8 @@ Object.assign(TRAD.fr, {
   "Complete a aventura Deixem vir as crianças.": "Terminez l’aventure Laissez venir les enfants.",
   "Ele vem!": "Il vient !",
   "Complete a aventura Jesus vai voltar.": "Terminez l’aventure Jésus va revenir.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, Pentecôte, Création, vie de Jésus, héros de la foi, pardon, missions, amitié, prière, espérance et un parcours pour les petits : des activités du site à la suite, avec progression et certificat.",
-  "Complete as 12 Trilhas por tema.": "Terminez les 12 parcours à thème.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, Pentecôte, Création, vie de Jésus, héros de la foi, pardon, missions, amitié, prière, espérance, service et un parcours pour les petits : des activités du site à la suite, avec progression et certificat.",
+  "Complete as 13 Trilhas por tema.": "Terminez les 13 parcours à thème.",
   "Aula sem internet": "Un cours sans internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "Vous enseignez dans un lieu sans internet ? Préparez-vous avant, en Wi-Fi : le bouton enregistre sur cet appareil le site, la Bible et toutes les activités. Environ 3 Mo. Les vidéos YouTube ne se lisent qu’avec internet.",
   "Baixando: {n} de {t}": "Téléchargement : {n} sur {t}",
@@ -1907,7 +1907,14 @@ Object.assign(TRAD.fr, {
   "Complete a aventura da filha de Jairo.": "Terminez l’aventure de la fille de Jaïrus.",
   "Complete a aventura de Marta e Maria.": "Terminez l’aventure de Marthe et Marie.",
   "Agulha e linha": "Aiguille et fil",
-  "Complete a aventura de Dorcas e Cornélio.": "Terminez l’aventure de Dorcas et Corneille."
+  "Complete a aventura de Dorcas e Cornélio.": "Terminez l’aventure de Dorcas et Corneille.",
+  "Jope": "Joppé",
+  "Cesareia": "Césarée",
+  "Rebeca": "Rebecca",
+  "Jairo": "Jaïrus",
+  "Dorcas": "Dorcas",
+  "Maria se sentou aos pés de Jesus para ouvir": "Marie s’assit aux pieds de Jésus pour écouter",
+  "Servir é bom, e ouvir Jesus vem primeiro.": "Servir est bon, et écouter Jésus passe en premier."
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

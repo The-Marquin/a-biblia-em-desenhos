@@ -1857,8 +1857,8 @@ Object.assign(TRAD.en, {
   "Complete a aventura Deixem vir as crianças.": "Complete the adventure Let the children come.",
   "Ele vem!": "He is coming!",
   "Complete a aventura Jesus vai voltar.": "Complete the adventure Jesus will come back.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship, prayer, hope and a trail for little ones: activities from the site in sequence, with progress and a certificate.",
-  "Complete as 12 Trilhas por tema.": "Complete the 12 themed trails.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship, prayer, hope, serving and a trail for little ones: activities from the site in sequence, with progress and a certificate.",
+  "Complete as 13 Trilhas por tema.": "Complete the 13 themed trails.",
   "Aula sem internet": "Lessons without internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "Teaching somewhere without internet? Get ready beforehand, on Wi-Fi: the button saves the site, the Bible and all the activities on this device. It is about 3 MB. YouTube videos only play with internet.",
   "Baixando: {n} de {t}": "Downloading: {n} of {t}",
@@ -1907,7 +1907,14 @@ Object.assign(TRAD.en, {
   "Complete a aventura da filha de Jairo.": "Complete the adventure of Jairus’s daughter.",
   "Complete a aventura de Marta e Maria.": "Complete the adventure of Martha and Mary.",
   "Agulha e linha": "Needle and thread",
-  "Complete a aventura de Dorcas e Cornélio.": "Complete the adventure of Dorcas and Cornelius."
+  "Complete a aventura de Dorcas e Cornélio.": "Complete the adventure of Dorcas and Cornelius.",
+  "Jope": "Joppa",
+  "Cesareia": "Caesarea",
+  "Rebeca": "Rebekah",
+  "Jairo": "Jairus",
+  "Dorcas": "Dorcas",
+  "Maria se sentou aos pés de Jesus para ouvir": "Mary sat at Jesus’ feet to listen",
+  "Servir é bom, e ouvir Jesus vem primeiro.": "Serving is good, and listening to Jesus comes first."
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Official site address: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

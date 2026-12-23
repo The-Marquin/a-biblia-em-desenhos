@@ -108,7 +108,16 @@ Jogos.registrar('trilhas', (() => {
         ['maria-gabriel', 'Em Nazaré, a promessa começou a se cumprir: Maria seria a mãe de Jesus.'],
         ['ressurreicao', 'O túmulo está vazio! A nossa esperança é viva porque Jesus vive.'],
         ['jesus-voltara', 'Jesus prometeu voltar. Veja o que Deus vai fazer novo.'],
-        ['cartoes', 'Faça um cartão com um versículo de esperança para alguém que está triste.']] }
+        ['cartoes', 'Faça um cartão com um versículo de esperança para alguém que está triste.']] },
+    { id: 'servico', t: 'Trilha do serviço', ic: '🧺', ref: '1 Pedro 4:10', verso: 'Cada um sirva aos outros com o dom que recebeu de Deus.',
+      x: 'Gente que serviu com água, com pão, com agulha e linha. Jesus também veio para servir.',
+      passos: [
+        ['isaque-rebeca', 'Rebeca tirou água do poço para uma caravana inteira. Ajude-a a dar de beber aos camelos.'],
+        ['paes-peixes', 'Um menino deu o seu lanche a Jesus, e uma multidão comeu.'],
+        ['marta-maria', 'Marta servia com amor. Descubra o que Jesus ensinou a ela.'],
+        ['ressurreicao', 'Na noite da ceia, Jesus lavou os pés dos discípulos. Acompanhe os últimos dias dele.'],
+        ['dorcas-cornelio', 'Dorcas costurava para as viúvas de Jope. Use a agulha com ela.'],
+        ['cartoes', 'Faça um cartão para agradecer a alguém que serve você todos os dias.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

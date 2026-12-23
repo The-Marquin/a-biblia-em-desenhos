@@ -98,7 +98,7 @@ Jogos.registrar('dois-reinos', (() => {
         sub: T('Deus não desistiu'), titulo: T('Monte a promessa'), texto: T('Muitos reis dos dois reinos se esqueceram de Deus. Mesmo assim, ele mandou profetas para chamar o povo de volta. Toque nas partes na ordem certa.'),
         partes: nv === 0 ? [T('Se o meu povo orar'), T('e deixar os maus caminhos,'), T('eu ouvirei dos céus.')] : [T('Se o meu povo se humilhar,'), T('orar e me buscar'), T('e deixar os maus caminhos,'), T('eu ouvirei dos céus'), T('e perdoarei os seus pecados.')] });
       if (!c.vivo()) return;
-      if (window.Progresso) Progresso.lugar('Jerusalém'); Progresso.lugar('Siquém');
+      if (window.Progresso) { Progresso.lugar('Jerusalém'); Progresso.lugar('Siquém'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: SIQUEM('gold') + D.raios(160, 60, '#fff', .25) + g(116, 194, JOVEM(1, 1.5, 'abertos')) + g(204, 194, ANCIAO(0, 1.5, 'abertos', true)) + g(44, 194, POVO(1, 1.2, 'cima')) + g(278, 194, POVO(2, 1.2, 'cima', true)),
         titulo: T('Quem lidera, serve'), texto: T('Roboão ouviu só quem falava o que ele queria, e o povo se dividiu. Jesus, o Rei da família de Davi, fez o contrário: veio para servir e para juntar todos num só povo.'),
         verso: T('A resposta branda desvia a raiva, mas a palavra dura aumenta a ira.'), ref: 'Provérbios 15:1', deNovo: () => iniciar(el, c) });

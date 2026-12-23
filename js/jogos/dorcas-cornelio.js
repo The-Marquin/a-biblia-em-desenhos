@@ -99,8 +99,7 @@ Jogos.registrar('dorcas-cornelio', (() => {
       erros += await Painel.ligar(el, { arte: TERRACO('gold') + g(62, 194, DORCAS(1.5, 'segura')) + g(62, 161, TUNICA(0, .74)) + g(132, 194, PEDRO(1.55, 'abertos')) + g(208, 194, CORNELIO(1.55, 'segura', true)) + g(268, 194, FAMILIA(1, 1.4, 'baixo', true)),
         sub: T('Para guardar no coração'), titulo: T('Ligue a história à nossa vida'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      /* os carimbos de Jope e Cesareia entram junto com os lugares no mapa (Parte 4 da Fase 13) */
-      if (window.Progresso) { Progresso.personagem('dorcas'); Progresso.personagem('cornelio'); }
+      if (window.Progresso) { Progresso.personagem('dorcas'); Progresso.personagem('cornelio'); Progresso.lugar('Jope'); Progresso.lugar('Cesareia'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: TERRACO('gold') + D.raios(160, 60, '#fff', .3) + g(160, 194, PEDRO(1.7, 'cima')) + g(96, 194, DORCAS(1.6, 'cima')) + g(226, 194, CORNELIO(1.6, 'cima', true)) + g(40, 194, VIUVA(1, 1.4, 'cima')) + g(284, 194, FAMILIA(2, 1.35, 'cima', true)),
         titulo: T('Uma família de todos os povos'), texto: T('Dorcas serviu com as mãos, e Cornélio abriu a casa para ouvir de Jesus. Deus quer gente de todos os lugares na sua família. Quem você pode ajudar hoje?'),
         verso: T('Deus não faz acepção de pessoas.'), ref: 'Atos 10:34', deNovo: () => iniciar(el, c) });
