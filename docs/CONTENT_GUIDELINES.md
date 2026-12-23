@@ -11,7 +11,7 @@ A Bíblia em Desenhos é um site evangelístico, **livre e gratuito**. É proibi
 - Não inventar acontecimentos, nomes ou falas e apresentá-los como bíblicos. Na dúvida, use a citação do versículo.
 - Não mudar o sentido dos ensinamentos para caber na mecânica.
 - Arqueologia e história (F08): separar o que é achado real, o que é tradição e o que é enfeite do jogo.
-- Seguir a orientação editorial já usada no site: as 78 cenas de `js/historia.js` são a base, e os versículos citados vêm da Bíblia Livre (pt), World English Bible (en), Reina-Valera 1909 (es) e Louis Segond 1910 (fr), cujas licenças estão em `creditos.html`.
+- Seguir a orientação editorial já usada no site: as 81 cenas de `js/historia.js` são a base, e os versículos citados vêm da Bíblia Livre (pt), World English Bible (en), Reina-Valera 1909 (es) e Louis Segond 1910 (fr), cujas licenças estão em `creditos.html`.
 
 ## Crianças
 

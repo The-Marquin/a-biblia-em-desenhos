@@ -167,7 +167,7 @@ Plano aprovado pelo dono em 23/12/2026, em 4 partes:
 Plano aprovado pelo dono em 23/12/2026, em 4 partes. A história vai de 72 para 84 cenas:
 
 - ✅ Parte 1, v109: cenas para os jogos que não tinham: o azeite da viúva (2 Reis 4), Naamã (2 Reis 5), os quatro amigos (Marcos 2), Emaús (Lucas 24), Filipe e o etíope (Atos 8), Pedro e o anjo (Atos 12). As aulas de domingo que já saíram ficaram fixas.
-- ⬜ Parte 2, v110: Antigo Testamento, cada um com cena e aventura: Isaque e Rebeca (Gênesis 24), Jó (Jó 1–2, 38 e 42, com cuidado para as crianças) e o rei Josias (2 Reis 22–23).
+- ✅ Parte 2, v110: Antigo Testamento, cada um com cena e aventura: Isaque e Rebeca (Gênesis 24), Jó (Jó 1–2, 38 e 42, com cuidado para as crianças) e o rei Josias (2 Reis 22–23).
 - ⬜ Parte 3, v111: Novo Testamento, cada um com cena e aventura: a filha de Jairo (Marcos 5), Marta e Maria (Lucas 10), Dorcas e Cornélio (Atos 9–10).
 - ⬜ Parte 4, v112: as seis aventuras novas na Jornada (53 capítulos), personagens no álbum, Jope e Cesareia no passaporte e no mapa, "Trilha do serviço" e revisão geral.
 

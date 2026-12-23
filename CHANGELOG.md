@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 110 — 23/12/2026
+
+Fase 13, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **81 cenas** e **118 atividades**.
+
+- **Isaque e Rebeca** (Gênesis 24): a caravana de camelos, a oração junto ao poço, a água para os camelos e o encontro no campo.
+- **Jó, confiar na tristeza** (Jó 1–2, 19, 38 e 42): contada com cuidado para as crianças. Os amigos que se sentam com ele, as maravilhas que Deus mostra e o consolo no fim.
+- **Josias e o livro perdido** (2 Reis 22–23): o rei de oito anos, o templo consertado, o livro da Lei achado, a profetisa Hulda e a grande Páscoa.
+- Três conquistas novas: Água para todos, O meu Redentor vive e O livro achado.
+
 ## 109 — 23/12/2026
 
 Fase 13, parte 1: seis cenas novas na história da página inicial, que agora tem **78 cenas**.

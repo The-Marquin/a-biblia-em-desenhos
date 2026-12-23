@@ -1,4 +1,4 @@
-/* A história completa da Bíblia, em 9 partes e 78 cenas.
+/* A história completa da Bíblia, em 9 partes e 81 cenas.
    Cada cena: t título, r referência, x texto, v versículo, vr referência do versículo, s desenho.
    a (cena posta depois): a partir de que semana ela pode virar aula de domingo. Ver CENA_DA_SEMANA, abaixo. */
 var PARTES = (function () {
@@ -67,7 +67,7 @@ var PARTES = (function () {
     ]
   },
   {
-    id: 'parte-2', n: 'Os patriarcas', livros: 'Gênesis 12–50', cor: '#e39a3b',
+    id: 'parte-2', n: 'Os patriarcas', livros: 'Gênesis 12–50, Jó', cor: '#e39a3b',
     resumo: 'Deus escolhe Abraão e promete abençoar todas as famílias da terra por meio da sua descendência. A promessa passa a Isaque, Jacó e José.',
     cenas: [
       { t: 'A promessa a Abraão', r: 'Gênesis 12–15',
@@ -82,6 +82,14 @@ var PARTES = (function () {
           altar(170, 140) + '<path d="M150 124 h40 M154 118 h32" stroke="#8a5a33" stroke-width="4" stroke-linecap="round"/>' +
           d.P(120, 158, { c: '#8b5aa8', d: '#ddd', h: 3, a: 'cima', f: 1 }) + d.P(210, 154, { c: '#f4c66a', s: .7, k: 0 }) + d.arbusto(266, 150, 1.3) + d.ovelha(262, 140, 1, true) +
           d.P(60, 140, { c: '#fff', w: 1, l: 1, a: 'aponta', s: .8 }) },
+      { t: 'Isaque e Rebeca', a: 52, r: 'Gênesis 24',
+        x: 'Abraão mandou o seu servo mais antigo buscar uma esposa para Isaque na terra da sua família. Junto a um poço, o servo orou: a moça que der água a mim e também aos camelos será a escolhida. Antes de ele terminar, chegou Rebeca com o cântaro no ombro e fez exatamente isso! A família perguntou se ela queria ir, e ela disse sim. Isaque amou Rebeca e foi consolado.',
+        v: 'Bebe, e também a teus camelos darei a beber.', vr: 'Gênesis 24:46',
+        s: d.ceu('gold') + d.sol(48, 44, 17) + d.morros(110, '#e0c58c', '#cfae72') + d.casa(216, 118, 26, 24, '#ead3a2') + d.casa(240, 118, 24, 34, '#f1dcae') + d.casa(284, 118, 28, 28, '#e3c894') + d.palmeira(18, 144, .9) + d.chao(134, '#dcbd80') +
+          d.camelo(52, 168, 1.35) + d.camelo(112, 172, 1.5) + '<path d="M84 176 H176 L170 193 H90Z" fill="#a39a8a" ' + K + '/><path d="M90 176 H170 V182 H92Z" fill="#4f97c8"/><path d="M102 179 h12 M136 179 h12" stroke="#dff1fa" stroke-width="1.8"/>' +
+          d.P(34, 194, { c: '#5a7a6a', b: '#c9a46a', d: '#bdb6aa', h: 3, k: 2, u: '#e9dcc0', a: 'ora', s: 1.12 }) +
+          g(276, 176, '<path d="M-30 0 V-22 H30 V0Z" fill="#a39a8a" ' + K + '/><path d="M-30 -11 H30 M-14 -22 V-11 M10 -22 V-11 M-22 -11 V0 M0 -11 V0 M20 -11 V0" stroke="#7a7264" stroke-width="1.6"/><ellipse cy="-22" rx="30" ry="8" fill="#bdb4a4" ' + K + '/><ellipse cy="-22" rx="22" ry="5.4" fill="#3f86b4" ' + K + '/>') +
+          d.P(212, 194, { c: '#b5485a', b: '#f0d9a4', m: 1, v: '#f2e6cc', k: 1, h: 0, a: 'aponta', s: 1.2, f: 1 }) + '<path d="M176 142 Q170 150 168 174" fill="none" stroke="#22303c" stroke-width="6" stroke-linecap="round"/><path d="M176 142 Q170 150 168 174" fill="none" stroke="#6fb7e0" stroke-width="3.2" stroke-linecap="round"/><g transform="translate(198 134) rotate(-112)">' + VASO(0, 0, .62, 'jarro', '#c27c4a', false) + '</g>' },
       { t: 'A escada de Jacó', r: 'Gênesis 25–33',
         x: 'Isaque teve gêmeos, Esaú e Jacó. Jacó enganou o irmão e fugiu. No caminho, dormiu com a cabeça sobre uma pedra e sonhou com uma escada que ia da terra ao céu, com anjos subindo e descendo. Deus lhe renovou a promessa feita a Abraão. Anos depois, Deus mudou o nome de Jacó para Israel, e seus doze filhos deram origem às doze tribos.',
         v: 'Eis que estou contigo, e te guardarei por onde quer que fores.', vr: 'Gênesis 28:15',
@@ -100,7 +108,13 @@ var PARTES = (function () {
         s: d.ceu('desert') + d.sol(60, 40, 18) + '<path d="M180 150 L236 70 L292 150Z" fill="#e8c27a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/><path d="M236 70 L292 150 L250 150Z" fill="#000" opacity=".1"/><path d="M110 150 L144 104 L178 150Z" fill="#f0cf8f" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>' +
           d.deserto(156) + d.cesto(290, 192, .9, true) + d.cesto(260, 196, .7, true) +
           d.P(210, 190, { c: '#fffaf0', b: '#3aa6dd', k: 1, r: 1, a: 'abertos', f: 1 }) +
-          '<g transform="translate(90 190) rotate(-18)">' + d.P(0, 0, { c: '#8a6a4a', d: true, a: 'ora' }) + '</g>' + '<g transform="translate(50 194) rotate(-18)">' + d.P(0, 0, { c: '#6b7f5a', k: 2, d: true, a: 'ora' }) + '</g>' }
+          '<g transform="translate(90 190) rotate(-18)">' + d.P(0, 0, { c: '#8a6a4a', d: true, a: 'ora' }) + '</g>' + '<g transform="translate(50 194) rotate(-18)">' + d.P(0, 0, { c: '#6b7f5a', k: 2, d: true, a: 'ora' }) + '</g>' },
+      { t: 'Jó confia em Deus', a: 52, r: 'Jó 1–2 · 38–42',
+        x: 'Na terra de Uz morava Jó, um homem honesto que amava a Deus. Num só dia, ele perdeu os rebanhos e os filhos, e depois ficou muito doente. Jó chorou, mas não deixou de falar com Deus. Três amigos vieram ficar com ele, mas erraram ao dizer que a culpa era dele. Do meio de um redemoinho, Deus mostrou a Jó como cuida do mundo inteiro. Jó confiou, orou pelos amigos, e Deus o consolou e o abençoou outra vez.',
+        v: 'Pois eu sei que meu Redentor vive, e ao fim se levantará sobre a terra.', vr: 'Jó 19:25',
+        s: d.ceu('storm') + d.nuvemEscura(8, 28, 1.1) + d.nuvemEscura(214, 22, 1.2) + d.raios(160, 34, '#fff3b0', .22) + d.an('an-pulsa', [0, 1, 2, 3].map(function (i) { return '<path d="M' + (60 + i * 18) + ' ' + (22 + i * 20) + ' Q160 ' + (4 + i * 21) + ' ' + (260 - i * 18) + ' ' + (24 + i * 20) + ' Q160 ' + (46 + i * 20) + ' ' + (72 + i * 19) + ' ' + (32 + i * 20) + '" fill="none" stroke="#fff3d0" stroke-width="' + (8 - i) + '" opacity=".5" stroke-linecap="round"/>'; }).join('')) +
+          d.morros(130, '#8f9384', '#7f8568') + '<rect y="150" width="320" height="50" fill="#928b72"/><path d="M0 150 H320" stroke="#6b6650" stroke-width="2"/><ellipse cx="160" cy="190" rx="58" ry="10" fill="#b9b4aa" ' + K + '/>' + d.P(160, 190, { c: '#8a7f70', d: '#d5d0c6', h: 3, k: 1, a: 'cima', s: 1.3 }) +
+          d.P(46, 190, { c: '#7a5a8a', b: '#e0c48a', d: '#bdb6aa', h: 3, k: 1, u: '#e9dcc0', a: 'ora', s: 1.02 }) + d.P(238, 188, { c: '#5a7a5a', b: '#e0c48a', d: true, h: 1, k: 2, u: '#c9b48a', a: 'abertos', s: 1 }) + d.P(286, 192, { c: '#a8683a', b: '#e0c48a', d: true, h: 0, k: 1, u: '#efe6d0', a: 'ora', s: 1.02, f: 1 }) }
     ]
   },
   {
@@ -300,7 +314,13 @@ var PARTES = (function () {
         x: 'Os profetas falavam de juízo, mas também de esperança. Isaías anunciou que uma virgem daria à luz um filho chamado Emanuel, Deus conosco, e que um servo sofreria pelos pecados do povo. Miqueias disse que ele nasceria em Belém. Jeremias falou de uma nova aliança escrita no coração. Tudo apontava para Jesus.',
         v: 'Porque um menino nos nasceu, um filho se nos deu.', vr: 'Isaías 9:6',
         s: d.ceu('dusk') + d.estrelas(40, 31, 110) + d.estrela(250, 46, 18) + d.raios(250, 46, '#fff3b0', .15) + d.morros(150, '#8a7aa8', '#6a5a8a') + d.cidade(162, '#cfb88a') +
-          d.P(110, 192, { c: '#7a3a8a', b: '#f4c66a', d: '#ddd', h: 3, k: 1, a: 'aponta', s: 1.1 }) + d.rolo(60, 172, .9) }
+          d.P(110, 192, { c: '#7a3a8a', b: '#f4c66a', d: '#ddd', h: 3, k: 1, a: 'aponta', s: 1.1 }) + d.rolo(60, 172, .9) },
+      { t: 'Josias e o livro perdido', a: 52, r: '2 Reis 22–23',
+        x: 'Josias virou rei aos oito anos. O povo tinha se esquecido de Deus e adorava ídolos, mas ele quis fazer o que era certo. Quando mandou consertar o templo, o sacerdote Hilquias achou ali o livro da Lei. O escrivão Safã leu tudo para o rei, que chorou ao ver como o povo estava longe de Deus. Josias tirou os ídolos, leu o livro para todos, e o povo prometeu voltar para Deus e celebrou uma grande Páscoa.',
+        v: 'Achei o livro da lei na casa do SENHOR.', vr: '2 Reis 22:8',
+        s: d.ceu('day') + d.sol(36, 32, 15) + d.nuvem(236, 30, .8) + '<path d="M0 146 V100 H320 V146Z" fill="#d3b67c" ' + K + '/><path d="M0 115 H320 M0 130 H320 M40 100 V115 M76 115 V130 M30 130 V145 M250 100 V115 M292 115 V130 M262 130 V145" stroke="#b08f55" stroke-width="1.6"/>' + d.templo(160, 144, 1.42) + d.chao(144, '#dcc68e') +
+          d.raios(150, 156, '#fff3b0', .2) + d.P(196, 192, { c: '#3a5aa8', b: '#f4c66a', h: 1, k: 1, d: true, r: 1, a: 'abertos', s: 1.24, f: 1 }) + d.P(104, 192, { c: '#fbf6e8', b: '#3a6aa0', d: '#d5d0c6', h: 3, k: 1, u: '#f2ead6', a: 'segura', s: 1.2 }) + d.rolo(104, 162, .82) +
+          d.P(52, 190, { c: '#7a5a4a', b: '#e0c48a', d: true, h: 0, k: 2, u: '#c9b48a', a: 'aponta', s: 1.06 }) + d.P(252, 192, { c: '#8a5a7a', b: '#5a3a1c', m: 1, v: '#e9d8b4', k: 1, h: 0, a: 'ora', s: 1.02, f: 1 }) + d.P(292, 194, { c: '#6b8a5a', b: '#5a3a1c', k: 2, h: 1, a: 'cima', s: .84, f: 1 }) }
     ]
   },
   {
@@ -595,12 +615,12 @@ var CENA_DA_SEMANA = function (semana) {
 var JOGO_DA_HISTORIA = (function () {
   var CENAS = {
     'Deus cria o mundo': 'sete-dias', 'O jardim e a desobediência': 'eden', 'Caim e Abel': 'babel', 'A arca de Noé': 'missao-noe', 'A torre de Babel': 'babel',
-    'A promessa a Abraão': 'abraao', 'Deus provê o cordeiro': 'abraao', 'A escada de Jacó': 'jaco', 'José e a túnica colorida': 'jose', 'José governa o Egito': 'jose',
+    'A promessa a Abraão': 'abraao', 'Deus provê o cordeiro': 'abraao', 'Isaque e Rebeca': 'isaque-rebeca', 'A escada de Jacó': 'jaco', 'José e a túnica colorida': 'jose', 'José governa o Egito': 'jose', 'Jó confia em Deus': 'jo',
     'O bebê no cesto': 'moises', 'A sarça que ardia': 'moises', 'As dez pragas': 'moises', 'A Páscoa': 'moises', 'O mar se abre': 'moises', 'Pão do céu': 'moises', 'Os Dez Mandamentos': 'moises',
     'A tenda do encontro': 'tabernaculo', 'Quarenta anos no deserto': 'corrida-deserto',
     'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': 'sansao', 'Rute, a estrangeira fiel': 'rute',
     'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'O rei Davi': 'rei-davi', 'Salomão e o templo': 'salomao', 'O reino se divide': 'dois-reinos',
-    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'O azeite da viúva': 'azeite', 'Naamã no rio Jordão': 'naama', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Jerusalém cai': 'jeremias',
+    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'O azeite da viúva': 'azeite', 'Naamã no rio Jordão': 'naama', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Josias e o livro perdido': 'josias', 'Jerusalém cai': 'jeremias',
     'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
     'O anjo visita Maria': 'maria-gabriel', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
     'Venham, sigam-me': 'pesca', 'A água vira vinho': 'cana', 'Nicodemos visita Jesus à noite': 'nicodemos', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': 'sermao-monte',
@@ -612,6 +632,7 @@ var JOGO_DA_HISTORIA = (function () {
   /* jogos que contam parte de uma cena cujo botão leva a outro jogo: só para o "Ler a história" no fim */
   var TAMBEM = {};
   var NOMES = {
+    'isaque-rebeca': 'Isaque e Rebeca', 'jo': 'Jó, confiar na tristeza', 'josias': 'Josias e o livro perdido',
     'azeite': 'O azeite da viúva', 'naama': 'Naamã e Eliseu', 'quatro-amigos': 'Os quatro amigos e o telhado', 'emaus': 'O caminho de Emaús', 'filipe': 'Filipe e o etíope', 'pedro-anjo': 'Pedro e o anjo',
     'cana': 'O casamento em Caná', 'filipos': 'Paulo e Silas: louvor na prisão',
     'babel': 'Caim, Abel e a torre de Babel', 'sansao': 'Sansão, força que vem de Deus', 'isaias': 'Isaías e a promessa do Messias',
