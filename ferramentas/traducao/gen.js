@@ -31,11 +31,14 @@ const tarde = listar('js').filter((f) => !iniciais.has(f)).map((f) => plano(fs.r
 const espera = (k) => !cedo.includes(k) && tarde.includes(k);
 const TITULO = { en: 'English', es: 'Español', fr: 'Français' };
 
+const NUMERACAO = new Function('return ' + fs.readFileSync('js/idioma.js', 'utf8').match(/var NUMERACAO = (\{.*\});/)[1])();
 for (const lg of ['en', 'es', 'fr']) {
   const B = (() => { eval(fs.readFileSync('js/biblia-' + lg + '.js', 'utf8').replace(/^var BIBLIA/m, 'global.BB')); return BB; })();
   const nome = (l) => tr.nomes[l][IDX[lg][0]];
-  const ref = (r) => { const p = parse(r); return p ? nome(p.l) + ' ' + p.c + ':' + p.v1 + (p.v2 !== p.v1 ? '-' + p.v2 : '') : r; };
-  const texto = (r) => { const p = parse(r); if (!p) return null; const vs = []; for (let v = p.v1; v <= p.v2; v++) { const t = (B[p.l][p.c - 1] || [])[v - 1]; if (t) vs.push(limpa(t)); } return vs.join(' ') || null; };
+  /* versículos com outra numeração nesta Bíblia (NUMERACAO, em js/idioma.js) */
+  const num = (r) => { const x = (NUMERACAO[lg] || []).find((y) => y[0] === r); return x ? x[1] : r; };
+  const ref = (r) => { const p = parse(num(r)); return p ? nome(p.l) + ' ' + p.c + ':' + p.v1 + (p.v2 !== p.v1 ? '-' + p.v2 : '') : r; };
+  const texto = (r) => { const p = parse(num(r)); if (!p) return null; const vs = []; for (let v = p.v1; v <= p.v2; v++) { const t = (B[p.l][p.c - 1] || [])[v - 1]; if (t) vs.push(limpa(t)); } return vs.join(' ') || null; };
   const textos = {}, textosJogos = {};
   tr.ui.forEach((row) => { const k = row[0].replace(/\s+/g, ' ').trim(); (espera(k) ? textosJogos : textos)[k] = row[COL[lg]]; });
   fs.writeFileSync('js/i18n/' + lg + '-jogos.js', '/* ' + TITULO[lg] + ': textos que só aparecem dentro dos jogos e em "Meu progresso" (carregado ao abrir um deles). Gerado. */\nwindow.TRAD = window.TRAD || {};\nTRAD.' + lg + ' = TRAD.' + lg + ' || {};\nTRAD.' + lg + '.textos = Object.assign(TRAD.' + lg + '.textos || {}, ' + JSON.stringify(textosJogos, null, 1) + ');\n');

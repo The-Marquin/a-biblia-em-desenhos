@@ -73,6 +73,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A32 | A mulher samaritana | ✅ feito (v99) | `js/jogos/samaritana.js`: puxar o balde do poço de Jacó, a água viva e a cidade de Sicar que vem até Jesus | 10 |
 | A33 | Lázaro | ✅ feito (v99) | `js/jogos/lazaro.js`: o recado, Jesus que chora, rolar a pedra e soltar as faixas | 10 |
 | A34 | O caminho de Emaús | ✅ feito (v99) | `js/jogos/emaus.js`: a caminhada, as profecias, a mesa e o pão partido | 10 |
+| A35 | Caim, Abel e a torre de Babel | ✅ feito (v102) | `js/jogos/babel.js`: as ofertas, o aviso de Deus, os andares da torre e a palavra "tijolo" em línguas antigas | 11 |
+| A36 | Sansão | ✅ feito (v102) | `js/jogos/sansao.js`: o anjo, o leão, as cordas, o moinho e as duas colunas | 11 |
+| A37 | Isaías e a promessa do Messias | ✅ feito (v102) | `js/jogos/isaias.js`: os serafins, o chamado, as lamparinas e as promessas cumpridas | 11 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
@@ -233,5 +236,5 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 - Fase 8 (v90 e v91): entraram A16 a A21 (Elias, Gideão, Samuel, Zaqueu, Pentecostes e Pedro e o anjo), fora da lista original.
 - Fase 9 (v93 a v95): entraram A22 (A cruz e a ressurreição), A23 a A25 (Jacó, Naamã e Salomão) e A26 a A28 (filho pródigo, tempestade e Filipe).
 - Fase 10 (v98 e v99): entraram A29 a A31 (Débora, Davi e Jônatas e o azeite da viúva) e A32 a A34 (samaritana, Lázaro e Emaús).
-- No ar: **97 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
+- No ar: **100 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
 - O plano original (v55) era: 13 existentes, 12 parciais, 42 fundidos e 57 novos; alguns fundidos viraram jogos próprios depois.

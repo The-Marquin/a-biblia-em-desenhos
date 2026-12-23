@@ -172,6 +172,25 @@ var CAPAS = (function () {
       return d.ceu('sunset') + d.morros(116, '#d0b98c', '#b4a56e') + d.casa(250, 124, 34, 26, '#ead3a2') + d.casa(288, 122, 30, 22, '#e3c894') + d.chao(150, '#d8b878') + '<path d="M20 202 C70 170 190 164 262 124 L280 126 C240 168 210 186 220 202Z" fill="#ecdcae" stroke="#b39a66" stroke-width="2"/>' +
         '<g transform="translate(96 194)">' + d.P(0, 0, { c: '#6b8a5a', b: '#6b4a2c', k: 1, h: 0, d: true, a: 'cajado', s: 1.18 }) + '</g><g transform="translate(152 193)">' + d.J(0, 0, { s: 1.28, a: 'aponta' }) + '</g><g transform="translate(206 194)">' + d.P(0, 0, { c: '#a8683a', b: '#e0c48a', k: 2, h: 1, d: true, a: 'baixo', s: 1.14, f: true }) + '</g>';
     },
+    'babel': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"', t = '';
+      for (var i = 0; i < 5; i++) { var w = 196 - i * 34, y = 164 - i * 25, x = 190 - w / 2, l = ''; for (var r = 0; r < 3; r++) { l += 'M' + x + ' ' + (y - r * 8) + ' h' + w + ' '; for (var q = r % 2 ? 9 : 18; q < w; q += 18) l += 'M' + (x + q) + ' ' + (y - r * 8) + ' v-8 '; }
+        t += '<rect x="' + x + '" y="' + (y - 25) + '" width="' + w + '" height="25" fill="' + (i % 2 ? '#cd8a56' : '#c27c4a') + '" ' + k + '/><path d="' + l + '" stroke="#8a5230" stroke-width="1.1" fill="none" opacity=".55"/><rect x="' + (x + w * .72) + '" y="' + (y - 25) + '" width="' + w * .28 + '" height="25" opacity=".12"/><rect x="' + (x - 3) + '" y="' + (y - 29) + '" width="' + (w + 6) + '" height="5" fill="#3a2e28"/>'; }
+      return d.ceu('desert') + d.sol(44, 38, 17) + d.deserto(150) + t + '<path d="M176 168 L184 88 H196 L204 168Z" fill="#dfa574" ' + k + '/><path d="M177.500 156 H202.500 M178.500 144 H201.500 M179.500 132 H200.500 M180.500 120 H199.500 M182 108 H198 M183 97 H197" stroke="#8a5230" stroke-width="1.6"/>' +
+        '<g transform="translate(60 194)">' + d.P(0, 0, { c: '#5a7a9a', b: '#5a3a1c', k: 1, h: 1, d: true, a: 'aponta', s: 1.34 }) + '</g><g transform="translate(112 194)">' + d.P(0, 0, { c: '#a8683a', b: '#5a3a1c', k: 2, h: 1, a: 'cima', s: 1.12 }) + '</g>';
+    },
+    'sansao': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"', c = function (x) { return '<rect x="' + (x - 17) + '" y="26" width="34" height="150" fill="#8a5a32" ' + k + '/><path d="M' + (x - 7) + ' 34 V172 M' + (x + 6) + ' 34 V172" stroke="#5a3a1c" stroke-width="2" opacity=".6"/><rect x="' + (x - 24) + '" y="24" width="48" height="12" fill="#a8743f" ' + k + '/><ellipse cx="' + x + '" cy="180" rx="31" ry="9" fill="#b8ad9a" ' + k + '/>'; };
+      var tr = [-10, -7, -4, 0, 4, 7, 10].map(function (x) { return 'M' + x * .8 + ' -52 Q' + x * 1.5 + ' -38 ' + x * 1.35 + ' -20'; }).join(' ');
+      return d.ceu('sunset') + d.chao(158, '#c29a62') + '<rect x="-6" y="-4" width="332" height="30" fill="#a8743f" ' + k + '/><path d="M20 6 v16 M64 6 v16 M108 6 v16 M152 6 v16 M196 6 v16 M240 6 v16 M284 6 v16" stroke="#5a3a1c" stroke-width="8"/>' + c(92) + c(228) +
+        '<g transform="translate(160 194) scale(2.35)"><path d="' + tr + '" stroke="#22303c" stroke-width="6.4" stroke-linecap="round" fill="none"/><path d="' + tr + '" stroke="#3a2416" stroke-width="3.8" stroke-linecap="round" fill="none"/><path d="' + tr + '" stroke="#8a5a34" stroke-width="1.6" stroke-dasharray="1.6 3" fill="none"/>' + d.P(0, 0, { c: '#b5652f', b: '#5a3a1c', k: 1, h: 1, d: true, a: 'abertos' }) + '</g>';
+    },
+    'isaias': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      var s = function (x, y, e) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + e + ')"><path d="M-5 -38 C-26 -70 -52 -62 -58 -40 C-46 -44 -42 -36 -36 -34 C-28 -36 -24 -28 -6 -28Z M5 -38 C26 -70 52 -62 58 -40 C46 -44 42 -36 36 -34 C28 -36 24 -28 6 -28Z" fill="#fff6dc" ' + k + '/><path d="M-9 -38 Q0 -43 9 -38 L12 -4 H-12Z" fill="#f7b34a" ' + k + '/><circle cy="-48" r="9.5" fill="#ffe2a0" ' + k + '/><path d="M-3 -34 C-20 -40 -18 -62 -3 -60 C2 -54 3 -42 -3 -34Z M-2 -24 C-20 -20 -20 0 -9 8 C-2 0 1 -12 -2 -24Z" fill="#fffaf0" ' + k + '/><path d="M3 -34 C20 -40 18 -62 3 -60 C-1 -54 -2 -42 3 -34Z M2 -24 C20 -20 20 0 9 8 C2 0 -1 -12 2 -24Z" fill="#fff0c8" ' + k + '/></g>'; };
+      return '<rect width="320" height="200" fill="#7a6296"/>' + d.raios(160, 40, '#fff3b0', .45) + '<rect y="164" width="320" height="36" fill="#b59a6a"/><path d="M0 164 H320" ' + k + '/><circle cx="160" cy="52" r="46" fill="#fffbe6" opacity=".8"/><circle cx="160" cy="52" r="28" fill="#fff"/>' + s(66, 118, 1.14) + s(254, 118, 1.14) +
+        '<g transform="translate(160 194)">' + d.P(0, 0, { c: '#7a5a9a', b: '#d9b13b', k: 1, h: 3, d: true, a: 'cima', s: 1.75 }) + '</g>';
+    },
     'debora': function () {
       return d.ceu('day') + d.morros(124, '#c9d49a', '#a8bf74') + d.chao(156, '#cbb67e') + d.palmeira(160, 168, 2) +
         '<g transform="translate(160 192)">' + d.P(0, 0, { c: '#8a4a6a', b: '#d9b13b', m: 1, v: '#efe0bc', k: 1, h: 1, a: 'aponta', s: 1.3 }) + '</g>' +

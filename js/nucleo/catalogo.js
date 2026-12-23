@@ -217,6 +217,15 @@ var CATALOGO = (function () {
     { id: 'salomao', nome: 'A sabedoria de Salomão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escolha com Salomão o que pedir a Deus, ajude o rei num caso difícil, complete os provérbios e encontre os presentes da rainha de Sabá no salão do trono.', refs: '1 Reis 3 · 1 Reis 10', arquivo: 'js/jogos/salomao.js', motores: ['js/nucleo/cena-busca.js']
     },
+    { id: 'babel', nome: 'Caim, Abel e a torre de Babel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Conheça os dois irmãos e o aviso que Deus deu a Caim. Depois erga a torre, andar por andar, e veja o que acontece quando ninguém mais se entende.', refs: 'Gênesis 4 · Gênesis 11', arquivo: 'js/jogos/babel.js'
+    },
+    { id: 'sansao', nome: 'Sansão, força que vem de Deus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ouça a promessa do anjo, arrebente as cordas dos filisteus, mova o moinho na prisão e descubra de onde vinha a força de Sansão.', refs: 'Juízes 13–16', arquivo: 'js/jogos/sansao.js'
+    },
+    { id: 'isaias', nome: 'Isaías e a promessa do Messias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ouça os serafins cantarem no templo, acenda as lamparinas da promessa e ligue o que Isaías escreveu ao que aconteceu com Jesus, uns 700 anos depois.', refs: 'Isaías 6 · Isaías 9 · Isaías 53', arquivo: 'js/jogos/isaias.js'
+    },
     { id: 'debora', nome: 'Débora, a juíza', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça a juíza que ouvia a Deus debaixo da palmeira. Leve a mensagem a Baraque, chame as tribos ao monte Tabor e cante a vitória que Deus deu a Israel.', refs: 'Juízes 4–5', arquivo: 'js/jogos/debora.js'
     },

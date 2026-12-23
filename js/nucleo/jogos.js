@@ -15,7 +15,7 @@ var Jogos = (function () {
     return NOMES;
   }
   function biblia(ref) {
-    var m = String(ref || '').match(/^(.+?)\s+(\d+)(?::(\d+))?/), n = nomes();
+    var m = String((window.I18N && I18N.numero ? I18N.numero(ref) : ref) || '').match(/^(.+?)\s+(\d+)(?::(\d+))?/), n = nomes();
     if (!m || n[m[1]] === undefined) return '';
     var r = window.I18N && I18N.ref ? I18N.ref(ref) : ref;
     return '<button class="chip" type="button" data-biblia="' + n[m[1]] + ',' + m[2] + ',' + (m[3] || 0) + '">' + esc(r) + ' · ' + esc(T('ler na Bíblia')) + '</button>';

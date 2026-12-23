@@ -515,13 +515,13 @@ var PARTES = (function () {
    (vale só para as aulas). Jogo novo de uma cena: trocar aqui, e pôr o nome em NOMES (igual ao catalogo.js). */
 var JOGO_DA_HISTORIA = (function () {
   var CENAS = {
-    'Deus cria o mundo': 'sete-dias', 'O jardim e a desobediência': 'eden', 'Caim e Abel': '~frutos', 'A arca de Noé': 'missao-noe', 'A torre de Babel': '~cidade',
+    'Deus cria o mundo': 'sete-dias', 'O jardim e a desobediência': 'eden', 'Caim e Abel': 'babel', 'A arca de Noé': 'missao-noe', 'A torre de Babel': 'babel',
     'A promessa a Abraão': 'abraao', 'Deus provê o cordeiro': 'abraao', 'A escada de Jacó': 'jaco', 'José e a túnica colorida': 'jose', 'José governa o Egito': 'jose',
     'O bebê no cesto': 'moises', 'A sarça que ardia': 'moises', 'As dez pragas': 'moises', 'A Páscoa': 'moises', 'O mar se abre': 'moises', 'Pão do céu': 'moises', 'Os Dez Mandamentos': 'moises',
     'A tenda do encontro': 'tabernaculo', 'Quarenta anos no deserto': 'corrida-deserto',
-    'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': '~quem', 'Rute, a estrangeira fiel': 'rute',
+    'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': 'sansao', 'Rute, a estrangeira fiel': 'rute',
     'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'O rei Davi': '~instrumento', 'Salomão e o templo': 'salomao', 'O reino se divide': '~linha-tempo',
-    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': '~at-nt', 'Jerusalém cai': '~neemias',
+    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Jerusalém cai': '~neemias',
     'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
     'O anjo visita Maria': '~aventura', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
     'Venham, sigam-me': 'pesca', 'A água vira vinho': '~milagres', 'Nicodemos visita Jesus à noite': '~versiculo', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': '~ensinamentos',
@@ -531,11 +531,12 @@ var JOGO_DA_HISTORIA = (function () {
     'Jesus sobe ao céu': '~pentecostes', 'Pentecostes': 'pentecostes', 'Saulo encontra Jesus': 'paulo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': '~paulo', 'Jesus vai voltar': '~memoria-versiculos', 'Tudo se fará novo': '~jornada'
   };
   var NOMES = {
-    'sete-dias': 'Sete dias da criação', 'eden': 'Encontre no Éden', 'frutos': 'Frutos do Espírito', 'missao-noe': 'A missão de Noé', 'cidade': 'Construa uma cidade bíblica', 'abraao': 'A jornada de Abraão',
+    'babel': 'Caim, Abel e a torre de Babel', 'sansao': 'Sansão, força que vem de Deus', 'isaias': 'Isaías e a promessa do Messias',
+    'sete-dias': 'Sete dias da criação', 'eden': 'Encontre no Éden', 'missao-noe': 'A missão de Noé', 'abraao': 'A jornada de Abraão',
     'jaco': 'Jacó e a escada de Betel', 'jose': 'José do Egito', 'moises': 'A jornada de Moisés', 'tabernaculo': 'Monte o tabernáculo', 'corrida-deserto': 'Corrida pelo deserto', 'jerico': 'As muralhas de Jericó',
-    'debora': 'Débora, a juíza', 'gideao': 'Gideão e os trezentos', 'quem': 'Quem sou eu?', 'rute': 'A história de Rute', 'samuel': 'Samuel, o menino que ouviu Deus', 'davi': 'Davi e o gigante',
+    'debora': 'Débora, a juíza', 'gideao': 'Gideão e os trezentos', 'rute': 'A história de Rute', 'samuel': 'Samuel, o menino que ouviu Deus', 'davi': 'Davi e o gigante',
     'davi-jonatas': 'Davi e Jônatas', 'instrumento': 'Toque um instrumento', 'salomao': 'A sabedoria de Salomão', 'linha-tempo': 'Linha do tempo bíblica', 'elias': 'Elias e o fogo do céu', 'jonas': 'A aventura de Jonas',
-    'at-nt': 'Antigo ou Novo Testamento?', 'neemias': 'A reconstrução de Jerusalém', 'daniel': 'Daniel na Babilônia', 'ester': 'Ester e o reino', 'aventura': 'Aventura no tempo de Jesus', 'pesca': 'Pesca milagrosa',
+    'neemias': 'A reconstrução de Jerusalém', 'daniel': 'Daniel na Babilônia', 'ester': 'Ester e o reino', 'aventura': 'Aventura no tempo de Jesus', 'pesca': 'Pesca milagrosa',
     'milagres': 'Milagres de Jesus', 'versiculo': 'Complete o versículo', 'samaritana': 'A mulher samaritana', 'ensinamentos': 'Parábolas e ensinamentos', 'parabolas': 'As parábolas de Jesus', 'acalma-mar': 'Jesus acalma a tempestade',
     'paes-peixes': 'Cinco pães e dois peixes', 'filho-prodigo': 'O filho pródigo', 'bom-pastor': 'O bom pastor', 'zaqueu': 'Zaqueu encontra Jesus', 'ovelha-perdida': 'Encontre a ovelha perdida', 'lazaro': 'Lázaro, venha para fora!',
     'ressurreicao': 'A cruz e a ressurreição', 'pentecostes': 'O dia de Pentecostes', 'paulo': 'As viagens de Paulo', 'memoria-versiculos': 'Memória de versículos', 'jornada': 'A Grande Jornada Bíblica'

@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '101';
+  var V = '102';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -124,12 +124,17 @@ var I18N = (function () {
 
   /* ---------- dados traduzidos: histórias, livros, versículos ---------- */
   var NOMES_PT = null;
-  var NUMERACAO = { es: [['Jonas 1:17', 'Jonas 2:1']], fr: [['Jonas 1:17', 'Jonas 2:1']] };
+  var NUMERACAO = { es: [['Jonas 1:17', 'Jonas 2:1'], ['Jonas 2:9', 'Jonas 2:10']], fr: [['Jonas 1:17', 'Jonas 2:1'], ['Jonas 2:9', 'Jonas 2:10'], ['Isaías 9:2', 'Isaías 9:1'], ['Isaías 9:6', 'Isaías 9:5']] };
+  /* a mesma referência, com o nome em português e a numeração da Bíblia desta língua */
+  function numero(r) {
+    (NUMERACAO[lingua] || []).some(function (x) { var n = String(r).replace(new RegExp('(^|[^\\d])' + x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d)', 'g'), '$1' + x[1]); var mudou = n !== r; r = n; return mudou; });
+    return r;
+  }
   function ref(r) {
     /* troca os nomes dos livros numa referência: "Gênesis 1:1" → "Genesis 1:1" */
     if (lingua === 'pt' || !NOMES_PT || !window.LIVROS) return r;
     /* versículos com outra numeração na Bíblia desta língua (conferido por ferramentas/teste/referencias.js) */
-    (NUMERACAO[lingua] || []).forEach(function (x) { r = String(r).replace(new RegExp('(^|[^\\d])' + x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d)', 'g'), '$1' + x[1]); });
+    r = numero(r);
     var ordem = NOMES_PT.map(function (n, i) { return [n, i]; }).sort(function (a, b) { return b[0].length - a[0].length; });
     return String(r).replace(new RegExp('(' + ordem.map(function (x) { return x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?=\\s+\\d|\\s*(?:·|;|$))', 'g'), function (m) {
       return LIVROS[NOMES_PT.indexOf(m)][0];
@@ -296,7 +301,7 @@ var I18N = (function () {
     pais: function () { return pais; },
     html: function () { return LINGUAS[lingua].html; },
     voz: function () { return LINGUAS[lingua].voz; },
-    t: t, ref: ref, dados: dados, traduzir: traduzirNo, bandeira: bandeira,
+    t: t, ref: ref, numero: numero, dados: dados, traduzir: traduzirNo, bandeira: bandeira,
     temBiblia: function () { return lingua === 'pt' || !!(D().biblia); },
     biblia: function () { return lingua === 'pt' || !D().biblia ? 'js/biblia.js?v=21' : 'js/biblia-' + lingua + '.js?v=' + V; },
     nomeBiblia: function () { return lingua === 'pt' || !D().biblia ? 'Bíblia Livre' : D().biblia; },

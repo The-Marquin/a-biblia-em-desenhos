@@ -87,6 +87,9 @@ var CONQUISTAS = [
   ['agua-viva', 'Água viva', 'Complete a aventura da mulher samaritana.', '💧', function (p) { return p.fez('samaritana'); }],
   ['vida-de-novo', 'Vida de novo', 'Complete a aventura de Lázaro.', '🌅', function (p) { return p.fez('lazaro'); }],
   ['coracao-ardendo', 'Coração ardendo', 'Complete O caminho de Emaús.', '🍞', function (p) { return p.fez('emaus'); }],
+  ['paz-entre-irmaos', 'Paz entre irmãos', 'Complete a aventura de Caim, Abel e a torre de Babel.', '🧱', function (p) { return p.fez('babel'); }],
+  ['forca-de-deus', 'Força que vem de Deus', 'Complete a aventura de Sansão.', '🦁', function (p) { return p.fez('sansao'); }],
+  ['eis-me-aqui', 'Eis-me aqui', 'Complete a aventura de Isaías.', '📯', function (p) { return p.fez('isaias'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
   ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 26; /* os 26 lugares de LUGARES, em meu-progresso.js */ }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]

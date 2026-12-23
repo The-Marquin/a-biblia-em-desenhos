@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 102 — 22/12/2026
+
+Fase 11, parte 2: três aventuras novas do Antigo Testamento. Agora são 100 jogos.
+
+- **Caim, Abel e a torre de Babel** (Gênesis 4 e 11): as ofertas, o aviso de Deus a Caim, erguer a torre andar por andar com tijolos cozidos e ouvir cada construtor dizer "tijolo" numa língua antiga. A morte de Abel é contada sem mostrar a cena.
+- **Sansão, força que vem de Deus** (Juízes 13–16): o recado do anjo, o leão de Timna, arrebentar as cordas, mover o moinho na prisão enquanto o cabelo cresce, a oração e as duas colunas.
+- **Isaías e a promessa do Messias** (Isaías 6, 7, 9 e 53): o cântico dos serafins, "Eis-me aqui!", acender as lamparinas da promessa e ligar o que Isaías escreveu ao que aconteceu com Jesus.
+- As cenas Caim e Abel, A torre de Babel, Sansão e Isaías ganharam o botão "Jogar esta história". Agora são 59 das 72.
+- Três conquistas novas (91 no total) e capas próprias.
+- **Corrigido**: em francês, "Isaías 9:6" mostrava outro versículo, porque aquela Bíblia numera diferente. O mesmo com "Jonas 2:9" em espanhol e francês. O botão "ler na Bíblia" dos jogos também abre no número certo.
+- Para quem desenvolve: `ferramentas/teste/jogador.js` joga uma aventura inteira sozinho e confere cada tela.
+
 ## 101 — 22/12/2026
 
 Fase 11, parte 1: cada história leva ao seu jogo.
