@@ -9,7 +9,8 @@ var LUGARES = [
   ['Harã', 'Gênesis 12:4'], ['Monte Carmelo', '1 Reis 18:38'], ['Susã', 'Ester 4:16'], ['Siló', '1 Samuel 3:3'], ['Fonte de Harode', 'Juízes 7:1'],
   ['Betel', 'Gênesis 28:19'], ['Gaza', 'Atos 8:26'],
   ['Monte Tabor', 'Juízes 4:6'], ['Sicar', 'João 4:5'], ['Betânia', 'João 11:1'], ['Emaús', 'Lucas 24:13'],
-  ['Babel', 'Gênesis 11:9'], ['Caná', 'João 2:1'], ['Cafarnaum', 'Marcos 2:1'], ['Filipos', 'Atos 16:25']
+  ['Babel', 'Gênesis 11:9'], ['Caná', 'João 2:1'], ['Cafarnaum', 'Marcos 2:1'], ['Filipos', 'Atos 16:25'],
+  ['Siquém', '1 Reis 12:1']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -139,7 +140,13 @@ var FICHAS = [
     ensino: 'Um bom amigo não desiste e ajuda a gente a chegar a Jesus.' },
   { id: 'silas', nome: 'Silas', p: { c: '#b07a3f', b: '#5a3a1c', k: 2, h: 0, d: true }, resumo: 'Irmão respeitado na igreja de Jerusalém. Foi o companheiro de Paulo na segunda viagem.',
     fatos: ['Levou a carta da igreja de Jerusalém a Antioquia', 'Cantou hinos com Paulo na prisão de Filipos', 'Também é chamado de Silvano nas cartas'], refs: 'Atos 15:22-40 · Atos 16:19-40 · 1 Tessalonicenses 1:1',
-    ensino: 'É bom ter alguém que ora e canta com a gente nos dias difíceis.' }
+    ensino: 'É bom ter alguém que ora e canta com a gente nos dias difíceis.' },
+  { id: 'jeremias', nome: 'Jeremias', p: { c: '#6a5a4a', b: '#a8874a', k: 1, h: 2, d: true }, resumo: 'Profeta em Jerusalém nos anos antes de a cidade cair. Deus o chamou quando ele ainda era bem jovem.',
+    fatos: ['Achava que era novo demais, e Deus prometeu estar com ele', 'Baruque escreveu num rolo as palavras que ele ditou', 'Foi tirado de uma cisterna cheia de lama por Ebede-Meleque'], refs: 'Jeremias 1:4-8 · Jeremias 29:11 · Jeremias 36 · Jeremias 38:6-13',
+    ensino: 'Mesmo nos dias mais tristes, Deus prepara um futuro com esperança.' },
+  { id: 'nicodemos', nome: 'Nicodemos', p: { c: '#5a3a8a', b: '#f4c66a', k: 1, h: 3, d: '#c4c4c4', u: '#efe6d0' }, resumo: 'Fariseu e mestre em Israel. Foi conversar com Jesus de noite e aprendeu sobre nascer de novo.',
+    fatos: ['Ouviu de Jesus as palavras de João 3', 'Pediu aos líderes que ouvissem Jesus antes de julgá-lo', 'Levou mirra e aloés para o sepultamento de Jesus'], refs: 'João 3:1-21 · João 7:50-52 · João 19:39-40',
+    ensino: 'Podemos levar as nossas perguntas a Jesus.' }
 ];
 
 var MeuProgresso = (function () {
@@ -217,13 +224,14 @@ var MeuProgresso = (function () {
       '<label><input type="checkbox" id="mp-calmo"' + (BD.guarda.ler('calmo', false) ? ' checked' : '') + '> ' + esc(T('Reduzir animações (sem confete nem movimentos)')) + '</label>' +
       '<p class="pequeno">' + esc(T('A música dos louvores tem o próprio controle, na barrinha embaixo da tela.')) + '</p></div>' +
 
-      '<h3>' + esc(T('Usar sem internet')) + '</h3><p class="pequeno">' + esc(T('As atividades que você já abriu funcionam sem internet. Para guardar todas de uma vez:')) + '</p>' +
+      '<h3>' + esc(T('Usar sem internet')) + '</h3><p class="pequeno">' + esc(T('As atividades que você já abriu funcionam sem internet. Para guardar todas de uma vez, junto com a Bíblia, use o Wi-Fi: são cerca de 3 MB. Os vídeos do YouTube só tocam com internet.')) + '</p>' +
       '<div class="btns"><button class="btn azul" type="button" id="mp-baixar">' + esc(T('Baixar todas as atividades')) + '</button></div><p class="pequeno" id="mp-baixar-msg" role="status"></p>' +
 
       '<h3>' + esc(T('Meus dados')) + '</h3><p class="pequeno">' + esc(T('Tudo fica só neste aparelho: não há conta nem cadastro. Você pode guardar uma cópia, trazer de outro aparelho ou apagar.')) + '</p>' +
       '<div class="btns"><button class="btn clara" type="button" id="mp-exportar">' + esc(T('Guardar uma cópia')) + '</button>' +
       '<label class="btn clara" for="mp-importar">' + esc(T('Trazer uma cópia')) + '</label><input type="file" id="mp-importar" accept="application/json,.json" hidden>' +
       '<button class="btn" type="button" id="mp-apagar">' + esc(T('Apagar meu progresso')) + '</button></div><p class="pequeno" id="mp-dados-msg" role="status"></p>';
+    BD.script('js/nucleo/baixar.js').then(function () { var b = document.getElementById('mp-baixar'); if (b) Baixar.ligar(b, document.getElementById('mp-baixar-msg')); }, function () { });
     if (editando) abrirEditor();
     /* atividades#mapa e atividades#album rolam até o passaporte ou o álbum, depois que o mapa (que fica acima) está pronto */
     var ir = location.hash === '#mapa' ? 'mp-passaporte' : location.hash === '#album' ? 'mp-album' : '';
@@ -254,12 +262,6 @@ var MeuProgresso = (function () {
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
     }
     if (e.target.closest('#mp-apagar') && confirm(T('Apagar todo o progresso dos jogos neste aparelho? Isso não pode ser desfeito.'))) { P.apagar(); desenhar(el, { porId: porId, estrelas: estrelas }); $('#mp-dados-msg').textContent = T('Progresso apagado.'); }
-    if (e.target.closest('#mp-baixar')) {
-      var msg = $('#mp-baixar-msg'), arqs = { 'js/nucleo/capas.js': 1, 'js/nucleo/mapa.js': 1, 'js/nucleo/conquistas.js': 1, 'js/nucleo/meu-progresso.js': 1 }; CATALOGO.forEach(function (j) { j.carregar.forEach(function (f) { arqs[f] = 1; }); });
-      var lista = Object.keys(arqs), feitos = 0; msg.textContent = T('Baixando...');
-      Promise.all(lista.map(function (f) { return fetch(f + (BD.V ? '?v=' + BD.V : '')).then(function (r) { if (r.ok) feitos++; }).catch(function () { }); }))
-        .then(function () { msg.textContent = feitos === lista.length ? T('Pronto! Todas as atividades funcionam sem internet neste aparelho.') : T('Não deu para baixar tudo. Confira a internet e tente de novo.'); });
-    }
   });
 
   return { desenhar: desenhar };

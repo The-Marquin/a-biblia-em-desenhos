@@ -79,7 +79,7 @@
     /* entrada da Grande Jornada Bíblica, no topo (o capítulo atual vem do que a Jornada guardou) */
     var jn = BD.guarda.ler('jornada', {}) || {};
     $('#vt-ex').innerHTML = '<a class="ex-convite jn-entrada" href="#jornada"><span aria-hidden="true">🧭</span><span><b>' + esc(T('A Grande Jornada Bíblica')) + '</b><small>' +
-      esc(!tem ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Atos.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Atos, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>' + entradaTrilha();
+      esc(!tem ? T('Crie o seu explorador e viaje pela Bíblia, de Gênesis a Apocalipse.') : jn.fim ? T('Jornada completa!') : jn.n ? T('Capítulo {n} de {t}', { n: jn.n, t: jn.de }) + ' · ' + T('Continue a viagem') : T('Viaje pela Bíblia, de Gênesis a Apocalipse, um capítulo de cada vez.')) + '</small></span><span class="jn-seta" aria-hidden="true">→</span></a>' + entradaTrilha();
     $('#vt-meu').innerHTML = (ex ? '<span class="vt-ex">' + Explorador.svg(null, { fundo: false }) + '</span>' : '') + '<span class="vt-nivel">' + n.n + '</span><span class="vt-meu-txt"><b>' + esc(T('Nível {n}: {t}', { n: n.n, t: T(n.nome) })) + '</b>' +
       '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>⭐ ' + P.totalEstrelas() + ' · 🏅 ' + d.conquistas.length + (window.CONQUISTAS ? '/' + CONQUISTAS.filter(function (c) { return c[4]; }).length : '') + ' · 🛂 ' + d.lugares.length + ' · ' + esc(T('Meu progresso')) + ' →</small></span>';
   }

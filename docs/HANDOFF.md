@@ -4,14 +4,15 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (23/12/2026)
 
-- **Versão no ar:** 107. Saiu a Parte 3 da **Fase 12**: `sobre-aguas`, `criancas-jesus` e `jesus-voltara` (este atende às três últimas cenas). Nenhuma cena de `CENAS` (js/historia.js) tem mais `~`.
-  - `criancas-jesus` não marca lugar: a Bíblia não dá o nome da cidade.
-  - Próximo: Parte 4, v108 (Jornada, álbum, passaporte e mapa; "Trilha da esperança"; "Baixar todas as atividades"; revisão geral).
-- Na v106 saiu a Parte 2 da **Fase 12**: `maria-gabriel`, `nicodemos` e `sermao-monte`.
-  - `nicodemos` já marca o personagem `nicodemos`, que ainda não tem ficha: entra no álbum na Parte 4.
-- Na v105 saiu a Parte 1 da **Fase 12** (aprovada em 23/12/2026, 4 partes no ROADMAP): `rei-davi`, `dois-reinos` e `jeremias`.
-  - `jeremias` já marca o personagem `jeremias`, que ainda não tem ficha: entra no álbum na Parte 4. Decidir também se Siquém vira lugar do passaporte.
+- **Versão no ar:** 108. Saiu a Parte 4 e **a Fase 12 terminou**. A próxima fase é decisão do dono.
+  - Jornada: 47 capítulos, até Apocalipse. Álbum: 44 personagens (`ALBUM_AT = 25`). Passaporte: 31 lugares (Siquém é novo). Trilhas: 12. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
+  - `js/nucleo/baixar.js`: "Baixar todas as atividades", em Meu progresso e em professores.html. A lista de arquivos vem das páginas e do CATALOGO. Guarda no cache `bd-N`; a cada versão nova, quem baixou é avisado para baixar de novo.
+  - `ferramentas/servidor.py` ganhou fila maior: antes, vários navegadores de teste ao mesmo tempo perdiam arquivos.
   - Dependem do dono: testar num celular de verdade e publicar a extensão.
+- Na v107 saiu a Parte 3 da **Fase 12**: `sobre-aguas`, `criancas-jesus` e `jesus-voltara` (este atende às três últimas cenas). Nenhuma cena de `CENAS` (js/historia.js) tem mais `~`.
+  - `criancas-jesus` não marca lugar: a Bíblia não dá o nome da cidade.
+- Na v106 saiu a Parte 2 da **Fase 12**: `maria-gabriel`, `nicodemos` e `sermao-monte`.
+- Na v105 saiu a Parte 1 da **Fase 12** (aprovada em 23/12/2026, 4 partes no ROADMAP): `rei-davi`, `dois-reinos` e `jeremias`.
 - Na v104 saiu a Parte 4 e **a Fase 11 terminou**:
   - Jornada: 38 capítulos. Álbum: 42 personagens (`ALBUM_AT = 24`). Passaporte: 30 lugares. Trilhas: 11. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - `cana` marca a personagem `maria` (antes `jesus`).

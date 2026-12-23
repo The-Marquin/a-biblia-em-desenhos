@@ -30,7 +30,7 @@ As metas do plano original (minijogo < 2 MB, aventura < 5 MB) cabem com folga: o
 - Laços de animação param quando o jogo sai da tela ou a aba fica escondida.
 - Canvas com `devicePixelRatio` no máximo 2.
 - Cache versionado no `sw.js` (`bd-N`), apagando caches antigos.
-- "Baixar para usar sem internet" é escolha da pessoa, jogo a jogo.
+- "Baixar todas as atividades" é escolha da pessoa: cerca de 160 arquivos e 3 MB de internet (7 a 8 MB no aparelho).
 
 ## Como medir
 

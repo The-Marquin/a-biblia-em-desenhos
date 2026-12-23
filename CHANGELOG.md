@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 108 — 23/12/2026
+
+Fase 12, parte 4: as histórias novas em toda parte, e o site inteiro sem internet. **A Fase 12 está completa.**
+
+- **A Grande Jornada Bíblica** agora vai de Gênesis a Apocalipse, com 47 capítulos (eram 38).
+- **Álbum** com Jeremias e Nicodemos (44 personagens). **Passaporte e mapa** com Siquém (31 lugares).
+- **Trilha da esperança** (Romanos 15:13), a 12ª trilha, com certificado.
+- **Baixar todas as atividades** foi refeito: guarda também as páginas, a Bíblia e os textos da língua escolhida, mostra o andamento e tenta de novo o que falhar. O botão está em Meu progresso e na página dos professores.
+- Corrigido: em inglês, espanhol e francês, os botões de exemplo da busca na Bíblia ficavam em português, e alguns não achavam nada.
+
 ## 107 — 23/12/2026
 
 Fase 12, parte 3: três aventuras novas. Agora todas as 72 cenas de "A história" levam a um jogo que conta aquela história.

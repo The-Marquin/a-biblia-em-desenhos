@@ -15,4 +15,5 @@ class Paginas(http.server.SimpleHTTPRequestHandler):
 
 porta = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 print('Site em http://localhost:%d/  (feche esta janela para parar)' % porta)
+http.server.ThreadingHTTPServer.request_queue_size = 128  # vários navegadores de teste ao mesmo tempo
 http.server.ThreadingHTTPServer(('127.0.0.1', porta), Paginas).serve_forever()

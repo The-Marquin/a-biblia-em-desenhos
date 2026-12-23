@@ -76,6 +76,7 @@ Princípio: **evoluir o que existe, sem reescrever**. Continua sem build, sem fr
 │   │   ├── capas.js               capas desenhadas da vitrine (carregadas depois dela)
 │   │   ├── vitrine.js             vitrine, rotas (atividades#id) e carregamento sob demanda
 │   │   ├── meu-progresso.js       página "Meu progresso", fichas do álbum e passaporte (carregada só quando aberta)
+│   │   ├── baixar.js              "Baixar todas as atividades" (Meu progresso e professores)
 │   │   ├── jogos.js               Jogos.registrar / abrir / parar e o contexto de cada jogo
 │   │   ├── cena-busca.js          motor "encontre na cena" e diferenças
 │   │   ├── painel.js              caixa de diálogo, quiz, montar, ordenar, tela final (tirados de aventura.js)
@@ -114,7 +115,7 @@ Os jogos atuais (`atividades.js`, `jogos.js` … `jogos4.js`, `leituras.js`, `av
 
 - A página de Atividades carrega só o núcleo (alvo: < 120 KB de JS) e a vitrine. Cada jogo vem quando é aberto.
 - Ilustrações continuam em SVG gerado: zero imagens por jogo, na maioria dos casos.
-- O service worker guarda o que a pessoa já abriu; "baixar para usar sem internet" busca a lista de jogos escolhidos.
+- O service worker guarda o que a pessoa já abriu; "Baixar todas as atividades" (`js/nucleo/baixar.js`) guarda de uma vez as páginas, os jogos, a Bíblia e os textos da língua escolhida.
 - Orçamento detalhado em [PERFORMANCE.md](PERFORMANCE.md).
 
 ### O que não vamos usar (e por quê)

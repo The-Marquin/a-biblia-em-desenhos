@@ -1,4 +1,4 @@
-/* A Grande Jornada Bíblica (A01, Fase 5): de Gênesis a Atos, um capítulo de cada vez, com o explorador.
+/* A Grande Jornada Bíblica (A01, Fase 5): de Gênesis a Apocalipse, um capítulo de cada vez, com o explorador.
    Cada capítulo é um jogo que já existe (jogos) ou um capítulo curto (cenas da história + 3 perguntas).
    O que a pessoa já jogou conta. O botão "ver todos os capítulos" abre qualquer um (para o professor).
    Guarda: marcas 'jornada-<id>' no progresso (capítulos curtos), 'jornada' { vistos, n, de } e 'jornada-todos'. */
@@ -39,8 +39,12 @@
       x: 'O jovem pastor Davi enfrentou o gigante Golias confiando no nome do Senhor.' },
     { id: 'jonatas', pers: 'jonatas', t: 'Davi e Jônatas', ic: '🏹', jogos: ['davi-jonatas'], cena: 'Davi e Jônatas', ref: '1 Samuel 20:42',
       x: 'Jônatas era filho do rei Saul e amava Davi como a si mesmo. Os dois fizeram uma promessa de amizade diante de Deus.' },
+    { id: 'rei-davi', pers: 'davi', t: 'O rei Davi e a arca', ic: '🎵', jogos: ['rei-davi'], cena: 'O rei Davi', ref: '2 Samuel 6:15', lugar: 'Jerusalém',
+      x: 'Davi se tornou rei e levou a arca de Deus para Jerusalém, com música, dança e muita alegria.' },
     { id: 'salomao', pers: 'salomao', t: 'A sabedoria de Salomão', ic: '⚖️', jogos: ['salomao'], cena: 'Salomão e o templo', ref: '1 Reis 3:9', lugar: 'Jerusalém',
       x: 'O rei Salomão, filho de Davi, podia pedir qualquer coisa a Deus. Ele pediu um coração sábio para cuidar do povo.' },
+    { id: 'dois-reinos', t: 'Um povo, dois reinos', ic: '🗺️', jogos: ['dois-reinos'], cena: 'O reino se divide', ref: '1 Reis 12:16', lugar: 'Siquém',
+      x: 'Em Siquém, o rei Roboão não quis ouvir o povo. O reino se dividiu em dois: Israel, ao norte, e Judá, ao sul.' },
     { id: 'elias', pers: 'elias', jogos: ['elias'], t: 'Elias e o fogo do céu', ic: '🔥', cenas: ['Elias e o fogo do céu', 'O carro de fogo'], ref: '1 Reis 18:38', lugar: 'Monte Carmelo',
       x: 'O povo estava seguindo o falso deus Baal. No monte Carmelo, Elias mostrou quem é o Deus verdadeiro.',
       q: [['Onde Elias desafiou os profetas de Baal?', 'No monte Carmelo', 'No mar Vermelho', 'Em Belém'],
@@ -54,6 +58,8 @@
       x: 'Jonas fugiu de Deus, mas Deus o salvou dentro de um grande peixe e o mandou a Nínive.' },
     { id: 'isaias', pers: 'isaias', t: 'Isaías e a promessa do Messias', ic: '📯', jogos: ['isaias'], cena: 'Isaías anuncia o Messias', ref: 'Isaías 9:6', lugar: 'Jerusalém',
       x: 'Isaías respondeu: “Eis-me aqui!” Uns 700 anos antes, ele anunciou que Deus mandaria o Salvador.' },
+    { id: 'jeremias', pers: 'jeremias', t: 'Jeremias e a esperança', ic: '✉️', jogos: ['jeremias'], cena: 'Jerusalém cai', ref: 'Jeremias 29:11', lugar: 'Jerusalém',
+      x: 'Jerusalém caiu, e muita gente foi levada para longe. Por meio de Jeremias, Deus prometeu um futuro com esperança.' },
     { id: 'daniel', pers: 'daniel', jogos: ['daniel'], t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
       x: 'Longe de casa, na Babilônia, Daniel e seus amigos continuaram fiéis a Deus.',
       q: [['Quantas vezes por dia Daniel orava a Deus?', 'Três vezes', 'Uma vez', 'Nenhuma vez'],
@@ -64,22 +70,32 @@
       q: [['Quem criou Ester como filha?', 'O seu primo Mardoqueu', 'O rei', 'Daniel'],
         ['O que Ester fez antes de falar com o rei?', 'Jejuou e pediu que o povo jejuasse', 'Fugiu da cidade', 'Fez uma festa'],
         ['Ester arriscou a vida para salvar quem?', 'O seu povo', 'Só a si mesma', 'Os soldados do rei']] },
+    { id: 'maria-gabriel', pers: 'maria', t: 'Maria e o anjo Gabriel', ic: '👼', jogos: ['maria-gabriel'], cena: 'O anjo visita Maria', ref: 'Lucas 1:38', lugar: 'Nazaré',
+      x: 'O anjo Gabriel contou a Maria, em Nazaré, que ela seria a mãe do Filho de Deus. Ela creu e obedeceu.' },
     { id: 'jesus', t: 'Jesus, o Salvador', ic: '⭐', jogos: ['aventura'], cena: 'Nasce Jesus', ref: 'Lucas 2:11', lugar: 'Belém',
       x: 'Deus cumpriu a promessa: Jesus, o Salvador, nasceu em Belém. Acompanhe a vida dele, da manjedoura ao túmulo vazio.' },
     { id: 'cana', pers: 'maria', t: 'O casamento em Caná', ic: '🍇', jogos: ['cana'], cena: 'A água vira vinho', ref: 'João 2:11', lugar: 'Caná',
       x: 'Numa festa de casamento, Jesus transformou água em vinho. Foi o primeiro sinal dele, e os discípulos creram.' },
+    { id: 'nicodemos', pers: 'nicodemos', t: 'Nicodemos, a visita à noite', ic: '🌙', jogos: ['nicodemos'], cena: 'Nicodemos visita Jesus à noite', ref: 'João 3:16', lugar: 'Jerusalém',
+      x: 'Nicodemos foi conversar com Jesus de noite e ouviu que é preciso nascer de novo.' },
     { id: 'samaritana', pers: 'samaritana', t: 'A mulher samaritana', ic: '⛲', jogos: ['samaritana'], cena: 'A mulher junto ao poço', ref: 'João 4:14', lugar: 'Sicar',
       x: 'Cansado da viagem, Jesus pediu água a uma mulher de Samaria. Ele lhe ofereceu a água viva, e ela chamou a cidade toda.' },
     { id: 'quatro-amigos', pers: 'quatro-amigos', t: 'Os quatro amigos e o telhado', ic: '🤝', jogos: ['quatro-amigos'], cena: 'Jesus cura os doentes', ref: 'Marcos 2:5', lugar: 'Cafarnaum',
       x: 'Quatro amigos abriram o telhado para levar um homem até Jesus, que perdoou os pecados dele e o fez andar.' },
+    { id: 'sermao-monte', t: 'O Sermão do Monte', ic: '⛰️', jogos: ['sermao-monte'], cena: 'O Sermão do Monte', ref: 'Mateus 5:16', lugar: 'O monte',
+      x: 'Sentado num monte, Jesus ensinou o povo a amar, a orar e a confiar no Pai do céu.' },
     { id: 'milagres', t: 'Os milagres de Jesus', ic: '🐟', jogos: ['pesca', 'paes-peixes'], cena: 'Pães e peixes para todos', ref: 'João 6:11', lugar: 'Mar da Galileia',
       x: 'Jesus encheu as redes dos pescadores e multiplicou cinco pães e dois peixes. Nada é impossível para ele.' },
     { id: 'tempestade', t: 'Jesus acalma a tempestade', ic: '⛈️', jogos: ['acalma-mar'], cena: 'Jesus acalma a tempestade', ref: 'Marcos 4:39', lugar: 'Mar da Galileia',
       x: 'As ondas enchiam o barco, e Jesus dormia. Com uma palavra, ele fez o vento parar e o mar ficar calmo.' },
     { id: 'parabolas', t: 'As parábolas de Jesus', ic: '🌱', jogos: ['parabolas'], cena: 'O semeador', ref: 'Mateus 13:3', lugar: 'Mar da Galileia',
       x: 'Jesus ensinava com histórias do dia a dia, as parábolas, que mostram como é o reino de Deus.' },
+    { id: 'sobre-aguas', t: 'Jesus anda sobre as águas', ic: '🚣', jogos: ['sobre-aguas'], cena: 'Jesus anda sobre as águas', ref: 'Mateus 14:27', lugar: 'Mar da Galileia',
+      x: 'De madrugada, Jesus foi até o barco andando sobre o mar. Pedro foi ao encontro dele e, quando afundou, Jesus o segurou.' },
     { id: 'prodigo', t: 'O filho pródigo', ic: '💍', jogos: ['filho-prodigo'], cena: 'O filho que voltou', ref: 'Lucas 15:20',
       x: 'Jesus contou a história de um filho que foi embora e gastou tudo, e de um pai que correu para abraçá-lo na volta.' },
+    { id: 'criancas-jesus', t: 'Deixem vir as crianças', ic: '🧒', jogos: ['criancas-jesus'], cena: 'Deixem vir as crianças', ref: 'Marcos 10:14',
+      x: 'Os discípulos repreenderam quem trazia as crianças, mas Jesus as chamou, pegou no colo e abençoou.' },
     { id: 'zaqueu', pers: 'zaqueu', t: 'Zaqueu encontra Jesus', ic: '🌳', jogos: ['zaqueu'], cena: 'Zaqueu na árvore', ref: 'Lucas 19:10', lugar: 'Jericó',
       x: 'Em Jericó, Zaqueu subiu numa árvore para ver Jesus, mas foi Jesus quem foi procurar Zaqueu.' },
     { id: 'lazaro', pers: 'lazaro', t: 'Lázaro volta a viver', ic: '🌅', jogos: ['lazaro'], cena: 'Lázaro, sai para fora', ref: 'João 11:25', lugar: 'Betânia',
@@ -98,7 +114,9 @@
     { id: 'filipos', pers: 'silas', t: 'Paulo e Silas na prisão', ic: '🎶', jogos: ['filipos'], cena: 'Paulo e Silas na prisão', ref: 'Atos 16:31', lugar: 'Filipos',
       x: 'Presos em Filipos, Paulo e Silas cantaram a Deus à meia-noite. Naquela noite, o carcereiro e a família dele creram em Jesus.' },
     { id: 'paulo', pers: 'paulo', t: 'Paulo leva o evangelho', ic: '⛵', jogos: ['paulo'], cena: 'Paulo leva o evangelho', ref: 'Atos 1:8', lugar: 'Roma',
-      x: 'Jesus mandou levar a boa notícia até os confins da terra. Paulo viajou por mares e cidades anunciando Jesus.' }
+      x: 'Jesus mandou levar a boa notícia até os confins da terra. Paulo viajou por mares e cidades anunciando Jesus.' },
+    { id: 'jesus-voltara', t: 'Jesus vai voltar', ic: '☁️', jogos: ['jesus-voltara'], cena: 'Jesus vai voltar', ref: 'Apocalipse 21:5', lugar: 'Jerusalém',
+      x: 'Jesus subiu ao céu e prometeu voltar. A Bíblia termina com essa esperança: Deus fará novas todas as coisas.' }
   ];
   var DE = CAPS.length;
 
@@ -148,7 +166,7 @@
       function inicio() {
         c.voz && c.voz.parar && c.voz.parar();
         if (!Explorador.tem()) {
-          el.innerHTML = '<div class="jn"><h3>' + esc(T('Antes de partir, monte o seu explorador')) + '</h3><p>' + esc(T('Ele vai andar com você pelo caminho da Jornada, de Gênesis a Atos.')) + '</p><div id="jn-ex"></div></div>';
+          el.innerHTML = '<div class="jn"><h3>' + esc(T('Antes de partir, monte o seu explorador')) + '</h3><p>' + esc(T('Ele vai andar com você pelo caminho da Jornada, de Gênesis a Apocalipse.')) + '</p><div id="jn-ex"></div></div>';
           Explorador.editor(el.querySelector('#jn-ex'), function () { inicio(); });
           return;
         }
@@ -159,7 +177,7 @@
         var celebra = anda ? '<div class="jn-selo" role="status"><span aria-hidden="true">🏅</span><div><b>' + esc(T(novos.length > 1 ? '{n} capítulos concluídos!' : 'Capítulo concluído!', { n: novos.length })) + '</b><small>' + esc(novos.map(function (i) { return T(CAPS[i].t); }).join(' · ')) + '</small></div></div>' : '';
         el.innerHTML = '<div class="jn">' +
           '<div class="jn-topo"><span class="jn-fig">' + Explorador.svg(null, { rotulo: T('O seu explorador') }) + '</span><div><b>' + esc(a >= DE ? T('Jornada completa!') : T('Capítulo {n} de {t}', { n: a + 1, t: DE })) + '</b>' +
-          '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>' + esc(a >= DE ? T('Você viajou por toda a Bíblia, de Gênesis a Atos.') : T('Próximo: {c}', { c: T(CAPS[a].t) })) + '</small></div></div>' +
+          '<span class="vt-barra-xp"><i style="width:' + pct + '%"></i></span><small>' + esc(a >= DE ? T('Você viajou por toda a Bíblia, de Gênesis a Apocalipse.') : T('Próximo: {c}', { c: T(CAPS[a].t) })) + '</small></div></div>' +
           celebra + trilha(de, a) +
           (a >= DE ? fimDaJornada() : '<div class="btns"><button class="btn azul" type="button" data-jn-abrir="' + a + '">▶ ' + esc(T('Continuar: {c}', { c: T(CAPS[a].t) })) + '</button></div>') +
           '<h3>' + esc(T('Os capítulos')) + '</h3><ol class="jn-caps">' + CAPS.map(function (cap, i) {
@@ -193,7 +211,7 @@
       function fimDaJornada() {
         return '<div class="jn-fim"><h3>🎉 ' + esc(T('Parabéns! Você chegou ao fim da Jornada.')) + '</h3>' +
           '<p class="jn-verso">“' + esc(T(VERSO)) + '” <b>' + esc(c.ref('João 3:16')) + '</b></p>' +
-          '<p>' + esc(T('Do jardim do Éden até Roma, a Bíblia conta uma história só: Deus ama você e mandou Jesus para salvar. Agora é a sua vez de contar essa boa notícia!')) + '</p>' +
+          '<p>' + esc(T('Do jardim do Éden até a cidade santa, a Bíblia conta uma história só: Deus ama você e mandou Jesus para salvar. Agora é a sua vez de contar essa boa notícia!')) + '</p>' +
           '<ul class="jn-selos" aria-label="' + esc(T('Os selos da Jornada')) + '">' + CAPS.map(function (cap) { return '<li title="' + esc(T(cap.t)) + '"><span aria-hidden="true">' + cap.ic + '</span><small>' + esc(T(cap.t)) + '</small></li>'; }).join('') + '</ul>' +
           '<div class="btns"><button class="btn sol" type="button" data-jn-cert>🎓 ' + esc(T('Certificado da Jornada')) + '</button>' +
           '<a class="btn clara" href="#album">📗 ' + esc(T('Ver o álbum de personagens')) + '</a><a class="btn clara" href="#mapa">🗺️ ' + esc(T('Ver o passaporte')) + '</a></div></div>';
@@ -206,7 +224,7 @@
           '<p class="pf-cert-igreja">' + esc(T('A Bíblia em Desenhos')) + '</p><h1>' + esc(T('Certificado')) + '</h1>' +
           '<p class="pf-cert-motivo">' + esc(T('A Grande Jornada Bíblica')) + '</p><p>' + esc(T('Certificamos que')) + '</p>' +
           '<p class="pf-cert-nome">' + esc(nome || '________________________') + '</p>' +
-          '<p>' + esc(T('viajou por toda a Bíblia, de Gênesis a Atos, e completou os {n} capítulos da Grande Jornada Bíblica.', { n: DE })) + '</p>' +
+          '<p>' + esc(T('viajou por toda a Bíblia, de Gênesis a Apocalipse, e completou os {n} capítulos da Grande Jornada Bíblica.', { n: DE })) + '</p>' +
           '<p class="jn-cert-selos" aria-hidden="true">' + CAPS.map(function (x) { return x.ic; }).join(' ') + '</p>' +
           '<blockquote>“' + esc(T(VERSO)) + '” <cite>' + esc(c.ref('João 3:16')) + '</cite></blockquote>' +
           '<div class="pf-cert-ass"><span>' + esc(new Date().toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })) + '</span><span class="pf-ass"><i></i>' + esc(T('Assinatura')) + '</span></div>' +

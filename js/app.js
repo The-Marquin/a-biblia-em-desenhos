@@ -609,7 +609,9 @@
   });
   /* busca pelo botão do topo */
   window.buscarBiblia = (txt) => { $('#busca').value = txt; buscar(txt); if (!lerRef(txt)) $('#ler-a-biblia').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  $('#sugestoes').innerHTML = ['João 3:16', 'Salmos 23', 'Romanos 8:28', '1 Coríntios 13', 'Isaías 53', 'amor', 'esperança', 'não temas'].map((s) => `<button class="chip" type="button" data-busca="${esc(s)}">${esc(s)}</button>`).join('');
+  /* exemplos na língua da pessoa: o que está escrito no botão é o que ele procura */
+  const EXEMPLOS = (window.TRAD && window.I18N && TRAD[I18N.lingua()] || {}).exemplosBusca || ['João 3:16', 'Salmos 23', 'Romanos 8:28', '1 Coríntios 13', 'Isaías 53', 'amor', 'esperança', 'não temas'];
+  $('#sugestoes').innerHTML = EXEMPLOS.map((s) => `<button class="chip" type="button" data-busca="${esc(s)}">${esc(s)}</button>`).join('');
   $('#sugestoes').addEventListener('click', (e) => { const b = e.target.closest('[data-busca]'); if (b) { $('#busca').value = b.dataset.busca; buscar(b.dataset.busca); } });
 
   /* ---------- cliques que valem para a página toda ---------- */

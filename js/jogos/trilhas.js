@@ -99,7 +99,16 @@ Jogos.registrar('trilhas', (() => {
         ['daniel', 'Daniel orava três vezes por dia, mesmo quando era proibido.'],
         ['pedro-anjo', 'A igreja orou por Pedro sem parar. Veja o que Deus fez.'],
         ['filipos', 'Presos e com dor, Paulo e Silas oravam e cantavam à meia-noite.'],
-        ['diario', 'Agora é com você: escreva uma oração no seu diário.']] }
+        ['diario', 'Agora é com você: escreva uma oração no seu diário.']] },
+    { id: 'esperanca', t: 'Trilha da esperança', ic: '🌅', ref: 'Romanos 15:13', verso: 'Que o Deus da esperança encha vocês de toda alegria e paz na fé.',
+      x: 'Deus prometeu, cumpriu e ainda vai cumprir: da promessa do Salvador até o dia em que tudo será novo.',
+      passos: [
+        ['isaias', 'Isaías anunciou que um menino nasceria para ser o Príncipe da Paz.'],
+        ['jeremias', 'Jerusalém estava caindo, e Deus prometeu ao povo um futuro com esperança.'],
+        ['maria-gabriel', 'Em Nazaré, a promessa começou a se cumprir: Maria seria a mãe de Jesus.'],
+        ['ressurreicao', 'O túmulo está vazio! A nossa esperança é viva porque Jesus vive.'],
+        ['jesus-voltara', 'Jesus prometeu voltar. Veja o que Deus vai fazer novo.'],
+        ['cartoes', 'Faça um cartão com um versículo de esperança para alguém que está triste.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 
