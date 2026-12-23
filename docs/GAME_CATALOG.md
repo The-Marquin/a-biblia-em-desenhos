@@ -79,6 +79,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A38 | O casamento em Caná | ✅ feito (v103) | `js/jogos/cana.js`: as seis talhas de pedra, o servente e o mestre do banquete | 11 |
 | A39 | Os quatro amigos e o telhado | ✅ feito (v103) | `js/jogos/quatro-amigos.js`: abrir o telhado, baixar a maca e sair andando | 11 |
 | A40 | Paulo e Silas na prisão | ✅ feito (v103) | `js/jogos/filipos.js`: o louvor nas celas, o terremoto e o carcereiro | 11 |
+| A41 | O rei Davi e a arca | ✅ feito (v105) | `js/jogos/rei-davi.js`: a arca nos ombros dos levitas, os músicos, o pão para o povo e os Salmos 23 e 24 | 12 |
+| A42 | Um povo, dois reinos | ✅ feito (v105) | `js/jogos/dois-reinos.js`: o pedido do povo, os dois conselhos, a capa de Aías e o mapa | 12 |
+| A43 | Jeremias e a esperança | ✅ feito (v105) | `js/jogos/jeremias.js`: o rolo, a cisterna, o campo comprado e a carta à Babilônia | 12 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
@@ -239,5 +242,5 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 - Fase 8 (v90 e v91): entraram A16 a A21 (Elias, Gideão, Samuel, Zaqueu, Pentecostes e Pedro e o anjo), fora da lista original.
 - Fase 9 (v93 a v95): entraram A22 (A cruz e a ressurreição), A23 a A25 (Jacó, Naamã e Salomão) e A26 a A28 (filho pródigo, tempestade e Filipe).
 - Fase 10 (v98 e v99): entraram A29 a A31 (Débora, Davi e Jônatas e o azeite da viúva) e A32 a A34 (samaritana, Lázaro e Emaús).
-- No ar: **103 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
+- No ar: **106 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
 - O plano original (v55) era: 13 existentes, 12 parciais, 42 fundidos e 57 novos; alguns fundidos viraram jogos próprios depois.

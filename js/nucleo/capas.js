@@ -211,6 +211,22 @@ var CAPAS = (function () {
       return '<rect width="320" height="200" fill="#7a6296"/>' + d.raios(160, 40, '#fff3b0', .45) + '<rect y="164" width="320" height="36" fill="#b59a6a"/><path d="M0 164 H320" ' + k + '/><circle cx="160" cy="52" r="46" fill="#fffbe6" opacity=".8"/><circle cx="160" cy="52" r="28" fill="#fff"/>' + s(66, 118, 1.14) + s(254, 118, 1.14) +
         '<g transform="translate(160 194)">' + d.P(0, 0, { c: '#7a5a9a', b: '#d9b13b', k: 1, h: 3, d: true, a: 'cima', s: 1.75 }) + '</g>';
     },
+    'rei-davi': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"', lev = function (x, y) { return d.P(x, y, { c: '#fbf6e8', b: '#3a6aa0', u: '#f2ead6', d: true, k: 1, h: 1, a: 'baixo', s: 1.3 }); };
+      var q = function (e) { return '<g transform="scale(' + e + ' 1)"><circle cx="-15" cy="-69" r="4" fill="#ffe08a" ' + k + '/><path d="M-21 -55 Q-21 -66 -16 -66 Q-11 -66 -11 -55Z" fill="#f2c64a" ' + k + '/><path d="M-15 -63 Q-8 -78 -1 -73 Q-5 -66 -13 -58Z" fill="#ffd54a" ' + k + '/></g>'; };
+      return d.ceu('gold') + d.raios(206, 70, '#fff', .35) + d.morros(120, '#d6cf9c', '#b9b878') + d.chao(150, '#dcc68e') + '<g transform="translate(206 192)">' + lev(-66, 0) + lev(66, 0) + '<path d="M-86 -46 H86" stroke="#22303c" stroke-width="8" stroke-linecap="round"/><path d="M-86 -46 H86" stroke="#d9a53a" stroke-width="4" stroke-linecap="round"/><g transform="scale(1.5)"><rect x="-23" y="-50" width="46" height="26" rx="1.5" fill="#e8b23a" ' + k + '/><path d="M-18 -45 H18 V-29 H-18Z M-6 -45 V-29 M6 -45 V-29" fill="none" stroke="#b98420" stroke-width="1.6"/><rect x="-26" y="-55" width="52" height="6" fill="#ffd54a" ' + k + '/>' + q(1) + q(-1) + '</g></g>' +
+        '<g transform="translate(56 194)">' + d.P(0, 0, { c: '#fbf6e8', b: '#d9b13b', d: true, h: 2, k: 1, a: 'cima', s: 1.75 }) + '</g>';
+    },
+    'dois-reinos': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      return '<rect width="320" height="200" fill="#efdcaa"/><path d="M-4 -4 H112 L98 60 L86 120 L62 204 H-4Z" fill="#8fc8e8" ' + k + '/><path d="M112 14 L196 10 L218 60 L206 108 L160 112 L92 106 L98 60Z" fill="#dd7a64" ' + k + '/><path d="M90 122 L160 128 L196 126 L190 166 L166 192 L104 190 L76 160Z" fill="#6a94d4" ' + k + '/><path d="M188 12 L182 36 L180 108 M176 126 V136" fill="none" stroke="#3f86b4" stroke-width="4"/><ellipse cx="183" cy="38" rx="7" ry="10" fill="#8fc8e8" stroke="#3f86b4" stroke-width="2"/><path d="M171 134 q8 -4 10 6 q0 26 -7 34 q-8 -12 -3 -40Z" fill="#8fc8e8" stroke="#3f86b4" stroke-width="2"/>' +
+        '<path d="M88 114 l12 -5 l10 7 l12 -6 l12 7 l12 -5 l12 7 l12 -6 l12 6 l14 -5 l12 4" fill="none" stroke="#fff8e4" stroke-width="5"/><g transform="translate(264 94)">' + d.P(0, 0, { c: '#a83a3a', b: '#d9b13b', d: true, h: 0, k: 2, r: 1, a: 'aponta', s: 1.22, f: true }) + '</g><g transform="translate(264 192)">' + d.P(0, 0, { c: '#3a5aa8', b: '#f4c66a', d: true, h: 1, k: 1, r: 1, a: 'aponta', s: 1.22, f: true }) + '</g>';
+    },
+    'jeremias': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      return d.ceu('dawn') + d.sol(238, 66, 20) + d.raios(238, 66, '#fff', .35) + d.morros(124, '#d6cf9c', '#a9b56c') + d.muralha(196, 152, 130, 22, '#d3b67c') + d.chao(150, '#cfb67e') + '<g transform="translate(88 194)">' + d.P(0, 0, { c: '#7a6a55', b: '#c9a46a', d: true, h: 3, k: 0, a: 'segura', s: 1.85 }) + '<rect x="-24" y="-60" width="48" height="30" fill="#fbf0d4" ' + k + '/><rect x="-30" y="-64" width="8" height="38" rx="4" fill="#ead7ac" ' + k + '/><rect x="22" y="-64" width="8" height="38" rx="4" fill="#ead7ac" ' + k + '/><path d="M17 -53 h-13 M17 -46 h-11 M17 -39 h-13 M-3 -53 h-13 M-3 -46 h-14 M-3 -39 h-9" stroke="#4a3a28" stroke-width="2"/></g>' +
+        '<g transform="translate(212 194) scale(1.35)"><path d="M-15 0 Q-20 -8 -19 -40 Q-18 -52 -11 -54 H11 Q18 -52 19 -40 Q20 -8 15 0Z" fill="#c27c4a" ' + k + '/><path d="M-19 -40 H19 M-19 -12 H19" stroke="#8a5230" stroke-width="1.8"/><path d="M-7 -52 L-10 -72 L-2 -74 L1 -53Z M2 -53 L6 -70 L13 -68 L8 -52Z" fill="#fbf0d4" ' + k + '/><ellipse cy="-54" rx="11" ry="3" fill="none" ' + k + '/></g>' + d.arbusto(284, 192, 1.2, '#6fa04a');
+    },
     'debora': function () {
       return d.ceu('day') + d.morros(124, '#c9d49a', '#a8bf74') + d.chao(156, '#cbb67e') + d.palmeira(160, 168, 2) +
         '<g transform="translate(160 192)">' + d.P(0, 0, { c: '#8a4a6a', b: '#d9b13b', m: 1, v: '#efe0bc', k: 1, h: 1, a: 'aponta', s: 1.3 }) + '</g>' +

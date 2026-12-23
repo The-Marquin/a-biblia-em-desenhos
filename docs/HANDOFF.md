@@ -4,13 +4,16 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 104. Saiu a Parte 4 e **a Fase 11 terminou**:
+- **Versão no ar:** 105. Saiu a Parte 1 da **Fase 12** (aprovada em 23/12/2026, 4 partes no ROADMAP): `rei-davi`, `dois-reinos` e `jeremias`.
+  - `jeremias` já marca o personagem `jeremias`, que ainda não tem ficha: entra no álbum na Parte 4. Decidir também se Siquém vira lugar do passaporte.
+  - Próximo: Parte 2, v106 (o anjo visita Maria, Nicodemos e o Sermão do Monte).
+  - Dependem do dono: testar num celular de verdade e publicar a extensão.
+- Na v104 saiu a Parte 4 e **a Fase 11 terminou**:
   - Jornada: 38 capítulos. Álbum: 42 personagens (`ALBUM_AT = 24`). Passaporte: 30 lugares. Trilhas: 11. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - `cana` marca a personagem `maria` (antes `jesus`).
   - O sw.js é ligado no fim de `js/idioma.js`, em todas as páginas, e a página guarda os arquivos que já usou. O painel de navegador do Claude não aceita service worker: testar com o Edge invisível (ver docs/TESTING.md).
   - Mapa: antes de publicar um lugar novo, conferir os rótulos nas quatro línguas (os nomes têm tamanhos diferentes).
   - Código de conquista nunca pode repetir (aconteceu na v103).
-  - Próximo: a Fase 12 é decisão do dono. Dependem dele: testar num celular de verdade e publicar a extensão.
 - Na v103 saiu a Parte 3 da Fase 11:
   - Aventuras novas: `js/jogos/cana.js`, `js/jogos/quatro-amigos.js` e `js/jogos/filipos.js` (as três só com o Painel). Total: 103 jogos.
   - Conquistas `ate-a-borda`, `amigo-de-verdade`, `louvor-na-prisao`; capas em `capas.js`.

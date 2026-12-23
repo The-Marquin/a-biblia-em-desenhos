@@ -153,6 +153,15 @@ Plano aprovado pelo dono em 22/12/2026, em 4 partes:
 - ✅ Parte 3, v103: aventuras do Novo Testamento: a água vira vinho (João 2), o paralítico e os quatro amigos (Marcos 2) e Paulo e Silas na prisão (Atos 16).
 - ✅ Parte 4, v104 (Fase 11 concluída): as histórias novas entram na Jornada, no álbum, no passaporte e no mapa; "Trilha da oração"; teste do uso sem internet, do certificado em PDF e das telas largas.
 
+## Fase 12 — Todas as 72 cenas com o seu jogo
+
+Plano aprovado pelo dono em 23/12/2026, em 4 partes:
+
+- ✅ Parte 1, v105: o rei Davi leva a arca a Jerusalém (2 Samuel 6; Salmos), o reino se divide (1 Reis 12) e Jerusalém cai (2 Reis 25; Jeremias 29; Lamentações 3, sem cenas violentas).
+- ⬜ Parte 2, v106: o anjo visita Maria (Lucas 1), Nicodemos (João 3) e o Sermão do Monte (Mateus 5–7, sem a casa na rocha, que já tem jogo).
+- ⬜ Parte 3, v107: Jesus anda sobre as águas (Mateus 14), Deixem vir as crianças (Marcos 10, para os pequenos) e Jesus vai voltar (uma aventura para as três últimas cenas: Atos 1, João 14, Apocalipse 21–22, sem datas nem suposições).
+- ⬜ Parte 4, v108: histórias novas na Jornada, álbum, passaporte e mapa; "Trilha da esperança"; testar "Baixar todas as atividades" e pôr o botão também na página dos professores; revisão geral.
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.

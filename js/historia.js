@@ -520,8 +520,8 @@ var JOGO_DA_HISTORIA = (function () {
     'O bebê no cesto': 'moises', 'A sarça que ardia': 'moises', 'As dez pragas': 'moises', 'A Páscoa': 'moises', 'O mar se abre': 'moises', 'Pão do céu': 'moises', 'Os Dez Mandamentos': 'moises',
     'A tenda do encontro': 'tabernaculo', 'Quarenta anos no deserto': 'corrida-deserto',
     'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': 'sansao', 'Rute, a estrangeira fiel': 'rute',
-    'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'O rei Davi': '~instrumento', 'Salomão e o templo': 'salomao', 'O reino se divide': '~linha-tempo',
-    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Jerusalém cai': '~neemias',
+    'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'O rei Davi': 'rei-davi', 'Salomão e o templo': 'salomao', 'O reino se divide': 'dois-reinos',
+    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Jerusalém cai': 'jeremias',
     'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
     'O anjo visita Maria': '~aventura', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
     'Venham, sigam-me': 'pesca', 'A água vira vinho': 'cana', 'Nicodemos visita Jesus à noite': '~versiculo', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': '~ensinamentos',
@@ -535,6 +535,7 @@ var JOGO_DA_HISTORIA = (function () {
   var NOMES = {
     'cana': 'O casamento em Caná', 'filipos': 'Paulo e Silas: louvor na prisão',
     'babel': 'Caim, Abel e a torre de Babel', 'sansao': 'Sansão, força que vem de Deus', 'isaias': 'Isaías e a promessa do Messias',
+    'rei-davi': 'O rei Davi e a arca', 'dois-reinos': 'Um povo, dois reinos', 'jeremias': 'Jeremias e a esperança',
     'sete-dias': 'Sete dias da criação', 'eden': 'Encontre no Éden', 'missao-noe': 'A missão de Noé', 'abraao': 'A jornada de Abraão',
     'jaco': 'Jacó e a escada de Betel', 'jose': 'José do Egito', 'moises': 'A jornada de Moisés', 'tabernaculo': 'Monte o tabernáculo', 'corrida-deserto': 'Corrida pelo deserto', 'jerico': 'As muralhas de Jericó',
     'debora': 'Débora, a juíza', 'gideao': 'Gideão e os trezentos', 'rute': 'A história de Rute', 'samuel': 'Samuel, o menino que ouviu Deus', 'davi': 'Davi e o gigante',

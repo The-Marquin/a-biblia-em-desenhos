@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 105 — 23/12/2026
+
+Fase 12, parte 1: três aventuras do Antigo Testamento que ainda faltavam.
+
+- **O rei Davi e a arca** (2 Samuel 6; Salmos 23 e 24): a arca nos ombros dos levitas, os músicos, a dança de Davi, o pão para todo o povo e dois salmos para montar.
+- **Um povo, dois reinos** (1 Reis 11–12): o pedido do povo, os dois conselhos dados a Roboão, a capa que Aías rasgou em doze pedaços e o mapa de Israel e Judá.
+- **Jeremias e a esperança** (Jeremias; Lamentações 3): o rolo escrito com Baruque, a cisterna, o campo comprado e a carta aos que foram levados à Babilônia. A queda de Jerusalém é contada sem cenas violentas.
+- As três cenas de "A história" agora levam ao seu próprio jogo. Três conquistas novas.
+- A página inicial e a de Atividades diziam "97 jogos"; agora dizem "mais de 100 jogos".
+
 ## 104 — 22/12/2026
 
 Fase 11, parte 4: as histórias novas entram na Jornada, e a Fase 11 termina.

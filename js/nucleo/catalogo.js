@@ -226,6 +226,15 @@ var CATALOGO = (function () {
     { id: 'isaias', nome: 'Isaías e a promessa do Messias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ouça os serafins cantarem no templo, acenda as lamparinas da promessa e ligue o que Isaías escreveu ao que aconteceu com Jesus, uns 700 anos depois.', refs: 'Isaías 6 · Isaías 9 · Isaías 53', arquivo: 'js/jogos/isaias.js'
     },
+    { id: 'rei-davi', nome: 'O rei Davi e a arca', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Leve a arca a Jerusalém nos ombros dos levitas, chame os músicos, reparta o pão com o povo e monte dois salmos.', refs: '2 Samuel 6 · Salmos 23 · Salmos 24', arquivo: 'js/jogos/rei-davi.js'
+    },
+    { id: 'dois-reinos', nome: 'Um povo, dois reinos', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ouça o pedido do povo, compare os dois conselhos que o rei Roboão recebeu e descubra no mapa como Israel se dividiu.', refs: '1 Reis 11–12 · 2 Crônicas 7', arquivo: 'js/jogos/dois-reinos.js'
+    },
+    { id: 'jeremias', nome: 'Jeremias e a esperança', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Escreva o rolo com Baruque, ajude a tirar o profeta da cisterna e leia a carta de esperança para quem foi morar na Babilônia.', refs: 'Jeremias 29 · Jeremias 36 · Jeremias 38 · Lamentações 3', arquivo: 'js/jogos/jeremias.js'
+    },
     { id: 'debora', nome: 'Débora, a juíza', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça a juíza que ouvia a Deus debaixo da palmeira. Leve a mensagem a Baraque, chame as tribos ao monte Tabor e cante a vitória que Deus deu a Israel.', refs: 'Juízes 4–5', arquivo: 'js/jogos/debora.js'
     },
