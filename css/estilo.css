@@ -540,6 +540,7 @@ svg.cena { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-acti
 .explica p { margin: 4px 0 0 }
 .temas { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 20px }
 .final { text-align: center }
+.final > p { margin-inline: auto }
 .estrelas { display: flex; justify-content: center; gap: 10px; margin: 6px 0 14px }
 .estrelas svg { width: 70px; height: 70px }
 .estrelas svg.on { animation: estrela .7s cubic-bezier(.3, 1.8, .5, 1) both }

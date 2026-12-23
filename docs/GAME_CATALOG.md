@@ -82,6 +82,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A41 | O rei Davi e a arca | ✅ feito (v105) | `js/jogos/rei-davi.js`: a arca nos ombros dos levitas, os músicos, o pão para o povo e os Salmos 23 e 24 | 12 |
 | A42 | Um povo, dois reinos | ✅ feito (v105) | `js/jogos/dois-reinos.js`: o pedido do povo, os dois conselhos, a capa de Aías e o mapa | 12 |
 | A43 | Jeremias e a esperança | ✅ feito (v105) | `js/jogos/jeremias.js`: o rolo, a cisterna, o campo comprado e a carta à Babilônia | 12 |
+| A44 | Maria e o anjo Gabriel | ✅ feito (v106) | `js/jogos/maria-gabriel.js`: a casa em Nazaré, a promessa, a viagem até Isabel e o cântico | 12 |
+| A45 | Nicodemos, a visita à noite | ✅ feito (v106) | `js/jogos/nicodemos.js`: as ruas à noite, o vento, a serpente de bronze e João 3:16 | 12 |
+| A46 | O Sermão do Monte | ✅ feito (v106) | `js/jogos/sermao-monte.js`: bem-aventuranças, sal e luz, Pai Nosso, aves e lírios | 12 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
@@ -242,5 +245,5 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 - Fase 8 (v90 e v91): entraram A16 a A21 (Elias, Gideão, Samuel, Zaqueu, Pentecostes e Pedro e o anjo), fora da lista original.
 - Fase 9 (v93 a v95): entraram A22 (A cruz e a ressurreição), A23 a A25 (Jacó, Naamã e Salomão) e A26 a A28 (filho pródigo, tempestade e Filipe).
 - Fase 10 (v98 e v99): entraram A29 a A31 (Débora, Davi e Jônatas e o azeite da viúva) e A32 a A34 (samaritana, Lázaro e Emaús).
-- No ar: **106 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
+- No ar: **109 jogos** na página Atividades, mais as ferramentas do professor, apoiados nos motores de [GAME_ENGINE.md](GAME_ENGINE.md).
 - O plano original (v55) era: 13 existentes, 12 parciais, 42 fundidos e 57 novos; alguns fundidos viraram jogos próprios depois.

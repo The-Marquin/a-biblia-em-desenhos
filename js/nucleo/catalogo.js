@@ -235,6 +235,15 @@ var CATALOGO = (function () {
     { id: 'jeremias', nome: 'Jeremias e a esperança', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escreva o rolo com Baruque, ajude a tirar o profeta da cisterna e leia a carta de esperança para quem foi morar na Babilônia.', refs: 'Jeremias 29 · Jeremias 36 · Jeremias 38 · Lamentações 3', arquivo: 'js/jogos/jeremias.js'
     },
+    { id: 'maria-gabriel', nome: 'Maria e o anjo Gabriel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Conheça a casa de Maria em Nazaré, ouça a notícia do anjo, caminhe até as montanhas de Judá e monte o cântico de Maria.', refs: 'Lucas 1', arquivo: 'js/jogos/maria-gabriel.js'
+    },
+    { id: 'nicodemos', nome: 'Nicodemos, a visita à noite', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Acenda as lamparinas das ruas de Jerusalém, veja o que o vento faz e descubra com Nicodemos o que é nascer de novo.', refs: 'João 3 · João 7 · João 19', arquivo: 'js/jogos/nicodemos.js'
+    },
+    { id: 'sermao-monte', nome: 'O Sermão do Monte', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Sente-se na grama para ouvir Jesus: as bem-aventuranças, o sal e a luz, o Pai Nosso, as aves e os lírios do campo.', refs: 'Mateus 5–7', arquivo: 'js/jogos/sermao-monte.js'
+    },
     { id: 'debora', nome: 'Débora, a juíza', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça a juíza que ouvia a Deus debaixo da palmeira. Leve a mensagem a Baraque, chame as tribos ao monte Tabor e cante a vitória que Deus deu a Israel.', refs: 'Juízes 4–5', arquivo: 'js/jogos/debora.js'
     },

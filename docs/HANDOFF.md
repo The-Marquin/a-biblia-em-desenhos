@@ -4,9 +4,11 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 105. Saiu a Parte 1 da **Fase 12** (aprovada em 23/12/2026, 4 partes no ROADMAP): `rei-davi`, `dois-reinos` e `jeremias`.
+- **Versão no ar:** 106. Saiu a Parte 2 da **Fase 12**: `maria-gabriel`, `nicodemos` e `sermao-monte`.
+  - `nicodemos` já marca o personagem `nicodemos`, que ainda não tem ficha: entra no álbum na Parte 4.
+  - Próximo: Parte 3, v107 (Jesus anda sobre as águas, Deixem vir as crianças, Jesus vai voltar).
+- Na v105 saiu a Parte 1 da **Fase 12** (aprovada em 23/12/2026, 4 partes no ROADMAP): `rei-davi`, `dois-reinos` e `jeremias`.
   - `jeremias` já marca o personagem `jeremias`, que ainda não tem ficha: entra no álbum na Parte 4. Decidir também se Siquém vira lugar do passaporte.
-  - Próximo: Parte 2, v106 (o anjo visita Maria, Nicodemos e o Sermão do Monte).
   - Dependem do dono: testar num celular de verdade e publicar a extensão.
 - Na v104 saiu a Parte 4 e **a Fase 11 terminou**:
   - Jornada: 38 capítulos. Álbum: 42 personagens (`ALBUM_AT = 24`). Passaporte: 30 lugares. Trilhas: 11. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.

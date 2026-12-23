@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 106 — 23/12/2026
+
+Fase 12, parte 2: três aventuras do Novo Testamento.
+
+- **Maria e o anjo Gabriel** (Lucas 1): a casa em Nazaré, a promessa sobre Jesus, a viagem às montanhas de Judá, o encontro com Isabel e o cântico de Maria. O jogo diz com clareza o que a Bíblia não conta.
+- **Nicodemos, a visita à noite** (João 3): as lamparinas nas ruas de Jerusalém, o vento, a serpente de bronze, João 3:16 para montar e o que Nicodemos fez depois (João 7 e 19).
+- **O Sermão do Monte** (Mateus 5–7): as bem-aventuranças, o sal e a luz, o amor aos inimigos, o Pai Nosso, as aves e os lírios, o pedido ao Pai e a regra de ouro.
+- As três cenas de "A história" agora levam ao seu próprio jogo. Três conquistas novas.
+- Correção: em telas largas, o texto da tela final dos jogos ficava um pouco para a esquerda; agora fica no centro.
+
 ## 105 — 23/12/2026
 
 Fase 12, parte 1: três aventuras do Antigo Testamento que ainda faltavam.

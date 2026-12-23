@@ -96,6 +96,9 @@ var CONQUISTAS = [
   ['com-toda-a-alegria', 'Com toda a alegria', 'Complete a aventura do rei Davi e a arca.', '🎺', function (p) { return p.fez('rei-davi'); }],
   ['bom-conselho', 'Bom conselho', 'Complete a aventura dos dois reinos.', '👂', function (p) { return p.fez('dois-reinos'); }],
   ['novas-a-cada-manha', 'Novas a cada manhã', 'Complete a aventura de Jeremias.', '🌅', function (p) { return p.fez('jeremias'); }],
+  ['nada-e-impossivel', 'Nada é impossível', 'Complete a aventura de Maria e o anjo Gabriel.', '🕊️', function (p) { return p.fez('maria-gabriel'); }],
+  ['nascer-de-novo', 'Nascer de novo', 'Complete a aventura de Nicodemos.', '🌙', function (p) { return p.fez('nicodemos'); }],
+  ['sal-e-luz', 'Sal e luz', 'Complete a aventura do Sermão do Monte.', '🧂', function (p) { return p.fez('sermao-monte'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
   ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 30; /* os 30 lugares de LUGARES, em meu-progresso.js */ }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]
