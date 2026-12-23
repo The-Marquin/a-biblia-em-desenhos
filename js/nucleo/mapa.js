@@ -74,25 +74,28 @@ var Mapa = (function () {
      j jogos que passam por ali, l lado do nome (l, o, n, s), ic desenho do carimbo */
   var LUGARES_MAPA = [
     { n: 'Belém', p: [35.19, 31.65], s: 1, il: 1, l: 's', ic: '⭐', j: ['aventura', 'rute'], ref: 'Lucas 2:4', t: 'Jesus nasceu em Belém, a cidade de Davi, e foi deitado numa manjedoura.' },
-    { n: 'Nazaré', p: [35.3, 32.7], s: 1, il: 1, l: 'n', dx: -.45, ic: '🏠', j: ['aventura'], ref: 'Lucas 2:51', t: 'Jesus cresceu em Nazaré, na Galileia, com Maria e José.' },
+    { n: 'Nazaré', p: [35.3, 32.7], s: 1, il: 1, l: 'n', dx: .33, ic: '🏠', j: ['aventura'], ref: 'Lucas 2:51', t: 'Jesus cresceu em Nazaré, na Galileia, com Maria e José.' },
     { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura', 'naama'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
-    { n: 'Mar da Galileia', p: [35.59, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'acalma-mar', 'pesca', 'parabolas', 'milagres', 'apostolos'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
-    { n: 'O monte', p: [35.42, 32.95], s: 1, il: 1, l: 'o', ic: '⛰️', j: ['aventura', 'paes-peixes'], ref: 'João 6:3', t: 'Num monte perto do mar da Galileia, Jesus ensinou o povo e alimentou a multidão.' },
-    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'l', dy: .6, ic: '🏛️', j: ['aventura', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
+    { n: 'Mar da Galileia', p: [35.63, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'acalma-mar', 'pesca', 'parabolas', 'milagres', 'apostolos'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
+    { n: 'O monte', p: [35.42, 32.95], s: 1, il: 1, l: 'n', dx: -.7, ic: '⛰️', j: ['aventura', 'paes-peixes'], ref: 'João 6:3', t: 'Num monte perto do mar da Galileia, Jesus ensinou o povo e alimentou a multidão.' },
+    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'l', dy: .6, ic: '🏛️', j: ['aventura', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo', 'isaias'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
     { n: 'Jericó', p: [35.44, 31.87], s: 1, il: 1, ic: '🎺', j: ['jerico', 'zaqueu', 'jornada'], ref: 'Josué 6:20', t: 'As muralhas de Jericó caíram quando o povo obedeceu a Deus e gritou.' },
     { n: 'Vale de Elá', p: [34.96, 31.69], s: 1, il: 1, l: 'o', ic: '🪨', j: ['davi'], ref: '1 Samuel 17:2', t: 'Neste vale, o jovem Davi venceu o gigante Golias confiando no Senhor.' },
     { n: 'Monte Carmelo', p: [35.05, 32.73], s: 1, il: 1, l: 'o', ic: '🔥', j: ['elias', 'jornada'], ref: '1 Reis 18:38', t: 'No monte Carmelo, Deus respondeu à oração de Elias com fogo do céu.' },
     { n: 'Siló', p: [35.29, 32.06], s: 1, il: 1, l: 'o', ic: '👂', j: ['samuel', 'jornada'], ref: '1 Samuel 3:3', t: 'Em Siló ficava a casa do Senhor, onde o menino Samuel ouviu Deus chamar o seu nome.' },
     { n: 'Fonte de Harode', p: [35.38, 32.55], s: 1, il: 1, l: 'l', ic: '🏺', j: ['gideao', 'jornada'], ref: 'Juízes 7:1', t: 'Junto à fonte de Harode, Deus escolheu os trezentos homens de Gideão.' },
     { n: 'Betel', p: [35.22, 31.93], s: 1, il: 1, l: 'o', dy: -.35, ic: '🪜', j: ['jaco', 'jornada'], ref: 'Gênesis 28:19', t: 'Em Betel, Jacó sonhou com uma escada até o céu, e Deus prometeu estar com ele.' },
-    { n: 'Gaza', p: [34.46, 31.5], s: 1, il: 1, l: 's', ic: '📜', j: ['filipe', 'jornada'], ref: 'Atos 8:26', t: 'Na estrada de Jerusalém a Gaza, Filipe falou de Jesus a um homem da Etiópia.' },
+    { n: 'Gaza', p: [34.46, 31.5], s: 1, il: 1, l: 's', ic: '📜', j: ['filipe', 'sansao', 'jornada'], ref: 'Atos 8:26', t: 'Na estrada de Jerusalém a Gaza, Filipe falou de Jesus a um homem da Etiópia. Muito antes, Sansão esteve preso nesta cidade.' },
     { n: 'Monte Tabor', p: [35.39, 32.69], m: [35.52, 32.68], s: 1, il: 1, ic: '🌴', j: ['debora', 'jornada'], ref: 'Juízes 4:6', t: 'Baraque reuniu dez mil homens no monte Tabor, e Débora foi com ele. Deus deu a vitória a Israel.' },
     { n: 'Sicar', p: [35.28, 32.21], s: 1, il: 1, ic: '⛲', j: ['samaritana', 'jornada'], ref: 'João 4:5', t: 'Perto de Sicar ficava o poço de Jacó, onde Jesus falou da água viva a uma mulher de Samaria.' },
     { n: 'Betânia', p: [35.26, 31.77], m: [35.37, 31.63], s: 1, il: 1, ic: '🌅', j: ['lazaro', 'jornada'], ref: 'João 11:1', t: 'Em Betânia moravam Marta, Maria e Lázaro, amigos de Jesus. Ali Jesus chamou Lázaro para fora do túmulo.' },
     { n: 'Emaús', p: [34.99, 31.84], s: 1, il: 1, l: 'o', dy: .15, ic: '🥖', j: ['emaus', 'jornada'], ref: 'Lucas 24:13', t: 'No caminho de Emaús, Jesus ressuscitado andou com dois discípulos, que o reconheceram ao partir o pão. O lugar exato da aldeia não é conhecido.' },
+    { n: 'Caná', p: [35.3, 32.84], m: [35.17, 32.93], s: 1, il: 1, l: 'o', ic: '🍇', j: ['cana', 'jornada'], ref: 'João 2:1', t: 'Numa festa de casamento em Caná, Jesus transformou água em vinho. Foi o seu primeiro sinal.' },
+    { n: 'Cafarnaum', p: [35.57, 32.88], m: [35.76, 33.02], s: 1, il: 1, ic: '🏘️', j: ['quatro-amigos', 'jornada'], ref: 'Marcos 2:1', t: 'Em Cafarnaum, quatro amigos abriram o telhado de uma casa para levar um homem até Jesus.' },
     { n: 'Monte Ararate', p: [44.3, 39.7], s: 1, l: 'n', ic: '🌈', j: ['missao-noe'], ref: 'Gênesis 8:4', t: 'Depois do dilúvio, a arca de Noé parou sobre os montes de Ararate.' },
     { n: 'Nínive', p: [43.15, 36.36], s: 1, ic: '🐋', j: ['jonas'], ref: 'Jonas 3:3', t: 'Jonas pregou em Nínive, a grande cidade, e o povo se arrependeu.' },
     { n: 'Babilônia', p: [44.42, 32.54], s: 1, l: 'n', ic: '🦁', j: ['daniel', 'jornada'], ref: 'Daniel 1:1', t: 'Na Babilônia, Daniel orava a Deus, e Deus o livrou da cova dos leões.' },
+    { n: 'Babel', p: [44.42, 32.54], m: [42.35, 33.5], s: 1, l: 'o', ic: '🧱', j: ['babel', 'jornada'], ref: 'Gênesis 11:9', t: 'Em Babel, Deus confundiu a língua dos construtores da torre. No mesmo lugar ficou depois a cidade de Babilônia.' },
     { n: 'Egito', p: [31.25, 30.0], s: 1, l: 'o', ic: '🌾', j: ['jose', 'moises'], ref: 'Gênesis 41:41', t: 'José governou o Egito e guardou trigo para os anos de fome. Muito tempo depois, Deus tirou o seu povo de lá com Moisés.' },
     { n: 'Monte Sinai', p: [33.97, 28.54], s: 1, ic: '📜', j: ['moises'], ref: 'Êxodo 19:2', t: 'No monte Sinai, Deus deu a Moisés os dez mandamentos.' },
     { n: 'Atenas', p: [23.73, 37.98], s: 1, l: 's', ic: '🏺', j: ['paulo'], ref: 'Atos 17:22', t: 'Em Atenas, Paulo falou do Deus que fez o mundo e tudo o que nele há.' },
@@ -105,7 +108,7 @@ var Mapa = (function () {
     { n: 'Tarso', p: [34.9, 36.92], l: 'n', ref: 'Atos 22:3', t: 'Tarso era a cidade onde Paulo nasceu.' },
     { n: 'Éfeso', p: [27.34, 37.94], l: 'o', ref: 'Atos 19:10', t: 'Paulo ensinou em Éfeso durante dois anos, e muita gente ouviu a palavra do Senhor.' },
     { n: 'Corinto', p: [22.93, 37.91], l: 'o', ref: 'Atos 18:3', t: 'Em Corinto, Paulo fazia tendas para viver e anunciava Jesus.' },
-    { n: 'Filipos', p: [24.29, 41.01], l: 'n', ref: 'Atos 16:25', t: 'Em Filipos, Paulo e Silas oravam e cantavam louvores a Deus na prisão.' },
+    { n: 'Filipos', p: [24.29, 41.01], s: 1, l: 'l', dy: -.35, ic: '🎶', j: ['filipos', 'paulo', 'jornada'], ref: 'Atos 16:25', t: 'Em Filipos, Paulo e Silas oravam e cantavam louvores a Deus na prisão.' },
     { n: 'Malta', p: [14.42, 35.92], l: 's', ref: 'Atos 28:1', t: 'O navio de Paulo naufragou, e todos chegaram salvos à ilha de Malta.' }
   ];
   /* nomes de regiões, mares e rios (só enfeite) */
@@ -195,6 +198,7 @@ var Mapa = (function () {
     if (!alvo || !document.body.contains(alvo)) return;
     var velho = alvo.querySelector('.mapa-rolo'), rolar = velho && velho.dataset.vista === estado.vista ? velho.scrollLeft : null;
     var bt = function (k, nome, ico) { return '<button class="chip" type="button" data-mapa-vista="' + k + '" aria-pressed="' + (estado.vista === k) + '">' + ico + ' ' + esc(T(nome)) + '</button>'; };
+    alvo.classList.toggle('mapa-em-pe', estado.vista === 'israel');
     alvo.innerHTML = '<div class="mapa-barra"><div class="mapa-vistas" role="group" aria-label="' + esc(T('Vista do mapa')) + '">' + bt('mundo', 'Mapa inteiro', '🗺️') + bt('israel', 'Terra de Israel', '🔍') + '</div>' +
       '<div class="mapa-rotas" role="group" aria-label="' + esc(T('Caminhos')) + '">' + ROTAS.filter(function (r) { return r.nome; }).map(function (r) {
         return '<button class="chip" type="button" data-mapa-rota="' + r.id + '" aria-pressed="' + !!estado.rotas[r.id] + '"><i style="--rc:' + r.cor + '"></i>' + esc(T(r.nome)) + '</button>';

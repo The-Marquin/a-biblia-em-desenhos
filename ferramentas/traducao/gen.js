@@ -28,7 +28,8 @@ paginas.forEach((h) => (h.match(/src="js\/[^"?]+/g) || []).forEach((x) => inicia
 const listar = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'i18n' ? [] : listar(d + '/' + e.name)) : /\.js$/.test(e.name) && !/^biblia/.test(e.name) ? [d + '/' + e.name] : []);
 const cedo = paginas.concat([...iniciais].map((f) => fs.readFileSync(f, 'utf8'))).map(plano).join('\n');
 const tarde = listar('js').filter((f) => !iniciais.has(f)).map((f) => plano(fs.readFileSync(f, 'utf8'))).join('\n');
-const espera = (k) => !cedo.includes(k) && tarde.includes(k);
+const jaVisto = new Map(); /* a resposta é a mesma nos três idiomas: procura uma vez só */
+const espera = (k) => { if (!jaVisto.has(k)) jaVisto.set(k, !cedo.includes(k) && tarde.includes(k)); return jaVisto.get(k); };
 const TITULO = { en: 'English', es: 'Español', fr: 'Français' };
 
 const NUMERACAO = new Function('return ' + fs.readFileSync('js/idioma.js', 'utf8').match(/var NUMERACAO = (\{.*\});/)[1])();

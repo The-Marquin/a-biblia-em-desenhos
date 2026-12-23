@@ -1758,7 +1758,16 @@ Object.assign(TRAD.en, {
   "Complete a aventura dos quatro amigos.": "Complete the four friends’ adventure.",
   "Louvor à meia-noite": "Midnight praise",
   "Complete a aventura de Paulo e Silas na prisão.": "Complete the adventure of Paul and Silas in prison.",
-  "A multidão": "The crowd"
+  "A multidão": "The crowd",
+  "Babel": "Babel",
+  "Caná": "Cana",
+  "Abel": "Abel",
+  "Silas": "Silas",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship, prayer and a trail for little ones: activities from the site in sequence, with progress and a certificate.",
+  "Maria, mãe de Jesus": "Mary, mother of Jesus",
+  "Complete as 11 Trilhas por tema.": "Complete the 11 themed trails.",
+  "Paulo e Silas na prisão": "Paul and Silas in prison",
+  "Fé que abre caminho": "Faith that makes a way"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Official site address: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

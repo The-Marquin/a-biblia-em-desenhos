@@ -675,7 +675,7 @@ Object.assign(TRAD.fr, {
   "Prova": "Défi",
   "Belém": "Bethléem",
   "Nazaré": "Nazareth",
-  "Cafarnaum": "Capharnaüm",
+  "Cafarnaum": "Capernaüm",
   "Mar da Galileia": "Lac de Galilée",
   "Rio Jordão": "Le Jourdain",
   "Jerusalém": "Jérusalem",
@@ -1758,7 +1758,16 @@ Object.assign(TRAD.fr, {
   "Complete a aventura dos quatro amigos.": "Terminez l’aventure des quatre amis.",
   "Louvor à meia-noite": "Louange à minuit",
   "Complete a aventura de Paulo e Silas na prisão.": "Terminez l’aventure de Paul et Silas en prison.",
-  "A multidão": "La foule"
+  "A multidão": "La foule",
+  "Babel": "Babel",
+  "Caná": "Cana",
+  "Abel": "Abel",
+  "Silas": "Silas",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, Pentecôte, Création, vie de Jésus, héros de la foi, pardon, missions, amitié, prière et un parcours pour les petits : des activités du site à la suite, avec progression et certificat.",
+  "Maria, mãe de Jesus": "Marie, mère de Jésus",
+  "Complete as 11 Trilhas por tema.": "Terminez les 11 parcours à thème.",
+  "Paulo e Silas na prisão": "Paul et Silas en prison",
+  "Fé que abre caminho": "La foi ouvre un chemin"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

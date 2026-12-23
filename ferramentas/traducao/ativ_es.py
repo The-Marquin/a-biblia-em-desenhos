@@ -20,7 +20,7 @@ QUIZ = [
 ('¿Cuánto tiempo estuvo Jonás dentro del gran pez?', ['Un día', 'Tres días y tres noches', 'Siete días', 'Cuarenta días'], 'Allí dentro, Jonás oró, y Dios hizo que el pez lo devolviera a la playa.'),
 ('¿Quién fue echado al foso de los leones por seguir orando?', ['Daniel', 'Jeremías', 'Isaías', 'Nehemías'], 'Dios envió a su ángel y cerró la boca de los leones.'),
 ('¿Cuántos hombres vio el rey caminando dentro del horno?', ['Tres', 'Cuatro', 'Dos', 'Siete'], 'Echaron a tres, pero el rey vio a cuatro, y el cuarto parecía hijo de los dioses.'),
-('¿En qué ciudad nació Jesús?', ['Nazaret', 'Jerusalén', 'Belén', 'Capernaúm'], 'Jesús nació en Belén, como había anunciado el profeta Miqueas.'),
+('¿En qué ciudad nació Jesús?', ['Nazaret', 'Jerusalén', 'Belén', 'Capernaum'], 'Jesús nació en Belén, como había anunciado el profeta Miqueas.'),
 ('¿Qué ángel le anunció a María que sería la madre de Jesús?', ['Miguel', 'Gabriel', 'Rafael', 'Querubín'], 'El ángel Gabriel fue enviado por Dios a Nazaret.'),
 ('¿Qué regalos llevaron los magos a Jesús?', ['Oro, incienso y mirra', 'Pan, vino y aceite', 'Plata, joyas y ropa', 'Corderos y palomas'], 'Abrieron sus tesoros y lo adoraron.'),
 ('¿En qué río fue bautizado Jesús?', ['Nilo', 'Jordán', 'Éufrates', 'Tigris'], 'Juan el Bautista bautizó a Jesús en el río Jordán.'),

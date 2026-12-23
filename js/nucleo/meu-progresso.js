@@ -8,7 +8,8 @@ var LUGARES = [
   ['Egito', 'Gênesis 41:41'], ['Monte Sinai', 'Êxodo 19:2'], ['Atenas', 'Atos 17:22'], ['Roma', 'Atos 28:16'], ['Jericó', 'Josué 6:20'], ['Babilônia', 'Daniel 6:22'],
   ['Harã', 'Gênesis 12:4'], ['Monte Carmelo', '1 Reis 18:38'], ['Susã', 'Ester 4:16'], ['Siló', '1 Samuel 3:3'], ['Fonte de Harode', 'Juízes 7:1'],
   ['Betel', 'Gênesis 28:19'], ['Gaza', 'Atos 8:26'],
-  ['Monte Tabor', 'Juízes 4:6'], ['Sicar', 'João 4:5'], ['Betânia', 'João 11:1'], ['Emaús', 'Lucas 24:13']
+  ['Monte Tabor', 'Juízes 4:6'], ['Sicar', 'João 4:5'], ['Betânia', 'João 11:1'], ['Emaús', 'Lucas 24:13'],
+  ['Babel', 'Gênesis 11:9'], ['Caná', 'João 2:1'], ['Cafarnaum', 'Marcos 2:1'], ['Filipos', 'Atos 16:25']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -120,7 +121,25 @@ var FICHAS = [
     ensino: 'Jesus chora com quem chora e tem poder até sobre a morte.' },
   { id: 'cleopas', nome: 'Cléopas', p: { c: '#6b8a5a', b: '#6b4a2c', k: 1, h: 0, d: true }, resumo: 'Discípulo que ia triste para Emaús com um amigo quando Jesus ressuscitado começou a andar com eles.',
     fatos: ['Não reconheceu Jesus no caminho', 'Convidou Jesus para ficar, porque já era tarde', 'Voltou na mesma hora a Jerusalém para contar que Jesus está vivo'], refs: 'Lucas 24:13-35',
-    ensino: 'Jesus anda com a gente, mesmo quando estamos tristes e não percebemos.' }
+    ensino: 'Jesus anda com a gente, mesmo quando estamos tristes e não percebemos.' },
+  { id: 'abel', nome: 'Abel', p: { c: '#d9c08a', b: '#8a5a32', k: 1, h: 1 }, resumo: 'Segundo filho de Adão e Eva e pastor de ovelhas. Ofereceu a Deus o melhor que tinha, com fé.',
+    fatos: ['Cuidava das ovelhas', 'Levou a Deus os primeiros e melhores do rebanho', 'É lembrado pela fé na carta aos Hebreus'], refs: 'Gênesis 4:1-10 · Hebreus 11:4',
+    ensino: 'Deus olha para o coração de quem oferece.' },
+  { id: 'sansao', nome: 'Sansão', p: { c: '#b5652f', b: '#5a3a1c', m: 1, k: 1, h: 1, d: true }, resumo: 'Juiz de Israel, separado para Deus desde antes de nascer. A sua força vinha do Senhor.',
+    fatos: ['O anjo anunciou o seu nascimento aos pais', 'Não podia cortar o cabelo, sinal da promessa', 'Orou a Deus na sua última hora, e Deus ouviu'], refs: 'Juízes 13–16 · Hebreus 11:32',
+    ensino: 'A força de verdade vem de Deus, e ele ouve quem volta para ele.' },
+  { id: 'isaias', nome: 'Isaías', p: { c: '#7a5a9a', b: '#d9b13b', k: 1, h: 3, d: true }, resumo: 'Profeta em Jerusalém. Anunciou a chegada do Messias uns 700 anos antes de Jesus nascer.',
+    fatos: ['Viu o trono do Senhor numa visão no templo', 'Respondeu a Deus: “Eis-me aqui, envia-me!”', 'Falou do menino que seria o Príncipe da Paz'], refs: 'Isaías 6 · Isaías 9:6 · Isaías 53',
+    ensino: 'Quando Deus chama, podemos responder: eis-me aqui!' },
+  { id: 'maria', nome: 'Maria, mãe de Jesus', p: { c: '#4a7ab0', b: '#d9c7a0', m: 1, v: '#e9f0f7', k: 1, h: 0 }, resumo: 'Jovem de Nazaré escolhida por Deus para ser a mãe de Jesus. Confiou no que Deus disse e obedeceu.',
+    fatos: ['O anjo Gabriel lhe anunciou o nascimento de Jesus', 'Em Caná, disse: “Façam tudo o que ele mandar”', 'Orava com os discípulos depois que Jesus subiu ao céu'], refs: 'Lucas 1:26-38 · João 2:1-5 · Atos 1:14',
+    ensino: 'Confiar em Deus é dizer sim ao que ele pede.' },
+  { id: 'quatro-amigos', nome: 'Os quatro amigos', p: { c: '#c9774a', b: '#5a3a1c', k: 1, h: 1, d: true }, p2: { c: '#5a7ab0', b: '#5a3a1c', k: 0, h: 2, f: true }, resumo: 'Homens que, em Cafarnaum, levaram a Jesus um amigo que não podia andar. A Bíblia não conta o nome deles.',
+    fatos: ['Carregaram o amigo numa maca', 'Abriram o telhado porque a porta estava cheia de gente', 'Jesus viu a fé deles'], refs: 'Marcos 2:1-12 · Lucas 5:17-26',
+    ensino: 'Um bom amigo não desiste e ajuda a gente a chegar a Jesus.' },
+  { id: 'silas', nome: 'Silas', p: { c: '#b07a3f', b: '#5a3a1c', k: 2, h: 0, d: true }, resumo: 'Irmão respeitado na igreja de Jerusalém. Foi o companheiro de Paulo na segunda viagem.',
+    fatos: ['Levou a carta da igreja de Jerusalém a Antioquia', 'Cantou hinos com Paulo na prisão de Filipos', 'Também é chamado de Silvano nas cartas'], refs: 'Atos 15:22-40 · Atos 16:19-40 · 1 Tessalonicenses 1:1',
+    ensino: 'É bom ter alguém que ora e canta com a gente nos dias difíceis.' }
 ];
 
 var MeuProgresso = (function () {

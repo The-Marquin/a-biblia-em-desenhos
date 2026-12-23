@@ -1376,7 +1376,7 @@ html.com-barra .aviso-ytm { bottom: calc(var(--mb-h, 64px) + 12px) }
 .mp-conq li.tem { opacity: 1; filter: none; background: light-dark(#fff6d6, #2e3a22) }
 .mp-conq li.breve { border-style: dashed }
 .mp-ico { grid-row: span 2; font-size: 30px; text-align: center }
-.mp-conq b { font: 800 16px/1.2 "Baloo 2", sans-serif }
+.mp-conq b { padding-right: 16px; font: 800 16px/1.2 "Baloo 2", sans-serif }
 .mp-conq small { color: var(--soft); font-size: 12.5px; line-height: 1.25 }
 .mp-ok { position: absolute; top: 6px; right: 10px; color: #3b8a3b; font-weight: 900 }
 .mp-pass li { display: grid; gap: 2px; text-align: center; padding: 14px 10px; border: 3px dashed var(--soft); border-radius: 50% / 40%; color: var(--soft); background: var(--card) }

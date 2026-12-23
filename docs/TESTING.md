@@ -39,6 +39,10 @@ Um jogo só fica `estado: 'pronto'` quando:
 - [ ] Peso do arquivo dentro do orçamento ([PERFORMANCE.md](PERFORMANCE.md)).
 - [ ] Leitor de tela anuncia os botões e o resultado (`aria-live` nas mensagens).
 
+## Sem internet
+
+Em `localhost` o service worker só liga com `localStorage['bd-sw-teste'] = '1'`. Visitar a página, abrir alguns jogos, cortar a rede (ferramentas do navegador, aba Rede, "Offline"; vale também para o service worker) e recarregar. O que já foi aberto precisa funcionar; um jogo nunca aberto mostra o aviso "Confira a internet". Apagar a chave no fim.
+
 ## Robô de revisão dos jogos (v85)
 
 Para ver todos os desenhos de um jogo feito com o Painel lado a lado, use `ferramentas/teste/galeria.js` (o modo de usar está no começo do arquivo). Para jogar uma aventura inteira sozinho e conferir cada tela, use `ferramentas/teste/jogador.js`.

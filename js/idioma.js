@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '103';
+  var V = '104';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -308,6 +308,34 @@ var I18N = (function () {
     ir: irPara,
     /* arquivos de idioma que os jogos precisam, para carregar antes deles */
     dosJogos: function () { return lingua === 'pt' ? [] : ['-jogos', '-historia', '-atividades'].map(function (x) { return 'js/i18n/' + lingua + x + '.js'; }); },
+    versao: V,
     escolher: function () { escolha(false); }
   };
+})();
+
+/* uso sem internet: toda página liga o sw.js. Na primeira visita (e logo depois de uma versão nova) os arquivos
+   chegam antes de ele começar a trabalhar; por isso, com tudo pronto, a página guarda o que já usou.
+   Em localhost só liga com localStorage['bd-sw-teste'] = '1' (ver docs/TESTING.md). */
+(function () {
+  var teste = false; try { teste = localStorage.getItem('bd-sw-teste') === '1'; } catch (e) { }
+  if (!('serviceWorker' in navigator) || (location.protocol !== 'https:' && !teste)) return;
+  function guardar() {
+    if (!window.caches || !window.performance || !performance.getEntriesByType) return;
+    var nome = 'bd-' + I18N.versao, ja = {};
+    var lista = performance.getEntriesByType('resource').map(function (r) { return r.name.split('#')[0]; }).filter(function (u) {
+      if (ja[u] || u.indexOf(location.origin + '/') !== 0 || !/\.(js|css|svg|png|webp|jpe?g|woff2?)(\?|$)/.test(u) || /\/sw\.js/.test(u)) return false;
+      return (ja[u] = true);
+    });
+    caches.open(nome).then(function (c) {
+      return Promise.all(lista.map(function (u) { return c.match(u).then(function (x) { return x || c.add(u); }).catch(function () { }); }));
+    }).catch(function () { });
+  }
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+      var w = reg.active;
+      if (!w || w.state === 'activated') guardar(); else w.addEventListener('statechange', function () { if (w.state === 'activated') guardar(); });
+      /* versão nova chegando com a página aberta: guarda de novo quando ela assumir */
+      navigator.serviceWorker.addEventListener('controllerchange', function () { setTimeout(guardar, 500); });
+    }).catch(function () { });
+  });
 })();

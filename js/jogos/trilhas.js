@@ -90,7 +90,16 @@ Jogos.registrar('trilhas', (() => {
         ['davi-jonatas', 'Jônatas protegeu Davi do perigo. Dê o sinal das flechas.'],
         ['lazaro', 'Marta, Maria e Lázaro eram amigos de Jesus. Veja o que ele fez por essa família.'],
         ['emaus', 'Dois amigos caminhavam tristes, e Jesus foi andar com eles.'],
-        ['cartoes', 'Faça um cartão para dizer a um amigo que você ora por ele.']] }
+        ['cartoes', 'Faça um cartão para dizer a um amigo que você ora por ele.']] },
+    { id: 'oracao', t: 'Trilha da oração', ic: '🙏', ref: 'Filipenses 4:6', verso: 'Não fiquem preocupados com nada. Em tudo, apresentem seus pedidos a Deus em oração, com gratidão.',
+      x: 'Pessoas da Bíblia que falaram com Deus em casa, no monte, na cova e na prisão. No fim, é a sua vez.',
+      passos: [
+        ['samuel', 'Ana orou por um filho, e nasceu Samuel. Aprenda com ele a ouvir a Deus.'],
+        ['elias', 'No monte Carmelo, Elias fez uma oração simples, e Deus respondeu com fogo.'],
+        ['daniel', 'Daniel orava três vezes por dia, mesmo quando era proibido.'],
+        ['pedro-anjo', 'A igreja orou por Pedro sem parar. Veja o que Deus fez.'],
+        ['filipos', 'Presos e com dor, Paulo e Silas oravam e cantavam à meia-noite.'],
+        ['diario', 'Agora é com você: escreva uma oração no seu diário.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

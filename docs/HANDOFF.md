@@ -4,12 +4,18 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 103. Saiu a Parte 3 da Fase 11:
+- **Versão no ar:** 104. Saiu a Parte 4 e **a Fase 11 terminou**:
+  - Jornada: 38 capítulos. Álbum: 42 personagens (`ALBUM_AT = 24`). Passaporte: 30 lugares. Trilhas: 11. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
+  - `cana` marca a personagem `maria` (antes `jesus`).
+  - O sw.js é ligado no fim de `js/idioma.js`, em todas as páginas, e a página guarda os arquivos que já usou. O painel de navegador do Claude não aceita service worker: testar com o Edge invisível (ver docs/TESTING.md).
+  - Mapa: antes de publicar um lugar novo, conferir os rótulos nas quatro línguas (os nomes têm tamanhos diferentes).
+  - Código de conquista nunca pode repetir (aconteceu na v103).
+  - Próximo: a Fase 12 é decisão do dono. Dependem dele: testar num celular de verdade e publicar a extensão.
+- Na v103 saiu a Parte 3 da Fase 11:
   - Aventuras novas: `js/jogos/cana.js`, `js/jogos/quatro-amigos.js` e `js/jogos/filipos.js` (as três só com o Painel). Total: 103 jogos.
   - Conquistas `ate-a-borda`, `amigo-de-verdade`, `louvor-na-prisao`; capas em `capas.js`.
   - `TAMBEM`, em `js/historia.js`: jogo que conta parte de uma cena cujo botão leva a outro jogo (`quatro-amigos` → Jesus cura os doentes).
   - Os jogos marcam os personagens `quatro-amigos` e `silas` e os lugares Caná, Cafarnaum e Filipos. Conferir na Parte 4 o que falta no álbum e no passaporte.
-  - Próximo: Parte 4 (Jornada, álbum, passaporte, mapa, Trilha da oração e revisão geral), v104.
 - Na v102 saiu a Parte 2 da Fase 11:
   - Aventuras novas: `js/jogos/babel.js` (conta as duas cenas, Caim e Abel e a torre), `js/jogos/sansao.js` e `js/jogos/isaias.js` (as três só com o Painel). Total: 100 jogos.
   - Conquistas `paz-entre-irmaos`, `forca-de-deus`, `eis-me-aqui`; capas em `capas.js`.

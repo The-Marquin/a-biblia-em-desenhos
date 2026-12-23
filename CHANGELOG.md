@@ -2,6 +2,20 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 104 — 22/12/2026
+
+Fase 11, parte 4: as histórias novas entram na Jornada, e a Fase 11 termina.
+
+- **Grande Jornada Bíblica** com 38 capítulos: Caim, Abel e a torre de Babel, Sansão, Isaías, Caná, os quatro amigos e Paulo e Silas na prisão.
+- **Álbum** com 42 personagens: Abel, Sansão, Isaías, Maria, os quatro amigos e Silas, cada um com a sua ficha.
+- **Passaporte e mapa** com 30 lugares: Babel, Caná, Cafarnaum e Filipos.
+- **Trilha da oração** (a 11ª): Samuel, Elias, Daniel, a igreja que orou por Pedro, Paulo e Silas e, no fim, o diário de oração.
+- **Sem internet**: agora todas as páginas guardam o que a pessoa abriu, já na primeira visita. Antes só a página inicial e o widget ligavam isso.
+- Tela larga: na vista Terra de Israel, a moldura abraça o mapa e a ficha do lugar fica ao lado.
+- Tela larga: o desenho da abertura não tem mais a emenda em pé atrás do título. O céu, os raios e os morros são contínuos.
+- **Corrigido**: a conquista dos quatro amigos tinha o mesmo código da de Davi e Jônatas, e quem terminava uma ganhava as duas. Agora se chama "Fé que abre caminho".
+- Corrigido: o ✓ por cima do nome da conquista; a data fora do lugar no certificado das trilhas; Cafarnaum com o mesmo nome em todo o site em espanhol e francês.
+
 ## 103 — 22/12/2026
 
 Fase 11, parte 3: três aventuras novas do Novo Testamento. Agora são 103 jogos.

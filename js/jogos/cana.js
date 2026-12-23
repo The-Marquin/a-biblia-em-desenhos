@@ -86,7 +86,7 @@ Jogos.registrar('cana', (() => {
       erros += await Painel.ligar(el, { arte: PATIO() + g(42, 194, MARIA(1.1, 'ora')) + g(96, 194, SERVO(0, 1.1, 'segura')) + JARRA(106, 172, 1) + g(152, 194, SERVO(1, 1.06, 'baixo')) + g(206, 194, DISC(0, 1.08, 'cima')) + g(248, 194, DISC(1, 1.04, 'cima')) + g(292, 194, MESTRE(1.08, 'baixo', true)),
         sub: T('Naquele dia em Caná'), titulo: T('Ligue cada um ao que fez'), pares: pares.slice(0, nv === 0 ? 3 : 4) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('jesus'); Progresso.lugar('Caná'); }
+      if (window.Progresso) { Progresso.personagem('maria'); Progresso.lugar('Caná'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: PATIO() + g(160, 196, JESUS(1.4, 'abertos')) + g(98, 194, MARIA(1.14, 'cima')) + g(216, 194, NOIVO(1.16, 'cima')) + g(254, 194, NOIVA(1.1, 'cima')) + g(50, 194, DISC(0, 1.06, 'cima')) + g(292, 194, DISC(1, 1.02, 'cima')),
         titulo: T('O primeiro sinal'), texto: T('Em Caná, Jesus começou a mostrar quem ele é. Ele se importa com a nossa casa e com a nossa alegria. O melhor que podemos fazer é o que Maria ensinou: ouvir Jesus e obedecer.'),
         verso: T('Jesus principiou assim os seus sinais em Caná da Galileia, e manifestou a sua glória; e os seus discípulos creram nele.'), ref: 'João 2:11', deNovo: () => iniciar(el, c) });

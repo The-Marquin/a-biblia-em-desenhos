@@ -39,21 +39,26 @@
     '<path d="M244 190 C208 170 180 172 160 184 L160 200 C180 190 208 188 244 204Z" fill="#fbf2dc" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/>' +
     '<path d="M92 190 C116 180 138 182 152 188 M92 196 C116 186 138 188 152 194 M168 188 C182 182 204 180 228 190 M168 194 C182 188 204 186 228 196" stroke="#c9b48a" stroke-width="2" fill="none"/>' +
     '<path d="M150 188 L156 206 L162 188" fill="#e8503a" stroke="#22303c" stroke-width="1.5"/></g>';
-  const abertura = d.ceu('dawn') + d.raios(214, 70, '#fff', .3) + d.sol(214, 70, 22) + d.nuvem(20, 40, 1) + d.nuvem(120, 24, .7) + d.nuvem(262, 46, .8) +
+  /* os morros da abertura são uma linha só, da ponta esquerda à direita: sem emenda em tela larga */
+  const M1 = 'M-420 150 C-330 118 -250 124 -170 138 S-60 190 0 162 S120 134 170 150 S270 124 320 152';
+  const M2 = 'M-420 176 C-320 152 -230 160 -150 170 S-60 198 0 178 S150 162 200 172 S290 156 320 170';
+  const morrosAbertura = '<path d="' + M1 + ' V200 H-420Z" fill="#b7dfa0"/><path d="' + M1 + '" fill="none" stroke="#fff" stroke-width="3" opacity=".22"/>' +
+    '<path d="' + M2 + ' V204 H-424 V176Z" fill="#7cc36b" stroke="#22303c" stroke-width="2.5"/>';
+  const abertura = '<g transform="translate(214 70) scale(2.6) translate(-214 -70)">' + d.raios(214, 70, '#fff', .3) + '</g>' + d.sol(214, 70, 22) + d.nuvem(20, 40, 1) + d.nuvem(120, 24, .7) + d.nuvem(262, 46, .8) +
     '<path d="M110 150 Q214 74 320 150Z" fill="#a9d68f" stroke="#22303c" stroke-width="2.5"/>' + d.cruz(214, 106, .55, '#8a5a33') +
-    d.morros(168, '#b7dfa0', '#7cc36b') +
+    morrosAbertura + '<!--esquerda-->' +
     '<path d="M150 200 C120 184 196 170 182 156 C172 146 206 132 214 112 L220 112 C216 134 188 148 196 158 C212 176 170 186 196 200Z" fill="#f2d49a" stroke="#22303c" stroke-width="2"/>' +
     d.arvore(40, 176, .9, '#e8503a') + d.arvore(290, 172, .8) + d.palmeira(76, 168, .6) + d.ovelha(260, 186) + d.ovelha(286, 192, .9, true) +
     d.P(196, 150, { c: '#e8503a', s: .35, m: 1, k: 1 }) + d.P(204, 146, { c: '#3aa6dd', s: .38, k: 2 }) + d.pomba(70, 80, .8) + d.pomba(110, 98, .5, true) + livroAberto;
   /* o desenho da abertura ocupa a tela toda: o céu e os morros continuam para a esquerda, onde fica o texto */
-  const extensao = '<rect x="-420" width="760" height="200" fill="url(#g-dawn)"/>' +
-    '<path d="M-420 150 C-330 118 -250 124 -170 138 S-60 116 4 150 V200 H-420Z" fill="#b7dfa0"/>' +
-    '<path d="M-420 176 C-320 152 -230 160 -150 170 S-40 150 4 176 V200 H-420Z" fill="#7cc36b" stroke="#22303c" stroke-width="2.5"/>' +
-    d.nuvem(-330, 30, .8) + d.nuvem(-190, 52, .6) + d.nuvem(-80, 22, .9) + d.pomba(-120, 70, .6) +
+  const ceuAbertura = '<rect x="-420" width="740" height="200" fill="url(#g-dawn)"/>' + d.nuvem(-330, 30, .8) + d.nuvem(-190, 52, .6) + d.nuvem(-80, 22, .9);
+  const extensao = d.pomba(-120, 70, .6) +
     d.arvore(-250, 176, .8) + d.palmeira(-150, 170, .55) + d.ovelha(-60, 188, .9) + d.arbusto(-330, 186, .9);
   const montarAbertura = () => {
     const largo = matchMedia('(min-width: 761px)').matches;
-    $('#arte-abertura').innerHTML = d.cena(extensao + abertura, 'Uma Bíblia aberta diante de um caminho que leva a uma colina com uma cruz, sob o nascer do sol. Toque no desenho.')
+    $('#arte-abertura').innerHTML = d.cena(ceuAbertura + abertura.replace('<!--esquerda-->', extensao), 'Uma Bíblia aberta diante de um caminho que leva a uma colina com uma cruz, sob o nascer do sol. Toque no desenho.')
+      /* a luz e a sombra das bordas cobrem o quadro inteiro, não só os 320 da direita */
+      .replace(/<rect width="320" height="200" fill="url\(#d-(luz|vinheta)\)"/g, largo ? '<rect x="-420" width="740" height="200" fill="url(#d-$1)"' : '$&')
       .replace('viewBox="0 0 320 200"', 'viewBox="' + (largo ? '-300 0 620 200' : '120 0 200 200') + '" preserveAspectRatio="' + (largo ? 'xMaxYMax slice' : 'xMidYMax slice') + '"');
     animar($('.abertura'));
   };
@@ -1450,7 +1455,6 @@
     (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { b.textContent = 'Copiado!'; }, () => { document.execCommand('copy'); b.textContent = 'Copiado!'; });
     setTimeout(() => { b.textContent = 'Copiar código'; }, 2000);
   });
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   /* quem chega por um link para uma cena ou parte (./#cena-24, vindo de um jogo ou de uma aula) vai direto a ela.
      O navegador se perde no caminho, porque a página ainda está crescendo. Ao voltar (histórico), fica onde estava. */

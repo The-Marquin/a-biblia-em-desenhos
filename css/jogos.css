@@ -475,6 +475,7 @@ textarea.pf-input { resize: vertical; min-height: 90px }
 .mapa-rotas i { display: inline-block; width: 18px; height: 0; border-top: 4px dashed var(--rc); margin-right: 6px; vertical-align: middle }
 .mapa-rotas .chip[aria-pressed=false] { opacity: .6 }
 .mapa-rotas .chip[aria-pressed=false] i { border-top-style: dotted; opacity: .5 }
+#mp-mapa { background: none } /* .mapa tem fundo próprio na página inicial */
 .mapa-rolo { overflow-x: auto; border: 3px solid var(--line); border-radius: var(--r); background: #8fc8e8; box-shadow: 0 5px 0 var(--sombra); scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
 .mapa-rolo::-webkit-scrollbar { height: 10px }
 .mapa-rolo::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 999px; border: 2px solid #2a2350 }
@@ -482,6 +483,13 @@ textarea.pf-input { resize: vertical; min-height: 90px }
 .mapa-rolo::-webkit-scrollbar-button { display: none }
 .mapa-svg { display: block; width: 100%; height: auto; font-family: Nunito, system-ui, sans-serif }
 .mapa-svg.mundo { min-width: 640px }
+/* Israel é um mapa em pé: a moldura abraça o mapa e, em tela larga, a ficha fica ao lado */
+.mapa-rolo[data-vista="israel"] { width: 100%; max-width: 626px; margin-inline: auto }
+@media (min-width: 1000px) {
+  .mapa-em-pe { display: grid; grid-template-columns: 626px minmax(0, 1fr); gap: 0 18px; align-items: start }
+  .mapa-em-pe > .mapa-barra { grid-column: 1 / -1 }
+  .mapa-em-pe > .mapa-ficha { margin-top: 0 }
+}
 .mapa-svg.israel { max-width: 620px; min-width: 440px; margin: 0 auto; background: #efdcaa }
 .mapa-l { cursor: pointer; outline: none }
 .mapa-l:hover > circle:nth-child(2), .mapa-l:focus-visible > circle:nth-child(2) { stroke: #ffc83a }
@@ -566,6 +574,7 @@ html.calmo .jn-pulso { animation: none }
 .jn-cert-ex { position: absolute; left: 2.5cqw; bottom: 1.6cqw; width: 8cqw; height: 10cqw }
 .jn-cert-ex svg { width: 100%; height: 100% }
 .jn-cert .pf-cert-ass { padding-left: 9cqw }
+.tr-cert .pf-cert-ass { padding-left: 0 }
 
 /* ---------- Jericó e Abraão (v75) ---------- */
 .jr-palco, .ab-palco { max-width: 760px; margin: 10px auto; border: 3px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 var(--sombra) }
