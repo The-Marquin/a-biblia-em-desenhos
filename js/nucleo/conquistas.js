@@ -90,6 +90,9 @@ var CONQUISTAS = [
   ['paz-entre-irmaos', 'Paz entre irmãos', 'Complete a aventura de Caim, Abel e a torre de Babel.', '🧱', function (p) { return p.fez('babel'); }],
   ['forca-de-deus', 'Força que vem de Deus', 'Complete a aventura de Sansão.', '🦁', function (p) { return p.fez('sansao'); }],
   ['eis-me-aqui', 'Eis-me aqui', 'Complete a aventura de Isaías.', '📯', function (p) { return p.fez('isaias'); }],
+  ['ate-a-borda', 'Até a borda', 'Complete a aventura do casamento em Caná.', '🏺', function (p) { return p.fez('cana'); }],
+  ['amigo-de-verdade', 'Amigo de verdade', 'Complete a aventura dos quatro amigos.', '🤝', function (p) { return p.fez('quatro-amigos'); }],
+  ['louvor-na-prisao', 'Louvor à meia-noite', 'Complete a aventura de Paulo e Silas na prisão.', '🎶', function (p) { return p.fez('filipos'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
   ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 26; /* os 26 lugares de LUGARES, em meu-progresso.js */ }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]

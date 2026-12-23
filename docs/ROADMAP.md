@@ -150,7 +150,7 @@ Plano aprovado pelo dono em 22/12/2026, em 4 partes:
 
 - ✅ Parte 1, v101: "Jogar esta história" nas cenas da página inicial; aula de domingo com o jogo da própria história; "Ler a história" no fim das aventuras (`JOGO_DA_HISTORIA`, em `js/historia.js`).
 - ✅ Parte 2, v102: aventuras do Antigo Testamento: Caim e Abel e a torre de Babel (Gênesis 4 e 11), Sansão (Juízes 13–16) e Isaías e a promessa do Messias (Isaías 6, 9 e 53).
-- ⬜ Parte 3, v103: aventuras do Novo Testamento: a água vira vinho (João 2), o paralítico e os quatro amigos (Marcos 2) e Paulo e Silas na prisão (Atos 16).
+- ✅ Parte 3, v103: aventuras do Novo Testamento: a água vira vinho (João 2), o paralítico e os quatro amigos (Marcos 2) e Paulo e Silas na prisão (Atos 16).
 - ⬜ Parte 4, v104: as histórias novas entram na Jornada, no álbum, no passaporte e no mapa; "Trilha da oração"; teste do uso sem internet, do certificado em PDF e das telas largas.
 
 ## Fora do plano (decidido)

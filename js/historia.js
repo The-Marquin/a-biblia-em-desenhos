@@ -524,13 +524,16 @@ var JOGO_DA_HISTORIA = (function () {
     'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Jerusalém cai': '~neemias',
     'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
     'O anjo visita Maria': '~aventura', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
-    'Venham, sigam-me': 'pesca', 'A água vira vinho': '~milagres', 'Nicodemos visita Jesus à noite': '~versiculo', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': '~ensinamentos',
+    'Venham, sigam-me': 'pesca', 'A água vira vinho': 'cana', 'Nicodemos visita Jesus à noite': '~versiculo', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': '~ensinamentos',
     'O semeador': 'parabolas', 'Jesus acalma a tempestade': 'acalma-mar', 'Pães e peixes para todos': 'paes-peixes', 'Jesus anda sobre as águas': '~milagres', 'Jesus cura os doentes': 'milagres',
     'O filho que voltou': 'filho-prodigo', 'O bom samaritano': 'parabolas', 'O bom pastor': 'bom-pastor', 'Zaqueu na árvore': 'zaqueu', 'Deixem vir as crianças': '~ovelha-perdida', 'Lázaro, sai para fora': 'lazaro',
     'A entrada em Jerusalém': 'ressurreicao', 'A última ceia': 'ressurreicao', 'A cruz': 'ressurreicao', 'Ele ressuscitou!': 'ressurreicao',
-    'Jesus sobe ao céu': '~pentecostes', 'Pentecostes': 'pentecostes', 'Saulo encontra Jesus': 'paulo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': '~paulo', 'Jesus vai voltar': '~memoria-versiculos', 'Tudo se fará novo': '~jornada'
+    'Jesus sobe ao céu': '~pentecostes', 'Pentecostes': 'pentecostes', 'Saulo encontra Jesus': 'paulo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': 'filipos', 'Jesus vai voltar': '~memoria-versiculos', 'Tudo se fará novo': '~jornada'
   };
+  /* jogos que contam parte de uma cena cujo botão leva a outro jogo: só para o "Ler a história" no fim */
+  var TAMBEM = { 'quatro-amigos': 'Jesus cura os doentes' };
   var NOMES = {
+    'cana': 'O casamento em Caná', 'filipos': 'Paulo e Silas: louvor na prisão',
     'babel': 'Caim, Abel e a torre de Babel', 'sansao': 'Sansão, força que vem de Deus', 'isaias': 'Isaías e a promessa do Messias',
     'sete-dias': 'Sete dias da criação', 'eden': 'Encontre no Éden', 'missao-noe': 'A missão de Noé', 'abraao': 'A jornada de Abraão',
     'jaco': 'Jacó e a escada de Betel', 'jose': 'José do Egito', 'moises': 'A jornada de Moisés', 'tabernaculo': 'Monte o tabernáculo', 'corrida-deserto': 'Corrida pelo deserto', 'jerico': 'As muralhas de Jericó',
@@ -546,6 +549,6 @@ var JOGO_DA_HISTORIA = (function () {
     /* cena → { id, nome, proprio } */
     jogo: function (c) { var v = CENAS[titulo(c)]; if (!v) return null; var id = v.replace('~', ''); return { id: id, nome: NOMES[id], proprio: v.charAt(0) !== '~' }; },
     /* jogo → { n, t }: a primeira cena que ele conta (n é o número da cena na página inicial) */
-    cena: function (id) { var n = 0, achou = null; PARTES.forEach(function (p) { p.cenas.forEach(function (c) { n++; if (!achou && CENAS[titulo(c)] === id) achou = { n: n, t: c.t }; }); }); return achou; }
+    cena: function (id) { var n = 0, achou = null; PARTES.forEach(function (p) { p.cenas.forEach(function (c) { n++; if (!achou && (CENAS[titulo(c)] === id || TAMBEM[id] === titulo(c))) achou = { n: n, t: c.t }; }); }); return achou; }
   };
 })();

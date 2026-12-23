@@ -4,16 +4,21 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (22/12/2026)
 
-- **Versão no ar:** 102. Saiu a Parte 2 da Fase 11:
+- **Versão no ar:** 103. Saiu a Parte 3 da Fase 11:
+  - Aventuras novas: `js/jogos/cana.js`, `js/jogos/quatro-amigos.js` e `js/jogos/filipos.js` (as três só com o Painel). Total: 103 jogos.
+  - Conquistas `ate-a-borda`, `amigo-de-verdade`, `louvor-na-prisao`; capas em `capas.js`.
+  - `TAMBEM`, em `js/historia.js`: jogo que conta parte de uma cena cujo botão leva a outro jogo (`quatro-amigos` → Jesus cura os doentes).
+  - Os jogos marcam os personagens `quatro-amigos` e `silas` e os lugares Caná, Cafarnaum e Filipos. Conferir na Parte 4 o que falta no álbum e no passaporte.
+  - Próximo: Parte 4 (Jornada, álbum, passaporte, mapa, Trilha da oração e revisão geral), v104.
+- Na v102 saiu a Parte 2 da Fase 11:
   - Aventuras novas: `js/jogos/babel.js` (conta as duas cenas, Caim e Abel e a torre), `js/jogos/sansao.js` e `js/jogos/isaias.js` (as três só com o Painel). Total: 100 jogos.
   - Conquistas `paz-entre-irmaos`, `forca-de-deus`, `eis-me-aqui`; capas em `capas.js`.
   - Os jogos já marcam os personagens `abel`, `sansao` e `isaias`, ainda sem ficha no álbum, e o lugar Babel, ainda fora do passaporte: isso é da Parte 4.
   - `NUMERACAO`, em `js/idioma.js`: versículos com outro número na Bíblia em espanhol ou francês. `I18N.numero(ref)` faz a troca, e `gen.js` lê a mesma lista. O robô de referências só acusa versículo que não existe, não o que existe com outro texto.
   - `ferramentas/teste/jogador.js`: `Jogador.jogar('babel')` joga até o fim e revisa cada tela.
-  - Próximo: Parte 3 (a água vira vinho; o paralítico e os quatro amigos; Paulo e Silas na prisão), v103.
 - Na v101 saiu a Parte 1 da Fase 11 (cada história leva ao seu jogo):
   - `JOGO_DA_HISTORIA`, no fim de `js/historia.js`, é a lista única de cena e jogo. `jogo(cena)` dá `{ id, nome, proprio }`; `cena(id)` dá `{ n, t }`. Com `~` na frente, o jogo só combina com o tema: vale para as aulas, não para os botões.
-  - **Jogo novo de uma cena (Partes 2 e 3): tirar o `~`, pôr o id novo e acrescentar o nome em `NOMES`.** Faltam: A água vira vinho, Paulo e Silas na prisão. "Jesus cura os doentes" abre `milagres` e pode passar para o paralítico.
+  - **Jogo novo de uma cena (Partes 2 e 3): tirar o `~`, pôr o id novo e acrescentar o nome em `NOMES`.** "Jesus cura os doentes" abre `milagres` e pode passar para o paralítico.
   - Quem usa: `botaoJogo` e a mini EBD em `js/app.js`, `js/professores.js`, `js/professor-ferramentas.js` e `Painel.final`.
   - Leitor em tela cheia (`dialog.livro-aberto`): coluna flex, só o `.dl-corpo` rola.
 - Na v100 saiu a Parte 4 e **a Fase 10 terminou**:

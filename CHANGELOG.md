@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 103 — 22/12/2026
+
+Fase 11, parte 3: três aventuras novas do Novo Testamento. Agora são 103 jogos.
+
+- **O casamento em Caná** (João 2): montar o que Maria disse, encher as seis talhas de pedra até a borda e levar ao mestre do banquete.
+- **Os quatro amigos e o telhado** (Marcos 2): abrir o telhado de barro e palha, baixar a maca com as cordas, montar a ordem de Jesus e ver o homem sair andando.
+- **Paulo e Silas: louvor na prisão** (Atos 16): Lídia junto ao rio, o louvor que chega às outras celas, o terremoto que abre portas e troncos e a pergunta do carcereiro. O desespero dele é contado sem mostrar a espada.
+- As cenas A água vira vinho e Paulo e Silas na prisão ganharam o botão "Jogar esta história". Agora são 61 das 72. O jogo dos quatro amigos leva de volta à cena Jesus cura os doentes.
+- Três conquistas novas (94 no total) e capas próprias.
+- Para quem desenvolve: `Jogador.jogar(id, true)` erra uma vez em cada tela, para conferir os avisos de erro.
+
 ## 102 — 22/12/2026
 
 Fase 11, parte 2: três aventuras novas do Antigo Testamento. Agora são 100 jogos.

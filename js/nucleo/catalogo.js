@@ -250,6 +250,12 @@ var CATALOGO = (function () {
     { id: 'filipe', nome: 'Filipe e o etíope', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Encontre a carruagem na estrada de Gaza, leia o rolo de Isaías com Filipe e descubra como o profeta já falava de Jesus.', refs: 'Atos 8:26-40', arquivo: 'js/jogos/filipe.js', motores: ['js/nucleo/cena-busca.js']
     },
+    { id: 'cana', nome: 'O casamento em Caná', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'O vinho da festa acabou! Encha as seis talhas de pedra até a borda, leve um pouco ao mestre do banquete e descubra o primeiro sinal de Jesus.', refs: 'João 2', arquivo: 'js/jogos/cana.js'
+    },
+    { id: 'quatro-amigos', nome: 'Os quatro amigos e o telhado', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'A casa está cheia e a porta, fechada pela multidão. Abra o telhado, baixe a maca com as cordas e veja o que Jesus faz pelo homem que não podia andar.', refs: 'Marcos 2', arquivo: 'js/jogos/quatro-amigos.js'
+    },
     { id: 'samaritana', nome: 'A mulher samaritana', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ao meio-dia, junto ao poço de Jacó, Jesus pede água a uma mulher. Puxe o balde, descubra o que é a água viva e chame a cidade inteira para conhecer Jesus.', refs: 'João 4', arquivo: 'js/jogos/samaritana.js'
     },
@@ -270,6 +276,9 @@ var CATALOGO = (function () {
     },
     { id: 'moises', nome: 'A jornada de Moisés', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do cesto no Nilo ao monte Sinai: siga a coluna de nuvem pelo deserto, recolha o maná, aprenda os dez mandamentos e monte o tabernáculo.', refs: 'Êxodo 2–40', arquivo: 'js/jogos/moises.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js']
+    },
+    { id: 'filipos', nome: 'Paulo e Silas: louvor na prisão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'À meia-noite, na cela mais funda, dois presos cantam a Deus. Leve o louvor às outras celas, sinta o terremoto e ouça a pergunta do carcereiro.', refs: 'Atos 16', arquivo: 'js/jogos/filipos.js'
     },
     { id: 'paulo', nome: 'As viagens de Paulo', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do caminho de Damasco até Roma: navegue pelo mar Egeu, leve as cartas às igrejas e junte gravetos em Malta depois do naufrágio.', refs: 'Atos 9–28', arquivo: 'js/jogos/paulo.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
