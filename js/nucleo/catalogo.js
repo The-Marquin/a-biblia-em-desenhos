@@ -259,6 +259,15 @@ var CATALOGO = (function () {
     { id: 'criancas-jesus', nome: 'Deixem vir as crianças', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Uma aventura calma para os pequenos: chame as famílias, leve cada criança até Jesus e descubra como ele as recebeu.', refs: 'Marcos 10 · Lucas 18', arquivo: 'js/jogos/criancas-jesus.js'
     },
+    { id: 'filha-jairo', nome: 'A filha de Jairo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Abra caminho na multidão com Jesus e Jairo, veja quem entrou no quarto, monte "Talita cumi" e prepare a comida da menina.', refs: 'Marcos 5 · Lucas 8', arquivo: 'js/jogos/filha-jairo.js'
+    },
+    { id: 'marta-maria', nome: 'Marta e Maria', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ajude Marta com o trabalho da casa, sente-se com Maria para ouvir Jesus e entregue a Deus cada preocupação.', refs: 'Lucas 10 · João 12', arquivo: 'js/jogos/marta-maria.js'
+    },
+    { id: 'dorcas-cornelio', nome: 'Dorcas e Cornélio', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Costure túnicas com Dorcas em Jope, veja o lençol que desceu do céu e vá com Pedro até a casa do centurião Cornélio.', refs: 'Atos 9–10', arquivo: 'js/jogos/dorcas-cornelio.js'
+    },
     { id: 'jesus-voltara', nome: 'Jesus vai voltar', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Do monte das Oliveiras à cidade santa: a missão dos discípulos, a promessa de Jesus e o dia em que Deus fará tudo novo.', refs: 'Atos 1 · João 14 · Apocalipse 21–22', arquivo: 'js/jogos/jesus-voltara.js'
     },
@@ -353,7 +362,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 81 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 84 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

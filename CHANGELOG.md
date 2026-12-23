@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 111 — 23/12/2026
+
+Fase 13, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **84 cenas** e **121 atividades**.
+
+- **A filha de Jairo** (Marcos 5; Lucas 8): o caminho pela multidão, "não tenha medo", quem entrou no quarto, "Talita cumi" e a comida da menina. Contada com cuidado para as crianças.
+- **Marta e Maria** (Lucas 10; João 12): o trabalho da casa, Maria aos pés de Jesus, a resposta carinhosa a Marta e as preocupações entregues a Deus.
+- **Dorcas e Cornélio** (Atos 9–10): as túnicas para as viúvas em Jope, a oração de Pedro, o lençol que desceu do céu e a casa do centurião em Cesareia.
+- Três conquistas novas: Menina, levante-se!, A boa parte e Agulha e linha.
+
 ## 110 — 23/12/2026
 
 Fase 13, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **81 cenas** e **118 atividades**.

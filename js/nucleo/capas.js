@@ -240,6 +240,22 @@ var CAPAS = (function () {
       var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
       return d.ceu('gold') + d.raios(160, 60, '#fff', .35) + d.templo(160, 150, 1.75) + d.chao(148, '#dcc68e') + '<g transform="translate(112 194)">' + d.P(0, 0, { c: '#3a5aa8', b: '#f4c66a', h: 1, k: 1, r: 1, a: 'segura', s: 1.9 }) + '</g><circle cx="216" cy="138" r="46" fill="#fff3b0" opacity=".45"/>' + d.rolo(216, 142, 1.75) + '<path d="M112 146 h1" ' + k + '/>';
     },
+    'filha-jairo': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      return '<rect width="320" height="200" fill="#dcc7a0"/><path d="M0 34 H320 M0 62 H320 M0 90 H320 M0 118 H320 M40 34 V62 M120 34 V62 M230 34 V62 M80 62 V90 M180 62 V90 M280 62 V90 M30 90 V118 M250 90 V118" stroke="#c4ab80" stroke-width="1.8"/><path d="M0 14 H320" stroke="#22303c" stroke-width="17"/><path d="M0 14 H320" stroke="#7a4f2c" stroke-width="13"/><rect x="24" y="40" width="44" height="42" fill="#aee0f5" ' + k + '/><path d="M46 40 V82 M24 61 H68" stroke="#7a4f2c" stroke-width="3.4"/>' + d.raios(160, 90, '#fff', .3) + '<rect y="148" width="320" height="52" fill="#b08a5c"/><path d="M0 148 H320" ' + k + '/>' +
+        d.J(100, 194, { s: 2, a: 'abertos' }) + d.P(172, 194, { c: '#e0a03a', b: '#a8432f', m: 1, k: 1, h: 0, a: 'cima', s: 1.6 }) + d.P(252, 194, { c: '#3f6a8a', b: '#e0c48a', d: true, h: 1, k: 1, u: '#f2ead6', a: 'cima', s: 1.9, f: 1 });
+    },
+    'marta-maria': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      return '<rect width="320" height="200" fill="#e3cb9e"/><path d="M0 44 q80 6 160 0 t160 0 M0 96 q80 6 160 0 t160 0" stroke="#d3b884" stroke-width="2" fill="none"/><path d="M0 12 H320" stroke="#22303c" stroke-width="15"/><path d="M0 12 H320" stroke="#8a5a32" stroke-width="11"/><rect x="138" y="36" width="44" height="40" fill="#ffd9a0" ' + k + '/><path d="M160 36 V76" stroke="#8a5a32" stroke-width="3"/><rect y="142" width="320" height="58" fill="#b8905e"/><path d="M0 142 H320" ' + k + '/><path d="M40 178 H280 L298 197 H22Z" fill="#a8432f" ' + k + '/><path d="M34 184 H286 M28 191 H292" stroke="#f4c66a" stroke-width="2"/>' +
+        d.P(56, 192, { c: '#8b5aa8', b: '#d9c08a', m: 1, v: '#e0c8ec', k: 1, h: 0, a: 'ora', s: 1.75 }) + d.J(160, 194, { s: 2, a: 'abertos' }) + d.P(264, 192, { c: '#5a8a7a', b: '#8a5a32', m: 1, v: '#efe0bc', k: 1, h: 1, a: 'segura', s: 1.75, f: 1 }) + '<g transform="translate(264 160)">' + d.cesto(0, 0, .95, true) + '</g>';
+    },
+    'dorcas-cornelio': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+      return d.ceu('gold') + '<rect y="108" width="320" height="44" fill="#3f8fc0"/><path d="M0 108 H320" stroke="#22303c" stroke-width="2"/><path d="M130 120 q10 -4 20 0 M176 130 q10 -4 20 0" stroke="#bfe4f5" stroke-width="2.2" fill="none"/>' + d.barco(160, 122, .7) + '<rect y="148" width="320" height="52" fill="#dcc08a" ' + k + '/>' +
+        d.P(86, 194, { c: '#3a8a8a', b: '#f0d9a4', m: 1, v: '#fbe9d0', k: 1, h: 1, a: 'segura', s: 2 }) + '<g transform="translate(86 152) scale(1.05)"><path d="M-8 -30 Q0 -26 8 -30 L24 -28 L24 -13 L12 -14 L15 20 H-15 L-12 -14 L-24 -13 L-24 -28Z" fill="#d9705a" ' + k + '/><path d="M-7 -29 L-8 19 M7 -29 L8 19" stroke="#fff4d8" stroke-width="2.6"/></g>' +
+        '<g transform="translate(236 194) scale(2)"><path d="M-9 -37 Q-20 -18 -18 -3 H18 Q20 -18 9 -37Z" fill="#a8322a" ' + k + '/>' + d.P(0, 0, { c: '#f4ecd8', k: 0, h: 1, a: 'abertos' }) + '<path d="M-7 -36 Q0 -31 7 -36 L9 -19 H-9Z" fill="#8a5a32" ' + k + '/><path d="M-8 -26 H8" stroke="#d9b13b" stroke-width="2"/><path d="M-9 -19 L-10 -10 M-4.5 -19 V-9 M0 -19 V-9 M4.5 -19 V-9 M9 -19 L10 -10" stroke="#a8743f" stroke-width="2.6"/></g>';
+    },
     'maria-gabriel': function () {
       var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
       return '<radialGradient id="cp-mg"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient><rect width="320" height="200" fill="#f3dfb4"/><path d="M0 14 H320" stroke="#22303c" stroke-width="17"/><path d="M0 14 H320" stroke="#7a4f2c" stroke-width="13"/><rect x="36" y="42" width="36" height="40" fill="#a9dcf5" ' + k + '/><path d="M48 42 V82 M60 42 V82" stroke="#7a4f2c" stroke-width="3.4"/><rect y="154" width="320" height="46" fill="#b08a5c"/><path d="M0 154 H320" ' + k + '/><circle cx="222" cy="104" r="150" fill="url(#cp-mg)"/>' +

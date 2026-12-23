@@ -4,10 +4,13 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (23/12/2026)
 
-- **Versão no ar:** 110. Saiu a Parte 2 da **Fase 13**: `isaque-rebeca.js`, `jo.js` e `josias.js`, cada um com cena (`a: 52`), capa e conquista. São 81 cenas e 118 atividades.
+- **Versão no ar:** 111. Saiu a Parte 3 da **Fase 13**: `filha-jairo.js`, `marta-maria.js` e `dorcas-cornelio.js`, cada um com cena (`a: 52`), capa e conquista. São 84 cenas e 121 atividades.
+  - `dorcas-cornelio.js` ainda não chama `Progresso.lugar('Jope')` nem `('Cesareia')`: isso entra na Parte 4, junto com os lugares no mapa e no passaporte. Álbum, Jornada e trilhas também.
+  - Testes: se o servidor local recusar pedidos, está aberto de uma versão antiga do `ferramentas/servidor.py`; feche e abra de novo.
+  - Próximo: Parte 4, v112 (Jornada de 47 para 53 capítulos, álbum, Jope e Cesareia, "Trilha do serviço" e revisão geral).
+- Na v110 saiu a Parte 2 da Fase 13: `isaque-rebeca.js`, `jo.js` e `josias.js`, cada um com cena (`a: 52`), capa e conquista. São 81 cenas e 118 atividades.
   - Os jogos já chamam `Progresso.personagem('rebeca' | 'jo' | 'josias')`, mas o álbum, a Jornada, o mapa e as trilhas só recebem os novos na Parte 4.
   - Em `jo.js`, `SENTADO(figura, cor, escala)` desenha a pessoa sentada no chão.
-  - Próximo: Parte 3, v111 (a filha de Jairo, Marta e Maria, Dorcas e Cornélio, cada um com cena e aventura).
 - Na v109 saiu a Parte 1 da Fase 13 (aprovada em 23/12/2026, 4 partes no ROADMAP): seis cenas novas em `js/historia.js`, para jogos que não tinham cena. São 78 cenas.
   - **Cena nova sempre leva `a: N`**, com N = a primeira semana que ainda não apareceu na página dos professores (semana 0 = 4/1/2026; a Aula 52 é a semana 51). `CENA_DA_SEMANA(semana)` escolhe a cena da aula e pula as que ainda não existiam. Sem o `a`, as aulas passadas e os links delas mudam de história.
   - Cena nova também precisa de: `CENAS` e `NOMES` em `JOGO_DA_HISTORIA`; versão curta em `js/historia-criancas.js`; título, texto e versão curta em `js/i18n/<l>-historia.js` (à mão); e o número total nos textos (index, README, `ui.py`, `ui_extras.py`, `linha-tempo.js`, `catalogo.js`). Depois, gerar as traduções.
