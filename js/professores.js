@@ -18,11 +18,10 @@
   var semanaDe = function (d) { return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - INICIO) / 6048e5); };
   var diaDa = function (sem) { var d = new Date(INICIO + sem * 6048e5); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
   var quando = function (d) { return d.toLocaleDateString(html, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
-  var mod = function (a, n) { return ((a % n) + n) % n; };
   var atual = semanaDe(domingo);
 
   function dados(sem) {
-    var x = CENAS[mod(sem, CENAS.length)];
+    var x = CENAS[CENA_DA_SEMANA(sem)];
     return { x: x, c: x.c, n: sem + 1, dia: diaDa(sem), id: 'aula-' + (sem + 1), jogo: JOGO_DA_HISTORIA.jogo(x.c),
       aula: (window.AULAS || []).filter(function (a) { return a[0] === x.k; })[0] };
   }

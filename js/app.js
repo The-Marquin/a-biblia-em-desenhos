@@ -169,10 +169,13 @@
 
   /* ---------- leitor em tela cheia ---------- */
   const dlg = $('#livro');
-  let atual = guarda.ler('cena', 0);
+  /* onde a leitura parou: guardado pelo título, para não mudar quando entram cenas novas.
+     Antes da v109 era o número da cena, na lista sem as cenas que têm `a`. */
+  const nomeCena = (c) => c.tPt || c.t;
+  let atual = Math.max(0, CENAS.indexOf(CENAS.find((c) => nomeCena(c) === guarda.ler('leitura', '')) || CENAS.filter((c) => !c.a)[guarda.ler('cena', 0)]));
   function mostrar(i, dir) {
     atual = Math.max(0, Math.min(total - 1, i));
-    guarda.por('cena', atual);
+    guarda.por('leitura', nomeCena(CENAS[atual]));
     const c = CENAS[atual], p = PARTES[c.parte];
     const corpo = $('#dl-corpo');
     const fr = emFrases([c.t, txt(c), c.v]);
@@ -1422,11 +1425,11 @@
     const hoje = new Date();
     if (!sec || !app || !(hoje.getDay() === 0 || /[?&]ebd=1/.test(location.search))) return;
     const semana = Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(2026, 0, 4)) / 6048e5);
-    const n = ((semana % CENAS.length) + CENAS.length) % CENAS.length, c = CENAS[n];
+    const n = CENA_DA_SEMANA(semana), c = CENAS[n];
     const aula = (window.AULAS || []).find((a) => a[0] === c.parte), jg = JOGO_DA_HISTORIA.jogo(c);
     const data = hoje.toLocaleDateString(I18N.html(), { weekday: 'long', day: 'numeric', month: 'long' });
     app.innerHTML = `<article class="dev-cartao ebd-cartao">
-      <p class="dev-data">${esc(data)} · ${esc(T('Lição {n} de {t}', { n: n + 1, t: CENAS.length }))}</p>
+      <p class="dev-data">${esc(data)} · ${esc(T('Aula {n}', { n: semana + 1 }))}</p>
       <h3>${esc(c.t)}</h3>
       <div class="ebd-arte">${d.cena(c.s, 'Desenho: ' + esc(c.t))}</div>
       <ol class="dev-passos">

@@ -1,9 +1,29 @@
-/* A história completa da Bíblia, em 9 partes e 72 cenas.
-   Cada cena: t título, r referência, x texto, v versículo, vr referência do versículo, s desenho. */
+/* A história completa da Bíblia, em 9 partes e 78 cenas.
+   Cada cena: t título, r referência, x texto, v versículo, vr referência do versículo, s desenho.
+   a (cena posta depois): a partir de que semana ela pode virar aula de domingo. Ver CENA_DA_SEMANA, abaixo. */
 var PARTES = (function () {
   var d = D;
   var deitado = function (x, y, o) { return '<g transform="rotate(-90 ' + x + ' ' + y + ')">' + d.P(x, y, o) + '</g>'; };
   var altar = function (x, y) { return '<g transform="translate(' + x + ' ' + y + ')">' + d.pedra(-10, -6, 10) + d.pedra(10, -6, 10) + d.pedra(0, -18, 11, '#b8ad9a') + '</g>'; };
+
+  /* ---------- peças das cenas que vieram dos jogos (mesmos personagens e lugares) ---------- */
+  var K = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
+  var g = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ')">' + s + '</g>'; };
+  var FORMAS = {
+    jarro: ['M-11 0 Q-19 -14 -12 -26 Q-7 -31 -7 -37 H7 Q7 -31 12 -26 Q19 -14 11 0Z', 7, -37],
+    pote: ['M-13 0 Q-24 -14 -15 -27 H15 Q24 -14 13 0Z', 15, -27],
+    bilha: ['M-9 0 Q-16 -10 -10 -20 Q-5 -25 -5 -31 H5 Q5 -25 10 -20 Q16 -10 9 0Z', 5, -31],
+    tigela: ['M-9 0 Q-20 -5 -20 -15 H20 Q20 -5 9 0Z', 20, -15]
+  };
+  var VASO = (x, y, s, forma, cor, cheia, asas) => { const f = FORMAS[forma]; return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + (asas ? '<path d="M-9 -34 Q-23 -32 -15 -18 M9 -34 Q23 -32 15 -18" fill="none" stroke="#22303c" stroke-width="5.4"/><path d="M-9 -34 Q-23 -32 -15 -18 M9 -34 Q23 -32 15 -18" fill="none" stroke="' + cor + '" stroke-width="2.6"/>' : '') +
+    '<path d="' + f[0] + '" fill="' + cor + '" ' + K + '/><path d="M-9 -14 Q0 -10 9 -14" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/><ellipse cy="' + f[2] + '" rx="' + f[1] + '" ry="' + (f[1] > 12 ? 4.4 : 3) + '" fill="' + (cheia ? '#e8b92a' : '#4a2f1c') + '" ' + K + ' stroke-width="2"/>' + (cheia ? '<path d="M-' + (f[1] * .5) + ' ' + (f[2] - .6) + ' h' + (f[1] * .6) + '" stroke="#fff6c8" stroke-width="1.8" stroke-linecap="round"/>' : '') + '</g>'; };
+  var CAVALO = (x, y, s, cor) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-20 -22 L-22 0 M-13 -20 L-12 0 M12 -20 L11 0 M19 -22 L22 0" stroke="#22303c" stroke-width="7.5" stroke-linecap="round"/><path d="M-20 -22 L-22 -1 M-13 -20 L-12 -1 M12 -20 L11 -1 M19 -22 L22 -1" stroke="' + cor + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M-25 -34 Q-38 -30 -34 -10" fill="none" stroke="#2f2018" stroke-width="5" stroke-linecap="round"/><path d="M-26 -30 Q-26 -42 -10 -41 H8 Q16 -44 22 -58 L28 -66 L31 -60 Q44 -52 46 -46 Q44 -40 36 -42 Q32 -44 30 -40 Q28 -20 18 -18 H-16 Q-26 -20 -26 -30Z" fill="' + cor + '" ' + K + '/>' +
+    '<path d="M27 -65 Q14 -58 10 -42 Q20 -46 24 -56Z" fill="#2f2018"/><circle cx="34" cy="-54" r="1.7" fill="#22303c"/><path d="M41 -42 L38 -56 M36 -42 L30 -36" stroke="#a8322a" stroke-width="2.4"/></g>';
+  var RODA = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#d9b98a" ' + K + ' stroke-width="4"/>' + [0, 45, 90, 135].map((a) => '<path d="M' + (x - r) + ' ' + y + ' H' + (x + r) + '" stroke="#6b4a2c" stroke-width="2.6" transform="rotate(' + a + ' ' + x + ' ' + y + ')"/>').join('') + '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#d9a62b" ' + K + ' stroke-width="1.8"/>';
+  var CARRUAGEM = (x, y, dentro) => g(x, y, '<path d="M-40 -78 Q0 -94 40 -78 L36 -72 H-36Z" fill="#a8322a" ' + K + '/><path d="M-34 -72 V-40 M34 -72 V-40" stroke="#22303c" stroke-width="5"/><path d="M-34 -72 V-40 M34 -72 V-40" stroke="#d9a62b" stroke-width="2.4"/>' + (dentro || '') +
+    '<path d="M-42 -42 H42 L36 -14 H-36Z" fill="#8a4a2a" ' + K + '/><path d="M-38 -34 H38" stroke="#d9a62b" stroke-width="3"/><path d="M42 -20 H64" stroke="#6b4a2c" stroke-width="4"/>' + RODA(-20, -14, 14) + RODA(22, -14, 14));
+  var PEDRAS = (x, y, w, h, c1, c2) => { let s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c1 + '"/>'; for (let l = 0; l * 18 < h; l++) for (let q = l % 2 ? -14 : 0; q < w; q += 30) { const a = Math.max(0, q), b = Math.min(w, q + 27); if (b - a > 5) s += '<rect x="' + (x + a) + '" y="' + (y + l * 18 + 1) + '" width="' + (b - a) + '" height="' + Math.min(15, h - l * 18 - 1) + '" rx="4" fill="' + c2 + '"/>'; } return s; };
 
   return [
   {
@@ -245,13 +265,31 @@ var PARTES = (function () {
         s: d.ceu('sunset') + d.an('an-fogoceu', '<path d="M150 0 L120 120 L200 120 L170 0Z" fill="#ffd54a" opacity=".55"/>') + '<path d="M0 200 L0 150 Q160 100 320 150 L320 200Z" fill="#a08a5a" stroke="#22303c" stroke-width="2.5"/>' +
           altar(160, 160) + d.fogo(160, 138, 1.3) + d.P(84, 176, { c: '#7a5a3a', b: '#3aa6dd', d: true, h: 1, k: 1, a: 'cima' }) +
           d.P(250, 178, { c: '#a83a3a', d: true, k: 2, f: 1, a: 'abertos', s: .85 }) + d.P(286, 182, { c: '#8a4a7a', d: true, k: 0, f: 1, s: .8 }) },
-      { t: 'O carro de fogo', r: '2 Reis 2–5',
-        x: 'Elias tinha um discípulo fiel, Eliseu. Quando chegou a hora, um carro de fogo com cavalos de fogo separou os dois, e Elias subiu ao céu num redemoinho. Eliseu pegou o manto de Elias e recebeu porção dobrada do seu espírito. Por meio de Eliseu, Deus fez muitos milagres, como curar Naamã da lepra.',
+      { t: 'O carro de fogo', r: '2 Reis 2',
+        x: 'Elias tinha um discípulo fiel, Eliseu. Quando chegou a hora, um carro de fogo com cavalos de fogo separou os dois, e Elias subiu ao céu num redemoinho. Eliseu pegou o manto de Elias e recebeu porção dobrada do seu espírito. Por meio de Eliseu, Deus fez muitos milagres.',
         v: 'Meu pai, meu pai, carros de Israel e seus cavaleiros!', vr: '2 Reis 2:12',
         s: d.ceu('dusk') + d.estrelas(20, 13, 80) + d.an('an-gira', '<g style="transform-origin:200px 60px"><path d="M200 60 m-50 0 a50 20 0 1 0 100 0 a50 20 0 1 0 -100 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/></g>') +
           d.an('an-sobe', '<path d="M170 80 L240 80 L230 100 L178 100Z" fill="#f59b3a" stroke="#22303c" stroke-width="2.5"/><circle cx="190" cy="104" r="11" fill="#e8503a" stroke="#22303c" stroke-width="2.5"/>' + d.fogo(216, 82, .9) + d.fogo(250, 90, .8) +
           '<path d="M246 80 Q270 60 290 72 L280 90 L256 92Z" fill="#f59b3a" stroke="#22303c" stroke-width="2.5"/>' + d.P(200, 80, { c: '#7a5a3a', d: true, h: 1, k: 1, a: 'cima', s: .7 })) +
           d.morros(160, '#6a6a8a', '#5a5a7a') + d.P(90, 192, { c: '#4f7a9a', d: true, k: 0, a: 'cima' }) + '<path d="M140 150 q10 -20 24 -8 q-4 20 -24 8Z" fill="#a07a4a" stroke="#22303c" stroke-width="2"/>' },
+      { t: 'O azeite da viúva', a: 52, r: '2 Reis 4',
+        x: 'Uma viúva tinha uma dívida que não podia pagar, e o credor queria levar os seus dois filhos como escravos. Em casa só restava uma botija de azeite. Eliseu mandou pedir vasilhas vazias emprestadas a todos os vizinhos, fechar a porta e despejar. O azeite não parou de sair até encher a última vasilha! Ela vendeu o azeite, pagou a dívida e viveu do resto com os filhos.',
+        v: 'Vai, e vende o azeite, e paga a teus credores; e tu e teus filhos vivei do que restar.', vr: '2 Reis 4:7',
+        s: '<rect width="320" height="200" fill="#dcc197"/>' + d.chao(150, '#a9875a') + '<path d="M0 14 H320" stroke="#7a5a38" stroke-width="9"/>' + [30, 90, 150, 210, 270].map(function (x) { return '<circle cx="' + x + '" cy="14" r="6" fill="#8a6640" ' + K + '/>'; }).join('') +
+          '<rect x="34" y="44" width="32" height="26" fill="#bfe3f7" ' + K + '/><path d="M50 44 V70 M34 57 H66" stroke="#7a5a38" stroke-width="3"/><rect x="258" y="62" width="46" height="88" fill="#8a5a32" ' + K + '/><path d="M273 62 V150 M289 62 V150" stroke="#6b4424" stroke-width="2"/><rect x="254" y="102" width="54" height="7" rx="2" fill="#6b4424" ' + K + '/>' +
+          VASO(24, 168, .9, 'jarro', '#b5673a', true, true) + VASO(56, 164, .8, 'pote', '#c98a52', true) + VASO(238, 164, .8, 'bilha', '#a8573a', true) +
+          d.P(112, 184, { c: '#5a5f72', b: '#8a7a5a', m: 1, v: '#cfc4ac', k: 1, h: 1, a: 'aponta', s: 1.15 }) +
+          '<path d="M159 130 Q165 136 165 160" fill="none" stroke="#22303c" stroke-width="6" stroke-linecap="round"/><path d="M159 130 Q165 136 165 160" fill="none" stroke="#e8b92a" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(136 119) rotate(112)">' + VASO(0, 0, .62, 'jarro', '#b5673a', false) + '</g>' +
+          VASO(166, 190, 1.05, 'pote', '#c27c4a', true) + d.P(214, 188, { c: '#b9774a', b: '#8a5a32', k: 1, h: 0, a: 'cima', s: .82 }) + d.P(272, 190, { c: '#6b8a5a', b: '#8a5a32', k: 1, h: 1, a: 'segura', s: .68, f: 1 }) + VASO(272, 180, .42, 'tigela', '#c98a52', false) + VASO(52, 192, .75, 'tigela', '#c27c4a', true) },
+      { t: 'Naamã no rio Jordão', a: 52, r: '2 Reis 5',
+        x: 'Naamã era comandante do exército da Síria, mas tinha lepra. Uma menina de Israel, que servia na casa dele, disse que o profeta podia curá-lo. Naamã foi até Eliseu, que mandou dizer: Lave-se sete vezes no Jordão. Ele achou simples demais e se irritou, mas os seus servos o convenceram a obedecer. No sétimo mergulho, a pele ficou limpa como a de um menino, e Naamã reconheceu o Deus de Israel.',
+        v: 'Então ele desceu e mergulhou sete vezes no Jordão, conforme à palavra do homem de Deus.', vr: '2 Reis 5:14',
+        s: d.ceu('day') + d.sol(44, 34, 16) + d.nuvem(210, 34, .9) + d.morros(112, '#c9d49a', '#9ab86a') + d.palmeira(24, 134, .8) + d.palmeira(300, 130, .7) + CAVALO(232, 134, .72, '#8a5a3a') + CAVALO(268, 138, .72, '#b98a5a') +
+          d.P(66, 140, { c: '#9a8a70', k: 2, h: 0, a: 'cima', s: .72 }) + d.P(98, 138, { c: '#6b8a5a', k: 1, h: 1, a: 'abertos', s: .7 }) +
+          d.raios(166, 132, '#fff', .16) + d.P(166, 180, { c: '#8a3a2a', b: '#d9b13b', k: 2, h: 0, d: true, a: 'cima', s: 1.2 }) +
+          '<path d="M0 148 Q80 138 160 146 T320 144 V200 H0Z" fill="#4f97c8" opacity=".9"/><path d="M0 148 Q80 138 160 146 T320 144" fill="none" stroke="#dff1fa" stroke-width="3"/>' +
+          d.an('an-onda', '<g fill="none" stroke="#dff1fa" stroke-width="2.6" stroke-linecap="round"><ellipse cx="166" cy="158" rx="34" ry="6"/><ellipse cx="166" cy="160" rx="54" ry="10" opacity=".6"/><path d="M30 172 q12 -5 24 0 M250 168 q12 -5 24 0 M78 188 q12 -5 24 0 M228 188 q12 -5 24 0"/></g>') +
+          d.an('an-pisca', '<g fill="#fff" stroke="#22303c" stroke-width="1.2"><path d="M128 126 q-5 8 0 10 q5 -2 0 -10Z M206 122 q-5 8 0 10 q5 -2 0 -10Z M118 108 q-4 6 0 8 q4 -2 0 -8Z M216 104 q-4 6 0 8 q4 -2 0 -8Z"/></g>') + d.arbusto(18, 158, .8, '#6a9a3a') + d.arbusto(306, 154, .8, '#6a9a3a') },
       { t: 'Jonas e o grande peixe', r: 'Jonas 1–4',
         x: 'Deus mandou Jonas pregar em Nínive, a cidade inimiga. Jonas fugiu de navio para o lado oposto. Veio uma tempestade, ele foi lançado ao mar e um grande peixe o engoliu. Lá dentro, três dias e três noites, Jonas orou. O peixe o devolveu à praia. Jonas pregou, Nínive se arrependeu e Deus a perdoou, mostrando que ama todos os povos.',
         v: 'Do Senhor vem a salvação.', vr: 'Jonas 2:9',
@@ -391,6 +429,17 @@ var PARTES = (function () {
           d.J(140, 190, { a: 'aponta' }) + d.P(196, 192, { c: '#8a7a6a', d: true, k: 2, a: 'cima', f: 1 }) +
           d.an('an-pisca', '<g fill="#ffd54a" stroke="#22303c" stroke-width="1.5"><path d="M180 120 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1Z"/><path d="M214 112 l2 5 l5 1 l-4 3 l1 5 l-4 -2 l-4 2 l1 -5 l-4 -3 l5 -1Z"/></g>') +
           d.P(60, 194, { c: '#e8503a', s: .8, m: 1, k: 1 }) + d.P(270, 196, { c: '#3aa6dd', s: .8, k: 0, f: 1, a: 'cima' }) },
+      { t: 'Os quatro amigos e o telhado', a: 52, r: 'Marcos 2',
+        x: 'Em Cafarnaum, a casa onde Jesus ensinava estava tão cheia que ninguém passava pela porta. Quatro homens trouxeram um amigo paralítico numa maca. Sem desistir, subiram ao telhado, abriram um buraco e o desceram até Jesus. Vendo a fé deles, Jesus perdoou os pecados do homem e disse: Levante-se, pegue a sua maca e vá para casa. Ele se levantou diante de todos, e o povo deu glória a Deus.',
+        v: 'A ti eu digo: levanta-te, toma teu leito, e vai para tua casa.', vr: 'Marcos 2:11',
+        s: d.ceu('day') + d.nuvem(20, 24, .6) + PEDRAS(0, 74, 320, 92, '#7d7468', '#9a9082') + '<rect y="162" width="320" height="38" fill="#b8955f"/><path d="M0 162 H320" ' + K + '/>' +
+          '<path d="M112 76 H208 L232 200 H88Z" fill="#fff6c8" opacity=".4"/>' +
+          d.P(84, 68, { c: '#c9774a', b: '#5a3a1c', k: 1, h: 1, d: true, a: 'segura', s: .8 }) + d.P(48, 68, { c: '#5a8a7a', b: '#5a3a1c', k: 2, h: 0, d: true, a: 'segura', s: .8 }) + d.P(236, 68, { c: '#5a7ab0', b: '#5a3a1c', k: 0, h: 2, a: 'segura', s: .8, f: 1 }) + d.P(272, 68, { c: '#a88a3a', b: '#5a3a1c', k: 1, h: 1, d: true, a: 'segura', s: .8, f: 1 }) +
+          '<rect x="-4" y="64" width="116" height="14" fill="#c9a877" ' + K + '/><rect x="208" y="64" width="116" height="14" fill="#c9a877" ' + K + '/>' + [14, 44, 74, 100, 220, 246, 276, 306].map(function (x) { return '<circle cx="' + x + '" cy="80" r="4.6" fill="#8a5f38" ' + K + '/>'; }).join('') +
+          d.P(24, 188, { c: '#b5562a', k: 0, h: 1, d: true, a: 'cima', s: .86 }) + d.P(56, 182, { c: '#6b8a5a', k: 1, h: 0, m: 1, v: '#efe3c8', a: 'ora', s: .84 }) + d.P(272, 184, { c: '#3f4a6a', b: '#e9dfc6', k: 1, h: 3, d: true, s: .88, f: 1 }) + d.P(302, 190, { c: '#8a6a9a', k: 2, h: 1, m: 1, v: '#d9e6ee', a: 'cima', s: .86, f: 1 }) +
+          d.J(226, 194, { a: 'abertos', s: 1.12, f: 1 }) +
+          d.an('an-balanca', '<g fill="none"><path d="M92 50 L112 128 M56 50 L112 128 M228 50 L200 128 M264 50 L200 128" stroke="#22303c" stroke-width="4.4" stroke-linecap="round"/><path d="M92 50 L112 128 M56 50 L112 128 M228 50 L200 128 M264 50 L200 128" stroke="#d9b97a" stroke-width="2.2" stroke-linecap="round"/></g>' +
+            '<path d="M106 132 H206" stroke="#22303c" stroke-width="7" stroke-linecap="round"/><path d="M106 132 H206" stroke="#8a5a32" stroke-width="3.6" stroke-linecap="round"/><path d="M110 127 Q108 114 122 113 L140 115 V131 H112Z" fill="#efe3c8" ' + K + '/><g transform="translate(180 121) rotate(-90)">' + d.P(0, 0, { c: '#d9c08a', b: '#8a5a32', k: 1, h: 0, d: true, s: 1.08 }) + '</g><path d="M137 104 Q162 101 190 110 L194 132 H138 Q133 118 137 104Z" fill="#b5654a" ' + K + '/><path d="M147 104 V131 M162 104 V131 M177 107 V131" stroke="#e3b08a" stroke-width="2.4"/>') },
       { t: 'O filho que voltou', r: 'Lucas 15',
         x: 'Jesus contou a parábola de um filho que pediu a herança, foi para longe e gastou tudo. Passando fome, cuidando de porcos, ele caiu em si e resolveu voltar para pedir trabalho ao pai. Mas o pai o viu de longe, correu, abraçou e beijou o filho, e preparou uma festa. Assim Deus recebe quem se arrepende.',
         v: 'Este meu filho estava morto, e reviveu; tinha-se perdido, e foi achado.', vr: 'Lucas 15:24',
@@ -456,6 +505,12 @@ var PARTES = (function () {
         s: d.ceu('dawn') + d.sol(250, 90, 26) + d.raios(250, 90, '#fff', .3) + d.morros(140, '#b7dfa0', '#7cc36b') + d.tumulo(110, 186, 1.3, true) +
           d.an('an-flutua', d.P(150, 118, { c: '#fff', w: 1, l: 1, a: 'abertos', s: .8 })) + d.P(220, 190, { c: '#8b5aa8', v: '#e0c8ec', m: 1, k: 1, a: 'cima', f: 1 }) + d.P(262, 192, { c: '#3a6ab0', v: '#9ac4ec', m: 1, k: 2, a: 'ora', f: 1, s: .9 }) +
           d.arbusto(300, 196, 1.2) + '<g fill="#f4efe0" stroke="#22303c" stroke-width="2"><rect x="74" y="170" width="20" height="8" rx="3"/></g>' },
+      { t: 'O caminho de Emaús', a: 52, r: 'Lucas 24',
+        x: 'No dia da ressurreição, Cleopas e outro discípulo iam tristes para a aldeia de Emaús. Jesus se aproximou e caminhou com eles, mas eles não o reconheceram. Pelo caminho, explicou o que as Escrituras diziam sobre o Cristo. Ao anoitecer, eles o convidaram para ficar. À mesa, quando Jesus partiu o pão, os olhos deles se abriram! Jesus desapareceu, e eles voltaram na mesma hora a Jerusalém para contar a novidade.',
+        v: 'Acaso não estava o nosso coração ardendo em nós, quando ele nos falava pelo caminho?', vr: 'Lucas 24:32',
+        s: d.ceu('sunset') + d.sol(236, 92, 20) + d.morros(118, '#e3b98a', '#b7a566') + d.casa(256, 124, 34, 26, '#e9cf9e') + d.casa(288, 128, 30, 32, '#f1dcae') + d.palmeira(248, 126, .5) +
+          '<path d="M-6 204 C70 196 110 176 176 160 C226 148 250 138 272 122 L286 124 C266 148 236 164 208 176 C184 186 172 194 168 206Z" fill="#f0d9a4" stroke="#b39a66" stroke-width="2"/>' + d.arvore(30, 148, 1) + d.arbusto(288, 180, 1) + d.pedra(26, 184, 9) + d.pedra(236, 192, 7) +
+          d.P(76, 192, { c: '#6b8a5a', b: '#6b4a2c', k: 1, h: 0, d: true, a: 'cajado', s: 1.05, f: 1 }) + d.P(170, 190, { c: '#a8683a', b: '#e0c48a', k: 2, h: 1, d: true, a: 'ora', s: 1.02, g: '#8a5a32' }) + d.J(122, 190, { a: 'aponta', s: 1.14, l: 1 }) },
       { t: 'Jesus sobe ao céu', r: 'Mateus 28 · Atos 1',
         x: 'Durante quarenta dias, Jesus ressuscitado ensinou os discípulos. Antes de subir ao céu, deu a eles uma missão: ide e fazei discípulos de todas as nações. Prometeu que estaria com eles todos os dias e que o Espírito Santo viria. Enquanto o abençoava, foi elevado numa nuvem. Anjos disseram que ele voltará do mesmo jeito.',
         v: 'Eis que estou convosco todos os dias, até a consumação dos séculos.', vr: 'Mateus 28:20',
@@ -473,11 +528,25 @@ var PARTES = (function () {
         v: 'Arrependei-vos, e cada um de vós seja batizado em nome de Jesus Cristo.', vr: 'Atos 2:38',
         s: d.ceu('day') + d.raios(160, -10, '#fff3b0', .3) + d.an('an-vento', '<path d="M20 40 q40 -16 80 0 t80 0 t80 0" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>') + d.chao(150, '#e7d3a6') + d.cidade(150, '#e9cf9e') +
           [50, 100, 150, 200, 250].map(function (x, i) { return d.P(x, 190 - (i % 2) * 4, { c: ['#4f7a9a', '#a0652a', '#e8503a', '#3a8a6a', '#8b5aa8'][i], d: i !== 4, m: i === 4, k: i % 3, h: i % 3, a: 'cima', s: .9 }) + d.fogo(x, 126 - (i % 2) * 4, .35); }).join('') },
+      { t: 'Filipe e o etíope', a: 52, r: 'Atos 8',
+        x: 'Um anjo mandou Filipe ir à estrada deserta de Gaza. Por ali passava, na sua carruagem, um alto oficial da rainha da Etiópia, lendo o livro de Isaías. Filipe correu e perguntou: O senhor entende o que está lendo? O oficial o convidou a subir, e Filipe falou de Jesus a partir daquele texto. Ao verem água, o etíope pediu para ser batizado, e seguiu viagem cheio de alegria.',
+        v: 'Eis aqui água; o que me impede de ser batizado?', vr: 'Atos 8:36',
+        s: d.ceu('desert') + d.sol(40, 36, 17) + d.deserto(126) + '<path d="M0 158 Q90 146 170 154 T320 150 V190 Q200 182 100 192 T0 194Z" fill="#dcc08a"/><path d="M0 172 Q90 160 170 168 T320 165" stroke="#b9965a" stroke-width="2" fill="none" opacity=".7"/>' + d.palmeira(296, 140, .8) + d.palmeira(16, 146, .7) +
+          CARRUAGEM(148, 186, g(-2, -20, d.P(0, 0, { c: '#f2ead6', b: '#d9a62b', k: '#6f4528', h: '#1c1410', u: '#c0532b', a: 'segura', s: .78 })) + d.rolo(-2, -45, .42)) + '<path d="M208 166 H262" stroke="#22303c" stroke-width="6.4"/><path d="M208 166 H262" stroke="#6b4a2c" stroke-width="3.4"/>' + CAVALO(246, 186, .95, '#8a5a3a') + CAVALO(270, 191, .95, '#b98a5a') +
+          d.P(62, 194, { c: '#3a7a8a', b: '#c9a46a', k: 1, h: 0, d: true, a: 'aponta', s: 1.1 }) },
       { t: 'Saulo encontra Jesus', r: 'Atos 9',
         x: 'Saulo perseguia os cristãos com fúria. No caminho para Damasco, uma luz do céu o derrubou, e ele ouviu: Saulo, Saulo, por que me persegues? Era Jesus. Saulo ficou cego por três dias até que Ananias orou por ele. Ele foi batizado e se tornou o apóstolo Paulo, o maior missionário da igreja.',
         v: 'Se alguém está em Cristo, nova criatura é.', vr: '2 Coríntios 5:17',
         s: d.ceu('desert') + d.raios(250, 20, '#fff', .55) + d.an('an-pulsa', '<circle cx="250" cy="20" r="40" fill="#fff" opacity=".7"/>') + d.deserto(150) + '<path d="M0 190 Q160 150 320 170" fill="none" stroke="#f2d49a" stroke-width="20"/>' +
           '<g transform="rotate(-60 140 186)">' + d.P(140, 186, { c: '#a83a3a', b: '#f4c66a', d: true, k: 1, a: 'cima', o: 1 }) + '</g>' + d.jumento(70, 186, 1) + d.P(230, 190, { c: '#7a6a55', d: true, s: .7, a: 'abertos', f: 1 }) },
+      { t: 'Pedro e o anjo na prisão', a: 52, r: 'Atos 12',
+        x: 'O rei Herodes prendeu Pedro e o pôs entre dois soldados, preso com correntes. A igreja orava por ele sem parar. De noite, um anjo do Senhor apareceu, uma luz brilhou na cela e as correntes caíram. Os dois passaram pelos guardas, e o portão de ferro se abriu sozinho. Pedro foi até a casa onde oravam, e a jovem Rode ficou tão feliz ao ouvir a voz dele que correu para contar e esqueceu de abrir a porta!',
+        v: 'Levanta-te depressa! E as correntes caíram de suas mãos.', vr: 'Atos 12:7',
+        s: PEDRAS(0, 0, 320, 160, '#4b4658', '#6a6478') + d.chao(156, '#6a5c4c') + '<rect x="24" y="22" width="44" height="34" rx="3" fill="#1a2448" ' + K + '/><circle cx="36" cy="32" r="1.6" fill="#fff"/><circle cx="55" cy="40" r="1.4" fill="#fff"/><path d="M35 22 V56 M46 22 V56 M57 22 V56" stroke="#22303c" stroke-width="3"/>' +
+          d.an('an-pulsa', [96, 78, 60, 42].map(function (r) { return '<circle cx="206" cy="126" r="' + r + '" fill="#fff6c8" opacity=".13"/>'; }).join('')) + d.raios(206, 126, '#fff6c8', .1) +
+          '<g transform="translate(26 188) rotate(-8)">' + d.P(0, 0, { c: '#a8322a', b: '#5a3a22', k: 1, h: 0, u: '#9aa4ac', o: 1, s: .92 }) + '</g><g transform="translate(290 190) rotate(8)">' + d.P(0, 0, { c: '#a8322a', b: '#5a3a22', k: 2, h: 0, u: '#9aa4ac', o: 1, s: .92, f: 1 }) + '</g>' +
+          d.P(208, 184, { c: '#fffaf0', k: 0, l: 1, w: 1, a: 'aponta', s: 1.2, f: 1 }) + d.P(128, 190, { c: '#6c8fb3', b: '#a0703f', k: 1, h: 3, d: true, a: 'cima', s: 1.1 }) +
+          '<g fill="none" stroke="#22303c" stroke-width="4.4">' + [[84, 184], [93, 187], [102, 184], [148, 192], [157, 189], [166, 192]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="5" ry="3"/>'; }).join('') + '</g><g fill="none" stroke="#b9c2ca" stroke-width="2">' + [[84, 184], [93, 187], [102, 184], [148, 192], [157, 189], [166, 192]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="5" ry="3"/>'; }).join('') + '</g>' },
       { t: 'Paulo leva o evangelho', r: 'Atos 13–28 · Cartas',
         x: 'Paulo fez viagens missionárias pela Ásia Menor e pela Grécia, fundando igrejas. Foi preso, apedrejado e sobreviveu a naufrágios, mas não desistiu. Escreveu cartas às igrejas que hoje estão na Bíblia: Romanos, Coríntios, Gálatas, Efésios e outras. Pedro, Tiago, João e Judas também escreveram cartas, ensinando a viver a fé.',
         v: 'Pela graça sois salvos, por meio da fé; e isto não vem de vós, é dom de Deus.', vr: 'Efésios 2:8',
@@ -509,6 +578,16 @@ var PARTES = (function () {
   ];
 })();
 
+/* A cena da aula de cada domingo (semana 0 = 4 de janeiro de 2026): segue a história do começo ao fim e recomeça.
+   As aulas que já saíram nunca mudam: uma cena com `a` só entra na conta a partir daquela semana. Por isso,
+   toda cena nova leva `a` com o número da primeira semana que ainda não apareceu para ninguém. */
+var CENA_DA_SEMANA = function (semana) {
+  var c = [], i = 0, s;
+  PARTES.forEach(function (p) { p.cenas.forEach(function (x) { c.push(x.a || 0); }); });
+  for (s = 1; s <= semana; s++) do { i = (i + 1) % c.length; } while (c[i] > s);
+  return i;
+};
+
 /* Cada cena da história e o jogo dela (v101). Usado na página inicial ("Jogar esta história"), nas aulas dos
    professores e no fim das aventuras ("Ler a história"). A chave é o título em português.
    Só o id: o jogo conta aquela mesma história. Com ~ na frente: não há jogo próprio, e este combina com o tema
@@ -521,18 +600,19 @@ var JOGO_DA_HISTORIA = (function () {
     'A tenda do encontro': 'tabernaculo', 'Quarenta anos no deserto': 'corrida-deserto',
     'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': 'sansao', 'Rute, a estrangeira fiel': 'rute',
     'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'O rei Davi': 'rei-davi', 'Salomão e o templo': 'salomao', 'O reino se divide': 'dois-reinos',
-    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Jerusalém cai': 'jeremias',
+    'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'O azeite da viúva': 'azeite', 'Naamã no rio Jordão': 'naama', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Jerusalém cai': 'jeremias',
     'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
     'O anjo visita Maria': 'maria-gabriel', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
     'Venham, sigam-me': 'pesca', 'A água vira vinho': 'cana', 'Nicodemos visita Jesus à noite': 'nicodemos', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': 'sermao-monte',
-    'O semeador': 'parabolas', 'Jesus acalma a tempestade': 'acalma-mar', 'Pães e peixes para todos': 'paes-peixes', 'Jesus anda sobre as águas': 'sobre-aguas', 'Jesus cura os doentes': 'milagres',
+    'O semeador': 'parabolas', 'Jesus acalma a tempestade': 'acalma-mar', 'Pães e peixes para todos': 'paes-peixes', 'Jesus anda sobre as águas': 'sobre-aguas', 'Jesus cura os doentes': 'milagres', 'Os quatro amigos e o telhado': 'quatro-amigos',
     'O filho que voltou': 'filho-prodigo', 'O bom samaritano': 'parabolas', 'O bom pastor': 'bom-pastor', 'Zaqueu na árvore': 'zaqueu', 'Deixem vir as crianças': 'criancas-jesus', 'Lázaro, sai para fora': 'lazaro',
-    'A entrada em Jerusalém': 'ressurreicao', 'A última ceia': 'ressurreicao', 'A cruz': 'ressurreicao', 'Ele ressuscitou!': 'ressurreicao',
-    'Jesus sobe ao céu': 'jesus-voltara', 'Pentecostes': 'pentecostes', 'Saulo encontra Jesus': 'paulo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': 'filipos', 'Jesus vai voltar': 'jesus-voltara', 'Tudo se fará novo': 'jesus-voltara'
+    'A entrada em Jerusalém': 'ressurreicao', 'A última ceia': 'ressurreicao', 'A cruz': 'ressurreicao', 'Ele ressuscitou!': 'ressurreicao', 'O caminho de Emaús': 'emaus',
+    'Jesus sobe ao céu': 'jesus-voltara', 'Pentecostes': 'pentecostes', 'Filipe e o etíope': 'filipe', 'Saulo encontra Jesus': 'paulo', 'Pedro e o anjo na prisão': 'pedro-anjo', 'Paulo leva o evangelho': 'paulo', 'Paulo e Silas na prisão': 'filipos', 'Jesus vai voltar': 'jesus-voltara', 'Tudo se fará novo': 'jesus-voltara'
   };
   /* jogos que contam parte de uma cena cujo botão leva a outro jogo: só para o "Ler a história" no fim */
-  var TAMBEM = { 'quatro-amigos': 'Jesus cura os doentes' };
+  var TAMBEM = {};
   var NOMES = {
+    'azeite': 'O azeite da viúva', 'naama': 'Naamã e Eliseu', 'quatro-amigos': 'Os quatro amigos e o telhado', 'emaus': 'O caminho de Emaús', 'filipe': 'Filipe e o etíope', 'pedro-anjo': 'Pedro e o anjo',
     'cana': 'O casamento em Caná', 'filipos': 'Paulo e Silas: louvor na prisão',
     'babel': 'Caim, Abel e a torre de Babel', 'sansao': 'Sansão, força que vem de Deus', 'isaias': 'Isaías e a promessa do Messias',
     'rei-davi': 'O rei Davi e a arca', 'dois-reinos': 'Um povo, dois reinos', 'jeremias': 'Jeremias e a esperança',

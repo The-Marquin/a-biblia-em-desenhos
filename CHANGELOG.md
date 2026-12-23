@@ -2,6 +2,15 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 109 — 23/12/2026
+
+Fase 13, parte 1: seis cenas novas na história da página inicial, que agora tem **78 cenas**.
+
+- Cenas novas, com desenho, texto, versículo, versão para os pequenos e botão do jogo: o azeite da viúva, Naamã no rio Jordão, os quatro amigos e o telhado, o caminho de Emaús, Filipe e o etíope, Pedro e o anjo na prisão.
+- As aulas de domingo que já saíram continuam iguais. As cenas novas entram só nas próximas: a primeira é a dos quatro amigos, em 24 de janeiro de 2027.
+- O leitor em tela cheia guarda onde a pessoa parou pelo nome da cena, e não mais pelo número.
+- A mini EBD mostra o mesmo número de aula da página dos professores.
+
 ## 108 — 23/12/2026
 
 Fase 12, parte 4: as histórias novas em toda parte, e o site inteiro sem internet. **A Fase 12 está completa.**

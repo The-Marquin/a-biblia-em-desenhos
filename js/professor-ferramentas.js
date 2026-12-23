@@ -84,7 +84,7 @@
   var cenaDoDomingo = (function () {
     var INICIO = Date.UTC(2026, 0, 4), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     var dom = new Date(hoje); dom.setDate(hoje.getDate() + (7 - hoje.getDay()) % 7);
-    return mod(Math.round((Date.UTC(dom.getFullYear(), dom.getMonth(), dom.getDate()) - INICIO) / 6048e5), CENAS.length);
+    return CENA_DA_SEMANA(Math.round((Date.UTC(dom.getFullYear(), dom.getMonth(), dom.getDate()) - INICIO) / 6048e5));
   })();
   function seletorHistoria(atual) {
     return '<label class="pf-sel"><span class="sr">' + esc(T('História')) + '</span><select data-historia>' + PARTES.map(function (p) {
