@@ -259,6 +259,15 @@ var CATALOGO = (function () {
     { id: 'josafa', nome: 'O rei Josafá e o coral', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Chame as cidades de Judá para orar, monte a oração do rei e ponha o coral na frente do exército. A batalha era de Deus.', refs: '2 Crônicas 20', arquivo: 'js/jogos/josafa.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
+    { id: 'carros-fogo', nome: 'Eliseu e os carros de fogo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Avise o rei a tempo, ore com Eliseu e veja o monte cheio de carros de fogo. No fim, sirva um banquete para os soldados.', refs: '2 Reis 6:8-23', arquivo: 'js/jogos/carros-fogo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'joas', nome: 'Joás, o menino rei', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Esconda o bebê no templo, veja Joás crescer, ponha os guardas em volta dele e ajude o rei a consertar a casa do Senhor.', refs: '2 Reis 11–12', arquivo: 'js/jogos/joas.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'ezequias', nome: 'O rei Ezequias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Limpe o templo, cave um túnel para levar água à cidade, ore com o rei e veja a sombra voltar dez degraus.', refs: '2 Reis 18–20', arquivo: 'js/jogos/ezequias.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'josias', nome: 'Josias e o livro perdido', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça o menino que virou rei aos oito anos, conserte o templo, ache o livro da Lei e ajude o povo a voltar para Deus.', refs: '2 Reis 22–23 · 2 Crônicas 34', arquivo: 'js/jogos/josias.js'
     },
@@ -398,7 +407,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 96 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 99 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

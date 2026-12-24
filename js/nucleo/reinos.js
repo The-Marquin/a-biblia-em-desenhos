@@ -3,7 +3,7 @@
    Canaã: muralha de tijolo de barro sobre uma base de pedra, em cima de um monte; altares de pedra bruta (Êxodo 20:25).
    Babilônia: a porta azul de tijolos esmaltados com touros e leões, o zigurate em degraus, o rei de chapéu alto em ponta.
    Pérsia: colunas com capitel de dois touros, cortinas brancas e azuis (Ester 1:6), rei de coroa canelada e barba comprida.
-   Judá: muralha de pedra calcária; roupas com barra e franjas (Números 15:38). */
+   Judá: muralha de pedra calcária; roupas com barra e franjas (Números 15:38); o templo de Salomão com as duas colunas de bronze (1 Reis 7:21). */
 var REINOS = (function () {
   var D = window.D, E = window.EPOCA, g = E.g, L = '#22303c', n = 0;
   var K = 'stroke="' + L + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
@@ -230,7 +230,36 @@ var REINOS = (function () {
   /* faz quem anda balançar de leve, cada um no seu passo */
   function anda(s, i) { return '<g class="an-anda" style="animation-delay:-' + ((i || 0) * .17 % .8).toFixed(2) + 's">' + s + '</g>'; }
 
+  /* ---------- Judá e Israel no tempo dos reis (Fase 16) ---------- */
+  /* o templo de Salomão: alto, de pedra clara, com as colunas de bronze Jaquim e Boaz e o pátio */
+  var COL_BRONZE = function (x) { return '<path d="M' + (x - 5) + ' 118 V56 H' + (x + 5) + ' V118Z" fill="#b5793a" ' + F + '/><path d="M' + (x - 8) + ' 56 q0 -11 8 -12 q8 1 8 12Z" fill="#d99a4e" ' + F + '/><path d="M' + (x - 7) + ' 51 h14" stroke="#7a4a24" stroke-width="1.300"/>'; };
+  function templo(ceu) { return D.ceu(ceu || 'day') + '<path d="M-4 126 V92 H324 V126Z" fill="#e0cb9a" ' + K + '/><path d="M0 103 H320 M0 114 H320 M22 92 V103 M62 92 V103 M44 103 V114 M84 103 V114 M20 114 V126 M66 114 V126 M250 92 V103 M292 92 V103 M236 103 V114 M272 103 V114 M252 114 V126 M296 114 V126" stroke="#bfa470" stroke-width="1.300"/>' +
+    '<path d="M104 122 V34 H216 V122Z" fill="#f3e6c8" ' + K + '/><path d="M98 34 v-10 H222 v10Z" fill="#e8b23a" ' + K + '/><path d="M104 52 H128 M192 52 H216 M104 70 H126 M194 70 H216 M104 88 H126 M194 88 H216 M104 104 H126 M194 104 H216" stroke="#d3c096" stroke-width="1.400"/><path d="M142 122 V54 H178 V122Z" fill="#c9962e" ' + K + '/><path d="M160 54 V122 M146 62 h10 v22 h-10Z M164 62 h10 v22 h-10Z M146 90 h10 v26 h-10Z M164 90 h10 v26 h-10Z" fill="none" stroke="#8a5f1a" stroke-width="1.600"/>' + COL_BRONZE(130) + COL_BRONZE(190) +
+    '<path d="M0 126 H320 V200 H0Z" fill="#dcc79a"/><path d="M0 126 H320" ' + K + '/><path d="M94 128 v-6 H226 v6Z M86 135 v-7 H234 v7Z" fill="#efe0bc" ' + K + '/><path d="M0 150 H320 M0 170 H320 M56 126 L36 150 M264 126 L284 150 M70 150 L52 170 M160 150 V170 M250 150 L268 170" stroke="#c0a872" stroke-width="1.400"/>'; }
+  /* cavalo de lado, olhando para a direita */
+  function cavalo(x, y, s, cor, crina) {
+    return g(x, y, s, '<path d="M-20 -22 L-22 0 M-13 -20 L-12 0 M12 -20 L11 0 M19 -22 L22 0" stroke="' + L + '" stroke-width="7.5" stroke-linecap="round"/><path d="M-20 -22 L-22 -1 M-13 -20 L-12 -1 M12 -20 L11 -1 M19 -22 L22 -1" stroke="' + cor + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M-25 -34 Q-38 -30 -34 -10" fill="none" stroke="' + (crina || '#2f2018') + '" stroke-width="5" stroke-linecap="round"/><path d="M-26 -30 Q-26 -42 -10 -41 H8 Q16 -44 22 -58 L28 -66 L31 -60 Q44 -52 46 -46 Q44 -40 36 -42 Q32 -44 30 -40 Q28 -20 18 -18 H-16 Q-26 -20 -26 -30Z" fill="' + cor + '" ' + K + '/>' +
+      '<path d="M27 -65 Q14 -58 10 -42 Q20 -46 24 -56Z" fill="' + (crina || '#2f2018') + '"/><circle cx="34" cy="-54" r="1.7" fill="' + L + '"/><path d="M41 -42 L38 -56" stroke="#5a4a3a" stroke-width="2.4"/>');
+  }
+  /* carro de duas rodas puxado por um cavalo; de fogo, é todo de chamas (2 Reis 6:17) */
+  function carro(x, y, s, fogo, f) {
+    var a = fogo ? '#ff9a2e' : '#8a5a32', b = fogo ? '#ffd54a' : '#7d8790', l = fogo ? '#b5441a' : L;
+    var raios = [0, 45, 90, 135].map(function (r) { return '<path d="M-15 -12 H7" stroke="' + l + '" stroke-width="2" transform="rotate(' + r + ' -4 -12)"/>'; }).join('');
+    var p = '<path d="M0 -20 L58 -32" stroke="' + l + '" stroke-width="5"/><path d="M0 -20 L58 -32" stroke="' + a + '" stroke-width="2.6"/>' + cavalo(62, 0, 1, fogo ? '#ffb23e' : '#7a4a30', fogo ? '#ff6a1f' : 0) +
+      '<path d="M-24 -40 Q-6 -36 14 -46 L16 -12 H-22Z" fill="' + b + '" ' + K + '/><path d="M-20 -31 Q-4 -28 14 -35 M-20 -21 H15" stroke="' + l + '" stroke-width="1.8" opacity=".6" fill="none"/><circle cx="-4" cy="-12" r="12" fill="none" stroke="' + l + '" stroke-width="6"/><circle cx="-4" cy="-12" r="12" fill="none" stroke="' + a + '" stroke-width="2.8"/>' + raios;
+    if (fogo) p = '<g class="an-pulsa"><ellipse cx="32" cy="-28" rx="74" ry="42" fill="#ffd54a" opacity=".22"/><ellipse cx="32" cy="-26" rx="58" ry="32" fill="#fff1b0" opacity=".3"/></g>' + D.fogo(-16, -34, .62) + D.fogo(4, -38, .7) + D.fogo(50, -36, .55) + D.fogo(-30, -14, .5) + p.split(L).join('#b5441a') + D.fogo(76, -62, .32) + D.fogo(28, -8, .35);
+    return g(x, y, f ? [-s, s] : s, p);
+  }
+  /* soldado sírio (arameu): capacete de bronze em ponta, túnica curta, escudo redondo e lança em pé */
+  function sirio(cor, f, sem) {
+    var h = D.P(0, 0, { c: cor || '#8a4a3a', b: '#5a3a24', k: 1, h: 0, d: true, a: sem ? 'baixo' : 'segura', f: f });
+    return veste(h, barra('#5a3a24', '#e0b860') + '<path d="M-10.8 -50 Q-10 -60 0 -70 Q10 -60 10.8 -50 Q0 -55 -10.800 -50Z" fill="#c9a24a" ' + F + '/><path d="M-10.500 -51 Q0 -56 10.500 -51" stroke="#8a6a24" stroke-width="2" fill="none"/>' +
+      (sem ? '' : '<path d="M13 -74 V0" stroke="' + L + '" stroke-width="4.400"/><path d="M13 -74 V0" stroke="#8a5a32" stroke-width="2.200"/><path d="M13 -86 l3.800 12 h-7.600Z" fill="#c3ccd3" ' + F + '/><circle cx="-8" cy="-22" r="9.500" fill="#a8702f" ' + F + '/><circle cx="-8" cy="-22" r="5.500" fill="none" stroke="#e0b860" stroke-width="1.500"/><circle cx="-8" cy="-22" r="2" fill="#e0b860"/>'));
+  }
+
   return { g: g, veste: veste, barra: barra, xale: xale, LISTRAS: LISTRAS, bebe: bebe, noTrono: noTrono, reiPersa: reiPersa, reiBabilonia: reiBabilonia, rainha: rainha, guarda: guarda, ceifeiro: ceifeiro,
     carvalho: carvalho, altar: altar, carneiro: carneiro, jumento: jumento, montado: montado, cevada: cevada, FEIXE: FEIXE, muro: muro, jerico: jerico, raabe: raabe, jericoCaida: jericoCaida, babilonia: babilonia, eufrates: eufrates, zigurate: zigurate,
-    salaBabilonia: salaBabilonia, cama: cama, leao: leao, coluna: coluna, salaPersa: salaPersa, trono: trono, cetro: cetro, taca: taca, lampada: lampada, raposa: raposa, anda: anda, dorme: dorme, braco: braco, semBraco: semBraco, abraco: abraco };
+    salaBabilonia: salaBabilonia, cama: cama, leao: leao, coluna: coluna, salaPersa: salaPersa, trono: trono, cetro: cetro, taca: taca, lampada: lampada, raposa: raposa, anda: anda, dorme: dorme, braco: braco, semBraco: semBraco, abraco: abraco,
+    templo: templo, cavalo: cavalo, carro: carro, sirio: sirio };
 })();

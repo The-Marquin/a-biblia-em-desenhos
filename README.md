@@ -1,6 +1,6 @@
 # A Bíblia em Desenhos
 
-Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse, em 96 cenas desenhadas e animadas.
+Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse, em 99 cenas desenhadas e animadas.
 
 **Acesse:** https://abibliaemdesenhos.com.br
 
@@ -16,7 +16,7 @@ Um site livre e gratuito que conta a Bíblia inteira, de Gênesis ao Apocalipse,
 - **Filmes e séries cristãos** para crianças, jovens e família, com link gratuito ou para ver onde assistir
 - **Para professores**: sugestões de aulas de escola bíblica, uma para cada parte da história, para imprimir ou mandar no WhatsApp
 - **Compartilhar no WhatsApp** e **caixa de sugestões, melhorias e denúncias** (a mensagem vira um aviso num repositório privado, pelo serviço em `ferramentas/caixa-sugestoes`)
-- **Histórias para os pequenos**: versão curta das 96 cenas e narração mais devagar quando a idade escolhida é 3 a 6 anos
+- **Histórias para os pequenos**: versão curta das 99 cenas e narração mais devagar quando a idade escolhida é 3 a 6 anos
 - **Versículo do dia**: widget animado que muda com a hora do dia, para ouvir, copiar, compartilhar ou colocar em outro site
 - **App**: o site pode ser instalado no celular ou no computador e abre mesmo sem internet
 - **Leitor da Bíblia**: um versículo por linha, em páginas de 10, com ouvir, copiar, compartilhar e link de cada versículo; opção de texto corrido, letra maior ou menor e setas do teclado

@@ -33,7 +33,7 @@ Catálogo completo: o que já existe no site e o que foi proposto. Para cada ite
 | Leituras (7 planos e 20 reflexões) | — (fora do catálogo; fica) | — |
 | Mini EBD de domingo (página inicial) | I15 (parcial) | — |
 | Aulas para professores (página Professores) | I13 (parcial), I09 (parcial) | gerador |
-| Histórias narradas (as 96 cenas com voz) | H08 | — |
+| Histórias narradas (as 99 cenas com voz) | H08 | — |
 
 Nenhuma atividade atual será removida. As que não estão no catálogo proposto (balões, cruzadinha, caça-palavras, leituras) entram nele como estão.
 
@@ -106,6 +106,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A65 | Zacarias e Isabel | ✅ feito (v119) | `js/jogos/zacarias.js`: o altar do incenso, a boa notícia do anjo, os vizinhos, o nome na tábua | 15 |
 | A66 | Tomé e a refeição na praia | ✅ feito (v119) | `js/jogos/tome.js`: a dúvida de Tomé, a rede cheia, o café da manhã na praia, as três perguntas a Pedro | 15 |
 | A67 | O homem na porta do templo | ✅ feito (v119) | `js/jogos/porta-templo.js`: a escada do templo, as palavras de Pedro, os pulos de alegria, a boa notícia | 15 |
+| A68 | Eliseu e os carros de fogo | ✅ feito (v122) | `js/jogos/carros-fogo.js`: os avisos ao rei, a oração de Eliseu, o monte cheio de carros de fogo, o banquete | 16 |
+| A69 | Joás, o menino rei | ✅ feito (v122) | `js/jogos/joas.js`: o esconderijo no templo, os seis anos, os guardas, a coroação, o cofre e a obra (sem violência) | 16 |
+| A70 | O rei Ezequias | ✅ feito (v122) | `js/jogos/ezequias.js`: a limpeza do templo, o túnel, a carta diante de Deus, a sombra que voltou (sem guerra) | 16 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
@@ -189,7 +192,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | E12 | Os dez mandamentos | 🔀 → A03 | também sozinho, como `montar` | 3 |
 | E13 | Milagres de Jesus | ✅ feito (v77) | `escolha` com as cenas | 6 |
 | E14 | Parábolas e ensinamentos | ✅ feito (v77) | `pares` (história ↔ mensagem) | 6 |
-| E15 | Linha do tempo bíblica | ✅ feito (v80) | a Ordem da história com todas as 96 cenas e eras | 6 |
+| E15 | Linha do tempo bíblica | ✅ feito (v80) | a Ordem da história com todas as 99 cenas e eras | 6 |
 | E16 | Mapa bíblico interativo | ✅ feito (v72) | `js/nucleo/mapa.js`, em Meu progresso (`atividades#mapa`); é a tela do passaporte | 5 |
 | E17 | Profissões bíblicas | ✅ feito (v80) | | 6 |
 | E18 | Animais da Bíblia | ✅ feito (v80) | absorve H07 (sons da criação) | 6 |
@@ -237,7 +240,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | H05 | Memória musical | ✅ feito (v82) | absorve C13 e H03 | 6 |
 | H06 | Aprenda melodias | ✅ feito (v82) | 5 melodias: 3 em domínio público (Brilha estrelinha, Hino da alegria, Noite feliz) e 2 originais | 6 |
 | H07 | Sons da criação | 🔀 → E18 | | — |
-| H08 | Histórias narradas | ✅ existe | as 96 cenas com narração e texto na tela | — |
+| H08 | Histórias narradas | ✅ existe | as 99 cenas com narração e texto na tela | — |
 
 ## I. Família, igrejas e EBD
 

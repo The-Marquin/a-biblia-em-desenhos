@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 122 — 24/12/2026
+
+Fase 16, parte 2: três histórias do tempo dos reis, cada uma com cena na página inicial e aventura. Agora são **99 cenas** e **136 atividades**.
+
+- **Eliseu e os carros de fogo** (2 Reis 6:8-23): avisar o rei dos esconderijos, orar com Eliseu, ver o monte cheio de carros de fogo e servir o banquete aos soldados.
+- **Joás, o menino rei** (2 Reis 11–12): preparar o esconderijo no templo, contar os seis anos, pôr os guardas em volta do menino, a coroação, o cofre da oferta e o conserto do templo. A parte triste é contada com cuidado, sem mostrar violência.
+- **O rei Ezequias** (2 Reis 18–20): limpar o templo, cavar o túnel dos dois lados, abrir a carta diante de Deus e ver a sombra voltar dez degraus. A guerra não aparece.
+- Três conquistas novas: Carros de fogo, Viva o rei! e O túnel na rocha.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 121 — 24/12/2026
 
 Fase 16, parte 1: seis aventuras com desenhos novos, no mesmo padrão das mais recentes. Os textos, as perguntas e o progresso guardado não mudaram.

@@ -4,7 +4,12 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (24/12/2026)
 
-- **Versão no ar:** 121. Saiu a Parte 1 da **Fase 16** (aprovada em 24/12/2026, 4 partes no ROADMAP). A próxima é a Parte 2 (Eliseu e os carros de fogo, Joás e Ezequias).
+- **Versão no ar:** 122. Saiu a Parte 2 da **Fase 16** (aprovada em 24/12/2026, 4 partes no ROADMAP): `carros-fogo.js`, `joas.js` e `ezequias.js`, cada um com cena (`a: 52`), capa e conquista. São 99 cenas e 136 atividades.
+  - Já guardam os personagens `eliseu`, `ajudante-eliseu`, `joas`, `ezequias` e `isaias`, e o lugar `Dotã`. O que é novo entra no álbum, no mapa e no passaporte só na Parte 4.
+  - Novo em `reinos.js`: `templo(ceu)` (saiu do `josafa.js`), `cavalo`, `carro` (com ou sem fogo) e `sirio` (soldado da Síria).
+  - Conquista nova: conferir se o id já existe em `conquistas.js` (`olhos-abertos` é a de Bartimeu).
+  - Próximo: Parte 3, v123 (o centurião e a viúva de Naim, o homem do tanque de Betesda, o cego de nascença).
+- Na v121 saiu a Parte 1 da Fase 16.
   - `jaco`, `gideao`, `sansao`, `samuel`, `salomao` e `elias` redesenhados, sem mudar textos, ids nem progresso. Os seis agora usam `EPOCA` e `REINOS`.
   - Novo em `reinos.js`: `dorme` (deitado, com pedra ou esteira), `braco` e `semBraco` (trocar a posição de um braço sem ficar com três) e `abraco` (duas pessoas).
   - `const g = E.g` nas aventuras: dentro de um `forEach((g) => …)` ou `(g) => …` o nome muda de sentido; ali use `E.g`.
