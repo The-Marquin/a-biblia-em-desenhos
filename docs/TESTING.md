@@ -45,7 +45,9 @@ Em `localhost` o service worker só liga com `localStorage['bd-sw-teste'] = '1'`
 
 ## Robô de revisão dos jogos (v85)
 
-Para ver todos os desenhos de um jogo feito com o Painel lado a lado, use `ferramentas/teste/galeria.js` (o modo de usar está no começo do arquivo). Para jogar uma aventura inteira sozinho e conferir cada tela, use `ferramentas/teste/jogador.js`.
+Para ver todos os desenhos de um jogo feito com o Painel lado a lado, use `ferramentas/teste/galeria.js` (o modo de usar está no começo do arquivo). Para jogar uma aventura inteira sozinho e conferir cada tela, use `ferramentas/teste/jogador.js`: ele joga também os jogos de mapa, de pegar, de construir e de procurar, e avisa se o mapa não tem caminho até o próximo lugar.
+
+Antes de publicar, rode também `node ferramentas/teste/sem-traducao.js`: ele lista todo `T('texto')` do código que ficou sem inglês, espanhol ou francês.
 
 O arquivo `ferramentas/teste/revisao.js` abre cada jogo da vitrine e olha a primeira tela e mais dois passos. Ele procura:
 - quebras (algo saindo da tela) e texto cortado;

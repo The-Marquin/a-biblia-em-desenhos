@@ -2,6 +2,21 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 113 — 23/12/2026
+
+Fase 14, parte 1: cinco aventuras antigas redesenhadas.
+
+- **Noé, Davi, Jonas, José e Moisés** com todas as cenas de história refeitas: pessoas maiores e com gesto natural (de joelhos, curvadas, sentadas), roupas, casas e objetos da época. O jogo, os textos e o progresso guardado continuam os mesmos.
+  - José: palácio egípcio e faraó, prisão de tijolo de barro com o copeiro e o padeiro, túnica simples depois que os irmãos ficam com a enfeitada, os irmãos com o rosto em terra.
+  - Moisés: o cesto entre os juncos, a sarça que não se consumia, as portas marcadas na Páscoa, as paredes de água no mar, o povo ao pé do Sinai e o tabernáculo no final.
+  - Davi: Samuel com o chifre de azeite, Saul no acampamento, soldados e Golias com o escudeiro.
+  - Jonas: Nínive com muralha, ruas, casas e palácio (agora só se anda pelas ruas), o rei nas cinzas e a cabana com a planta.
+  - Noé: a família de oito pessoas, a tempestade e o altar depois do dilúvio.
+- Capas novas de Davi, Jonas, José e Moisés.
+- As linhas das tábuas da lei não passam mais da borda da pedra, em todo o site.
+- Nove nomes e respostas de jogos antigos (Labão, Esaú, Raquel, Timóteo, Sarepta, Ana, Eli e duas frases da Páscoa) que apareciam em português nos outros idiomas agora estão traduzidos.
+- O robô de teste agora joga também os jogos de mapa, de pegar, de construir e de procurar.
+
 ## 112 — 23/12/2026
 
 Fase 13, parte 4: as histórias novas em toda parte. **A Fase 13 está completa.**

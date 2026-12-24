@@ -1914,7 +1914,13 @@ Object.assign(TRAD.es, {
   "Jairo": "Jairo",
   "Dorcas": "Dorcas",
   "Maria se sentou aos pés de Jesus para ouvir": "María se sentó a los pies de Jesús para escuchar",
-  "Servir é bom, e ouvir Jesus vem primeiro.": "Servir es bueno, y escuchar a Jesús viene primero."
+  "Servir é bom, e ouvir Jesus vem primeiro.": "Servir es bueno, y escuchar a Jesús viene primero.",
+  "Labão": "Labán",
+  "Esaú": "Esaú",
+  "Raquel": "Raquel",
+  "Timóteo": "Timoteo",
+  "Ana": "Ana",
+  "Eli": "Elí"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Dirección oficial del sitio: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

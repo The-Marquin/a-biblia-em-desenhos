@@ -4,7 +4,11 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (23/12/2026)
 
-- **Versão no ar:** 112. Saiu a Parte 4 e **a Fase 13 terminou**. A próxima fase é decisão do dono.
+- **Versão no ar:** 113. Saiu a Parte 1 da **Fase 14** (aprovada em 23/12/2026, 4 partes no ROADMAP): `missao-noe`, `davi`, `jonas`, `jose` e `moises` redesenhados, sem mudar textos, ids nem progresso.
+  - `js/nucleo/epoca.js` (`window.EPOCA`): peças de época (tenda, casa, vila, camelo com carga, faraó, palácio, Nilo, sarça, coluna de nuvem, balão de sonho) e posições `ajoelhado`, `curvado` e `sentado`. Quem usa põe o arquivo em `motores` no catálogo. As capas (`capas.js`) não podem usar.
+  - `ferramentas/teste/jogador.js` joga também mundo, arcade, construir e cena-busca, e as telas próprias; `galeria.js` fotografa os mapas.
+  - Próximo: Parte 2, v114 (os doze espias, Abigail e Davi, Ezequiel e o vale dos ossos).
+- Na v112 saiu a Parte 4 e **a Fase 13 terminou**.
   - Jornada: 53 capítulos. Álbum: 51 personagens (`ALBUM_AT = 28`). Passaporte: 33 lugares (Jope e Cesareia são novos). Trilhas: 13. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - Dependem do dono: testar num celular de verdade e publicar a extensão.
 - Na v111 saiu a Parte 3 da Fase 13: `filha-jairo.js`, `marta-maria.js` e `dorcas-cornelio.js`, cada um com cena (`a: 52`), capa e conquista. São 84 cenas e 121 atividades.

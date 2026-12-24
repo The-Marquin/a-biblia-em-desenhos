@@ -276,7 +276,7 @@ var D = (function () {
 
   function tabuas(x, y, s) {
     s = s || 1;
-    var l = '<path d="M-20 -30 h12 M-20 -24 h12 M-20 -18 h12 M-20 -12 h12 M6 -30 h12 M6 -24 h12 M6 -18 h12 M6 -12 h12" stroke="#7a6a55" stroke-width="2"/>';
+    var l = '<path d="M-20 -30 h8 M-20 -24 h8 M-20 -18 h8 M-20 -12 h8 M6 -30 h8 M6 -24 h8 M6 -18 h8 M6 -12 h8" stroke="#7a6a55" stroke-width="2"/>';
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-24 0 V-34 a8 8 0 0 1 16 0 V0Z" fill="#cfc5b4" ' + K + '/><path d="M2 0 V-34 a8 8 0 0 1 16 0 V0Z" fill="#cfc5b4" ' + K + '/>' + l + '</g>';
   }
 

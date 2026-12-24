@@ -171,6 +171,15 @@ Plano aprovado pelo dono em 23/12/2026, em 4 partes. A história vai de 72 para 
 - ✅ Parte 3, v111: Novo Testamento, cada um com cena e aventura: a filha de Jairo (Marcos 5), Marta e Maria (Lucas 10), Dorcas e Cornélio (Atos 9–10).
 - ✅ Parte 4, v112 (Fase 13 concluída): as seis aventuras novas na Jornada (53 capítulos), personagens no álbum, Jope e Cesareia no passaporte e no mapa, "Trilha do serviço" e revisão geral.
 
+## Fase 14 — Jogos antigos renovados e seis histórias novas
+
+Plano aprovado pelo dono em 23/12/2026, em 4 partes. A história vai de 84 para 90 cenas, e o site de 121 para 127 atividades:
+
+- ✅ Parte 1, v113: rever Noé, Davi, Jonas, José e Moisés (roupas, cenários e objetos da época, movimento mais natural), sem perder o progresso guardado; jogar todas as aventuras antigas do começo ao fim e corrigir o que aparecer. Se um desenho precisar ser refeito por inteiro, avisar o dono.
+- ⬜ Parte 2, v114: Antigo Testamento, cada um com cena e aventura: os doze espias (Números 13–14), Abigail e Davi (1 Samuel 25) e Ezequiel e o vale dos ossos (Ezequiel 37, desenho sóbrio).
+- ⬜ Parte 3, v115: Novo Testamento, cada um com cena e aventura: Simeão e Ana (Lucas 2:21-38), o cego Bartimeu (Marcos 10:46-52) e os dez leprosos (Lucas 17:11-19).
+- ⬜ Parte 4, v116: as seis histórias na Jornada (59 capítulos), álbum, mapa e passaporte; "Trilha da gratidão" (14ª) com certificado; revisão geral.
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.

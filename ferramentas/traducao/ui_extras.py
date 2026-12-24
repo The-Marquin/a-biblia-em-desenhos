@@ -6637,4 +6637,14 @@ UI = [
         ("Juntou parentes e amigos para ouvir a palavra de Deus", "Gathered relatives and friends to hear the word of God", "Reunió a parientes y amigos para oír la palabra de Dios", "Il réunit parents et amis pour écouter la parole de Dieu"),
         ("Recebeu o Espírito Santo e foi batizado com os de sua casa", "Received the Holy Spirit and was baptized with his household", "Recibió el Espíritu Santo y fue bautizado con los de su casa", "Il reçut le Saint-Esprit et fut baptisé avec les siens"),
         ("Deus recebe gente de todos os povos.", "God welcomes people from all nations.", "Dios recibe a gente de todos los pueblos.", "Dieu accueille des gens de tous les peuples."),
+    # ---------- v113: nomes e respostas que faltavam em jogos antigos ----------
+        ("Labão", "Laban", "Labán", "Laban"),
+        ("Esaú", "Esau", "Esaú", "Ésaü"),
+        ("Raquel", "Rachel", "Raquel", "Rachel"),
+        ("Timóteo", "Timothy", "Timoteo", "Timothée"),
+        ("Sarepta", "Zarephath", "Sarepta", "Sarepta"),
+        ("Ana", "Hannah", "Ana", "Anne"),
+        ("Eli", "Eli", "Elí", "Éli"),
+        ("Dormiram", "They fell asleep", "Se durmieron", "Ils se sont endormis"),
+        ("João Batista disse ao ver Jesus: \"Vejam! É o Cordeiro de Deus, que tira o pecado do mundo!\"", "John the Baptist said when he saw Jesus: “Look! The Lamb of God, who takes away the sin of the world!”", "Juan el Bautista dijo al ver a Jesús: «¡Miren! Es el Cordero de Dios, que quita el pecado del mundo.»", "Jean-Baptiste dit en voyant Jésus : « Voici l’Agneau de Dieu, qui ôte le péché du monde ! »"),
 ]

@@ -173,7 +173,7 @@ var CATALOGO = (function () {
       desc: 'Pedro não pegou nada a noite toda. Agora, obedecendo a Jesus, mova a rede e pegue o máximo de peixes!', refs: 'Lucas 5:1-11', arquivo: 'js/jogos/pesca.js', motores: ['js/nucleo/arcade.js'],
     },
     { id: 'missao-noe', nome: 'A missão de Noé', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Construa a arca peça por peça, ande pelo mapa levando os animais de dois em dois e a comida, e veja a promessa do arco-íris.', refs: 'Gênesis 6–9', arquivo: 'js/jogos/missao-noe.js', motores: ['js/nucleo/construir.js', 'js/nucleo/mundo.js'],
+      desc: 'Construa a arca peça por peça, ande pelo mapa levando os animais de dois em dois e a comida, e veja a promessa do arco-íris.', refs: 'Gênesis 6–9', arquivo: 'js/jogos/missao-noe.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/construir.js', 'js/nucleo/mundo.js'],
     },
     { id: 'abraao', nome: 'A jornada de Abraão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Leve a caravana de Harã até Canaã levantando altares, conte as estrelas da promessa, receba os visitantes em Manre e suba o monte Moriá.', refs: 'Gênesis 12–22', arquivo: 'js/jogos/abraao.js', motores: ['js/nucleo/mundo.js']
@@ -185,10 +185,10 @@ var CATALOGO = (function () {
       desc: 'Volte com Noemi para Belém, recolha as espigas no campo de Boaz durante a colheita da cevada e veja Deus colocar Rute na família do rei Davi.', refs: 'Rute 1–4', arquivo: 'js/jogos/rute.js', motores: ['js/nucleo/arcade.js']
     },
     { id: 'davi', nome: 'Davi e o gigante', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
-      desc: 'Cuide do rebanho e livre as ovelhas do leão e do urso, escolha cinco pedras lisas no ribeiro e enfrente Golias com a funda, confiando em Deus.', refs: '1 Samuel 16–17', arquivo: 'js/jogos/davi.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
+      desc: 'Cuide do rebanho e livre as ovelhas do leão e do urso, escolha cinco pedras lisas no ribeiro e enfrente Golias com a funda, confiando em Deus.', refs: '1 Samuel 16–17', arquivo: 'js/jogos/davi.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
     },
     { id: 'jonas', nome: 'A aventura de Jonas', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
-      desc: 'Fuja da tempestade jogando a carga ao mar, ore dentro do grande peixe e leve a mensagem de Deus pela grande cidade de Nínive.', refs: 'Jonas 1–4', arquivo: 'js/jogos/jonas.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/mundo.js']
+      desc: 'Fuja da tempestade jogando a carga ao mar, ore dentro do grande peixe e leve a mensagem de Deus pela grande cidade de Nínive.', refs: 'Jonas 1–4', arquivo: 'js/jogos/jonas.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/arcade.js', 'js/nucleo/mundo.js']
     },
     { id: 'daniel', nome: 'Daniel na Babilônia', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escolha os legumes e a água, monte a estátua do sonho do rei, veja quem anda no meio do fogo e confie em Deus na cova dos leões.', refs: 'Daniel 1–6', arquivo: 'js/jogos/daniel.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
@@ -317,10 +317,10 @@ var CATALOGO = (function () {
       desc: 'A igreja ora, as correntes caem e o portão de ferro se abre sozinho. Siga o anjo para fora da prisão e bata à porta da casa de Maria.', refs: 'Atos 12', arquivo: 'js/jogos/pedro-anjo.js'
     },
     { id: 'jose', nome: 'José do Egito', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
-      desc: 'Do poço ao palácio: descubra os sonhos, encha os celeiros do Egito nos anos de fartura e veja José perdoar os irmãos.', refs: 'Gênesis 37–50', arquivo: 'js/jogos/jose.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
+      desc: 'Do poço ao palácio: descubra os sonhos, encha os celeiros do Egito nos anos de fartura e veja José perdoar os irmãos.', refs: 'Gênesis 37–50', arquivo: 'js/jogos/jose.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
     },
     { id: 'moises', nome: 'A jornada de Moisés', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
-      desc: 'Do cesto no Nilo ao monte Sinai: siga a coluna de nuvem pelo deserto, recolha o maná, aprenda os dez mandamentos e monte o tabernáculo.', refs: 'Êxodo 2–40', arquivo: 'js/jogos/moises.js', motores: ['js/nucleo/mundo.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js']
+      desc: 'Do cesto no Nilo ao monte Sinai: siga a coluna de nuvem pelo deserto, recolha o maná, aprenda os dez mandamentos e monte o tabernáculo.', refs: 'Êxodo 2–40', arquivo: 'js/jogos/moises.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/mundo.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js']
     },
     { id: 'filipos', nome: 'Paulo e Silas: louvor na prisão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'À meia-noite, na cela mais funda, dois presos cantam a Deus. Leve o louvor às outras celas, sinta o terremoto e ouça a pergunta do carcereiro.', refs: 'Atos 16', arquivo: 'js/jogos/filipos.js'

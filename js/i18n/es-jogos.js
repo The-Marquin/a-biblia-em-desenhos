@@ -5160,5 +5160,8 @@ TRAD.es.textos = Object.assign(TRAD.es.textos || {}, {
  "Um anjo mandou que ele chamasse Pedro": "Un ángel le mandó llamar a Pedro",
  "Juntou parentes e amigos para ouvir a palavra de Deus": "Reunió a parientes y amigos para oír la palabra de Dios",
  "Recebeu o Espírito Santo e foi batizado com os de sua casa": "Recibió el Espíritu Santo y fue bautizado con los de su casa",
- "Deus recebe gente de todos os povos.": "Dios recibe a gente de todos los pueblos."
+ "Deus recebe gente de todos os povos.": "Dios recibe a gente de todos los pueblos.",
+ "Sarepta": "Sarepta",
+ "Dormiram": "Se durmieron",
+ "João Batista disse ao ver Jesus: \"Vejam! É o Cordeiro de Deus, que tira o pecado do mundo!\"": "Juan el Bautista dijo al ver a Jesús: «¡Miren! Es el Cordero de Dios, que quita el pecado del mundo.»"
 });

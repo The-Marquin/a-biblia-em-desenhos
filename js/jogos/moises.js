@@ -7,7 +7,7 @@
    setenta palmeiras (15:27), a arca com os dois querubins de ouro (25:18-20), o candelabro de sete lâmpadas (25:31-37), a mesa
    com os pães da Presença (25:30), o altar do incenso diante do véu (30:6), a bacia e o altar de bronze no pátio (40:29-30). */
 Jogos.registrar('moises', (() => {
-  const D = window.D;
+  const D = window.D, E = window.EPOCA, g = E.g;
   const K = 'stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"';
   const k1 = 'stroke="#22303c" stroke-width="1.5" stroke-linejoin="round"';
   const rnd = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -15,20 +15,18 @@ Jogos.registrar('moises', (() => {
   /* Moisés: tinha 80 anos quando falou com o faraó (7:7); cajado na mão (4:2) */
   const MOISES = (s, a, f) => D.P(0, 0, { c: '#8a6a4a', b: '#c94f4f', k: 1, h: 3, d: true, a: a || 'cajado', s: s || .6, f });
   const POVO = (i, s, a) => D.P(0, 0, { c: ['#4f7a9a', '#a0702c', '#7a2f2a', '#6b8a5a', '#c9a46a', '#7f6bb0'][i % 6], b: ['#efe3c8', '#5e3b1d'][i % 2], k: i % 3, h: i % 2, m: i % 3 === 1, v: i % 3 === 1 ? '#d9c9a8' : undefined, d: i % 3 === 0, a: a || 'baixo', s: s || .5 });
-  const PAPIRO = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><path d="M0 0 V-30 M-5 0 Q-6 -16 -9 -26 M5 0 Q6 -16 9 -24" stroke="#5c8a3a" stroke-width="1.8" fill="none"/>' +
-    [[0, -30], [-9, -26], [9, -24]].map(([a, b]) => '<path d="M' + a + ' ' + b + ' l-6 -6 M' + a + ' ' + b + ' l0 -8 M' + a + ' ' + b + ' l6 -6 M' + a + ' ' + b + ' l-3 -8 M' + a + ' ' + b + ' l3 -8" stroke="#7aa84f" stroke-width="1.4"/>').join('') + '</g>';
   /* cesto de junco calafetado (2:3), com o bebê */
   const CESTINHO = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-22 -8 Q-24 6 0 8 Q24 6 22 -8Z" fill="#b08a4a" ' + K + '/>' +
     '<path d="M-20 -2 Q0 4 20 -2 M-16 3 Q0 8 16 3" stroke="#7d5a2a" stroke-width="1.4" fill="none"/><path d="M-22 -8 Q0 -14 22 -8" fill="none" stroke="#3a2a1e" stroke-width="3"/>' +
     '<circle cx="-6" cy="-12" r="6" fill="#e8b48a" ' + k1 + '/><path d="M-9 -12 q1.5 1 3 0" stroke="#22303c" stroke-width="1" fill="none"/><path d="M-2 -10 Q8 -14 16 -9" fill="#efe3c8" ' + k1 + '/></g>';
-  /* a sarça que ardia e não se consumia (3:2) */
-  const SARCA = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + D.arbusto(0, 0, 1.2) + D.fogo(0, -14, .9) + '<circle cx="0" cy="-20" r="34" fill="#ffd54a" opacity=".18"/></g>';
-  /* coluna de nuvem (de dia) ou de fogo (de noite), 13:21 */
-  const COLUNA = (x, y, s, fogo) => {
-    let g = '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="an-pulsa">';
-    for (let i = 0; i < 6; i++) g += '<ellipse cx="' + (i % 2 ? 4 : -4) + '" cy="' + (-10 - i * 18) + '" rx="' + (16 - i) + '" ry="12" fill="' + (fogo ? ['#ffb23a', '#ff8a3a'][i % 2] : ['#ffffff', '#eef3f8'][i % 2]) + '" ' + k1 + ' opacity=".92"/>';
-    return g + '</g></g>';
-  };
+  const COLUNA = (x, y, s, fogo) => E.coluna(x, y, s * .85, fogo);
+  /* família que sai do Egito, com trouxas e crianças */
+  const TROUXA = '<path d="M-9 0 Q-13 -13 -4 -16 L-7 -21 Q0 -18 7 -21 L4 -16 Q13 -13 9 0Z" fill="#b98f5a" stroke="#22303c" stroke-width="1.6"/>';
+  /* o tabernáculo visto de fora: cerca de linho branco, a entrada colorida e a tenda coberta de peles (Êxodo 26–27) */
+  const SANTUARIO = (x, y, s) => g(x, y, s, '<path d="M-26 -8 V-58 L12 -72 L52 -58 V-8Z" fill="#7a5140" ' + K + '/><path d="M12 -72 L52 -58 V-8 H12Z" fill="#000" opacity=".14"/><path d="M-26 -58 L12 -72 L52 -58 M-18 -55 V-10 M-6 -60 V-10 M26 -62 V-10 M40 -58 V-10" stroke="#a0806a" stroke-width="2" fill="none"/>' +
+    '<rect x="2" y="-56" width="20" height="48" fill="#3a5fb0" ' + k1 + '/><path d="M7 -56 V-8" stroke="#7f3f9a" stroke-width="5"/><path d="M17 -56 V-8" stroke="#b5352a" stroke-width="5"/>' +
+    '<path d="M-78 -28 H78 V0 H-78Z" fill="#fffaf0" ' + K + '/>' + [-78, -52, -26, 26, 52, 78].map((v) => '<path d="M' + v + ' -32 V3" stroke="#8a6a42" stroke-width="3.4"/><circle cx="' + v + '" cy="-33" r="2.6" fill="#c7ced6" stroke="#22303c" stroke-width="1"/>').join('') +
+    '<rect x="-18" y="-28" width="36" height="28" fill="#3a5fb0" ' + k1 + '/><path d="M-9 -28 V0" stroke="#7f3f9a" stroke-width="6"/><path d="M9 -28 V0" stroke="#b5352a" stroke-width="6"/>');
   /* o maná, miúdo e redondo como semente de coentro (16:14, 31) */
   const MANA = '<g><circle cx="-4" cy="1" r="4.2" fill="#fbf7ea" ' + k1 + '/><circle cx="4" cy="-1" r="4.6" fill="#fffdf4" ' + k1 + '/><circle cx="0" cy="-6" r="3.8" fill="#f5efdc" ' + k1 + '/><circle cx="2.6" cy="-2.4" r="1.1" fill="#fff"/></g>';
   const CODORNIZ = '<g><ellipse cx="0" cy="0" rx="10" ry="6.5" fill="#a07a4a" ' + k1 + '/><circle cx="8" cy="-5" r="4" fill="#a07a4a" ' + k1 + '/><path d="M12 -5 l3 1 -3 1" fill="#e3b23c" stroke="#22303c" stroke-width="1"/><circle cx="9" cy="-6" r=".9" fill="#22303c"/>' +
@@ -57,54 +55,66 @@ Jogos.registrar('moises', (() => {
     const { T } = c;
     const nv = c.nivel();
     let erros = 0;
-    const NILO = D.ceu('day') + D.sol(40, 34, 14) + '<path d="M0 104 H320 V200 H0Z" fill="#e4c98c"/><path d="M0 128 Q160 118 320 130 V200 H0Z" fill="#4f9bd0" ' + K + ' stroke-width="1.5"/>' +
-      [30, 60, 250, 280, 300].map((x, i) => PAPIRO(x, 140 + (i % 2) * 6, .9)).join('') + '<path d="M60 150 q10 -3 20 0 M210 166 q10 -3 20 0" stroke="#d8eefa" stroke-width="1.5" fill="none"/>';
-    const DESERTO = D.ceu('desert') + D.deserto(128) + D.morros(132, '#d9b77a', '#c9a066');
+    const JUNCOS = (l) => l.map(([x, y, s]) => E.papiro(x, y, s)).join('');
+    /* a beira do Nilo: o cesto entre os juncos, a princesa com as moças e a irmã do bebê espiando (Êxodo 2:3-5) */
+    const NILO = D.ceu('day') + D.sol(40, 32, 13) + E.piramide(98, 92, .5) + E.piramide(140, 92, .34) + '<path d="M0 88 Q160 82 320 90 V110 H0Z" fill="#dcc083"/><path d="M0 95 q40 -5 80 0 t80 0 t80 0 t80 0 V108 H0Z" fill="#8fae5a"/>' + D.palmeira(206, 100, .55) + D.palmeira(28, 100, .5) +
+      '<path d="M0 104 Q160 97 320 106 V200 H0Z" fill="#4a97cc"/><path d="M0 104 Q160 97 320 106" ' + K + ' fill="none"/><path d="M200 200 Q192 152 236 138 Q280 130 320 134 V200Z" fill="#e2c78c" ' + K + '/><path d="M0 146 Q56 142 92 200 H0Z" fill="#c9b06a" ' + K + '/>' +
+      '<g class="jg-onda"><path d="M80 122 q10 -4 20 0 M150 128 q10 -4 20 0 M96 190 q10 -4 20 0 M160 186 q10 -4 20 0 M70 146 q8 -3 16 0" stroke="#d8eefa" stroke-width="2" fill="none"/></g>';
+    const DESERTO = D.ceu('desert') + E.montanhas(116, '#c08a64') + D.deserto(126);
     (async () => {
-      await Painel.conversa(el, { arte: NILO + CESTINHO(150, 158, 1.1) + '<g transform="translate(232 128)">' + D.P(0, 0, { c: '#f4f1e6', b: '#d9b13b', k: 2, m: 1, h: 1, s: .75, a: 'abertos' }) + '</g>' +
-          '<g transform="translate(70 124)">' + D.P(0, 0, { c: '#a0702c', k: 1, m: 1, v: '#d9c9a8', s: .5 }) + '</g>',
+      await Painel.conversa(el, { arte: NILO + g(296, 176, 1, E.g(0, 0, 1.2, E.egipcio({ m: true, b: '#3f8a5a', a: 'segura', f: true }))) + g(252, 190, 1.4, E.egipcio({ m: true, c: '#fbf8ec', b: '#e3b23c', a: 'abertos' }) + '<path d="M-9 -54 Q0 -60 9 -54" stroke="#e3b23c" stroke-width="3" fill="none"/><circle cy="-57.500" r="2.2" fill="#2f6fb0" stroke="#22303c" stroke-width=".9"/>') +
+          JUNCOS([[96, 160, 1], [190, 160, .9], [204, 178, .8]]) + '<g class="jg-boia">' + CESTINHO(140, 170, 1.6) + '</g>' + g(34, 190, 1.15, D.P(0, 0, { c: '#a0702c', b: '#e6d3a4', k: 1, m: 1, v: '#d9c9a8' })) + JUNCOS([[14, 200, 1.15], [58, 200, 1.05], [84, 198, .9]]),
         titulo: T('A jornada de Moisés'), fala: T('A mãe de Moisés escondeu o bebê num cesto de junco no rio Nilo. A filha do faraó o encontrou e o criou como filho, com o nome de Moisés.'), ref: 'Êxodo 2:3-10', botao: T('Continuar') });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: DESERTO + D.ovelha(40, 178, .5) + D.ovelha(64, 184, .45, true) + SARCA(216, 178, 1) + '<g transform="translate(130 188)">' + MOISES(.9, 'abertos') + '</g>' +
-          '<path d="M150 192 l8 -3 4 3 -9 2Z M160 194 l8 -3 4 3 -9 2Z" fill="#8a5a32" stroke="#22303c" stroke-width="1"/>',
+      await Painel.conversa(el, { arte: DESERTO + D.ovelha(34, 158, .8) + D.ovelha(66, 152, .7, true) + E.sarca(230, 184, 1.25) + '<path d="M30 192 L84 186 Q90 185 89 180" stroke="#7a4a24" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+          E.ajoelhado(122, 190, 1.45, '#8a6a4a', MOISES(1, 'ora')) + E.sandalias(162, 188, 1),
         titulo: T('A sarça ardente'), quem: T('Deus'), fala: T('Tire as sandálias dos pés, pois o lugar em que você está é terra santa. Vá, eu o envio para tirar o meu povo do Egito.'), ref: 'Êxodo 3:5-10', botao: T('Continuar') });
       if (!c.vivo()) return;
-      const PALACIO = '<rect width="320" height="200" fill="#e9d6a8"/>' + [30, 100, 220, 290].map((x) => '<rect x="' + (x - 9) + '" y="20" width="18" height="150" fill="#f3e6c8" ' + K + '/><path d="M' + (x - 14) + ' 20 Q' + x + ' 6 ' + (x + 14) + ' 20Z" fill="#7aa84f" ' + K + ' stroke-width="2"/>').join('') + '<path d="M0 170 H320 V200 H0Z" fill="#c9a66a"/>';
-      await Painel.conversa(el, { arte: PALACIO + '<g transform="translate(226 190)">' + D.P(0, 0, { c: '#f4f1e6', b: '#3a6fb0', k: 2, v: '#e6c25a', s: .85, f: true }) + '<g transform="scale(.85)"><path d="M-12 -45 L-13 -33 M12 -45 L13 -33" stroke="#3a6fb0" stroke-width="2"/><path d="M-7.5 -38 Q0 -31 7.5 -38" stroke="#d9b13b" stroke-width="3.2" fill="none"/></g></g><g transform="translate(110 192)">' + MOISES(.85, 'aponta') + '</g><g transform="translate(76 192)">' + D.P(0, 0, { c: '#5e6e86', b: '#c9a46a', k: 1, h: 3, d: true, s: .78 }) + '</g>',
+      await Painel.conversa(el, { arte: E.palacio() + E.trono(236, 166) + g(292, 190, 1.15, E.egipcio({ a: 'segura', f: true })) + g(236, 156, 1.28, E.farao('baixo', true)) + g(66, 194, 1, D.P(0, 0, { c: '#5e6e86', b: '#c9a46a', k: 1, h: 3, d: true, s: 1.35, a: 'abertos' })) + g(120, 196, 1, MOISES(1.45)),
         titulo: T('Deixe o meu povo ir'), quem: T('Moisés'), fala: T('Assim diz o Senhor, o Deus de Israel: Deixe o meu povo ir!'), ref: 'Êxodo 5:1', botao: T('Continuar') });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: D.ceu('night') + D.estrelas(30, 3, 100) + '<path d="M0 140 H320 V200 H0Z" fill="#7a6a52"/>' + D.casa(30, 150, 60, 40, '#c9a46a') +
-          '<path d="M44 112 V150 M76 112 V150 M44 112 H76" stroke="#b5352a" stroke-width="4"/>' + [0, 1, 2, 3, 4].map((i) => '<g transform="translate(' + (140 + i * 30) + ' ' + (184 - (i % 2) * 4) + ')">' + POVO(i, .6, i === 2 ? 'segura' : 'baixo') + '</g>').join(''),
+      await Painel.conversa(el, { arte: D.ceu('night') + D.estrelas(26, 3, 90) + '<circle cx="262" cy="36" r="26" fill="#fff4c2" opacity=".2"/><circle cx="262" cy="36" r="16" fill="#fff4c2" stroke="#22303c" stroke-width="2"/><path d="M0 128 Q160 116 320 128 V200 H0Z" fill="#6e6049"/>' + E.casa(196, 134, 40, 28, '#8f7c5c') + E.casa(244, 138, 50, 34, '#a08a64') +
+          '<rect x="-6" y="62" width="146" height="106" fill="#cfae76" ' + K + '/><path d="M8 84 h18 M112 78 h16 M10 132 h14 M118 122 h14 M108 150 h16" stroke="#9c7a48" stroke-width="2"/><path d="M-10 62 v-9 H145 v9Z" fill="#b08f5a" ' + K + '/>' +
+          '<rect x="42" y="84" width="58" height="84" fill="#ffd98a" ' + K + '/><path d="M36 168 V78 H106 V168 H96 V88 H46 V168Z" fill="#8a5a32" ' + K + '/>' +
+          '<path d="M38 80 q14 6 30 2 q18 -4 36 2 l-2 5 q-16 -4 -32 -1 q-18 4 -31 -1Z M38 96 q7 3 6 16 l-5 1Z M39 120 q5 2 4 12 l-4 0Z M104 98 q-7 4 -5 16 l5 1Z M104 124 q-5 2 -4 10 l4 1Z" fill="#a8261e"/>' +
+          g(72, 170, 1, POVO(1, 1.12)) + g(120, 194, 1, POVO(3, 1.3, 'aponta')) + g(166, 188, 1, POVO(4, 1.15, 'segura') + g(0, -20, 1, TROUXA)) + g(196, 196, 1, POVO(5, .8)) + g(234, 192, 1, POVO(0, 1.25, 'segura') + g(0, -22, 1.1, TROUXA)) + D.ovelha(266, 196, .9) + g(302, 188, 1, POVO(2, 1.1)),
         titulo: T('A noite da Páscoa'), fala: T('O faraó não quis ouvir, e Deus mandou dez pragas sobre o Egito. Na noite da Páscoa, o povo marcou as portas com o sangue do cordeiro e saiu livre do Egito.'), ref: 'Êxodo 12:21-31', botao: T('Continuar') });
       if (!c.vivo()) return;
-      const MAR = D.ceu('day') + '<path d="M0 60 H100 Q118 130 104 200 H0Z" fill="#2f86c6" ' + K + '/><path d="M320 60 H220 Q202 130 216 200 H320Z" fill="#2f86c6" ' + K + '/>' +
-        '<path d="M100 60 Q160 52 220 60 Q206 130 216 200 H104 Q118 130 100 60Z" fill="#e7c98a"/>' + [80, 110, 140].map((y) => '<path d="M10 ' + y + ' q20 -8 40 0 t40 0 M230 ' + y + ' q20 -8 40 0 t40 0" stroke="#bfe0f5" stroke-width="2" fill="none"/>').join('') +
-        COLUNA(160, 70, .7) + [0, 1, 2, 3].map((i) => '<g transform="translate(' + (146 + (i % 2) * 26) + ' ' + (120 + i * 22) + ')">' + POVO(i + 1, .45 + i * .06) + '</g>').join('') + '<g transform="translate(160 198)">' + MOISES(.85, 'cima') + '</g>';
+      /* as duas paredes de água, com espuma no alto e peixes dentro (14:22) */
+      const PAREDE = '<path d="M-6 44 Q12 34 28 44 T62 44 T98 48 Q122 124 84 204 H-6Z" fill="#2f86c6" ' + K + '/><path d="M98 48 Q122 124 84 204 H66 Q102 124 82 47Z" fill="#7cc0ea" opacity=".75"/><path d="M-4 46 Q12 36 28 46 T62 46 T98 50" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+        '<path d="M4 76 q16 -7 32 0 t32 0 M0 108 q16 -7 32 0 t32 0 t24 0 M4 142 q16 -7 32 0 t32 0 M0 176 q16 -7 32 0 t32 0" stroke="#bfe0f5" stroke-width="2" fill="none"/>';
+      const MAR = D.ceu('dawn') + E.montanhas(78, '#a07a6a') + '<path d="M80 72 Q160 64 240 72 L262 204 H58Z" fill="#e7c98a"/><path d="M128 92 q12 -3 24 0 M150 130 q14 -4 28 0 M106 160 q12 -3 24 0 M190 170 q12 -3 24 0" stroke="#cdaa68" stroke-width="2" fill="none"/>' + COLUNA(160, 74, .75) +
+        PAREDE + '<g transform="translate(320 0) scale(-1 1)">' + PAREDE + '</g>' + D.peixe(40, 92, .8) + D.peixe(56, 160, .9, '#ffd54a', true) + D.peixe(282, 124, .85, '#e8503a', true) + D.peixe(270, 186, .7, '#7cc36b') +
+        [[142, 98, .55], [162, 96, .5], [178, 100, .55], [130, 122, .75], [186, 124, .75], [158, 118, .7], [124, 158, 1.02], [198, 160, 1.05]].map(([x, y, s], i) => g(x, y, 1, POVO(i, s))).join('') + D.ovelha(174, 156, .6) +
+        g(160, 197, 1, MOISES(1.4, 'cima')) + '<path d="M181 164 V92" stroke="#7a4a24" stroke-width="4.5" stroke-linecap="round"/><circle cx="181" cy="120" r="4.800" fill="#c68a5c" stroke="#22303c" stroke-width="2"/>';
       await Painel.conversa(el, { arte: MAR, titulo: T('O mar se abriu'), fala: T('Moisés estendeu a mão sobre o mar, e o Senhor abriu um caminho. O povo passou em terra seca, com uma parede de água de cada lado.'), ref: 'Êxodo 14:21-22', botao: T('Seguir pelo deserto') });
       if (!c.vivo()) return;
       await deserto();
       if (!c.vivo()) return;
       await mana();
       if (!c.vivo()) return;
-      const SINAI = D.ceu('storm') + '<path d="M10 200 L62 122 L88 134 L124 76 L160 40 L182 66 L204 54 L246 126 L268 118 L314 200Z" fill="#9a6a52" ' + K + '/><path d="M160 40 L182 66 L204 54 L246 126 L268 118 L314 200 H190 L176 110Z" fill="#7d5442"/><path d="M70 160 l16 -14 l10 8 M120 120 l12 -16 l8 10 M220 150 l14 -10" stroke="#5e3b2a" stroke-width="2" fill="none"/>' + '<ellipse cx="160" cy="54" rx="70" ry="22" fill="#5a5870" opacity=".85"/>' + D.fogo(160, 56, .8) +
-        '<path d="M100 24 l-10 18 h8 l-6 14" stroke="#ffd54a" stroke-width="3" fill="none"/>' + D.tabuas(160, 112, .9);
-      await Painel.conversa(el, { arte: SINAI + '<g transform="translate(160 196)">' + MOISES(.8, 'cima') + '</g>' + [0, 1, 2].map((i) => '<g transform="translate(' + (40 + i * 22) + ' ' + (196 - i * 2) + ')">' + POVO(i, .5) + '</g>').join(''),
+      /* fogo e fumaça no alto do Sinai (19:18), o povo ao pé do monte e Moisés com as tábuas */
+      const SINAI = D.ceu('storm') + D.nuvemEscura(8, 40, 1.2) + D.nuvemEscura(238, 34, 1.3) + '<path d="M4 176 L50 112 L78 126 L112 72 L142 40 L160 52 L186 34 L216 80 L240 70 L276 122 L318 176Z" fill="#a06a50" ' + K + '/><path d="M186 34 L216 80 L240 70 L276 122 L318 176 H196 L180 104Z" fill="#7d5040"/><path d="M60 150 l18 -20 l12 12 M106 118 l14 -22 l10 14 M212 142 l20 -18 l10 12 M150 96 l8 -14 l10 12" stroke="#5e3b2a" stroke-width="2.4" fill="none"/>' +
+        '<g class="an-pulsa"><path d="M88 46 a18 18 0 0 1 26 -20 a24 24 0 0 1 44 -10 a24 24 0 0 1 44 8 a18 18 0 0 1 24 22 q-68 18 -138 0Z" fill="#4b4a60"/><path d="M104 44 a14 14 0 0 1 24 -12 a18 18 0 0 1 34 -4 a16 16 0 0 1 34 8 a10 10 0 0 1 10 10 q-50 12 -102 -2Z" fill="#6d6a84"/></g>' + D.fogo(148, 46, .8) + D.fogo(172, 44, 1) + D.fogo(160, 52, .6) +
+        '<path d="M76 30 l-12 22 h10 l-9 22 M256 40 l-10 18 h9 l-7 18" stroke="#ffe08a" stroke-width="3.4" fill="none" stroke-linejoin="round"/><path d="M0 164 Q160 152 320 164 V200 H0Z" fill="#c9a066" ' + K + '/>';
+      await Painel.conversa(el, { arte: SINAI + E.ajoelhado(40, 192, 1.12, '#4f7a9a', POVO(0, 1, 'ora')) + E.ajoelhado(88, 182, .95, '#a0702c', POVO(1, 1, 'ora')) + E.ajoelhado(280, 192, 1.12, '#6b8a5a', POVO(3, 1, 'ora'), true) + E.ajoelhado(236, 182, .95, '#c9a46a', POVO(4, 1, 'ora'), true) + g(160, 197, 1, MOISES(1.5, 'segura')) + D.tabuas(164, 176, 1),
         titulo: T('No monte Sinai'), fala: T('O Senhor desceu sobre o monte Sinai no fogo, com trovões e som de trombeta. Ele deu a Moisés duas tábuas de pedra com a sua lei.'), ref: 'Êxodo 19:18-20', botao: T('Continuar') });
       if (!c.vivo()) return;
       const LEIS = [T('Não ter outros deuses'), T('Não fazer ídolos'), T('Não usar o nome de Deus em vão'), T('Guardar o dia de descanso'), T('Honrar pai e mãe'),
         T('Não matar'), T('Não adulterar'), T('Não roubar'), T('Não mentir contra o próximo'), T('Não cobiçar')];
-      erros += await Painel.montar(el, { arte: D.ceu('day') + '<path d="M0 150 H320 V200 H0Z" fill="#c9a066"/>' + D.tabuas(160, 170, 2.6), sub: T('As duas tábuas da lei'),
+      erros += await Painel.montar(el, { arte: D.ceu('dawn') + D.raios(160, 100, '#fff6c8', .4) + E.montanhas(150, '#a06a50') + '<path d="M0 150 H320 V200 H0Z" fill="#c9a066" ' + K + '/><path d="M84 186 Q88 168 112 168 H216 Q240 170 240 186Z" fill="#8d816b" ' + K + '/>' + D.tabuas(168, 172, 3.2), sub: T('As duas tábuas da lei'),
         titulo: nv === 0 ? T('Monte o primeiro mandamento') : T('Os dez mandamentos'),
         texto: nv === 0 ? T('Toque nas partes na ordem certa.') : T('Toque nos mandamentos na ordem em que Deus os deu.'),
         partes: nv === 0 ? [T('Não tenha'), T('outros deuses'), T('além de mim.')] : nv === 1 ? LEIS.slice(0, 5) : LEIS });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: D.ceu('day') + D.deserto(130) + D.tenda(60, 160, .8, '#7a5a3a') + D.tenda(270, 162, .7, '#8a6a4a') + '<g transform="translate(150 190)">' + MOISES(.85, 'abertos') + '</g>' + '<path d="M196 190 h40 l-6 -14 h-28Z" fill="#c9a24a" ' + K + ' stroke-width="1.8"/>' + '<path d="M240 190 l20 -26 l20 26Z" fill="#7f6bb0" ' + K + ' stroke-width="1.8"/>',
+      await Painel.conversa(el, { arte: D.ceu('day') + E.montanhas(112, '#c08a64') + D.deserto(122) + E.luz(120, .24) + E.tenda(48, 150, .9) + E.tenda(276, 148, .85, '#6e5442') + g(214, 178, 1, POVO(1, 1.15, 'segura')) + g(258, 180, 1, POVO(0, 1.2, 'aponta')) + g(122, 196, 1, MOISES(1.5, 'abertos')) +
+          '<g stroke="#22303c" stroke-width="1.8" stroke-linejoin="round"><path d="M176 196 v-9 h44 v9Z" fill="#3a5fb0"/><path d="M180 187 v-9 h44 v9Z" fill="#7f3f9a"/><path d="M178 178 v-8 h40 v8Z" fill="#b5352a"/><ellipse cx="220" cy="191.500" rx="3.500" ry="4.500" fill="#7f9ada"/><ellipse cx="224" cy="182.500" rx="3.500" ry="4.500" fill="#b98ad0"/><ellipse cx="218" cy="174" rx="3.200" ry="4" fill="#e08a80"/><path d="M240 197 l6 -12 h20 l6 12Z M262 197 l6 -12 h20 l6 12Z M251 185 l6 -12 h20 l6 12Z" fill="#e3b23c"/></g><path d="M20 196 L74 184 M22 189 L74 178 M28 199 L80 190" stroke="#22303c" stroke-width="8" stroke-linecap="round"/><path d="M20 196 L74 184 M22 189 L74 178 M28 199 L80 190" stroke="#b5793f" stroke-width="4.6" stroke-linecap="round"/>',
         titulo: T('O tabernáculo'), quem: T('Deus'), fala: T('Façam para mim um santuário, e eu habitarei no meio deles.'), ref: 'Êxodo 25:8-9', botao: T('Montar o tabernáculo') });
       if (!c.vivo()) return;
       await tabernaculo();
       if (!c.vivo()) return;
       if (window.Progresso) { Progresso.personagem('moises'); Progresso.lugar('Monte Sinai'); }
-      c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: DESERTO + COLUNA(232, 120, .6) + D.tenda(232, 168, 1.1, '#efe3c8') + '<g transform="translate(130 192)">' + MOISES(.85, 'cima') + '</g>' + [0, 1].map((i) => '<g transform="translate(' + (70 + i * 26) + ' 194)">' + POVO(i + 2, .55, 'cima') + '</g>').join(''),
+      c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: DESERTO + E.tenda(20, 144, .6) + E.tenda(300, 142, .6, '#6e5442') + COLUNA(216, 112, .95) + SANTUARIO(210, 168, 1.1) + g(30, 190, 1, POVO(1, 1.12, 'cima')) + g(66, 194, 1, POVO(3, 1.2, 'cima')) + g(290, 194, 1, POVO(5, 1.15, 'cima')) + g(116, 197, 1, MOISES(1.5, 'cima')),
         titulo: T('Deus guiou o seu povo!'), texto: T('Deus libertou o seu povo do Egito, abriu o mar, deu comida no deserto e ensinou os seus mandamentos. Ele cuida de nós em cada passo.'),
         verso: T('O Senhor é a minha força e a minha canção; ele é a minha salvação.'), ref: 'Êxodo 15:2', deNovo: () => iniciar(el, c) });
     })();

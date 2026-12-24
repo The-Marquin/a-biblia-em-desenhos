@@ -5160,5 +5160,8 @@ TRAD.en.textos = Object.assign(TRAD.en.textos || {}, {
  "Um anjo mandou que ele chamasse Pedro": "An angel told him to send for Peter",
  "Juntou parentes e amigos para ouvir a palavra de Deus": "Gathered relatives and friends to hear the word of God",
  "Recebeu o Espírito Santo e foi batizado com os de sua casa": "Received the Holy Spirit and was baptized with his household",
- "Deus recebe gente de todos os povos.": "God welcomes people from all nations."
+ "Deus recebe gente de todos os povos.": "God welcomes people from all nations.",
+ "Sarepta": "Zarephath",
+ "Dormiram": "They fell asleep",
+ "João Batista disse ao ver Jesus: \"Vejam! É o Cordeiro de Deus, que tira o pecado do mundo!\"": "John the Baptist said when he saw Jesus: “Look! The Lamb of God, who takes away the sin of the world!”"
 });

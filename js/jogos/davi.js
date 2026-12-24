@@ -5,7 +5,7 @@
    Golias: uns 2,9 m (seis côvados e um palmo, 17:4), capacete e couraça de escamas de bronze, caneleiras,
    dardo de bronze nas costas, lança como o eixo do tecelão e o escudeiro à frente (17:5-7). */
 Jogos.registrar('davi', (() => {
-  const D = window.D;
+  const D = window.D, E = window.EPOCA, g = E.g;
   const K = 'stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"';
   const rnd = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
   /* Davi: jovem, ruivo e de belos olhos (16:12), com bolsa de pastor e cajado */
@@ -32,7 +32,17 @@ Jogos.registrar('davi', (() => {
     g += '<path d="M-13 -102 Q-13 -118 0 -118 Q13 -118 13 -102Z" fill="#c08a3a" ' + K + '/><path d="M-14 -104 H14" stroke="#8a5f22" stroke-width="2.5"/><path d="M0 -104 V-96" stroke="#8a5f22" stroke-width="2.5"/>';
     return g + '</g>';
   };
-  const ESCUDEIRO = (x, y) => '<g transform="translate(' + x + ' ' + y + ')">' + D.P(0, 0, { c: '#7a2f2a', b: '#5e3b1d', s: .62, k: 2 }) + '<ellipse cx="-8" cy="-22" rx="11" ry="20" fill="#a0702c" ' + K + '/><circle cx="-8" cy="-22" r="3" fill="#7d5a22"/></g>';
+  /* o escudeiro de Golias, com o escudo grande (17:7) */
+  const ESCUDEIRO = (x, y, s) => g(x, y, s || .72, D.P(0, 0, { c: '#7a2f2a', b: '#5e3b1d', k: 2, d: true }) + '<path d="M-10 -48 Q-11 -61 0 -61 Q11 -61 10 -48Z" fill="#c08a3a" ' + K + ' stroke-width="1.8"/><path d="M0 -61 v-4" stroke="#7a2f2a" stroke-width="5"/>' +
+    '<ellipse cx="-13" cy="-19" rx="13" ry="20" fill="#a0702c" ' + K + '/><ellipse cx="-13" cy="-19" rx="8" ry="14" fill="none" stroke="#7d5a22" stroke-width="2"/><circle cx="-13" cy="-19" r="3.4" fill="#e3b23c" stroke="#22303c" stroke-width="1.2"/>');
+  /* Samuel, idoso, com o chifre de azeite (16:1, 13) */
+  const SAMUEL = (s, a, f) => D.P(0, 0, { c: '#f1ead6', b: '#3a6aa0', k: 1, h: 3, d: '#dcd8d0', u: '#e6d9b8', a: a || 'aponta', s, f });
+  const JESSE = (s) => D.P(0, 0, { c: '#7a5a8a', b: '#d9b13b', k: 1, h: 3, d: true, a: 'segura', s });
+  const IRMAO = (i, s) => D.P(0, 0, { c: ['#4f7a9a', '#a8683a', '#6b8a5a'][i % 3], b: '#5a3a1c', k: 1 + i % 2, h: i % 2, d: i < 2, s });
+  /* soldado de Israel: couro, lança e escudo redondo */
+  const SOLDADO = (i, s, f) => g(0, 0, f ? [-s, s] : s, '<path d="M15 6 V-72" stroke="#22303c" stroke-width="5"/><path d="M15 6 V-72" stroke="#8a5a32" stroke-width="2.8"/><path d="M15 -84 l5 13 h-10Z" fill="#9aa4ad" ' + K + ' stroke-width="1.6"/>' + D.P(0, 0, { c: ['#4f7a9a', '#7f6bb0', '#6b8a5a'][i % 3], b: '#5a3a1c', k: 1 + i % 2, d: true, u: i % 2 ? '#c9b48a' : 0, a: 'cajado' }).replace(/<path d="M17 -62[^>]*>/, '') + '<circle cx="-10" cy="-18" r="11" fill="#9c6a3a" ' + K + ' stroke-width="2"/><circle cx="-10" cy="-18" r="3" fill="#c9a24a" stroke="#22303c" stroke-width="1.2"/>');
+  /* Saul: era mais alto do que todo o povo (10:23) */
+  const SAUL = (s, a, f) => D.P(0, 0, { c: '#7a2f4a', b: '#d9b13b', k: 1, h: 0, d: true, r: 1, a: a || 'baixo', s, f });
   const VALE = (seed) => {
     const r = rnd(seed); let tendas = '';
     for (let i = 0; i < 5; i++) { tendas += D.tenda(18 + i * 16, 86 + (i % 2) * 4, .35, '#c9a46a') + D.tenda(250 + i * 15, 84 + (i % 2) * 4, .35, '#9a6a4a'); }
@@ -46,21 +56,21 @@ Jogos.registrar('davi', (() => {
     const { T } = c;
     const nv = c.nivel();
     let erros = 0;
-    const BELEM = D.ceu('day') + D.morros(110, '#a9d692', '#86bb6c') + D.casa(20, 108, 30, 22, '#d9c08a') + D.casa(52, 104, 26, 26, '#e7d2a0') + D.chao(150, '#9fcf7a');
+    const BELEM = D.ceu('day') + D.nuvem(150, 30, .8) + D.nuvem(256, 40, .7) + D.morros(108, '#a9d692', '#86bb6c') + E.vila(10, 104, .95) + D.arvore(296, 146, .9, '#6d7f2e') + D.chao(142, '#9fcf7a');
     (async () => {
-      await Painel.conversa(el, { arte: BELEM + D.ovelha(220, 186, .7) + D.ovelha(250, 190, .6, true) + D.ovelha(196, 192, .55) + '<g transform="translate(150 192)">' + DAVI(.9) + '</g>',
+      await Painel.conversa(el, { arte: BELEM + D.ovelha(196, 164, .95) + D.ovelha(270, 170, 1, true) + D.ovelha(228, 188, 1.25) + D.ovelha(60, 182, 1.15) + g(140, 196, 1, DAVI(1.5)),
         titulo: T('Davi e o gigante'), quem: T('Jessé'), fala: T('Davi, o mais novo dos meus filhos, está cuidando das ovelhas.'), ref: '1 Samuel 16:11', botao: T('Cuidar do rebanho') });
       if (!c.vivo()) return;
       await rebanho();
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: BELEM + '<g transform="translate(140 194)">' + D.P(0, 0, { c: '#e9e4d8', m: 1, h: '#d9d4cc', k: 0, a: 'abertos', s: .95 }) + '</g>' +
-          '<path d="M150 136 q12 -8 20 -2 l-4 4" fill="#e9dcb8" stroke="#22303c" stroke-width="2"/><path d="M168 142 q2 6 -1 10" stroke="#f2c94c" stroke-width="2.5" fill="none" stroke-dasharray="2 3"/>' + '<g transform="translate(176 194)">' + DAVI(.7, 'ora') + '</g>',
+      await Painel.conversa(el, { arte: BELEM + g(34, 176, 1, IRMAO(0, 1.15)) + g(68, 172, 1, IRMAO(1, 1.12)) + g(280, 178, 1, IRMAO(2, 1.12)) + g(246, 184, 1, JESSE(1.25)) + E.ajoelhado(186, 195, 1.45, '#d9b56a', D.P(0, 0, { c: '#d9b56a', b: '#8a5a32', h: '#b5562a', k: 1, a: 'ora' })) + g(130, 196, 1, SAMUEL(1.5)) +
+          '<path d="M150 118 Q168 104 184 116 L178 124 Q168 114 156 126Z" fill="#efe0ba" ' + K + '/><ellipse cx="181" cy="120" rx="3" ry="5" transform="rotate(-50 181 120)" fill="#7a5a2a" stroke="#22303c" stroke-width="1.4"/><path d="M183 122 q4 6 2 12" stroke="#f2c94c" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M178 140 q8 -8 15 0" stroke="#ffe08a" stroke-width="3" fill="none" stroke-linecap="round"/>',
         titulo: T('Samuel unge Davi'), fala: T('Samuel derramou o óleo sobre a cabeça de Davi, e daquele dia em diante o Espírito do Senhor veio sobre ele.'), ref: '1 Samuel 16:13', botao: T('Continuar') });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: VALE(3) + ESCUDEIRO(186, 168) + GOLIAS(222, 176, .82) + '<g transform="translate(70 172)">' + D.P(0, 0, { c: '#4f7a9a', b: '#5a3a1a', s: .6 }) + '</g><g transform="translate(92 172)">' + D.P(0, 0, { c: '#7f6bb0', s: .6, k: 2 }) + '</g>',
+      await Painel.conversa(el, { arte: VALE(3) + g(28, 178, 1, SOLDADO(0, 1.05)) + g(66, 186, 1, SOLDADO(1, 1.12)) + g(104, 180, 1, SOLDADO(2, 1.02)) + ESCUDEIRO(182, 184, 1.02) + GOLIAS(240, 190, 1.08),
         titulo: T('O vale de Elá'), quem: T('Golias'), fala: T('Escolham um homem para lutar comigo!'), ref: '1 Samuel 17:8', botao: T('Continuar') });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: VALE(5) + GOLIAS(250, 176, .82) + '<g transform="translate(110 174)">' + DAVI(.65, 'aponta') + '</g><g transform="translate(70 176)">' + D.P(0, 0, { c: '#b0803a', b: '#7a2f2a', s: .75, k: 1, v: undefined }) + '</g>',
+      await Painel.conversa(el, { arte: VALE(5) + GOLIAS(278, 128, .42) + E.tenda(48, 158, 1.35, '#8a4a3a') + '<path d="M132 158 V76" stroke="#7a4a24" stroke-width="4"/><path d="M134 78 H164 L156 87 L164 96 H134Z" fill="#d9b13b" ' + K + ' stroke-width="2"/>' + g(28, 190, 1, SOLDADO(1, 1.1)) + g(92, 196, 1, SAUL(1.55, 'segura')) + g(176, 196, 1, DAVI(1.32, 'aponta')),
         titulo: T('Davi não teve medo'), quem: T('Davi'), fala: T('O Senhor, que me livrou do leão e do urso, me livrará das mãos deste filisteu.'), ref: '1 Samuel 17:37', botao: T('Escolher as pedras') });
       if (!c.vivo()) return;
       await pedras();
@@ -68,7 +78,7 @@ Jogos.registrar('davi', (() => {
       await funda();
       if (!c.vivo()) return;
       if (window.Progresso) { Progresso.personagem('davi'); Progresso.lugar('Vale de Elá'); }
-      c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: VALE(9) + GOLIAS(236, 166, .82, true) + '<g transform="translate(130 174)">' + DAVI(.7, 'cima') + '</g>',
+      c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: VALE(9) + D.raios(110, 110, '#fff6c8', .3) + GOLIAS(226, 164, .8, true) + g(34, 176, 1, SOLDADO(0, .95)) + g(66, 172, 1, SOLDADO(2, .9)) + g(118, 194, 1, DAVI(1.35, 'cima')),
         titulo: T('Deus deu a vitória!'), texto: T('Davi venceu Golias com uma funda e uma pedra, confiando em Deus. A batalha é do Senhor!'),
         verso: T('Você vem contra mim com espada, lança e dardo, mas eu vou contra você em nome do Senhor dos Exércitos.'), ref: '1 Samuel 17:45', deNovo: () => iniciar(el, c) });
     })();
@@ -130,7 +140,7 @@ Jogos.registrar('davi', (() => {
             if (ob.id[0] === 'f') {
               const leao = ob.svg.indexOf('#e8a64a') >= 0;
               c.som('erro');
-              atual.painel((cx) => Painel.conversa(cx, { arte: D.ceu('day') + D.chao(150, '#9fcf7a') + (leao ? D.leao(230, 184, .9, true) : URSO(230, 184, .9, true)) + '<g transform="translate(120 192)">' + DAVI(1, 'aponta') + '</g>' + D.ovelha(60, 190, .7),
+              atual.painel((cx) => Painel.conversa(cx, { arte: D.ceu('day') + D.morros(116, '#a9d692', '#86bb6c') + D.pedra(290, 150, 16, '#a39885') + D.chao(148, '#9fcf7a') + D.arbusto(30, 156, 1.1) + (leao ? D.leao(232, 190, 1.55, true) : URSO(232, 190, 1.7, true)) + g(122, 195, 1, DAVI(1.5, 'aponta')) + D.ovelha(56, 194, 1.2, true),
                 quem: T('Davi'), fala: leao ? T('Um leão pegou uma ovelha! Davi correu atrás dele e livrou a ovelha da boca do leão.') : T('Um urso pegou uma ovelha! Davi correu atrás dele e livrou a ovelha.'), ref: '1 Samuel 17:35', botao: T('Continuar') }))
                 .then(() => { vivos[ob.id] = 0; atual.tirar(ob.id); juntas++; atualizar(); c.som('pessoa'); atual.seguir(D.ovelha(0, 0, .55)); });
               return;

@@ -80,6 +80,7 @@ Princípio: **evoluir o que existe, sem reescrever**. Continua sem build, sem fr
 │   │   ├── baixar.js              "Baixar todas as atividades" (Meu progresso e professores)
 │   │   ├── jogos.js               Jogos.registrar / abrir / parar e o contexto de cada jogo
 │   │   ├── cena-busca.js          motor "encontre na cena" e diferenças
+│   │   ├── epoca.js               desenhos de época (tendas, Egito, Nínive, posições de joelhos e curvado)
 │   │   ├── painel.js              caixa de diálogo, quiz, montar, ordenar, tela final (tirados de aventura.js)
 │   │   ├── mundo.js               motor de mapa: câmera, movimento, colisão, toque/teclado, fila que segue quem joga
 │   │   ├── construir.js           motor de encaixar peças num desenho (arrastar ou tocar)

@@ -3,7 +3,7 @@
    A arca segue Gênesis 6:14-16: uma caixa comprida de madeira (300 × 50 × 30 côvados), com piche por dentro
    e por fora, três andares, uma porta do lado e uma abertura de luz embaixo do telhado. */
 Jogos.registrar('missao-noe', (() => {
-  const D = window.D;
+  const D = window.D, E = window.EPOCA, g = E.g;
   const K = 'stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"';
   /* números quase aleatórios, sempre iguais (o desenho não muda a cada vez) */
   const rnd = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -42,12 +42,10 @@ Jogos.registrar('missao-noe', (() => {
 
   /* ---------- Noé (já idoso: tinha 600 anos no dilúvio, Gênesis 7:6) e a família ---------- */
   const barba = (s) => '<g transform="scale(' + s + ')"><path d="M-8.5 -45 Q-9 -32 0 -28 Q9 -32 8.5 -45 Q4 -41 0 -41.5 Q-4 -41 -8.5 -45Z" fill="#ecebe6" stroke="#22303c" stroke-width="1.5"/></g>';
-  const NOE = (s) => D.P(0, 0, { c: '#8a6a4a', b: '#5a3a1a', m: 1, h: '#d9d4cc', k: 1, a: 'cajado', s: s || .55 }) + barba(s || .55);
-  const FAMILIA = (x, y, s) => {
-    const roupas = [['#8a6a4a', 0], ['#c57b8f', 1], ['#3f7cb3', 0], ['#d1a54a', 1], ['#6c9a4a', 0], ['#a0566a', 1], ['#7f6bb0', 0], ['#d9874a', 1]];
-    return roupas.map(([c, mulher], i) => '<g transform="translate(' + (x + i * 15 * s) + ' ' + y + ')">' +
-      (i === 0 ? NOE(s * .75) : D.P(0, 0, mulher ? { c, v: '#efe3c8', k: 1 + (i % 2), s: s * .72 } : { c, b: '#5a3a1a', k: 1 + (i % 3), s: s * .75 })) + '</g>').join('');
-  };
+  const NOE = (s, a) => D.P(0, 0, { c: '#8a6a4a', b: '#5a3a1a', m: 1, h: '#d9d4cc', k: 1, a: a || 'cajado', s: s || .55 }) + barba(s || .55);
+  /* a mulher de Noé, os três filhos (Sem, Cam e Jafé) e as mulheres deles: oito pessoas (Gênesis 7:13; 1 Pedro 3:20) */
+  const GENTE = [['#c57b8f', 1], ['#3f7cb3', 0], ['#d1a54a', 1], ['#6c9a4a', 0], ['#a0566a', 1], ['#7f6bb0', 0], ['#d9874a', 1]];
+  const PARENTE = (i, s, a, f) => { const [c, m] = GENTE[i]; return D.P(0, 0, m ? { c, b: '#efe3c8', m: 1, v: ['#efe3c8', '#e6d0a8', '#f2dcc0'][i % 3], k: 1 + i % 2, h: i ? 0 : 3, a: a || 'baixo', s, f } : { c, b: '#5a3a1a', k: 1 + (i >> 1) % 2, h: (i >> 1) % 2, d: true, a: a || 'baixo', s, f }); };
   const CHUVA = (seed) => {
     const r = rnd(seed); let s = '<g class="jg-chuva" stroke="#cfe4f5" stroke-width="1.4" stroke-linecap="round" opacity=".75">';
     for (let i = 0; i < 70; i++) { const x = r() * 340 - 10, y = r() * 220 - 20; s += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' l-4 12"/>'; }
@@ -68,12 +66,12 @@ Jogos.registrar('missao-noe', (() => {
     const nv = c.nivel();
     /* animais: casal de cada espécie, onde estão no mapa */
     const BICHOS = [
-      [(x, y, f, fem) => fem ? leoa(x, y, .45, f) : D.leao(x, y, .45, f), 160, 470],
-      [(x, y, f, fem) => fem ? D.ovelha(x, y, .6, f) : carneiro(x, y, .6, f), 300, 120],
-      [(x, y, f) => D.elefante(x, y, .4, f), 820, 180],
-      [(x, y, f) => D.girafa(x, y, .38, f), 640, 500],
-      [(x, y, f) => D.camelo(x, y, .42, f), 90, 230],
-      [(x, y, f) => D.jumento(x, y, .5, f), 450, 520]
+      [(x, y, f, fem) => fem ? leoa(x, y, .55, f) : D.leao(x, y, .55, f), 160, 470],
+      [(x, y, f, fem) => fem ? D.ovelha(x, y, .75, f) : carneiro(x, y, .75, f), 300, 120],
+      [(x, y, f) => D.elefante(x, y, .55, f), 820, 180],
+      [(x, y, f) => D.girafa(x, y, .5, f), 640, 500],
+      [(x, y, f) => E.camelo(x, y, .46, f, false), 90, 230],
+      [(x, y, f) => D.jumento(x, y, .62, f), 450, 520]
     ];
     const COMIDA = [[260, 330], [880, 360], [700, 90]];
     const bichos = BICHOS.slice(0, nv === 0 ? 4 : 6), comida = COMIDA.slice(0, nv === 0 ? 2 : 3);
@@ -82,7 +80,8 @@ Jogos.registrar('missao-noe', (() => {
     let erros = 0;
 
     (async () => {
-      await Painel.conversa(el, { arte: CEU + arca(150, 168, .8) + '<g transform="translate(296 186)">' + NOE(.62) + '</g>', titulo: T('A missão de Noé'), quem: T('Deus'),
+      await Painel.conversa(el, { arte: D.ceu('day') + D.nuvem(40, 36, .9) + D.nuvem(244, 28, .8) + D.morros(118, '#a9d692', '#86bb6c') + D.arvore(26, 150, 1.05) + D.arvore(296, 146, 1) + D.chao(150, '#8cc56b') + E.luz(128, .32) + g(214, 180, 1, PARENTE(0, 1.15)) + g(248, 176, 1, PARENTE(1, 1.15)) + g(282, 182, 1, PARENTE(2, 1.12)) +
+          toras(40, 186, 1.5) + E.ajoelhado(128, 194, 1.6, '#8a6a4a', NOE(1, 'ora')), titulo: T('A missão de Noé'), quem: T('Deus'),
         fala: T('Faça uma arca de madeira. Entre nela com a sua família e leve um casal de cada animal.'), ref: 'Gênesis 6:14', botao: T('Construir a arca') });
       if (!c.vivo()) return;
       /* 1. construir a arca */
@@ -98,7 +97,7 @@ Jogos.registrar('missao-noe', (() => {
       });
       if (!c.vivo()) return;
       if (window.Progresso) Progresso.marcar('arca-construida');
-      await Painel.conversa(el, { arte: CEU + arca(150, 168, .8) + '<g transform="translate(296 186)">' + NOE(.62) + '</g>', titulo: T('A arca está pronta!'),
+      await Painel.conversa(el, { arte: CEU + arca(158, 158, 1.02) + g(196, 184, 1, PARENTE(1, 1.02, 'cima')) + g(228, 188, 1, PARENTE(2, 1.02)) + g(110, 184, 1, PARENTE(0, 1.05)) + g(262, 184, 1, PARENTE(3, 1.02, 'cima')) + g(292, 190, 1, PARENTE(4, 1.02)) + g(150, 196, 1, NOE(1.3)) + D.ovelha(56, 190, 1) + D.jumento(24, 172, .6), titulo: T('A arca está pronta!'),
         fala: T('Agora ande pelo mapa e leve para a arca um casal de cada animal e comida para todos.'), ref: 'Gênesis 6:19', botao: T('Buscar os animais') });
       if (!c.vivo()) return;
       mapa();
@@ -132,7 +131,7 @@ Jogos.registrar('missao-noe', (() => {
         '<path d="M' + (PORTA.x - 6) + ' ' + (A.y - 3) + ' L' + (PORTA.x - 9) + ' ' + (A.y + 26) + ' H' + (PORTA.x + 9) + ' L' + (PORTA.x + 6) + ' ' + (A.y - 3) + 'Z" fill="#a87444" ' + K + ' stroke-width="1.5"/>' +
         '<path d="M' + (PORTA.x - 8) + ' ' + (A.y + 6) + ' h16 M' + (PORTA.x - 8.5) + ' ' + (A.y + 14) + ' h17 M' + (PORTA.x - 9) + ' ' + (A.y + 22) + ' h18" stroke="#6e4524" stroke-width="1.2"/>';
       const objs = [];
-      bichos.forEach((b, i) => objs.push({ id: 'b' + i, x: b[1], y: b[2], raio: 30, svg: b[0](-14, 0, false, false) + b[0](14, 2, true, true) }));
+      bichos.forEach((b, i) => objs.push({ id: 'b' + i, x: b[1], y: b[2], raio: 30, svg: b[0](-19, 0, false, false) + b[0](19, 3, true, true) }));
       comida.forEach((f, i) => objs.push({ id: 'c' + i, x: f[0], y: f[1], raio: 22, svg: '<circle r="20" fill="#fff" opacity=".3" class="mu-brilho"/>' + D.cesto(0, 6, .55, true) }));
       objs.push({ id: 'arca', x: PORTA.x, y: A.y + 30, raio: 26, svg: '' });
       const pegos = new Set();
@@ -175,15 +174,18 @@ Jogos.registrar('missao-noe', (() => {
       if (atual) atual.parar();
       if (!c.vivo()) return;
       if (window.Progresso) { Progresso.marcar('animais-na-arca'); Progresso.lugar('Monte Ararate'); Progresso.personagem('noe'); }
-      await Painel.conversa(el, { arte: D.ceu('storm') + CHUVA(3) + D.mar(130, '#2c5f8f') + ONDAS(140, '#9cc3e0') + '<g class="jg-boia">' + arca(160, 150, .85) + '</g>' + D.nuvem(70, 34, 1.1) + D.nuvem(240, 44, 1.2) + CHUVA(11),
+      await Painel.conversa(el, { arte: D.ceu('storm') + CHUVA(3) + D.mar(130, '#2c5f8f') + ONDAS(140, '#9cc3e0') + '<g class="jg-boia">' + arca(160, 158, 1) + '</g>' + D.nuvemEscura(16, 40, 1.5) + D.nuvemEscura(118, 28, 1.4) + D.nuvemEscura(222, 42, 1.6) + '<path d="M300 46 l-12 22 h10 l-9 24" stroke="#ffe08a" stroke-width="3.4" fill="none"/><path d="M-10 176 q24 -20 52 -4 t56 0 t56 0 t56 0 t56 0 t60 0 V200 H-10Z" fill="#24527e" ' + K + '/><path d="M10 176 q14 -10 28 -2 M122 174 q14 -10 28 -2 M234 174 q14 -10 28 -2" stroke="#d8eefa" stroke-width="3" fill="none" stroke-linecap="round"/>' + CHUVA(11),
         titulo: T('A chuva'), fala: T('O Senhor fechou a porta da arca. Choveu quarenta dias e quarenta noites, e a arca flutuou sobre as águas.'), ref: 'Gênesis 7:12', botao: T('Continuar') });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: D.ceu('day') + D.morros(132, '#8fae7a', '#6f9460') + D.mar(136, '#3a86c0') + ONDAS(148, '#bfe0f5') + '<g class="jg-boia">' + arca(140, 156, .8) + '</g>' + D.pomba(250, 58, .9) + OLIVA(250 + 26 * .9, 58 - 1, 1.1),
+      await Painel.conversa(el, { arte: D.ceu('day') + D.morros(132, '#8fae7a', '#6f9460') + D.mar(136, '#3a86c0') + ONDAS(148, '#bfe0f5') + '<g class="jg-boia">' + g(150, 120, 1, NOE(1.05, 'aponta')) + '<path d="M124 106 h52 v14 h-52Z" fill="#a87444" ' + K + '/>' + arca(150, 162, .95) + '</g>' + D.pomba(240, 52, 1.25) + OLIVA(240 + 26 * 1.25, 51, 1.5),
         titulo: T('A pomba'), fala: T('Noé soltou uma pomba. Ela voltou com uma folha nova de oliveira no bico: as águas estavam baixando!'), ref: 'Gênesis 8:11', botao: T('Continuar') });
       if (!c.vivo()) return;
       c.final({ estrelas: erros === 0 ? 3 : erros <= 3 ? 2 : 1,
         arte: D.ceu('day') + D.arcoiris(160, 200, 150) + '<path d="M-10 200 L70 110 L120 140 L170 92 L250 150 L330 120 V200Z" fill="#8f9c7a" ' + K + '/><path d="M150 108 L170 92 L190 108 Q170 104 150 108Z" fill="#fff" opacity=".8"/>' +
-          arca(170, 112, .38) + D.chao(170, '#8cc56b') + FAMILIA(36, 192, 1) + D.ovelha(196, 192, .5) + D.leao(240, 194, .4) + D.pomba(286, 120, .5),
+          arca(170, 112, .38) + D.chao(158, '#8cc56b') +
+          /* o altar que Noé fez ao Senhor (8:20) */
+          '<g transform="translate(262 172)"><path d="M-24 0 V-12 H-20 V-22 H20 V-12 H24 V0Z" fill="#a39885" ' + K + '/><path d="M-20 -12 H20 M-8 -22 V-12 M8 -12 V0 M-10 -12 V0" stroke="#22303c" stroke-width="1.5"/>' + D.fogo(0, -21, .7) + '<path d="M-2 -48 q-8 -10 0 -20 q8 -10 0 -20" stroke="#e8edf2" stroke-width="5" fill="none" opacity=".8" stroke-linecap="round"/></g>' +
+          [[26, 176, 0], [58, 172, 1], [186, 172, 3], [218, 178, 4], [92, 178, 2], [152, 176, 5]].map(([x, y, i], n) => g(x, y, 1, PARENTE(i, 1.05, n % 2 ? 'cima' : 'baixo'))).join('') + g(182, 198, 1, PARENTE(6, 1.1)) + g(122, 198, 1, NOE(1.4, 'cima')) + D.ovelha(38, 196, .9) + D.leao(256, 197, .7) + D.pomba(290, 100, .7),
         titulo: T('Missão cumprida!'), texto: T('A arca parou nos montes de Ararate. Noé saiu com a família e os animais, e Deus pôs o arco-íris no céu como sinal da sua promessa.'),
         verso: T('Porei o meu arco nas nuvens, como sinal da aliança entre mim e a terra.'), ref: 'Gênesis 9:13', deNovo: () => iniciar(el, c) });
     }
