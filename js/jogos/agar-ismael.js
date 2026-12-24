@@ -98,7 +98,7 @@ Jogos.registrar('agar-ismael', (() => {
       erros += await Painel.ligar(el, { arte: ACAMPAMENTO('gold') + E.tenda(160, 150, 1.1) + g(46, 194, 1, ISMAEL(1.4)) + g(112, 194, 1, AGAR(1.5, 'segura')) + g(206, 194, 1, ABRAAO(1.5)) + g(270, 194, 1, SARA(1.45, 'segura', false, R.bebe())),
         sub: T('Nomes com história'), titulo: T('O que cada nome lembra?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('agar'); Progresso.personagem('abraao'); }
+      if (window.Progresso) { Progresso.personagem('agar'); Progresso.personagem('abraao'); Progresso.lugar('Berseba'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: DESERTO('gold', false) + D.raios(160, 80, '#fff', .3) + POCO(160, 190, 1.25) + g(82, 195, 1, AGAR(1.8, 'cima')) + g(240, 195, 1, ISMAEL(1.55, 'cima')) + GIESTA(296, 160, .7),
         titulo: T('Deus vê você!'), texto: T('Agar era estrangeira, serva e estava sozinha, mas Deus sabia o nome dela, viu as lágrimas e mostrou a água. Ele também vê e ouve você, em qualquer lugar.'),
         verso: T('Tu és o Deus que me vê.'), ref: 'Gênesis 16:13', deNovo: () => iniciar(el, c) });

@@ -109,7 +109,7 @@ Jogos.registrar('sunamita', (() => {
       erros += await Painel.ligar(el, { arte: CAMPO() + D.sol(160, 34, 14) + g(46, 194, 1, GEAZI(1.45)) + g(120, 194, 1, MAE(1.5, 'segura')) + g(184, 194, 1, MENINO(1.15)) + g(258, 194, 1, ELISEU(1.55, 'aponta', true)),
         sub: T('Cada um na história'), titulo: T('Quem foi quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('sunamita'); Progresso.personagem('eliseu'); }
+      if (window.Progresso) { Progresso.personagem('sunamita'); Progresso.personagem('eliseu'); Progresso.lugar('Suném'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: CASA('gold') + D.raios(230, 70, '#fff', .28) + g(196, 195, 1, MAE(1.7, 'cima')) + g(238, 195, 1, MENINO(1.25, 'cima')) + g(286, 195, 1, ELISEU(1.55, 'abertos', true)),
         titulo: T('Uma casa de portas abertas'), texto: T('A sunamita repartiu o que tinha com o servo de Deus e, no dia mais difícil, correu para pedir ajuda. Deus viu a bondade dela e encheu aquela casa de vida.'),
         verso: T('Não se esqueçam de receber bem as pessoas em casa.'), ref: 'Hebreus 13:2', deNovo: () => iniciar(el, c) });

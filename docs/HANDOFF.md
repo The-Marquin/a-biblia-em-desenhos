@@ -4,12 +4,16 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (24/12/2026)
 
-- **Versão no ar:** 119. Saiu a Parte 3 da **Fase 15** (plano no ROADMAP): `zacarias.js`, `tome.js` e `porta-templo.js`, cada um com cena (`a: 52`), capa e conquista. São 96 cenas e 133 atividades.
-  - Já guardam os personagens `zacarias-isabel`, `tome` e `homem-da-porta` (mais `joao-batista` e `pedro`, que já existem); os três novos entram no álbum só na Parte 4.
+- **Versão no ar:** 120. Saiu a Parte 4 e **a Fase 15 terminou**. A próxima fase é decisão do dono.
+  - Jornada: 65 capítulos. Álbum: 64 personagens (`ALBUM_AT = 34`). Passaporte: 37 lugares (Berseba e Suném são novos). Trilhas: 15. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
+  - Certificado da Jornada: os selos são imagens (`selo()`, em `jornada.js`). Com mais de uns 45 emojis em texto, o Edge trava ao gerar a impressão. Não pôr dezenas de emojis em texto numa folha impressa.
+  - Passo novo numa trilha antiga: `passoNovo()`, em `trilhas.js`, conta o passo como feito para quem já tinha completado a trilha.
+  - Dependem do dono: testar num celular de verdade e publicar a extensão.
+- Na v119 saiu a Parte 3 da Fase 15: `zacarias.js`, `tome.js` e `porta-templo.js`, cada um com cena (`a: 52`), capa e conquista. São 96 cenas e 133 atividades.
+  - Já guardam os personagens `zacarias-isabel`, `tome` e `homem-da-porta` (mais `joao-batista` e `pedro`, que já existem).
   - Em `zacarias.js`, o nome na tábua vem de `T('João')`: são quatro letras em pt, en, es e fr. Numa língua nova, conferir se ele cabe na tábua.
-  - Próximo: Parte 4, v120 (seis histórias na Jornada, álbum, mapa, passaporte, "Trilha da coragem" e revisão geral).
 - Na v118 saiu a Parte 2 da Fase 15: `agar-ismael.js`, `sunamita.js` e `josafa.js`, cada um com cena (`a: 52`), capa e conquista. São 93 cenas e 130 atividades.
-  - Os três usam `EPOCA` e `REINOS`. Já guardam os personagens `agar`, `sunamita` e `josafa`, que entram no álbum só na Parte 4.
+  - Os três usam `EPOCA` e `REINOS`. Já guardam os personagens `agar`, `sunamita` e `josafa`.
   - Em `historia.js` e `capas.js`, `ROUPA(x, y, s, o, mais)` desenha a pessoa com a barra bordada (`BAR`), e `PECA` põe um desenho pronto (`POCO`, `GIESTA`, `TEMPLO_S`, `CAMA_M`, `LIRA`, `HARPA`).
   - `sem-traducao.js` corta os textos em 120 letras na tela: ao copiar dali para o `ui_extras.py`, pegar o texto inteiro no jogo.
 - Na v117 saiu a Parte 1 da Fase 15.

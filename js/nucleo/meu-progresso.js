@@ -11,7 +11,8 @@ var LUGARES = [
   ['Monte Tabor', 'Juízes 4:6'], ['Sicar', 'João 4:5'], ['Betânia', 'João 11:1'], ['Emaús', 'Lucas 24:13'],
   ['Babel', 'Gênesis 11:9'], ['Caná', 'João 2:1'], ['Cafarnaum', 'Marcos 2:1'], ['Filipos', 'Atos 16:25'],
   ['Siquém', '1 Reis 12:1'], ['Jope', 'Atos 9:36'], ['Cesareia', 'Atos 10:1'],
-  ['Hebrom', 'Números 13:22'], ['Samaria', 'Lucas 17:11']
+  ['Hebrom', 'Números 13:22'], ['Samaria', 'Lucas 17:11'],
+  ['Berseba', 'Gênesis 21:14'], ['Suném', '2 Reis 4:8']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -189,7 +190,25 @@ var FICHAS = [
     ensino: 'Depois de receber algo bom, vale a pena voltar e dizer obrigado a Deus.' },
   { id: 'bartimeu', nome: 'Bartimeu', p: { c: '#b08a5a', b: '#6b4423', k: 2, h: 1, d: true }, resumo: 'Homem cego que pedia ajuda sentado à beira da estrada de Jericó, filho de Timeu.',
     fatos: ['Gritou por Jesus, mesmo quando mandaram que se calasse', 'Deixou a capa para trás e foi depressa até ele', 'Voltou a ver e seguiu Jesus pelo caminho'], refs: 'Marcos 10:46-52',
-    ensino: 'Jesus ouve quem o chama, mesmo no meio do barulho.' }
+    ensino: 'Jesus ouve quem o chama, mesmo no meio do barulho.' },
+  { id: 'agar', nome: 'Agar', p: { c: '#b5533c', b: '#e3b23c', m: 1, v: '#f1ead6', k: 2, h: 0 }, resumo: 'Serva egípcia na casa de Abraão e mãe de Ismael. Duas vezes, Deus cuidou dela no deserto.',
+    fatos: ['Chamou Deus de “o Deus que me vê”', 'Encontrou um poço quando a água tinha acabado', 'Viu Ismael crescer, porque Deus estava com ele'], refs: 'Gênesis 16 · Gênesis 21:8-21',
+    ensino: 'Deus vê cada um de nós, mesmo longe de casa.' },
+  { id: 'josafa', nome: 'Josafá', p: { c: '#5a4a9a', b: '#e3b23c', k: 1, h: 0, d: true, r: 1 }, resumo: 'Rei de Judá que buscou a Deus de todo o coração.',
+    fatos: ['Mandou ensinar a Lei de Deus nas cidades de Judá', 'Chamou o povo para jejuar e orar quando teve medo', 'Pôs cantores na frente do exército'], refs: '2 Crônicas 17:3-9 · 2 Crônicas 20:1-30',
+    ensino: 'Quando não sabemos o que fazer, podemos olhar para Deus.' },
+  { id: 'sunamita', nome: 'A sunamita', p: { c: '#a8486a', b: '#f0d9a4', m: 1, v: '#f6ead0', k: 1, h: 0 }, resumo: 'Mulher rica e bondosa da cidade de Suném, que recebia o profeta Eliseu em casa.',
+    fatos: ['Preparou um quarto no terraço para Eliseu', 'Viajou até o monte Carmelo para pedir ajuda', 'Viu o filho voltar a viver'], refs: '2 Reis 4:8-37 · 2 Reis 8:1-6',
+    ensino: 'Abrir a porta para alguém é um jeito de servir a Deus.' },
+  { id: 'zacarias-isabel', nome: 'Zacarias e Isabel', p: { c: '#fbf8ee', b: '#8a3f7a', d: '#e8e4da', k: 1, h: 3, u: '#ffffff' }, p2: { c: '#5f7f9a', b: '#d9b56a', m: 1, v: '#efe6d2', k: 1, h: 3, f: true }, resumo: 'Casal já idoso que obedecia a Deus. Eles foram os pais de João Batista.',
+    fatos: ['O anjo Gabriel disse a Zacarias que a oração dele tinha sido ouvida', 'Isabel ficou cheia do Espírito Santo quando Maria a visitou', 'Zacarias escreveu numa tábua: “O nome dele é João”'], refs: 'Lucas 1:5-25 · Lucas 1:39-45 · Lucas 1:57-80',
+    ensino: 'Deus ouve as orações, mesmo quando a resposta demora.' },
+  { id: 'tome', nome: 'Tomé', p: { c: '#4f8a6a', b: '#d9b56a', k: 1, h: 0, d: true }, resumo: 'Um dos doze apóstolos, também chamado Dídimo, que quer dizer gêmeo.',
+    fatos: ['Quis ir com Jesus, mesmo com perigo no caminho', 'Só acreditou quando viu Jesus ressuscitado', 'Disse a Jesus: “Senhor meu e Deus meu!”'], refs: 'João 11:16 · João 20:24-29 · João 21:1-14',
+    ensino: 'Podemos contar as nossas dúvidas a Jesus.' },
+  { id: 'homem-da-porta', nome: 'O homem na porta do templo', p: { c: '#a08a5a', b: '#6b4423', k: 2, h: 0, d: true }, resumo: 'Ele nunca tinha andado e pedia ajuda todos os dias na porta do templo chamada Formosa.',
+    fatos: ['Tinha mais de quarenta anos', 'Pedro o segurou pela mão, e ele ficou de pé em nome de Jesus', 'Entrou no templo andando, saltando e louvando a Deus'], refs: 'Atos 3:1-16 · Atos 4:22',
+    ensino: 'O nome de Jesus vale mais do que ouro e prata.' }
 ];
 
 var MeuProgresso = (function () {

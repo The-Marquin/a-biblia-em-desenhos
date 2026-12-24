@@ -1863,8 +1863,8 @@ Object.assign(TRAD.en, {
   "Complete a aventura Deixem vir as crianças.": "Complete the adventure Let the children come.",
   "Ele vem!": "He is coming!",
   "Complete a aventura Jesus vai voltar.": "Complete the adventure Jesus will come back.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship, prayer, hope, serving, gratitude and a trail for little ones: activities from the site in sequence, with progress and a certificate.",
-  "Complete as 14 Trilhas por tema.": "Complete the 14 themed trails.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão, coragem e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship, prayer, hope, serving, gratitude, courage and a trail for little ones: activities from the site in sequence, with progress and a certificate.",
+  "Complete as 15 Trilhas por tema.": "Complete the 15 themed trails.",
   "Aula sem internet": "Lessons without internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "Teaching somewhere without internet? Get ready beforehand, on Wi-Fi: the button saves the site, the Bible and all the activities on this device. It is about 3 MB. YouTube videos only play with internet.",
   "Baixando: {n} de {t}": "Downloading: {n} of {t}",
@@ -1994,6 +1994,7 @@ Object.assign(TRAD.en, {
   "mas os nossos olhos": "but our eyes",
   "Josafá": "Jehoshaphat",
   "Eliseu e a sunamita": "Elisha and the Shunammite woman",
+  "A sunamita": "The Shunammite woman",
   "Siga as pegadas de Agar até a fonte, ouça a promessa do anjo e ache o poço que salvou Ismael. Conheça o Deus que vê cada pessoa.": "Follow Hagar’s footprints to the spring, hear the angel’s promise and find the well that saved Ishmael. Meet the God who sees each person.",
   "Arrume um quarto para o profeta, suba com a mãe ao monte Carmelo e conte os sete espirros do menino que Deus devolveu à vida.": "Set up a room for the prophet, go up Mount Carmel with the mother and count the seven sneezes of the boy God brought back to life.",
   "Chame as cidades de Judá para orar, monte a oração do rei e ponha o coral na frente do exército. A batalha era de Deus.": "Call the cities of Judah to pray, put together the king’s prayer and place the choir in front of the army. The battle was God’s.",
@@ -2022,7 +2023,8 @@ Object.assign(TRAD.en, {
   "Pulo de alegria": "Jump for joy",
   "Complete a aventura de Zacarias e Isabel.": "Complete the adventure of Zechariah and Elizabeth.",
   "Complete a aventura de Tomé e a refeição na praia.": "Complete the adventure of Thomas and breakfast on the beach.",
-  "Complete a aventura do homem na porta do templo.": "Complete the adventure of the man at the temple gate."
+  "Complete a aventura do homem na porta do templo.": "Complete the adventure of the man at the temple gate.",
+  "Suném": "Shunem"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Official site address: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

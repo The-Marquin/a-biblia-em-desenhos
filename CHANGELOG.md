@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 120 — 24/12/2026
+
+Fase 15, parte 4: as histórias novas em toda parte. **A Fase 15 está completa.**
+
+- **A Grande Jornada Bíblica** agora tem 65 capítulos (eram 59), com Agar e Ismael, o rei Josafá, a sunamita, Zacarias e Isabel, Tomé e o homem na porta do templo.
+- **Álbum** com os mesmos seis personagens novos (64 no total).
+- **Passaporte e mapa** com Berseba e Suném (37 lugares). Os nomes "Galileia" e "Rio Tigre" saíram de cima de outros nomes.
+- **Trilha da coragem** (Josué 1:9), a 15ª trilha, com certificado.
+- **Trilha da Páscoa** com Tomé e a refeição na praia. Quem já tinha completado a trilha continua com o certificado.
+- Corrigido: imprimir o certificado da Jornada podia travar o navegador, por causa da quantidade de selos.
+- Revisão geral das 133 atividades nos quatro idiomas e sem internet.
+
 ## 119 — 24/12/2026
 
 Fase 15, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **96 cenas** e **133 atividades**.

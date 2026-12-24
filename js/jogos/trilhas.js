@@ -20,6 +20,7 @@ Jogos.registrar('trilhas', (() => {
       passos: [
         ['ressurreicao', 'Viva a última semana de Jesus: a entrada em Jerusalém, a ceia, a cruz e a manhã em que ele ressuscitou.'],
         ['jerusalem', 'Encontre os objetos da última semana de Jesus: os ramos da entrada, o cálice da ceia e os panos do túmulo vazio.'],
+        ['tome', 'Tomé queria ver para crer. Encontre Jesus ressuscitado com ele e com os amigos na praia.'],
         ['simbolos', 'Descubra o que querem dizer os símbolos da Bíblia, como o cordeiro, o pão e o cálice.'],
         ['cenario', 'Monte a cena do desafio “O túmulo vazio”.', { cena: 'tumulo' }],
         ['colorir', 'Pinte o desenho “Ele ressuscitou!” e salve ou imprima.'],
@@ -126,7 +127,16 @@ Jogos.registrar('trilhas', (() => {
         ['simeao-ana', 'A profetisa Ana viu o menino Jesus e logo deu graças a Deus.'],
         ['paes-peixes', 'Antes de repartir o pão, Jesus agradeceu ao Pai. Ajude a servir a multidão.'],
         ['dez-leprosos', 'Dez homens foram curados, e um voltou para agradecer. Volte com ele até Jesus.'],
-        ['diario', 'Escreva no seu diário três coisas boas que Deus deu a você.']] }
+        ['diario', 'Escreva no seu diário três coisas boas que Deus deu a você.']] },
+    { id: 'coragem', t: 'Trilha da coragem', ic: '🦁', ref: 'Josué 1:9', verso: 'Seja forte e corajoso, porque o Senhor, o seu Deus, estará com você.',
+      x: 'Gente que teve medo e confiou em Deus: diante de gigantes, de um rei e das ondas do mar.',
+      passos: [
+        ['doze-espias', 'Dez espias voltaram com medo dos gigantes. Descubra por que Josué e Calebe tiveram coragem.'],
+        ['davi', 'Davi era só um rapaz, mas enfrentou Golias confiando no nome do Senhor.'],
+        ['josafa', 'O rei Josafá teve medo e orou. Ponha o coral na frente do exército com ele.'],
+        ['ester', 'Ester arriscou a vida para falar com o rei. Ajude-a a salvar o seu povo.'],
+        ['sobre-aguas', 'No meio do mar, Jesus disse: “Coragem! Sou eu. Não tenham medo!” Vá até ele com Pedro.'],
+        ['cartoes', 'Faça um cartão com Josué 1:9 para alguém que está com medo.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 
@@ -138,7 +148,9 @@ Jogos.registrar('trilhas', (() => {
     const nomeJogo = (id) => { const j = CATALOGO.find((x) => x.id === id); return j ? T(j.nome) : id; };
     const vezes = (id) => { const j = P && P.jogo(id); return j ? j.vezes : 0; };
     const provas = () => { const a = c.guarda.ler('aventura', null); return (a && a.feitas) || []; };
-    const feitoPasso = (tr, p) => p[2] && p[2].av ? p[2].av.every((x) => provas().indexOf(x) >= 0) : !!est.b[tr.id] && vezes(p[0]) > (est.b[tr.id][p[0]] || 0);
+    /* passo que entrou na trilha depois que a pessoa já a tinha completado: conta como feito, para o certificado continuar */
+    const passoNovo = (tr, p) => !!est.ok[tr.id] && !!est.b[tr.id] && est.b[tr.id][p[0]] === undefined;
+    const feitoPasso = (tr, p) => passoNovo(tr, p) || (p[2] && p[2].av ? p[2].av.every((x) => provas().indexOf(x) >= 0) : !!est.b[tr.id] && vezes(p[0]) > (est.b[tr.id][p[0]] || 0));
     const quantos = (tr) => tr.passos.filter((p) => feitoPasso(tr, p)).length;
     const comecar = (tr) => { const b = {}; tr.passos.forEach((p) => { b[p[0]] = vezes(p[0]); }); est.b[tr.id] = b; };
     const epoca = window.epocaTrilha ? epocaTrilha() : '';

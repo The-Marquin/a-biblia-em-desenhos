@@ -1863,8 +1863,8 @@ Object.assign(TRAD.es, {
   "Complete a aventura Deixem vir as crianças.": "Completa la aventura Dejen venir a los niños.",
   "Ele vem!": "¡Él viene!",
   "Complete a aventura Jesus vai voltar.": "Completa la aventura Jesús va a volver.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Navidad, Pascua, Pentecostés, Creación, vida de Jesús, héroes de la fe, perdón, misiones, amistad, oración, esperanza, servicio, gratitud y una ruta para los pequeños: actividades del sitio en secuencia, con progreso y certificado.",
-  "Complete as 14 Trilhas por tema.": "Completa las 14 rutas por tema.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão, coragem e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Navidad, Pascua, Pentecostés, Creación, vida de Jesús, héroes de la fe, perdón, misiones, amistad, oración, esperanza, servicio, gratitud, valentía y una ruta para los pequeños: actividades del sitio en secuencia, con progreso y certificado.",
+  "Complete as 15 Trilhas por tema.": "Completa las 15 rutas por tema.",
   "Aula sem internet": "Clase sin internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "¿Vas a dar clase en un lugar sin internet? Prepárate antes, con wifi: el botón guarda en este dispositivo el sitio, la Biblia y todas las actividades. Son unos 3 MB. Los videos de YouTube solo se ven con internet.",
   "Baixando: {n} de {t}": "Descargando: {n} de {t}",
@@ -1994,6 +1994,7 @@ Object.assign(TRAD.es, {
   "mas os nossos olhos": "pero nuestros ojos",
   "Josafá": "Josafat",
   "Eliseu e a sunamita": "Eliseo y la sunamita",
+  "A sunamita": "La sunamita",
   "Siga as pegadas de Agar até a fonte, ouça a promessa do anjo e ache o poço que salvou Ismael. Conheça o Deus que vê cada pessoa.": "Sigue las huellas de Agar hasta la fuente, oye la promesa del ángel y encuentra el pozo que salvó a Ismael. Conoce al Dios que ve a cada persona.",
   "Arrume um quarto para o profeta, suba com a mãe ao monte Carmelo e conte os sete espirros do menino que Deus devolveu à vida.": "Arregla un cuarto para el profeta, sube con la madre al monte Carmelo y cuenta los siete estornudos del niño que Dios devolvió a la vida.",
   "Chame as cidades de Judá para orar, monte a oração do rei e ponha o coral na frente do exército. A batalha era de Deus.": "Llama a las ciudades de Judá a orar, arma la oración del rey y pon el coro delante del ejército. La batalla era de Dios.",
@@ -2022,7 +2023,8 @@ Object.assign(TRAD.es, {
   "Pulo de alegria": "Salto de alegría",
   "Complete a aventura de Zacarias e Isabel.": "Completa la aventura de Zacarías y Elisabet.",
   "Complete a aventura de Tomé e a refeição na praia.": "Completa la aventura de Tomás y el desayuno en la playa.",
-  "Complete a aventura do homem na porta do templo.": "Completa la aventura del hombre a la puerta del templo."
+  "Complete a aventura do homem na porta do templo.": "Completa la aventura del hombre a la puerta del templo.",
+  "Suném": "Sunem"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Dirección oficial del sitio: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

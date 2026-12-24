@@ -16,6 +16,8 @@
       q: [['O que Deus pediu que Abraão olhasse para entender a promessa?', 'As estrelas do céu', 'Os peixes do mar', 'As árvores do campo'],
         ['Como se chamava o filho que Deus deu a Abraão e Sara?', 'Isaque', 'Moisés', 'Davi'],
         ['No monte, o que Deus deu a Abraão para o sacrifício, no lugar de Isaque?', 'Um carneiro', 'Um leão', 'Uma pomba']] },
+    { id: 'agar-ismael', pers: 'agar', t: 'Agar e Ismael', ic: '🏜️', jogos: ['agar-ismael'], cena: 'Agar no deserto', ref: 'Gênesis 16:13', lugar: 'Berseba',
+      x: 'Agar ficou sozinha no deserto, e Deus a chamou pelo nome. Quando a água acabou, ele ouviu a voz de Ismael e mostrou um poço.' },
     { id: 'isaque-rebeca', pers: 'rebeca', t: 'Isaque e Rebeca', ic: '🐪', jogos: ['isaque-rebeca'], cena: 'Isaque e Rebeca', ref: 'Gênesis 24:27', lugar: 'Harã',
       x: 'O servo de Abraão orou junto a um poço, e Rebeca chegou com o cântaro. Deus guiou o caminho até ela e Isaque se encontrarem.' },
     { id: 'jaco', pers: 'jaco', t: 'Jacó e a escada de Betel', ic: '🪜', jogos: ['jaco'], cena: 'A escada de Jacó', ref: 'Gênesis 28:15', lugar: 'Betel',
@@ -58,8 +60,12 @@
       q: [['Onde Elias desafiou os profetas de Baal?', 'No monte Carmelo', 'No mar Vermelho', 'Em Belém'],
         ['Como Deus respondeu à oração de Elias?', 'Mandou fogo do céu', 'Mandou um terremoto', 'Ficou em silêncio'],
         ['Como Elias foi levado ao céu?', 'Num redemoinho, com um carro de fogo', 'Num barco', 'Num camelo']] },
+    { id: 'josafa', pers: 'josafa', t: 'O rei Josafá e o coral', ic: '🎼', jogos: ['josafa'], cena: 'O rei Josafá e o coral', ref: '2 Crônicas 20:12', lugar: 'Jerusalém',
+      x: 'Três povos vinham atacar Judá, e o rei Josafá chamou todos para orar. Um coral foi na frente do exército, louvando a Deus.' },
     { id: 'azeite', pers: 'eliseu', t: 'O azeite da viúva', ic: '🪔', jogos: ['azeite'], cena: 'O azeite da viúva', ref: '2 Reis 4:6',
       x: 'Uma viúva não tinha como pagar uma dívida e pediu ajuda ao profeta Eliseu. Deus fez o pouco azeite dela encher todas as vasilhas.' },
+    { id: 'sunamita', pers: 'sunamita', t: 'Eliseu e a sunamita', ic: '🚪', jogos: ['sunamita'], cena: 'Eliseu e a sunamita', ref: '2 Reis 4:10', lugar: 'Suném',
+      x: 'Uma mulher de Suném preparou um quarto para o profeta Eliseu. No dia mais triste dela, Deus devolveu a vida ao seu filho.' },
     { id: 'naama', pers: 'naama', t: 'Naamã e Eliseu', ic: '💧', jogos: ['naama'], cena: 'Naamã no rio Jordão', ref: '2 Reis 5:14', lugar: 'Rio Jordão',
       x: 'Eliseu continuou o trabalho de Elias. Por meio dele, Deus curou Naamã, um comandante da Síria, no rio Jordão.' },
     { id: 'jonas', pers: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
@@ -82,6 +88,8 @@
       q: [['Quem criou Ester como filha?', 'O seu primo Mardoqueu', 'O rei', 'Daniel'],
         ['O que Ester fez antes de falar com o rei?', 'Jejuou e pediu que o povo jejuasse', 'Fugiu da cidade', 'Fez uma festa'],
         ['Ester arriscou a vida para salvar quem?', 'O seu povo', 'Só a si mesma', 'Os soldados do rei']] },
+    { id: 'zacarias', pers: 'zacarias-isabel', t: 'Zacarias e Isabel', ic: '📝', jogos: ['zacarias'], cena: 'Zacarias e Isabel', ref: 'Lucas 1:13', lugar: 'Jerusalém',
+      x: 'Zacarias e Isabel já eram idosos e não tinham filhos. Deus ouviu a oração deles e lhes deu João, que ia preparar o caminho do Senhor.' },
     { id: 'maria-gabriel', pers: 'maria', t: 'Maria e o anjo Gabriel', ic: '👼', jogos: ['maria-gabriel'], cena: 'O anjo visita Maria', ref: 'Lucas 1:38', lugar: 'Nazaré',
       x: 'O anjo Gabriel contou a Maria, em Nazaré, que ela seria a mãe do Filho de Deus. Ela creu e obedeceu.' },
     { id: 'jesus', t: 'Jesus, o Salvador', ic: '⭐', jogos: ['aventura'], cena: 'Nasce Jesus', ref: 'Lucas 2:11', lugar: 'Belém',
@@ -129,8 +137,12 @@
         ['O que as mulheres encontraram no túmulo?', 'O túmulo vazio e um anjo', 'Uma porta trancada', 'Uma grande festa']] },
     { id: 'emaus', pers: 'cleopas', t: 'O caminho de Emaús', ic: '🥖', jogos: ['emaus'], cena: 'O caminho de Emaús', ref: 'Lucas 24:32', lugar: 'Emaús',
       x: 'No dia da ressurreição, Jesus andou com dois amigos tristes e lhes explicou as Escrituras. Eles o reconheceram ao partir o pão.' },
+    { id: 'tome', pers: 'tome', t: 'Tomé e a refeição na praia', ic: '🤲', jogos: ['tome'], cena: 'Tomé e a refeição na praia', ref: 'João 20:28', lugar: 'Mar da Galileia',
+      x: 'Tomé só acreditou quando viu Jesus vivo. Depois, na praia, Jesus serviu pão e peixe aos amigos e chamou Pedro para cuidar das suas ovelhas.' },
     { id: 'igreja', pers: 'pedro', t: 'A igreja nasce', ic: '🕊️', jogos: ['pentecostes', 'pedro-anjo'], cena: 'Pentecostes', ref: 'Atos 2:4', lugar: 'Jerusalém',
       x: 'O Espírito Santo desceu no dia de Pentecostes, e a igreja começou em Jerusalém. Quando Pedro foi preso, a igreja orou, e Deus mandou um anjo.' },
+    { id: 'porta-templo', pers: 'homem-da-porta', t: 'O homem na porta do templo', ic: '🙌', jogos: ['porta-templo'], cena: 'O homem na porta do templo', ref: 'Atos 3:6', lugar: 'Jerusalém',
+      x: 'Um homem que nunca tinha andado pedia ajuda na porta do templo. Em nome de Jesus, ele se levantou e entrou saltando de alegria.' },
     { id: 'filipe', pers: 'filipe', t: 'Filipe e o etíope', ic: '📜', jogos: ['filipe'], cena: 'Filipe e o etíope', ref: 'Atos 8:35', lugar: 'Gaza',
       x: 'Na estrada de Gaza, Filipe explicou o livro de Isaías a um homem da Etiópia e lhe anunciou Jesus.' },
     { id: 'dorcas-cornelio', pers: 'dorcas', t: 'Dorcas e Cornélio', ic: '🧵', jogos: ['dorcas-cornelio'], cena: 'Dorcas e Cornélio', ref: 'Atos 10:34', lugar: 'Jope',
@@ -226,9 +238,17 @@
         estado.ja = true;
         guardar();
         /* cada capítulo feito vale uma marca (para as conquistas), o personagem no álbum e o carimbo no passaporte */
-        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); if (x.lugar) P.lugar(x.lugar); if (x.id === 'dorcas-cornelio') { P.personagem('cornelio'); P.lugar('Cesareia'); } if (x.id === 'simeao-ana') P.personagem('ana-profetisa'); });
+        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); if (x.lugar) P.lugar(x.lugar); if (x.id === 'dorcas-cornelio') { P.personagem('cornelio'); P.lugar('Cesareia'); } if (x.id === 'simeao-ana') P.personagem('ana-profetisa'); if (x.id === 'zacarias') P.personagem('joao-batista'); });
         if (a >= DE && !(P.jogo('jornada') || {}).vezes) P.concluir('jornada', { estrelas: 3 });
         if (chegou && !parado) setTimeout(function () { if (parado) return; c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(140); }, 700);
+      }
+      /* os selos viram imagens pequenas: com dezenas de emojis em texto, o navegador trava ao gerar a impressão */
+      function selo(ic) {
+        try {
+          var cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = cv.height = 72;
+          x.font = '54px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ic, 36, 39);
+          return '<img src="' + cv.toDataURL('image/png') + '" alt="">';
+        } catch (e) { return ''; }
       }
       var VERSO = 'Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.';
       /* tela final: João 3:16, os selos, o certificado, o álbum e o passaporte */
@@ -249,7 +269,7 @@
           '<p class="pf-cert-motivo">' + esc(T('A Grande Jornada Bíblica')) + '</p><p>' + esc(T('Certificamos que')) + '</p>' +
           '<p class="pf-cert-nome" data-sem-traducao>' + esc(nome || '________________________') + '</p>' +
           '<p>' + esc(T('viajou por toda a Bíblia, de Gênesis a Apocalipse, e completou os {n} capítulos da Grande Jornada Bíblica.', { n: DE })) + '</p>' +
-          '<p class="jn-cert-selos" aria-hidden="true">' + CAPS.map(function (x) { return x.ic; }).join(' ') + '</p>' +
+          '<p class="jn-cert-selos" aria-hidden="true">' + CAPS.map(function (x) { return selo(x.ic); }).join(' ') + '</p>' +
           '<blockquote>“' + esc(T(VERSO)) + '” <cite>' + esc(c.ref('João 3:16')) + '</cite></blockquote>' +
           '<div class="pf-cert-ass"><span>' + esc(new Date().toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })) + '</span><span class="pf-ass"><i></i>' + esc(T('Assinatura')) + '</span></div>' +
           '<span class="jn-cert-ex" aria-hidden="true">' + Explorador.svg(null, {}) + '</span></div></div>';

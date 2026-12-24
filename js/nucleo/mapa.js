@@ -76,12 +76,12 @@ var Mapa = (function () {
     { n: 'Belém', p: [35.19, 31.65], s: 1, il: 1, l: 's', ic: '⭐', j: ['aventura', 'rute'], ref: 'Lucas 2:4', t: 'Jesus nasceu em Belém, a cidade de Davi, e foi deitado numa manjedoura.' },
     { n: 'Nazaré', p: [35.3, 32.7], s: 1, il: 1, l: 'n', dx: .33, ic: '🏠', j: ['aventura', 'maria-gabriel'], ref: 'Lucas 2:51', t: 'Jesus cresceu em Nazaré, na Galileia, com Maria e José.' },
     { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura', 'naama'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
-    { n: 'Mar da Galileia', p: [35.63, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'acalma-mar', 'pesca', 'parabolas', 'milagres', 'apostolos', 'sobre-aguas'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
+    { n: 'Mar da Galileia', p: [35.63, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'acalma-mar', 'pesca', 'parabolas', 'milagres', 'apostolos', 'sobre-aguas', 'tome'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
     { n: 'O monte', p: [35.42, 32.95], s: 1, il: 1, l: 'n', dx: -.7, ic: '⛰️', j: ['aventura', 'paes-peixes', 'sermao-monte'], ref: 'João 6:3', t: 'Num monte perto do mar da Galileia, Jesus ensinou o povo e alimentou a multidão.' },
-    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'l', dy: .6, ic: '🏛️', j: ['aventura', 'simeao-ana', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo', 'isaias', 'rei-davi', 'jeremias', 'josias', 'nicodemos', 'jesus-voltara'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
+    { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'l', dy: .6, ic: '🏛️', j: ['aventura', 'simeao-ana', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo', 'isaias', 'rei-davi', 'jeremias', 'josias', 'nicodemos', 'josafa', 'zacarias', 'porta-templo', 'jesus-voltara'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
     { n: 'Jericó', p: [35.44, 31.87], s: 1, il: 1, ic: '🎺', j: ['jerico', 'bartimeu', 'zaqueu', 'jornada'], ref: 'Josué 6:20', t: 'As muralhas de Jericó caíram quando o povo obedeceu a Deus e gritou.' },
     { n: 'Vale de Elá', p: [34.96, 31.69], s: 1, il: 1, l: 'o', ic: '🪨', j: ['davi'], ref: '1 Samuel 17:2', t: 'Neste vale, o jovem Davi venceu o gigante Golias confiando no Senhor.' },
-    { n: 'Monte Carmelo', p: [35.05, 32.73], s: 1, il: 1, l: 'o', ic: '🔥', j: ['elias', 'jornada'], ref: '1 Reis 18:38', t: 'No monte Carmelo, Deus respondeu à oração de Elias com fogo do céu.' },
+    { n: 'Monte Carmelo', p: [35.05, 32.73], s: 1, il: 1, l: 'o', ic: '🔥', j: ['elias', 'sunamita', 'jornada'], ref: '1 Reis 18:38', t: 'No monte Carmelo, Deus respondeu à oração de Elias com fogo do céu.' },
     { n: 'Siló', p: [35.29, 32.06], s: 1, il: 1, l: 'o', ic: '👂', j: ['samuel', 'jornada'], ref: '1 Samuel 3:3', t: 'Em Siló ficava a casa do Senhor, onde o menino Samuel ouviu Deus chamar o seu nome.' },
     { n: 'Fonte de Harode', p: [35.38, 32.55], s: 1, il: 1, l: 'l', ic: '🏺', j: ['gideao', 'jornada'], ref: 'Juízes 7:1', t: 'Junto à fonte de Harode, Deus escolheu os trezentos homens de Gideão.' },
     { n: 'Betel', p: [35.22, 31.93], s: 1, il: 1, l: 'o', dy: -.35, ic: '🪜', j: ['jaco', 'jornada'], ref: 'Gênesis 28:19', t: 'Em Betel, Jacó sonhou com uma escada até o céu, e Deus prometeu estar com ele.' },
@@ -91,6 +91,8 @@ var Mapa = (function () {
     { n: 'Siquém', p: [35.28, 32.21], m: [35.02, 32.21], s: 1, il: 1, l: 'o', ic: '👑', j: ['dois-reinos', 'jornada'], ref: '1 Reis 12:1', t: 'Em Siquém, o povo se reuniu para fazer Roboão rei, e o reino se dividiu. Muito antes, Abraão levantou ali um altar a Deus.' },
     { n: 'Samaria', p: [35.19, 32.28], m: [35.15, 32.38], s: 1, il: 1, l: 'o', ic: '💐', j: ['dez-leprosos', 'jornada'], ref: 'Lucas 17:11', t: 'Entre a Samaria e a Galileia, Jesus curou dez homens com lepra. Só um voltou para agradecer, e era samaritano.' },
     { n: 'Hebrom', p: [35.1, 31.42], s: 1, il: 1, l: 's', ic: '🍇', j: ['doze-espias', 'jornada'], ref: 'Números 13:22', t: 'Os doze espias passaram por Hebrom quando foram conhecer Canaã. Muito antes, Abraão morou ali e construiu um altar ao Senhor.' },
+    { n: 'Suném', p: [35.33, 32.61], m: [35.24, 32.5], s: 1, il: 1, l: 'n', ic: '🚪', j: ['sunamita', 'jornada'], ref: '2 Reis 4:8', t: 'Em Suném, uma mulher bondosa preparou um quarto para o profeta Eliseu. Depois, Deus devolveu a vida ao filho dela.' },
+    { n: 'Berseba', p: [34.79, 31.25], s: 1, il: 1, l: 'o', ic: '🏜️', j: ['agar-ismael', 'jornada'], ref: 'Gênesis 21:14', t: 'No deserto de Berseba, Deus mostrou um poço a Agar e salvou Ismael. Depois, Abraão plantou ali uma árvore e orou ao Senhor.' },
     { n: 'Jope', p: [34.75, 32.05], s: 1, il: 1, l: 'o', ic: '🧵', j: ['dorcas-cornelio', 'jornada'], ref: 'Atos 9:36', t: 'Em Jope, junto ao mar, Dorcas fazia roupas para as viúvas, e Pedro teve a visão do lençol. Muito antes, Jonas embarcou neste porto para fugir de Deus.' },
     { n: 'Cesareia', p: [34.89, 32.5], s: 1, il: 1, l: 'o', ic: '⚓', j: ['dorcas-cornelio', 'jornada'], ref: 'Atos 10:1', t: 'Em Cesareia, Pedro contou a boa notícia de Jesus na casa do centurião Cornélio. Mais tarde, Paulo ficou preso nesta cidade antes de ir para Roma.' },
     { n: 'Betânia', p: [35.26, 31.77], m: [35.37, 31.63], s: 1, il: 1, ic: '🌅', j: ['lazaro', 'marta-maria', 'jornada'], ref: 'João 11:1', t: 'Em Betânia moravam Marta, Maria e Lázaro, amigos de Jesus. Ali Jesus chamou Lázaro para fora do túmulo.' },
@@ -118,8 +120,8 @@ var Mapa = (function () {
   ];
   /* nomes de regiões, mares e rios (só enfeite) */
   var NOMES = {
-    mundo: [['Mar Grande', 20, 34.3], ['Mar Vermelho', 36.4, 24.6], ['Rio Nilo', 29.6, 27.6], ['Rio Eufrates', 39.3, 34.9], ['Rio Tigre', 44.3, 35.3], ['Mesopotâmia', 41.7, 35.75], ['Ásia Menor', 32.2, 38.9], ['Grécia', 21.4, 39.9], ['Itália', 15.4, 41.25], ['Deserto da Arábia', 41.5, 27]],
-    israel: [['Mar Grande', 34.15, 32.4], ['Mar Morto', 35.92, 31.25], ['Judeia', 34.98, 31.02], ['Galileia', 35.25, 33.12]]
+    mundo: [['Mar Grande', 20, 34.3], ['Mar Vermelho', 36.4, 24.6], ['Rio Nilo', 29.6, 27.6], ['Rio Eufrates', 39.3, 34.9], ['Rio Tigre', 45.1, 35.3], ['Mesopotâmia', 41.7, 35.75], ['Ásia Menor', 32.2, 38.9], ['Grécia', 21.4, 39.9], ['Itália', 15.4, 41.25], ['Deserto da Arábia', 41.5, 27]],
+    israel: [['Mar Grande', 34.15, 32.4], ['Mar Morto', 35.92, 31.25], ['Judeia', 34.98, 31.02], ['Galileia', 35.22, 33.2]]
   };
   /* uma terra de Israel só, no mapa inteiro (os lugares ficam muito juntos) */
   var ISRAEL = { n: 'Terra de Israel', p: [35.3, 31.95], grupo: 1, ic: '🔍' };

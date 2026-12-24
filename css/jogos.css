@@ -570,7 +570,8 @@ html.calmo .jn-pulso { animation: none }
 .jn-selos span { font-size: 26px; line-height: 1 }
 .jn-selos small { font-weight: 700; font-size: 12px; line-height: 1.15; overflow-wrap: anywhere }
 .jn-cert .pf-cert-in { position: relative; gap: .4cqw }
-.jn-cert-selos { font-size: 2.4cqw !important; letter-spacing: .2em }
+.jn-cert-selos { font-size: 2.4cqw !important; line-height: 1.25 }
+.jn-cert-selos img { width: 1.2em; height: 1.2em; vertical-align: middle }
 .jn-cert-ex { position: absolute; left: 2.5cqw; bottom: 1.6cqw; width: 8cqw; height: 10cqw }
 .jn-cert-ex svg { width: 100%; height: 100% }
 .jn-cert .pf-cert-ass { padding-left: 9cqw }
