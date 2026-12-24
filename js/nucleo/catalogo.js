@@ -178,6 +178,9 @@ var CATALOGO = (function () {
     { id: 'abraao', nome: 'A jornada de Abraão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Leve a caravana de Harã até Canaã levantando altares, conte as estrelas da promessa, receba os visitantes em Manre e suba o monte Moriá.', refs: 'Gênesis 12–22', arquivo: 'js/jogos/abraao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/mundo.js']
     },
+    { id: 'agar-ismael', nome: 'Agar e Ismael', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Siga as pegadas de Agar até a fonte, ouça a promessa do anjo e ache o poço que salvou Ismael. Conheça o Deus que vê cada pessoa.', refs: 'Gênesis 16 · 21', arquivo: 'js/jogos/agar-ismael.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'doze-espias', nome: 'Os doze espias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ande por Canaã com Josué e Calebe, colha o cacho de uvas gigante no vale de Escol e aprenda a confiar em Deus na hora do medo.', refs: 'Números 13–14', arquivo: 'js/jogos/doze-espias.js', motores: ['js/nucleo/epoca.js']
     },
@@ -223,6 +226,9 @@ var CATALOGO = (function () {
     { id: 'jaco', nome: 'Jacó e a escada de Betel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'O prato de lentilhas, a fuga para Harã, o sonho da escada com os anjos subindo e descendo, os anos com Labão e o abraço de Esaú na volta para casa.', refs: 'Gênesis 25–33', arquivo: 'js/jogos/jaco.js'
     },
+    { id: 'sunamita', nome: 'Eliseu e a sunamita', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Arrume um quarto para o profeta, suba com a mãe ao monte Carmelo e conte os sete espirros do menino que Deus devolveu à vida.', refs: '2 Reis 4:8-37', arquivo: 'js/jogos/sunamita.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'naama', nome: 'Naamã e Eliseu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Uma menina fala do profeta de Israel, e o comandante Naamã viaja até Eliseu. Mergulhe com ele sete vezes no rio Jordão e veja Deus curá-lo de graça.', refs: '2 Reis 5', arquivo: 'js/jogos/naama.js'
     },
@@ -249,6 +255,9 @@ var CATALOGO = (function () {
     },
     { id: 'jeremias', nome: 'Jeremias e a esperança', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escreva o rolo com Baruque, ajude a tirar o profeta da cisterna e leia a carta de esperança para quem foi morar na Babilônia.', refs: 'Jeremias 29 · Jeremias 36 · Jeremias 38 · Lamentações 3', arquivo: 'js/jogos/jeremias.js'
+    },
+    { id: 'josafa', nome: 'O rei Josafá e o coral', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Chame as cidades de Judá para orar, monte a oração do rei e ponha o coral na frente do exército. A batalha era de Deus.', refs: '2 Crônicas 20', arquivo: 'js/jogos/josafa.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'josias', nome: 'Josias e o livro perdido', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça o menino que virou rei aos oito anos, conserte o templo, ache o livro da Lei e ajude o povo a voltar para Deus.', refs: '2 Reis 22–23 · 2 Crônicas 34', arquivo: 'js/jogos/josias.js'
@@ -380,7 +389,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 90 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 93 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

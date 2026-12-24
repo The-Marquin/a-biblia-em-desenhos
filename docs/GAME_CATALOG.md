@@ -33,7 +33,7 @@ Catálogo completo: o que já existe no site e o que foi proposto. Para cada ite
 | Leituras (7 planos e 20 reflexões) | — (fora do catálogo; fica) | — |
 | Mini EBD de domingo (página inicial) | I15 (parcial) | — |
 | Aulas para professores (página Professores) | I13 (parcial), I09 (parcial) | gerador |
-| Histórias narradas (as 90 cenas com voz) | H08 | — |
+| Histórias narradas (as 93 cenas com voz) | H08 | — |
 
 Nenhuma atividade atual será removida. As que não estão no catálogo proposto (balões, cruzadinha, caça-palavras, leituras) entram nele como estão.
 
@@ -100,6 +100,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A59 | Simeão e Ana no templo | ✅ feito (v115) | `js/jogos/simeao-ana.js`: a viagem, a oferta das rolinhas, a oração de Simeão, Ana espalha a notícia | 14 |
 | A60 | O cego Bartimeu | ✅ feito (v115) | `js/jogos/bartimeu.js`: os sons da estrada, o grito, a capa, a cura, como tratar quem não enxerga | 14 |
 | A61 | Os dez leprosos | ✅ feito (v115) | `js/jogos/dez-leprosos.js`: o pedido de longe, a cura no caminho, o samaritano grato, diga obrigado | 14 |
+| A62 | Agar e Ismael | ✅ feito (v118) | `js/jogos/agar-ismael.js`: as pegadas até a fonte, a promessa, o Deus que me vê, o poço no deserto | 15 |
+| A63 | Eliseu e a sunamita | ✅ feito (v118) | `js/jogos/sunamita.js`: o quarto do profeta, a viagem ao Carmelo, a oração, os sete espirros | 15 |
+| A64 | O rei Josafá e o coral | ✅ feito (v118) | `js/jogos/josafa.js`: as cidades de Judá, a oração do rei, o coral na frente do exército (sem violência) | 15 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
@@ -183,7 +186,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | E12 | Os dez mandamentos | 🔀 → A03 | também sozinho, como `montar` | 3 |
 | E13 | Milagres de Jesus | ✅ feito (v77) | `escolha` com as cenas | 6 |
 | E14 | Parábolas e ensinamentos | ✅ feito (v77) | `pares` (história ↔ mensagem) | 6 |
-| E15 | Linha do tempo bíblica | ✅ feito (v80) | a Ordem da história com todas as 90 cenas e eras | 6 |
+| E15 | Linha do tempo bíblica | ✅ feito (v80) | a Ordem da história com todas as 93 cenas e eras | 6 |
 | E16 | Mapa bíblico interativo | ✅ feito (v72) | `js/nucleo/mapa.js`, em Meu progresso (`atividades#mapa`); é a tela do passaporte | 5 |
 | E17 | Profissões bíblicas | ✅ feito (v80) | | 6 |
 | E18 | Animais da Bíblia | ✅ feito (v80) | absorve H07 (sons da criação) | 6 |
@@ -231,7 +234,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | H05 | Memória musical | ✅ feito (v82) | absorve C13 e H03 | 6 |
 | H06 | Aprenda melodias | ✅ feito (v82) | 5 melodias: 3 em domínio público (Brilha estrelinha, Hino da alegria, Noite feliz) e 2 originais | 6 |
 | H07 | Sons da criação | 🔀 → E18 | | — |
-| H08 | Histórias narradas | ✅ existe | as 90 cenas com narração e texto na tela | — |
+| H08 | Histórias narradas | ✅ existe | as 93 cenas com narração e texto na tela | — |
 
 ## I. Família, igrejas e EBD
 

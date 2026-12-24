@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 118 — 24/12/2026
+
+Fase 15, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **93 cenas** e **130 atividades**.
+
+- **Agar e Ismael** (Gênesis 16 e 21): as pegadas até a fonte, a promessa do anjo, o Deus que me vê e o poço que salvou Ismael.
+- **Eliseu e a sunamita** (2 Reis 4:8-37): arrumar o quarto do profeta, a viagem ao monte Carmelo e os sete espirros do menino.
+- **O rei Josafá e o coral** (2 Crônicas 20): chamar as cidades de Judá, montar a oração do rei e pôr o coral na frente do exército. A batalha não aparece.
+- Três conquistas novas: O Deus que me vê, Casa de portas abertas e O coral na frente.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 117 — 24/12/2026
 
 Fase 15, parte 1: seis aventuras antigas redesenhadas. Os textos e o progresso guardado continuam iguais.

@@ -14,7 +14,7 @@ Documento de referência da plataforma de jogos e atividades. Descreve **como o 
 
 | Página | O que tem | Scripts |
 |---|---|---|
-| `index.html` | A história em 90 cenas, vinda e volta, ler a Bíblia, 66 livros, crianças, louvores, devocional, versículo do dia, mini EBD (domingo), filmes | idioma, desenhos, interacao, historia, livros, louvores, gospel, extras-dados, historia-criancas, app, contato, extras |
+| `index.html` | A história em 93 cenas, vinda e volta, ler a Bíblia, 66 livros, crianças, louvores, devocional, versículo do dia, mini EBD (domingo), filmes | idioma, desenhos, interacao, historia, livros, louvores, gospel, extras-dados, historia-criancas, app, contato, extras |
 | `atividades.html` | 19 atividades em abas | idioma, desenhos, interacao, historia, livros, atividades-dados, atividades, colorir-dados, jogos, jogos2, leituras-dados, leituras, historia-criancas, jogos3, jogos4, aventura, tabuleiro, contato (~430 KB, tudo de uma vez) |
 | `professores.html` | Aulas de EBD para imprimir ou mandar | idioma, desenhos, historia, livros, extras-dados, professores, contato |
 | `creditos.html` | Créditos, licenças, privacidade | — |
@@ -36,7 +36,7 @@ Documento de referência da plataforma de jogos e atividades. Descreve **como o 
 | Peça | Onde | Serve para |
 |---|---|---|
 | `D.cena(s)` e a biblioteca de desenhos | `js/desenhos.js` | qualquer ilustração, capa de jogo, álbum de personagens |
-| `CENAS` / `PARTES` (90 cenas com título, texto, versículo, referência, desenho) | `js/historia.js` | conteúdo de quase todos os jogos |
+| `CENAS` / `PARTES` (93 cenas com título, texto, versículo, referência, desenho) | `js/historia.js` | conteúdo de quase todos os jogos |
 | `JOGO_DA_HISTORIA` (qual jogo conta cada cena, e a volta) | `js/historia.js` | "Jogar esta história", aulas de domingo, plano de aula e "Ler a história" no fim das aventuras |
 | `CENA_DA_SEMANA` (qual cena é a aula de cada domingo) | `js/historia.js` | página dos professores, plano de aula e mini EBD |
 | `Interacao` (sons, confete, narração, idade, voz) | `js/interacao.js` | feedback de todos os jogos |
