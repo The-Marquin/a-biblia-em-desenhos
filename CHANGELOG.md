@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 117 — 24/12/2026
+
+Fase 15, parte 1: seis aventuras antigas redesenhadas. Os textos e o progresso guardado continuam iguais.
+
+- **Abraão:** tendas de pelo de cabra, camelo de carga, carvalhos de Manre, altares de pedra bruta e o monte Moriá, com Isaque levando a lenha.
+- **Jericó:** a cidade em cima do monte, com base de pedra, torres e a casa de Raabe na muralha. Na marcha, os homens armados vão à frente, seguidos de sete sacerdotes com trombetas, da arca e da retaguarda.
+- **Rute:** campo de cevada que balança com o vento, ceifeiros curvados com a foice e os dez anciãos sentados na porta da cidade.
+- **Daniel:** a porta azul da Babilônia, o zigurate, a sala do palácio, a fornalha de tijolos e leões novos, deitados e tranquilos.
+- **Ester:** o palácio de Susã com colunas de touros, cortinas brancas e azuis e piso de mosaico. Mardoqueu aparece vestido de luto, e um servo leva o recado dele à rainha.
+- **Neemias:** a muralha de pedra com portas, trancas e andaimes, a ronda da noite no jumento e a plataforma de madeira de Esdras.
+- As seis **capas** da vitrine também são novas.
+
 ## 116 — 24/12/2026
 
 Fase 14, parte 4: as histórias novas em toda parte. **A Fase 14 está completa.**

@@ -180,6 +180,15 @@ Plano aprovado pelo dono em 23/12/2026, em 4 partes. A história vai de 84 para 
 - ✅ Parte 3, v115: Novo Testamento, cada um com cena e aventura: Simeão e Ana (Lucas 2:21-38), o cego Bartimeu (Marcos 10:46-52) e os dez leprosos (Lucas 17:11-19).
 - ✅ Parte 4, v116 (Fase 14 concluída): as seis histórias na Jornada (59 capítulos), álbum, mapa e passaporte; "Trilha da gratidão" (14ª) com certificado; revisão geral.
 
+## Fase 15 — Histórias de coragem e consolo
+
+Plano aprovado pelo dono em 24/12/2026, em 4 partes. A história vai de 90 para 96 cenas, e o site de 127 para 133 atividades:
+
+- ✅ Parte 1, v117: rever Abraão, Jericó, Rute, Daniel, Ester e Neemias (roupas, casas, palácios e objetos da época, movimento mais natural), sem mudar textos nem perder o progresso guardado.
+- ⬜ Parte 2, v118: Antigo Testamento, cada um com cena e aventura: Agar e Ismael (Gênesis 16 e 21), Eliseu e a sunamita (2 Reis 4:8-37) e o rei Josafá (2 Crônicas 20, sem violência).
+- ⬜ Parte 3, v119: Novo Testamento, cada um com cena e aventura: Zacarias e Isabel (Lucas 1), Tomé e a refeição na praia (João 20–21) e o homem na porta do templo (Atos 3).
+- ⬜ Parte 4, v120: as seis histórias na Jornada (65 capítulos), álbum, mapa e passaporte; "Trilha da coragem" (15ª, Josué 1:9) com certificado; revisão geral.
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.

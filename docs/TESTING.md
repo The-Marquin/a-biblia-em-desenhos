@@ -45,7 +45,7 @@ Em `localhost` o service worker só liga com `localStorage['bd-sw-teste'] = '1'`
 
 ## Robô de revisão dos jogos (v85)
 
-Para ver todos os desenhos de um jogo feito com o Painel lado a lado, use `ferramentas/teste/galeria.js` (o modo de usar está no começo do arquivo). Para jogar uma aventura inteira sozinho e conferir cada tela, use `ferramentas/teste/jogador.js`: ele joga também os jogos de mapa, de pegar, de construir e de procurar, e avisa se o mapa não tem caminho até o próximo lugar.
+Para ver todos os desenhos de um jogo feito com o Painel lado a lado, use `ferramentas/teste/galeria.js` (o modo de usar está no começo do arquivo). Para jogar uma aventura inteira sozinho e conferir cada tela, use `ferramentas/teste/jogador.js`: ele joga também os jogos de mapa, de pegar, de construir e de procurar, e avisa se o mapa não tem caminho até o próximo lugar. Ao abrir o Edge sem janela para estes testes, use `--disable-extensions` e `--disable-sync`: sem isso ele instala as extensões da conta, uma delas pode abrir uma aba por cima, e os jogos de pegar e a marcha de Jericó ficam em pausa.
 
 Antes de publicar, rode também `node ferramentas/teste/sem-traducao.js`: ele lista todo `T('texto')` do código que ficou sem inglês, espanhol ou francês.
 

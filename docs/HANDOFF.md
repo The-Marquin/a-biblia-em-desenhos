@@ -4,7 +4,12 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (24/12/2026)
 
-- **Versão no ar:** 116. Saiu a Parte 4 e **a Fase 14 terminou**. A próxima fase é decisão do dono.
+- **Versão no ar:** 117. Saiu a Parte 1 da **Fase 15** (plano no ROADMAP). A próxima é a Parte 2, v118: Agar e Ismael, Eliseu e a sunamita, o rei Josafá.
+  - `abraao`, `jerico`, `rute`, `daniel`, `ester` e `neemias` redesenhados, sem mudar textos, ids nem progresso.
+  - `js/nucleo/reinos.js` (`window.REINOS`, precisa do `epoca.js` antes em `motores`): Jericó, Babilônia, palácio persa, muralha de pedra, reis, rainha, guarda, ceifeiro, leão em pé ou deitado, jumento montado, cama, trono, cetro. `veste(fig, enfeite)` põe um enfeite dentro da pessoa do `D.P`; `barra`, `xale` e `LISTRAS` são enfeites prontos; `anda(fig, i)` faz a pessoa balançar enquanto caminha.
+  - As capas (`capas.js`) não carregam `REINOS`: usam os ajudantes `V` (pessoa com enfeite), `MU` (muralha) e `CV` (cevada).
+  - `galeria.js` liga o modo calmo, para a marcha de Jericó passar depressa.
+- Na v116 saiu a Parte 4 e **a Fase 14 terminou**.
   - Jornada: 59 capítulos. Álbum: 58 personagens (`ALBUM_AT = 31`). Passaporte: 35 lugares (Hebrom e Samaria são novos). Trilhas: 14. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - Texto escrito pela pessoa (nome, equipe, oração, título) leva `data-sem-traducao` no elemento, para o `idioma.js` não traduzir.
   - `sem-traducao.js` só acha `T('…')` escrito no código; textos em listas (fichas, capítulos, trilhas, mapa) precisam ser conferidos à parte.

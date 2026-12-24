@@ -405,12 +405,14 @@ dialog.livro-aberto[open] { display: flex; flex-direction: column; overflow: hid
 .an-bolha { animation: bolha 3s ease-out infinite }
 .an-chuva { animation: chuva .6s linear infinite }
 .an-sai { animation: sai 2.6s ease-in-out infinite alternate }
+.an-anda { animation: anda .8s ease-in-out infinite; transform-origin: 50% 100% !important }
 @keyframes gira { to { transform: rotate(360deg) } }
 @keyframes pulsa { 0%, 100% { transform: scale(1); opacity: .9 } 50% { transform: scale(1.12); opacity: 1 } }
 @keyframes pisca { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
 @keyframes nuvem { from { transform: translateX(-8px) } to { transform: translateX(10px) } }
 @keyframes onda { from { transform: translateX(-6px) } to { transform: translateX(6px) } }
 @keyframes resp { 0%, 100% { transform: translateY(0) scaleY(1) } 50% { transform: translateY(-1px) scaleY(1.015) } }
+@keyframes anda { 0%, 100% { transform: translateY(0) rotate(-1.4deg) } 25%, 75% { transform: translateY(-1.5px) rotate(0) } 50% { transform: translateY(0) rotate(1.4deg) } }
 @keyframes louva { 0%, 100% { transform: translateY(0) rotate(0) } 25% { transform: translateY(-3px) rotate(-2deg) } 75% { transform: translateY(-3px) rotate(2deg) } }
 @keyframes vento { from { transform: rotate(-2deg) } to { transform: rotate(2.5deg) } }
 @keyframes chama { from { transform: scale(.94, .9) } to { transform: scale(1.05, 1.12) } }

@@ -8,27 +8,21 @@
    5. A cova dos leões: Daniel ora três vezes por dia, com as janelas abertas para Jerusalém, e Deus fecha a boca dos leões (6:10-23).
    Época: a Babilônia de Nabucodonosor, com tijolos esmaltados de azul e figuras de leões, o zigurate e o rio Eufrates. */
 Jogos.registrar('daniel', (() => {
-  const D = window.D;
+  const D = window.D, E = window.EPOCA, R = window.REINOS, g = E.g;
   const K = 'stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"';
-  const DANIEL = (s, a, f) => D.P(0, 0, { c: '#3a6aa0', b: '#ffc83a', k: 1, h: 0, a: a || 'baixo', s: s || .6, f });
-  const AMIGO = (i, s, a) => D.P(0, 0, { c: ['#7cc36b', '#e8503a', '#d9a441'][i], b: '#5e3b1d', k: 1, h: i % 2, a: a || 'baixo', s: s || .55 });
-  const REI = (s, a, cor) => D.P(0, 0, { c: cor || '#8b2a5a', b: '#d9b13b', k: 1, h: 1, d: true, r: 1, a: a || 'baixo', s: s || .6 });
-  /* a Babilônia: muralha de tijolos esmaltados de azul com leões em relevo, a porta e o zigurate ao longe */
-  const LEAO_RELEVO = (x, y) => '<g transform="translate(' + x + ' ' + y + ') scale(.32)"><path d="M-26 0 V-12 Q-24 -22 -8 -22 H8 Q14 -22 16 -16 L24 -18 Q28 -10 20 -6 V0 H12 V-8 H-16 V0Z" fill="#f0c860"/></g>';
-  const BABILONIA = (y) => '<path d="M230 ' + (y - 40) + ' h60 v-12 h-46 v-12 h32 v-12 h-18 v-8 h-6 v8 h-14 v12 h-14 v12 h-14Z" fill="#d9b87a" stroke="#22303c" stroke-width="2"/>' +
-    '<rect x="0" y="' + (y - 64) + '" width="200" height="64" fill="#2f5fa0" ' + K + '/>' +
-    [...Array(5)].map((_, i) => '<path d="M0 ' + (y - 52 + i * 12) + ' H200" stroke="#244b82" stroke-width="1.5"/>').join('') +
-    [...Array(12)].map((_, i) => '<rect x="' + (i * 17) + '" y="' + (y - 72) + '" width="10" height="9" fill="#2f5fa0" stroke="#22303c" stroke-width="2"/>').join('') +
-    LEAO_RELEVO(30, y - 22) + LEAO_RELEVO(70, y - 22) + LEAO_RELEVO(150, y - 22) +
-    '<path d="M96 ' + y + ' V' + (y - 34) + ' a14 14 0 0 1 28 0 V' + y + 'Z" fill="#3a2a1a" ' + K + ' stroke-width="2"/>' +
-    D.palmeira(214, y + 6, .6) + D.palmeira(300, y + 8, .5);
+  const DANIEL = (s, a, f, mais) => R.veste(D.P(0, 0, { c: '#3a6aa0', b: '#f2cf5b', k: 1, h: 0, a: a || 'baixo', s: s || .6, f }), R.LISTRAS + R.barra('#25497a', '#f2cf5b') + (mais || ''));
+  const COR = ['#5f9a58', '#c9503a', '#d9a441'], ESCURO = ['#33602e', '#7a2a1e', '#8a5a1e'];
+  const AMIGO = (i, s, a, f) => R.veste(D.P(0, 0, { c: COR[i], b: '#5e3b1d', k: 1, h: i % 2, a: a || 'baixo', s: s || .55, f }), R.LISTRAS + R.barra(ESCURO[i], '#f4e6bf'));
+  /* servo do palácio da Babilônia: barrete e franjas */
+  const SERVO = (s, a, f, mais) => R.veste(D.P(0, 0, { c: '#e8dcc0', b: '#8b2a3a', k: 1, h: '#241712', d: true, a: a || 'baixo', s, f }), R.barra('#8b2a3a', '#f2cf5b') + '<path d="M-10 -51 Q-10 -62 0 -62 Q10 -62 10 -51 Q0 -55 -10 -51Z" fill="#c94f4f" stroke="#22303c" stroke-width="1.5"/>' + (mais || ''));
+  const BABILONIA = R.babilonia;
   /* a estátua do sonho (Daniel 2:31-33), peça por peça */
   const PECAS = [
-    { id: 'cabeca', nome: 'Cabeça de ouro', x: 160, y: 34, r: 16, svg: '<circle cx="160" cy="34" r="13" fill="#ffd54a" ' + K + '/><path d="M152 28 q8 -6 16 0" stroke="#c9902a" stroke-width="2" fill="none"/><circle cx="156" cy="34" r="1.5" fill="#22303c"/><circle cx="164" cy="34" r="1.5" fill="#22303c"/>' },
-    { id: 'peito', nome: 'Peito e braços de prata', x: 160, y: 66, r: 22, svg: '<path d="M140 48 H180 L178 84 H142Z" fill="#d6dde3" ' + K + '/><path d="M140 50 L126 84 M180 50 L194 84" stroke="#22303c" stroke-width="10" stroke-linecap="round"/><path d="M140 50 L126 84 M180 50 L194 84" stroke="#d6dde3" stroke-width="6" stroke-linecap="round"/>' },
-    { id: 'ventre', nome: 'Ventre e coxas de bronze', x: 160, y: 100, r: 20, svg: '<path d="M142 84 H178 L176 116 H144Z" fill="#c9863a" ' + K + '/><path d="M160 100 V116" stroke="#8a5a22" stroke-width="2"/>' },
-    { id: 'pernas', nome: 'Pernas de ferro', x: 160, y: 140, r: 22, svg: '<rect x="145" y="116" width="12" height="44" fill="#6b7680" ' + K + '/><rect x="163" y="116" width="12" height="44" fill="#6b7680" ' + K + '/>' },
-    { id: 'pes', nome: 'Pés de ferro e barro', x: 160, y: 168, r: 18, svg: '<path d="M140 160 H158 V174 H140Z M162 160 H180 V174 H162Z" fill="#a0805a" ' + K + '/><path d="M144 162 l4 10 M150 162 l4 10 M166 162 l4 10 M172 162 l4 10" stroke="#6b7680" stroke-width="2.5"/>' }
+    { id: 'cabeca', nome: 'Cabeça de ouro', x: 160, y: 34, r: 16, svg: '<path d="M153 42 h14 v8 h-14Z" fill="#e3b23c" ' + K + '/><circle cx="160" cy="33" r="13" fill="#ffd54a" ' + K + '/><path d="M147 32 Q146 17 160 17 Q174 17 173 32 Q167 25 160 25 Q153 25 147 32Z" fill="#e3b23c" ' + K + ' stroke-width="2"/><path d="M150 37 Q151 50 160 51 Q169 50 170 37 Q165 42 160 41 Q155 42 150 37Z" fill="#e3b23c" ' + K + ' stroke-width="1.8"/><circle cx="155.500" cy="32" r="1.600" fill="#22303c"/><circle cx="164.500" cy="32" r="1.600" fill="#22303c"/><path d="M153 21 q3 -2 6 -2" stroke="#fff6c8" stroke-width="2" fill="none"/>' },
+    { id: 'peito', nome: 'Peito e braços de prata', x: 160, y: 66, r: 22, svg: '<path d="M143 53 Q127 58 126 84 M177 53 Q193 58 194 84" fill="none" stroke="#22303c" stroke-width="13" stroke-linecap="round"/><path d="M143 53 Q127 58 126 84 M177 53 Q193 58 194 84" fill="none" stroke="#cfd7de" stroke-width="8.500" stroke-linecap="round"/><path d="M121 72 h10 M189 72 h10" stroke="#8d99a4" stroke-width="2.400"/><path d="M140 50 Q160 45 180 50 L177 84 H143Z" fill="#dde4ea" ' + K + '/><path d="M160 54 V80 M145 64 Q152 70 160 65 Q168 70 175 64 M150 76 h20" stroke="#97a3ad" stroke-width="1.800" fill="none"/><path d="M146 54 l-1 10" stroke="#fff" stroke-width="2.400"/>' },
+    { id: 'ventre', nome: 'Ventre e coxas de bronze', x: 160, y: 100, r: 20, svg: '<path d="M143 84 H177 L181 118 H139Z" fill="#c9863a" ' + K + '/><path d="M142 90 H178" stroke="#7d4d18" stroke-width="3.400"/><path d="M149 94 L146 116 M156 94 L154 116 M164 94 L166 116 M171 94 L174 116" stroke="#8a5a22" stroke-width="1.800"/><path d="M145 95 l-1 12" stroke="#f0bb76" stroke-width="2"/>' },
+    { id: 'pernas', nome: 'Pernas de ferro', x: 160, y: 140, r: 22, svg: '<path d="M144 118 H158 L157 140 L158 160 H146 L143 140Z M162 118 H176 L177 140 L174 160 H162 L163 140Z" fill="#6b7680" ' + K + '/><path d="M146 137 q5 4 10 0 M164 137 q5 4 10 0" stroke="#3e474f" stroke-width="1.800" fill="none"/><path d="M147 122 l0 10 M165 122 l0 10" stroke="#a9b4bd" stroke-width="2"/>' },
+    { id: 'pes', nome: 'Pés de ferro e barro', x: 160, y: 168, r: 18, svg: '<path d="M145 160 H158 V174 H136 Q136 166 145 160Z M162 160 H175 Q184 166 184 174 H162Z" fill="#b5764a" ' + K + '/><path d="M146 161 l5 6 -3 7 M154 161 l-2 13 M168 161 l-3 7 3 6 M174 162 l3 12" stroke="#59636c" stroke-width="3" fill="none"/><path d="M141 170 v4 M179 170 v4" stroke="#22303c" stroke-width="1.300"/>' }
   ];
   let atual = null;
 
@@ -36,59 +30,65 @@ Jogos.registrar('daniel', (() => {
     const { T } = c;
     const nv = c.nivel();
     let erros = 0;
-    const CEU = D.ceu('day') + '<path d="M0 150 H320 V200 H0Z" fill="#e2c995"/><path d="M0 176 Q160 168 320 180" stroke="#6fa8d8" stroke-width="8" fill="none"/>';
+    const CEU = D.ceu('day') + D.sol(24, 26, 11) + D.nuvem(196, 30, .8) + '<path d="M0 140 H320 V200 H0Z" fill="#e2c995"/>';
+    const VISTA = CEU + BABILONIA(140) + R.eufrates(146) + E.papiro(12, 158, .7) + E.papiro(308, 158, .6);
+    const JOVENS = (a) => [0, 1, 2, 3].map((i) => g(74 + i * 56, 196, 1, i ? AMIGO(i - 1, 1.4, a) : DANIEL(1.5, a))).join('');
     (async () => {
-      await Painel.conversa(el, { arte: CEU + BABILONIA(150) + [0, 1, 2, 3].map((i) => '<g transform="translate(' + (118 + i * 26) + ' 196)">' + (i ? AMIGO(i - 1, .55) : DANIEL(.6)) + '</g>').join(''),
+      await Painel.conversa(el, { arte: VISTA + JOVENS(),
         titulo: T('Daniel na Babilônia'), fala: T('O rei Nabucodonosor levou para a Babilônia jovens de Judá para servirem no palácio. Entre eles estavam Daniel e os seus amigos Hananias, Misael e Azarias.'), ref: 'Daniel 1:3-6', botao: T('Continuar') });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: D.ceu('day') + '<rect y="120" width="320" height="80" fill="#c9a46a"/><rect x="40" y="130" width="240" height="14" fill="#8a5a32" ' + K + '/>' +
-          D.cesto(90, 130, .8) + '<path d="M150 128 q10 -14 20 0Z" fill="#b5562a" ' + K + ' stroke-width="2"/><path d="M210 128 v-14 h8 v14Z" fill="#7a2f2a" ' + K + ' stroke-width="2"/>' + '<g transform="translate(160 198)">' + DANIEL(.8, 'ora') + '</g>',
+      await Painel.conversa(el, { arte: R.salaBabilonia() + '<path d="M108 170 H232 V178 H226 V196 H219 V178 H121 V196 H114 V178 H108Z" fill="#a8703c" ' + K + '/><path d="M104 170 H236 V177 H104Z" fill="#8b2a3a" ' + K + '/><path d="M104 177 l4 6 4 -6 4 6 4 -6 4 6 4 -6 4 6 4 -6" fill="none"/>' +
+          '<path d="M118 168 Q120 150 138 150 Q156 150 156 168Z" fill="#b5653a" ' + K + ' stroke-width="2"/><path d="M152 154 l9 -7" stroke="#22303c" stroke-width="6" stroke-linecap="round"/><path d="M152 154 l9 -7" stroke="#f3efe4" stroke-width="3" stroke-linecap="round"/><path d="M112 169 H162" stroke="#e3b23c" stroke-width="4"/>' + R.taca(178, 167, 1.3) + R.taca(196, 167, 1.3) + '<path d="M206 168 q0 -11 12 -11 q12 0 12 11Z" fill="#7a3a8a" ' + K + ' stroke-width="2"/><path d="M211 162 h1 M217 160 h1 M223 163 h1 M215 165 h1" stroke="#e6c8f0" stroke-width="2.400" stroke-linecap="round"/>' + g(66, 196, 1, DANIEL(1.65, 'ora')) + g(272, 196, 1, SERVO(1.55, 'segura', true)),
         titulo: T('Daniel decidiu ser fiel'), quem: T('Daniel'), fala: T('Faça uma prova com os seus servos durante dez dias: dê-nos apenas legumes para comer e água para beber.'), ref: 'Daniel 1:12', botao: T('Começar a prova') });
       if (!c.vivo()) return;
       await comida();
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: CEU + BABILONIA(150) + [0, 1, 2, 3].map((i) => '<g transform="translate(' + (118 + i * 26) + ' 196)">' + (i ? AMIGO(i - 1, .55, 'cima') : DANIEL(.6, 'cima')) + '</g>').join(''),
+      await Painel.conversa(el, { arte: VISTA + JOVENS('cima'),
         titulo: T('Dez dias depois'), fala: T('Depois de dez dias, Daniel e os amigos pareciam mais saudáveis e mais fortes do que os outros jovens. E Deus lhes deu sabedoria e entendimento.'), ref: 'Daniel 1:15, 17', botao: T('Continuar') });
       if (!c.vivo()) return;
       /* o sonho do rei */
-      const QUARTO = D.ceu('night') + D.estrelas(30, 8, 80) + '<rect x="0" y="110" width="320" height="90" fill="#3b3170"/><rect x="200" y="140" width="100" height="22" rx="6" fill="#8b2a5a" ' + K + '/>';
-      await Painel.conversa(el, { arte: QUARTO + '<g transform="translate(250 150) rotate(-80)">' + REI(.55, 'baixo', '#8b2a5a') + '</g><g transform="translate(90 196)">' + DANIEL(.8, 'ora') + '</g>',
+      const QUARTO = R.salaBabilonia(true);
+      await Painel.conversa(el, { arte: QUARTO + R.cama(222, 192, 1.4, '#8b2a3a', true) + R.lampada(142, 186, 1.2) + E.ajoelhado(66, 195, 1.5, '#3a6aa0', DANIEL(1, 'ora')),
         titulo: T('O sonho do rei'), fala: T('O rei Nabucodonosor teve um sonho que o deixou perturbado, e nenhum sábio conseguia dizer o que ele tinha sonhado. Daniel orou com os amigos, e Deus lhe mostrou o sonho de noite.'), ref: 'Daniel 2:1, 18-19', botao: T('Montar a estátua do sonho') });
       if (!c.vivo()) return;
       await estatua();
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: D.ceu('day') + D.chao(176, '#c9b27a') + '<path d="M60 176 Q160 60 260 176Z" fill="#a39a8a" ' + K + '/>' + D.pedra(160, 100, 16, '#8a8270') +
-          '<path d="M120 176 l6 -10 l8 4 M190 174 l6 -8 l8 6" stroke="#ffd54a" stroke-width="3" fill="none"/>',
+      await Painel.conversa(el, { arte: D.ceu('dawn') + D.raios(160, 60, '#fff', .3) + E.montanhas(150, '#c4a58c') + '<path d="M-10 176 L46 122 L78 136 L126 62 L160 26 L188 58 L214 88 L246 116 L282 132 L330 176Z" fill="#8f9a86" ' + K + '/><path d="M160 26 L188 58 L214 88 L246 116 L282 132 L330 176 H206 L190 110Z" opacity=".13"/><path d="M160 26 L138 49 L148 56 L158 48 L168 58 L176 45Z" fill="#fff" ' + K + ' stroke-width="1.800"/><path d="M0 170 Q80 140 160 160 T320 158 V200 H0Z" fill="#9fbf74" ' + K + '/>' +
+          '<path d="M70 184 l16 -6 6 8 -14 6Z" fill="#ffd54a" ' + K + ' stroke-width="1.800"/><path d="M108 188 l12 -8 10 6 -8 8Z" fill="#d6dde3" ' + K + ' stroke-width="1.800"/><path d="M196 186 l14 -6 8 7 -14 7Z" fill="#c9863a" ' + K + ' stroke-width="1.800"/><path d="M236 182 l10 -4 8 8 -12 4Z" fill="#6b7680" ' + K + ' stroke-width="1.800"/><path d="M160 190 l8 -4 7 5 -8 4Z M266 190 l8 -3 6 5 -9 3Z" fill="#b5764a" ' + K + ' stroke-width="1.800"/>',
         titulo: T('A pedra que virou um monte'), quem: T('Daniel'), fala: T('Uma pedra, cortada sem ajuda de mãos, bateu nos pés da estátua e a despedaçou. A pedra virou um grande monte que encheu a terra: é o reino que o Deus do céu vai levantar, e que nunca será destruído.'), ref: 'Daniel 2:34-35, 44', botao: T('Continuar') });
       if (!c.vivo()) return;
       /* a fornalha */
-      const FORNALHA = D.ceu('dusk') + D.chao(160, '#c9b27a') + '<path d="M90 170 V70 Q160 40 230 70 V170Z" fill="#8a5a32" ' + K + '/><path d="M118 170 V112 a42 42 0 0 1 84 0 V170Z" fill="#ff8a2a" ' + K + '/>' +
-        D.fogo(140, 168, 1.2) + D.fogo(182, 168, 1.1);
-      await Painel.conversa(el, { arte: D.ceu('day') + D.chao(160, '#c9b27a') + '<rect x="150" y="20" width="20" height="140" fill="#ffd54a" ' + K + '/><circle cx="160" cy="18" r="12" fill="#ffd54a" ' + K + '/>' +
-          [0, 1, 2].map((i) => '<g transform="translate(' + (220 + i * 26) + ' 196)">' + AMIGO(i, .6) + '</g>').join('') + [0, 1, 2, 3].map((i) => '<g transform="translate(' + (30 + i * 24) + ' 192)">' + D.P(0, 0, { c: '#9a8a70', k: i % 3, s: .45, a: 'ora' }) + '</g>').join(''),
+      /* fornalha de tijolos, larga como a de cozer cerâmica */
+      const FORNALHA = D.ceu('dusk') + D.chao(158, '#b99a62') + '<path d="M44 184 V82 Q160 22 276 82 V184Z" fill="#a5623a" ' + K + '/><path d="M46 100 H274 M46 118 H274 M46 136 H274 M46 154 H274 M46 170 H274 M70 82 V100 M250 82 V100 M60 100 V118 M260 100 V118 M74 118 V136 M246 118 V136 M60 136 V154 M260 136 V154 M74 154 V170 M246 154 V170 M110 62 V82 M160 50 V66 M210 62 V82 M84 82 H236" stroke="#7a4426" stroke-width="1.800"/>' +
+        '<path d="M80 184 V122 Q82 72 160 72 Q238 72 240 122 V184Z" fill="#f0752a" ' + K + '/><path d="M92 184 V126 Q96 84 160 84 Q224 84 228 126 V184Z" fill="#ffb03a"/><path d="M116 184 V138 Q120 106 160 106 Q200 106 204 138 V184Z" fill="#ffe07a" opacity=".8"/>' + D.fogo(98, 176, 1.7) + D.fogo(222, 176, 1.7) + D.fogo(142, 160, 1.6) + D.fogo(184, 160, 1.6) + '<ellipse class="an-fumaca" cx="160" cy="34" rx="34" ry="11" fill="#6a5a66" opacity=".6"/>';
+      /* estátua fina e alta, coberta de ouro, na planície de Dura (Daniel 3:1) */
+      const OURO = '<path d="M134 156 H186 V146 H134Z M140 146 H180 V138 H140Z" fill="#e6cf98" ' + K + '/><path d="M147 138 L150 58 Q150 48 160 48 Q170 48 170 58 L173 138Z" fill="#ffd54a" ' + K + '/><path d="M150 62 Q142 78 148 96 M170 62 Q178 78 172 96" stroke="#22303c" stroke-width="7.500" fill="none" stroke-linecap="round"/><path d="M150 62 Q142 78 148 96 M170 62 Q178 78 172 96" stroke="#f2c23c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M149 128 H171 M154 100 V126 M160 98 V126 M166 100 V126 M150 90 H170" stroke="#b5801e" stroke-width="1.700"/><circle cx="160" cy="36" r="11" fill="#ffd54a" ' + K + '/><path d="M149 33 Q149 19 157 17 L160 9 L163 17 Q171 19 171 33 Q160 27 149 33Z" fill="#f2c23c" ' + K + ' stroke-width="1.800"/><path d="M151 39 L153 53 H167 L169 39 Q160 45 151 39Z" fill="#e3ab2e" ' + K + ' stroke-width="1.600"/><circle cx="156" cy="36" r="1.300" fill="#22303c"/><circle cx="164" cy="36" r="1.300" fill="#22303c"/>';
+      await Painel.conversa(el, { arte: D.ceu('day') + D.sol(34, 30, 12) + R.zigurate(276, 134, .6) + D.chao(134, '#d9c08a') + OURO + E.curvado(40, 164, .85, '#9a8a70') + E.curvado(100, 168, .85, '#7a8a9a') + E.curvado(36, 192, 1.1, '#a8706a') + E.curvado(112, 194, 1.1, '#8a7a5a') + [0, 1, 2].map((i) => g(200 + i * 44, 196, 1, AMIGO(i, 1.45, 'baixo', true))).join(''),
         titulo: T('A estátua de ouro'), quem: T('Hananias, Misael e Azarias'), fala: T('O nosso Deus pode nos livrar. Mas, mesmo que não livre, saiba, ó rei, que não serviremos aos seus deuses nem adoraremos a estátua de ouro.'), ref: 'Daniel 3:17-18', botao: T('Continuar') });
       if (!c.vivo()) return;
       const opsF = [T('Quatro'), T('Três'), T('Nenhum')];
-      erros += await Painel.escolha(el, { arte: FORNALHA + [0, 1, 2].map((i) => '<g transform="translate(' + (132 + i * 18) + ' 164)">' + AMIGO(i, .4, 'cima') + '</g>').join('') + '<g transform="translate(186 164)">' + D.P(0, 0, { c: '#fffaf0', k: 0, l: 1, s: .42 }) + '</g>',
+      erros += await Painel.escolha(el, { arte: FORNALHA + g(196, 184, 1, D.P(0, 0, { c: '#fffdf4', b: '#f2cf5b', k: 0, l: 1, s: 1.2 })) + [0, 1, 2].map((i) => g(108 + i * 30, 186 + i % 2 * 2, 1, AMIGO(i, 1.05, i === 1 ? 'cima' : 'abertos'))).join('') + D.fogo(88, 190, .8) + D.fogo(232, 190, .8) + g(26, 196, 1.25, R.reiBabilonia('aponta')),
         sub: T('A fornalha'), pergunta: T('Os três amigos foram jogados na fornalha. Quantos homens o rei viu andando soltos no meio do fogo?'),
         opcoes: opsF, certa: 0, ref: 'Daniel 3:25', explica: T('O rei viu quatro homens, e o quarto parecia um ser divino. Eles saíram do fogo sem um fio de cabelo queimado e sem cheiro de fumaça.') });
       if (!c.vivo()) return;
       /* a cova dos leões */
-      const JANELA = D.ceu('day') + '<rect width="320" height="200" fill="#e7d2a0"/><rect x="200" y="30" width="80" height="80" rx="6" fill="#bfe0f7" ' + K + '/>' + '<rect x="202" y="60" width="76" height="48" fill="#c9b98a"/>' +
-        '<path d="M240 30 V110 M200 70 H280" stroke="#8a5a32" stroke-width="4"/><text x="240" y="128" font-size="12" font-weight="800" fill="#7a5a32" text-anchor="middle">→ ' + c.esc(T('Jerusalém')) + '</text>';
-      await Painel.conversa(el, { arte: JANELA + '<g transform="translate(140 196)">' + DANIEL(1, 'ora') + '</g>',
+      /* o quarto de cima, com as janelas abertas para o lado de Jerusalém (Daniel 6:10) */
+      const JANELA = '<rect width="320" height="200" fill="#e4cb98"/><path d="M0 14 H320 M0 34 H140 M20 60 H120 M0 96 H130 M30 126 H150 M286 40 H320 M290 90 H320 M282 120 H320" stroke="#cdb079" stroke-width="2"/><path d="M0 0 H320 V9 H0Z" fill="#8a5a32" ' + K + '/><rect y="156" width="320" height="44" fill="#b98d58"/><path d="M0 156 H320" ' + K + '/><path d="M0 172 H320 M0 188 H320" stroke="#96703f" stroke-width="1.600"/><path d="M60 170 H226 L244 197 H42Z" fill="#8b2a3a" ' + K + '/><path d="M68 175 H219 L231 192 H54Z" fill="none" stroke="#f2cf5b" stroke-width="2.200"/>' +
+        '<rect x="196" y="34" width="70" height="76" fill="#bfe0f7" ' + K + '/><path d="M197 84 Q214 66 232 76 T265 72 V109 H197Z" fill="#c9b98a"/><path d="M197 96 Q230 84 265 94 V109 H197Z" fill="#a9b46e"/>' + D.sol(246, 54, 7) + '<path d="M196 34 L170 26 V118 L196 110Z M266 34 L292 26 V118 L266 110Z" fill="#a8703c" ' + K + '/><path d="M176 40 L191 44 M176 58 L191 60 M176 76 L191 76 M176 94 L191 92 M286 40 L271 44 M286 58 L271 60 M286 76 L271 76 M286 94 L271 92" stroke="#6b4423" stroke-width="2"/><path d="M190 111 H272" stroke="#22303c" stroke-width="7"/><path d="M190 111 H272" stroke="#c9a66a" stroke-width="4"/>' +
+        '<text x="231" y="133" font-size="12" font-weight="800" fill="#6b4423" text-anchor="middle">→ ' + c.esc(T('Jerusalém')) + '</text>' + E.jarro(28, 168, 1.2) + D.rolo(292, 168, .7);
+      await Painel.conversa(el, { arte: JANELA + E.ajoelhado(140, 192, 1.85, '#3a6aa0', DANIEL(1, 'ora')),
         titulo: T('Daniel continuou orando'), fala: T('Mesmo sabendo que o rei Dario tinha proibido orar a qualquer deus, Daniel foi para casa e, com as janelas abertas na direção de Jerusalém, ajoelhou-se e orou três vezes por dia, como sempre fazia.'), ref: 'Daniel 6:10', botao: T('Continuar') });
       if (!c.vivo()) return;
-      const COVA = '<rect width="320" height="200" fill="#3a2e28"/><path d="M0 0 H320 V40 Q160 70 0 40Z" fill="#5a4a3c"/><circle cx="160" cy="16" r="12" fill="#bfe0f7" stroke="#22303c" stroke-width="2"/>' +
-        D.leao(60, 186, 1) + D.leao(262, 184, .95, true) + D.leao(110, 196, .8) + '<g transform="translate(176 194)">' + DANIEL(.9, 'ora') + '</g>' + '<g transform="translate(206 190)">' + D.P(0, 0, { c: '#fffaf0', k: 0, l: 1, w: 1, s: .65 }) + '</g>';
+      const COVA = '<rect width="320" height="200" fill="#4a3d34"/><path d="M0 0 H320 V200 H290 Q306 150 288 110 Q300 70 262 46 H60 Q20 72 34 112 Q14 150 32 200 H0Z" fill="#6a5847" ' + K + '/><path d="M10 40 h24 M4 80 h18 M8 130 h16 M286 60 h26 M298 100 h18 M296 150 h20 M60 20 h30 M230 22 h34" stroke="#4e4034" stroke-width="2.200"/><ellipse cx="160" cy="18" rx="44" ry="13" fill="#bfe0f7" ' + K + '/><path d="M120 22 L74 188 H246 L200 22 Q160 36 120 22Z" fill="#fff6c8" opacity=".16"/><path d="M32 178 Q160 160 288 178 V200 H32Z" fill="#8a7458"/>' +
+        R.leao(258, 152, .82, true, true) + R.leao(58, 156, .85, false, true) + g(196, 186, 1, D.P(0, 0, { c: '#fffaf0', b: '#f2cf5b', k: 0, l: 1, w: 1, s: 1.3 })) + g(146, 194, 1, DANIEL(1.6, 'ora')) + R.leao(58, 197, 1.12, false, true) + R.leao(266, 197, 1.12, true, true);
       erros += await Painel.montar(el, { arte: COVA, sub: T('A cova dos leões'), titulo: T('Monte o que Daniel disse ao rei'), texto: T('Toque nas partes na ordem certa.'),
         partes: nv === 0 ? [T('O meu Deus'), T('enviou o seu anjo'), T('e fechou a boca dos leões.')] : [T('O meu Deus'), T('enviou o seu anjo'), T('e fechou'), T('a boca dos leões.'), T('Eles não me fizeram mal.')] });
       if (!c.vivo()) return;
-      await Painel.conversa(el, { arte: D.ceu('dawn') + D.chao(150, '#c9b27a') + '<g transform="translate(120 194)">' + REI(.85, 'abertos', '#5a3a8a') + '</g><g transform="translate(190 194)">' + DANIEL(.85, 'cima') + '</g>',
+      await Painel.conversa(el, { arte: D.ceu('dawn') + D.raios(200, 70, '#fff', .3) + '<path d="M0 140 H320 V200 H0Z" fill="#dcc08a"/>' + BABILONIA(140) + g(110, 196, 1.6, R.reiPersa('abertos')) + g(206, 196, 1, DANIEL(1.6, 'cima')),
         titulo: T('O Deus vivo'), quem: T('O rei Dario'), fala: T('Daniel saiu da cova sem nenhum ferimento, porque tinha confiado no seu Deus. O rei escreveu a todos os povos: o Deus de Daniel é o Deus vivo, e o seu reino não terá fim.'), ref: 'Daniel 6:23, 26', botao: T('Continuar') });
       if (!c.vivo()) return;
       if (window.Progresso) { Progresso.personagem('daniel'); Progresso.lugar('Babilônia'); }
-      c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: CEU + BABILONIA(150) + '<g transform="translate(250 196)">' + DANIEL(.8, 'cima') + '</g>',
+      c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: VISTA + D.raios(160, 60, '#fff', .2) + JOVENS('abertos'),
         titulo: T('Fiel em todo lugar'), texto: T('Longe de casa, Daniel e os amigos continuaram fiéis a Deus na comida, na adoração e na oração. E Deus esteve com eles na fornalha e na cova dos leões.'),
         verso: T('Ele é o Deus vivo e permanece para sempre; o seu reino não será destruído.'), ref: 'Daniel 6:26', deNovo: () => iniciar(el, c) });
     })();
@@ -110,9 +110,8 @@ Jogos.registrar('daniel', (() => {
         el.innerHTML = '<p class="jg-sub">' + c.esc(T('Pegue os legumes e a água. Daniel decidiu não comer as iguarias da mesa do rei nem beber o vinho dele.')) + ' ' + c.biblia('Daniel 1:8') + '</p>';
         const caixa = document.createElement('div'); el.appendChild(caixa);
         atual = Arcade.criar(caixa, {
-          rotulo: T('A prova dos dez dias'), fundo: D.ceu('day') + '<rect y="0" width="320" height="200" fill="#e7d2a0"/>' + '<path d="M0 30 H320" stroke="#c9a46a" stroke-width="8"/>' +
-            [40, 120, 200, 280].map((x) => '<rect x="' + (x - 6) + '" y="30" width="12" height="150" fill="#d9b87a" stroke="#22303c" stroke-width="1.5"/>').join('') + '<path d="M0 184 H320 V200 H0Z" fill="#c9a46a"/>',
-          jogador: { svg: '<g transform="translate(160 186)">' + DANIEL(.55) + '</g><g transform="translate(160 168)"><path d="M-14 -2 H14 L10 10 H-10Z" fill="#c9a46a" stroke="#22303c" stroke-width="2"/></g>', y: 168, larg: 30, alt: 20 },
+          rotulo: T('A prova dos dez dias'), fundo: R.salaBabilonia() + '<rect width="320" height="200" fill="#f4e6bf" opacity=".5"/>',
+          jogador: { svg: '<g transform="translate(160 186)">' + DANIEL(.95, 'segura') + '</g>' + D.cesto(160, 172, .75), y: 168, larg: 30, alt: 20 },
           tempo: nv === 0 ? 0 : 45, vidas: nv === 0 ? 0 : 3,
           acabou: (e) => e.pegos >= META,
           dica: T('Mova Daniel para os lados (setas, A e D, toque ou botões) e pegue os legumes e a água.'),
@@ -134,7 +133,7 @@ Jogos.registrar('daniel', (() => {
         const pecas = PECAS.map((p) => Object.assign({}, p, { nome: T(p.nome) }));
         atual = Construir.criar(caixa, {
           titulo: T('A estátua do sonho'), emOrdem: true, pecas,
-          cena: D.ceu('night') + D.estrelas(40, 4, 200) + '<path d="M120 180 H200 V190 H120Z" fill="#5a4a3c"/>' + '<path d="M160 20 V176" stroke="#fff" stroke-width="1" stroke-dasharray="3 5" opacity=".35"/>',
+          cena: D.ceu('night') + D.estrelas(40, 4, 200) + E.montanhas(176, '#2c3560') + '<path d="M0 176 H320 V200 H0Z" fill="#4a4468"/><path d="M124 174 H196 V182 H124Z M114 182 H206 V192 H114Z" fill="#8a7a92" ' + K + '/>' + '<path d="M160 20 V176" stroke="#fff" stroke-width="1" stroke-dasharray="3 5" opacity=".35"/>',
           pedido: (i) => T('Agora: {p}', { p: T(PECAS[i].nome) }),
           aoFim: (e) => { erros += Math.min(3, e.erros); setTimeout(pronto, 500); }
         });

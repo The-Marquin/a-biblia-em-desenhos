@@ -4,7 +4,7 @@
      await BD.script('ferramentas/teste/galeria.js'); await Galeria.abrir('debora');
    Galeria.abrir(id, nivel) aceita nivel 0, 1 ou 2. Galeria.fechar() tira da tela. */
 var Galeria = (function () {
-  var BASE = ['css/jogos.css', 'js/desenhos.js', 'js/livros.js', 'js/nucleo/jogos.js', 'js/nucleo/painel.js', 'js/nucleo/cena-busca.js', 'js/nucleo/mundo.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js', 'js/nucleo/epoca.js'];
+  var BASE = ['css/jogos.css', 'js/desenhos.js', 'js/livros.js', 'js/nucleo/jogos.js', 'js/nucleo/painel.js', 'js/nucleo/cena-busca.js', 'js/nucleo/mundo.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js', 'js/nucleo/epoca.js', 'js/nucleo/reinos.js'];
   function fechar() { document.querySelectorAll('.galeria-teste').forEach(function (e) { e.remove(); }); }
 
   async function abrir(id, nivel) {
@@ -58,12 +58,14 @@ var Galeria = (function () {
       }, 12);
       return m;
     };
+    /* sem animação longa: a marcha de Jericó passa depressa */
+    const calmo = window.Interacao && Interacao.calmo; if (calmo) Interacao.calmo = function () { return true; };
     window.Progresso = null;
     const problema = await new Promise(function (ok) {
       const c = { T: BD.T, esc: BD.esc, D: window.D, voz: null, nivel: function () { return nivel === undefined ? 2 : nivel; }, vivo: function () { return true; }, biblia: function () { return ''; }, som: function () { }, embaralhar: BD.embaralhar, guarda: BD.guarda,
         final: function (o) { artes.push(['Final', o.arte]); ok(''); } };
       window.addEventListener('unhandledrejection', function (e) { ok(String(e.reason && e.reason.message || e.reason)); }, { once: true });
-      setTimeout(function () { ok('parou no meio'); }, 9000);
+      setTimeout(function () { ok('parou no meio'); }, 24000);
       const casa = document.createElement('section'), dentro = document.createElement('div');
       casa.className = 'galeria-teste'; casa.style.cssText = 'position:fixed;inset:0;opacity:0;pointer-events:none'; casa.appendChild(dentro); document.body.appendChild(casa);
       let visto = null;
@@ -75,7 +77,7 @@ var Galeria = (function () {
       }, 30);
       def.iniciar(dentro, c);
     });
-    Object.assign(Painel, P); Busca.criar = B; Mundo.criar = M; Arcade.criar = A; Construir.criar = C; window.Progresso = progresso;
+    Object.assign(Painel, P); Busca.criar = B; Mundo.criar = M; Arcade.criar = A; Construir.criar = C; window.Progresso = progresso; if (calmo) Interacao.calmo = calmo;
     fechar();
     const div = document.createElement('div');
     div.className = 'galeria-teste';

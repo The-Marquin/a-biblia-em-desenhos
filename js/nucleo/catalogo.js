@@ -176,16 +176,16 @@ var CATALOGO = (function () {
       desc: 'Construa a arca peça por peça, ande pelo mapa levando os animais de dois em dois e a comida, e veja a promessa do arco-íris.', refs: 'Gênesis 6–9', arquivo: 'js/jogos/missao-noe.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/construir.js', 'js/nucleo/mundo.js'],
     },
     { id: 'abraao', nome: 'A jornada de Abraão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Leve a caravana de Harã até Canaã levantando altares, conte as estrelas da promessa, receba os visitantes em Manre e suba o monte Moriá.', refs: 'Gênesis 12–22', arquivo: 'js/jogos/abraao.js', motores: ['js/nucleo/mundo.js']
+      desc: 'Leve a caravana de Harã até Canaã levantando altares, conte as estrelas da promessa, receba os visitantes em Manre e suba o monte Moriá.', refs: 'Gênesis 12–22', arquivo: 'js/jogos/abraao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/mundo.js']
     },
     { id: 'doze-espias', nome: 'Os doze espias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ande por Canaã com Josué e Calebe, colha o cacho de uvas gigante no vale de Escol e aprenda a confiar em Deus na hora do medo.', refs: 'Números 13–14', arquivo: 'js/jogos/doze-espias.js', motores: ['js/nucleo/epoca.js']
     },
     { id: 'jerico', nome: 'As muralhas de Jericó', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Ajude Raabe a esconder os espias, atravesse o Jordão com a arca e rodeie a cidade durante sete dias até as muralhas caírem.', refs: 'Josué 1–6', arquivo: 'js/jogos/jerico.js'
+      desc: 'Ajude Raabe a esconder os espias, atravesse o Jordão com a arca e rodeie a cidade durante sete dias até as muralhas caírem.', refs: 'Josué 1–6', arquivo: 'js/jogos/jerico.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'rute', nome: 'A história de Rute', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Volte com Noemi para Belém, recolha as espigas no campo de Boaz durante a colheita da cevada e veja Deus colocar Rute na família do rei Davi.', refs: 'Rute 1–4', arquivo: 'js/jogos/rute.js', motores: ['js/nucleo/arcade.js']
+      desc: 'Volte com Noemi para Belém, recolha as espigas no campo de Boaz durante a colheita da cevada e veja Deus colocar Rute na família do rei Davi.', refs: 'Rute 1–4', arquivo: 'js/jogos/rute.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/arcade.js']
     },
     { id: 'davi', nome: 'Davi e o gigante', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Cuide do rebanho e livre as ovelhas do leão e do urso, escolha cinco pedras lisas no ribeiro e enfrente Golias com a funda, confiando em Deus.', refs: '1 Samuel 16–17', arquivo: 'js/jogos/davi.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
@@ -197,13 +197,13 @@ var CATALOGO = (function () {
       desc: 'Veja a visão que Deus mostrou a Ezequiel longe de casa, chame os quatro ventos e descubra a promessa de uma vida nova.', refs: 'Ezequiel 36–37', arquivo: 'js/jogos/ezequiel.js', motores: ['js/nucleo/epoca.js']
     },
     { id: 'daniel', nome: 'Daniel na Babilônia', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Escolha os legumes e a água, monte a estátua do sonho do rei, veja quem anda no meio do fogo e confie em Deus na cova dos leões.', refs: 'Daniel 1–6', arquivo: 'js/jogos/daniel.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
+      desc: 'Escolha os legumes e a água, monte a estátua do sonho do rei, veja quem anda no meio do fogo e confie em Deus na cova dos leões.', refs: 'Daniel 1–6', arquivo: 'js/jogos/daniel.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js']
     },
     { id: 'ester', nome: 'Ester e o reino', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Descubra com Mardoqueu o plano contra o rei, ajude Ester a ter coragem diante do cetro de ouro e veja o dia de tristeza virar a festa de Purim.', refs: 'Ester 2–9', arquivo: 'js/jogos/ester.js', motores: ['js/nucleo/mundo.js']
+      desc: 'Descubra com Mardoqueu o plano contra o rei, ajude Ester a ter coragem diante do cetro de ouro e veja o dia de tristeza virar a festa de Purim.', refs: 'Ester 2–9', arquivo: 'js/jogos/ester.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/mundo.js']
     },
     { id: 'neemias', nome: 'A reconstrução de Jerusalém', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Ore com Neemias diante do rei, reconstrua as portas da muralha de Jerusalém com cada família e não desista diante dos inimigos.', refs: 'Neemias 1–8', arquivo: 'js/jogos/neemias.js', motores: ['js/nucleo/construir.js']
+      desc: 'Ore com Neemias diante do rei, reconstrua as portas da muralha de Jerusalém com cada família e não desista diante dos inimigos.', refs: 'Neemias 1–8', arquivo: 'js/jogos/neemias.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/construir.js']
     },
     { id: 'elias', nome: 'Elias e o fogo do céu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Pegue o pão que os corvos trazem, monte o altar no monte Carmelo e veja o fogo do Senhor cair, a chuva voltar e o carro de fogo levar Elias.', refs: '1 Reis 17–19 · 2 Reis 2', arquivo: 'js/jogos/elias.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
