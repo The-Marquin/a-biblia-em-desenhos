@@ -1,4 +1,4 @@
-/* A história completa da Bíblia, em 9 partes e 87 cenas.
+/* A história completa da Bíblia, em 9 partes e 90 cenas.
    Cada cena: t título, r referência, x texto, v versículo, vr referência do versículo, s desenho.
    a (cena posta depois): a partir de que semana ela pode virar aula de domingo. Ver CENA_DA_SEMANA, abaixo. */
 var PARTES = (function () {
@@ -11,6 +11,15 @@ var PARTES = (function () {
   var g = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ')">' + s + '</g>'; };
   var UVAS = function (x, y, s) { var u = ''; [5, 6, 5, 5, 4, 3, 2, 1].forEach(function (n, l) { for (var i = 0; i < n; i++) u += '<circle cx="' + ((i - (n - 1) / 2) * 7.4).toFixed(1) + '" cy="' + (7 + l * 6.4).toFixed(1) + '" r="4.6" fill="' + ['#7a3f9a', '#8d4fb0', '#6a3388'][(i + l) % 3] + '" stroke="#3a1f52" stroke-width="1.2"/>'; });
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + u + '<path d="M-2 4 q-20 4 -28 -10 q12 0 13 -8 q11 3 15 18Z M3 4 q18 7 28 -5 q-10 -3 -10 -10 q-13 0 -18 15Z" fill="#6aa84f" ' + K + ' stroke-width="1.8"/></g>'; };
+  var KF = 'stroke="#22303c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+  /* o pátio do templo e o menino Jesus nas mantas (Simeão e Ana) */
+  var PATIO = function (ceu) { var col = '', lado = ''; [118, 138, 182, 202].forEach(function (x) { col += '<path d="M' + (x - 5) + ' 118 V52 H' + (x + 5) + ' V118Z" fill="#fffaf0" ' + KF + '/><path d="M' + (x - 7) + ' 52 v-5 h14 v5Z" fill="#e8b23a" ' + KF + '/>'; });
+    [8, 34, 60, 260, 286, 312].forEach(function (x) { lado += '<path d="M' + (x - 5) + ' 128 V84 H' + (x + 5) + ' V128Z" fill="#f6edd8" ' + KF + '/>'; });
+    return d.ceu(ceu || 'day') + '<path d="M-4 128 V72 H78 V128Z M242 128 V72 H324 V128Z" fill="#d9c49a" ' + K + '/>' + lado + '<path d="M-6 84 V70 H82 V84Z M238 84 V70 H326 V84Z" fill="#efe0bc" ' + K + '/><path d="M96 128 V34 H224 V128Z" fill="#f7efdc" ' + K + '/><path d="M90 34 V24 H230 V34Z" fill="#e8b23a" ' + K + '/><path d="M96 24 l5 -8 5 8 M116 24 l5 -8 5 8 M136 24 l5 -8 5 8 M157 24 l5 -8 5 8 M178 24 l5 -8 5 8 M198 24 l5 -8 5 8 M214 24 l5 -8 5 8" fill="#e8b23a" ' + KF + '/>' + col +
+      '<path d="M147 122 V58 H173 V122Z" fill="#7a3f6a" ' + K + '/><path d="M153 60 V120 M160 60 V120 M167 60 V120" stroke="#a8659a" stroke-width="2"/><path d="M144 58 H176" stroke="#e8b23a" stroke-width="5"/><path d="M84 128 V121 H236 V128Z M72 136 V128 H248 V136Z M60 144 V136 H260 V144Z" fill="#e6d8b6" ' + K + '/><path d="M0 144 H320 V200 H0Z" fill="#dccba4"/><path d="M0 144 H320" ' + K + '/><path d="M0 160 H320 M0 180 H320 M50 144 L36 160 M130 144 L124 160 M200 144 L206 160 M276 144 L290 160 M80 160 L68 180 M164 160 V180 M250 160 L262 180 M30 180 L14 200 M118 180 L110 200 M212 180 L220 200 M306 180 L322 200" stroke="#bfa97a" stroke-width="1.600" fill="none"/>'; };
+  var MENINO = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + '<path d="M-13 1 Q-14 -8 -5 -8 H7 Q17 -7 16 0 Q15 8 5 8 H-5 Q-12 8 -13 1Z" fill="#fbf6e6" ' + K + '/><path d="M-1 -7 L4 8 M7 -8 L11 6" stroke="#c9b98a" stroke-width="1.500"/><circle cx="-9" cy="-1" r="6" fill="#d9a27a" ' + KF + '/><path d="M-12 -1 q1.300 1.200 2.600 0 M-8 -1 q1.300 1.200 2.600 0 M-10 2 q1.200 1 2.400 0" stroke="#22303c" stroke-width="1" fill="none"/><path d="M-14 -4 Q-9 -10 -4 -4" stroke="#3a2418" stroke-width="2.200" fill="none"/>' + '</g>'; };
+  /* a pessoa de joelhos */
+  var JOELHO = function (x, y, s, cor, o) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + -s + ' ' + s + ')"><path d="M-27 0 Q-27 -11 -10 -13 L10 -12 Q14 -4 12 0Z" fill="' + cor + '" ' + K + '/><clipPath id="cena-joelho"><rect x="-60" y="-120" width="120" height="101"/></clipPath><g transform="translate(0 12)"><g clip-path="url(#cena-joelho)">' + d.P(0, 0, o) + '</g></g></g>'; };
   var FORMAS = {
     jarro: ['M-11 0 Q-19 -14 -12 -26 Q-7 -31 -7 -37 H7 Q7 -31 12 -26 Q19 -14 11 0Z', 7, -37],
     pote: ['M-13 0 Q-24 -14 -15 -27 H15 Q24 -14 13 0Z', 15, -27],
@@ -403,6 +412,10 @@ var PARTES = (function () {
           '<circle cx="160" cy="150" r="14" fill="#fff3b0" opacity=".6"/><circle cx="160" cy="150" r="7" fill="#e8b48a" stroke="#22303c" stroke-width="2"/>' +
           d.P(118, 176, { c: '#3a6ab0', v: '#9ac4ec', m: 1, k: 1, a: 'ora', s: .9 }) + d.P(206, 176, { c: '#8a6a3a', b: '#3aa6dd', d: true, k: 1, a: 'cajado', f: 1, s: .9 }) +
           d.ovelha(40, 186) + d.P(290, 190, { c: '#7a6a55', d: '#ddd', k: 2, a: 'cajado', f: 1, s: .8 }) },
+      { t: 'Simeão e Ana no templo', a: 52, r: 'Lucas 2',
+        x: 'Quando Jesus tinha umas seis semanas, José e Maria o levaram ao templo, em Jerusalém. Ali estava Simeão, que esperava ver o Salvador antes de morrer. Ele tomou o menino nos braços e louvou a Deus. A profetisa Ana, uma viúva bem idosa que vivia orando no templo, chegou na mesma hora, agradeceu a Deus e falou do menino a todos os que esperavam a salvação.',
+        v: 'Pois os meus olhos viram tua salvação.', vr: 'Lucas 2:30',
+        s: PATIO('gold') + d.P(136, 195, { c: '#5b6fa0', b: '#d9b56a', d: '#ece8de', k: 1, h: 3, u: '#efe6cc', a: 'segura', s: 1.65 }) + MENINO(136, 154, 1.55) + d.P(66, 194, { c: '#7d5a86', b: '#d9c7a0', m: 1, v: '#ddd3e4', k: 1, h: 3, a: 'cima', s: 1.5 }) + d.P(210, 195, { c: '#4a7ab0', b: '#d9c7a0', m: 1, v: '#e9f0f7', k: 1, a: 'ora', s: 1.4, f: 1 }) + d.P(262, 194, { c: '#8a6a3a', b: '#e6d3a4', d: true, k: 1, a: 'segura', s: 1.5, f: 1 }) },
       { t: 'Os magos e a estrela', r: 'Mateus 2',
         x: 'Magos do Oriente viram uma estrela especial e viajaram para adorar o Rei dos judeus. A estrela os guiou até onde estava o menino. Eles se ajoelharam e ofereceram ouro, incenso e mirra. Avisados em sonho, voltaram por outro caminho, e José levou a família para o Egito para proteger Jesus do rei Herodes.',
         v: 'Vimos a sua estrela no Oriente e viemos adorá-lo.', vr: 'Mateus 2:2',
@@ -518,6 +531,18 @@ var PARTES = (function () {
           '<g transform="translate(150 126) scale(1.1)"><path d="M-14 -10 a6 6 0 0 1 4 -10 a7 7 0 0 1 12 -2 a6 6 0 0 1 10 6 a6 6 0 0 1 -2 10 H-10 a5 5 0 0 1 -4 -4Z" fill="#fff" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="-16" cy="-12" rx="5" ry="6" fill="#4a3c33" stroke="#22303c" stroke-width="2"/></g>' +
           '<g transform="translate(200 126) scale(1.1)"><path d="M-14 -10 a6 6 0 0 1 4 -10 a7 7 0 0 1 12 -2 a6 6 0 0 1 10 6 a6 6 0 0 1 -2 10 H-10 a5 5 0 0 1 -4 -4Z" fill="#fff" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/></g>' +
           d.J(170, 192, { a: 'segura', s: 1.1 }) + d.ovelha(250, 186) + d.ovelha(280, 192, 1, true) + d.ovelha(260, 168, .8, true) },
+      { t: 'Os dez leprosos', a: 52, r: 'Lucas 17',
+        x: 'Na entrada de uma aldeia, dez homens com lepra pararam de longe e gritaram: Jesus, Mestre, tem misericórdia de nós! Jesus mandou que fossem se mostrar aos sacerdotes, e no caminho eles ficaram curados. Só um voltou, louvando a Deus em voz alta, e se ajoelhou aos pés de Jesus para agradecer. Ele era samaritano. Jesus perguntou: onde estão os outros nove?',
+        v: 'Levanta-te, e vá; tua fé te salvou.', vr: 'Lucas 17:19',
+        s: d.ceu('day') + d.sol(52, 40, 15) + d.morros(108, '#cfd49a', '#b4c07c') + d.casa(262, 132, 38, 30, '#ead3a2') + d.casa(228, 128, 32, 24, '#f1dcae') + '<path d="M0 138 Q150 122 320 136 V200 H0Z" fill="#dcc88e" ' + K + '/>' + d.arbusto(26, 144, .9, '#8fa36a') +
+          [[170, 148, '#4f7a9a'], [190, 144, '#6b8a5a'], [210, 149, '#8a5a7a'], [230, 145, '#c9a24a'], [250, 150, '#5a7a8a'], [270, 146, '#a8483a'], [290, 151, '#7a6a4a'], [200, 158, '#7f6bb0'], [240, 160, '#3f7a6a']].map(function (p, i) { return d.P(p[0], p[1] + 6, { c: p[2], b: '#5a3a1c', k: 1 + i % 2, h: i % 3, d: i % 3 !== 1, a: i % 2 ? 'cima' : 'baixo', s: .72 }); }).join('') +
+          d.J(76, 194, { a: 'abertos', s: 1.65 }) + JOELHO(158, 195, 1.6, '#b06a4a', { c: '#b06a4a', b: '#5a3a1c', k: 1, h: 0, d: true, a: 'ora' }) + d.P(26, 188, { c: '#5b7a4a', b: '#5a3a1c', k: 1, h: 0, d: true, s: 1.2 }) },
+      { t: 'O cego Bartimeu', a: 52, r: 'Marcos 10 · Lucas 18',
+        x: 'Perto de Jericó, o cego Bartimeu pedia ajuda sentado à beira do caminho. Quando ouviu que Jesus passava, gritou: Filho de Davi, tem misericórdia de mim! Muitos mandaram que ele se calasse, mas ele gritava ainda mais. Jesus parou e o chamou. Bartimeu jogou a capa, levantou-se e foi até ele. Na mesma hora voltou a ver e seguiu Jesus pelo caminho.',
+        v: 'Vai; tua fé te salvou.', vr: 'Marcos 10:52',
+        s: d.ceu('day') + d.nuvem(60, 30, .8) + d.morros(112, '#d9c69a', '#b9bf72') + d.muralha(20, 120, 82, 18, '#dcc08a') + d.casa(34, 102, 22, 16, '#ead3a2') + d.casa(62, 102, 26, 22, '#f1dcae') + d.palmeira(124, 130, .9) + d.palmeira(292, 130, 1.05) + '<path d="M0 142 Q160 130 320 140 V200 H0Z" fill="#e3c890" ' + K + '/>' +
+          d.P(268, 176, { c: '#4f7a9a', b: '#5a3a1c', k: 1, h: 0, d: true, s: 1.1, f: 1 }) + d.P(300, 184, { c: '#a8683a', m: 1, v: '#e9d8b4', k: 2, s: 1.15, f: 1 }) + d.J(222, 195, { a: 'abertos', s: 1.65, f: 1 }) + d.P(126, 194, { c: '#b08a5a', b: '#6b4423', k: 2, h: 1, d: true, a: 'abertos', s: 1.6, o: 1 }) +
+          '<g transform="translate(52 188) scale(1.05)"><path d="M-34 0 Q-38 -10 -22 -12 Q-12 -20 2 -13 Q18 -18 26 -9 Q38 -7 34 1 Q16 6 0 3 Q-18 7 -34 0Z" fill="#7a4f3a" ' + K + '/><path d="M-30 -4 Q-14 2 4 -2 T32 -3" stroke="#c9a064" stroke-width="2" fill="none"/></g>' },
       { t: 'Zaqueu na árvore', r: 'Lucas 19',
         x: 'Zaqueu era chefe dos cobradores de impostos em Jericó, rico e odiado. Ele queria ver Jesus, mas era baixinho, então subiu numa árvore. Jesus parou, olhou para cima e disse: Zaqueu, desça depressa, hoje preciso ficar em sua casa. Zaqueu ficou tão transformado que devolveu quatro vezes o que tinha roubado.',
         v: 'O Filho do homem veio buscar e salvar o que se havia perdido.', vr: 'Lucas 19:10',
@@ -660,7 +685,7 @@ var JOGO_DA_HISTORIA = (function () {
     'Deus cria o mundo': 'sete-dias', 'O jardim e a desobediência': 'eden', 'Caim e Abel': 'babel', 'A arca de Noé': 'missao-noe', 'A torre de Babel': 'babel',
     'A promessa a Abraão': 'abraao', 'Deus provê o cordeiro': 'abraao', 'Isaque e Rebeca': 'isaque-rebeca', 'A escada de Jacó': 'jaco', 'José e a túnica colorida': 'jose', 'José governa o Egito': 'jose', 'Jó confia em Deus': 'jo',
     'O bebê no cesto': 'moises', 'A sarça que ardia': 'moises', 'As dez pragas': 'moises', 'A Páscoa': 'moises', 'O mar se abre': 'moises', 'Pão do céu': 'moises', 'Os Dez Mandamentos': 'moises',
-    'A tenda do encontro': 'tabernaculo', 'Os doze espias': 'doze-espias', 'Quarenta anos no deserto': 'corrida-deserto',
+    'A tenda do encontro': 'tabernaculo', 'Os doze espias': 'doze-espias', 'Simeão e Ana no templo': 'simeao-ana', 'Os dez leprosos': 'dez-leprosos', 'O cego Bartimeu': 'bartimeu', 'Quarenta anos no deserto': 'corrida-deserto',
     'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': 'sansao', 'Rute, a estrangeira fiel': 'rute',
     'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'Abigail traz a paz': 'abigail', 'O rei Davi': 'rei-davi', 'Salomão e o templo': 'salomao', 'O reino se divide': 'dois-reinos',
     'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'O azeite da viúva': 'azeite', 'Naamã no rio Jordão': 'naama', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Josias e o livro perdido': 'josias', 'Jerusalém cai': 'jeremias',
@@ -675,6 +700,7 @@ var JOGO_DA_HISTORIA = (function () {
   /* jogos que contam parte de uma cena cujo botão leva a outro jogo: só para o "Ler a história" no fim */
   var TAMBEM = {};
   var NOMES = {
+    'simeao-ana': 'Simeão e Ana no templo', 'dez-leprosos': 'Os dez leprosos', 'bartimeu': 'O cego Bartimeu',
     'doze-espias': 'Os doze espias', 'abigail': 'Abigail, a pacificadora', 'ezequiel': 'Ezequiel e o vale dos ossos',
     'filha-jairo': 'A filha de Jairo', 'marta-maria': 'Marta e Maria', 'dorcas-cornelio': 'Dorcas e Cornélio',
     'isaque-rebeca': 'Isaque e Rebeca', 'jo': 'Jó, confiar na tristeza', 'josias': 'Josias e o livro perdido',

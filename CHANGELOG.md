@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 115 — 23/12/2026
+
+Fase 14, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **90 cenas** e **127 atividades**.
+
+- **Simeão e Ana no templo** (Lucas 2:21-40): a caminhada de Belém, as duas rolinhas, a oração de Simeão e Ana contando a notícia.
+- **O cego Bartimeu** (Marcos 10:46-52): os sons da estrada de Jericó, o grito, a capa deixada para trás e tudo o que ele passou a ver; no fim, uma pergunta sobre como tratar quem não enxerga.
+- **Os dez leprosos** (Lucas 17:11-19): o pedido de longe, a cura no caminho, o samaritano que voltou e um momento para agradecer.
+- Três conquistas novas: Luz para todos, Olhos abertos e Muito obrigado!
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 114 — 23/12/2026
 
 Fase 14, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **87 cenas** e **124 atividades**.

@@ -7,6 +7,12 @@ var CAPAS = (function () {
   var C = function (x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" stroke="#22303c" stroke-width="3"/>'; };
   var TX = function (x, y, t, s, c) { return '<text x="' + x + '" y="' + y + '" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="' + s + '" fill="' + (c || '#22303c') + '" text-anchor="middle">' + t + '</text>'; };
   var fundo = function (a, b) { return '<rect width="320" height="200" fill="' + a + '"/><circle cx="40" cy="30" r="70" fill="' + b + '" opacity=".5"/><circle cx="290" cy="190" r="90" fill="' + b + '" opacity=".45"/>'; };
+  /* o pátio do templo e o menino Jesus nas mantas (Simeão e Ana) */
+  var PATIO = function (d, k, f, ceu) { var col = '', lado = ''; [118, 138, 182, 202].forEach(function (x) { col += '<path d="M' + (x - 5) + ' 118 V52 H' + (x + 5) + ' V118Z" fill="#fffaf0" ' + f + '/><path d="M' + (x - 7) + ' 52 v-5 h14 v5Z" fill="#e8b23a" ' + f + '/>'; });
+    [8, 34, 60, 260, 286, 312].forEach(function (x) { lado += '<path d="M' + (x - 5) + ' 128 V84 H' + (x + 5) + ' V128Z" fill="#f6edd8" ' + f + '/>'; });
+    return d.ceu(ceu || 'day') + '<path d="M-4 128 V72 H78 V128Z M242 128 V72 H324 V128Z" fill="#d9c49a" ' + k + '/>' + lado + '<path d="M-6 84 V70 H82 V84Z M238 84 V70 H326 V84Z" fill="#efe0bc" ' + k + '/><path d="M96 128 V34 H224 V128Z" fill="#f7efdc" ' + k + '/><path d="M90 34 V24 H230 V34Z" fill="#e8b23a" ' + k + '/><path d="M96 24 l5 -8 5 8 M116 24 l5 -8 5 8 M136 24 l5 -8 5 8 M157 24 l5 -8 5 8 M178 24 l5 -8 5 8 M198 24 l5 -8 5 8 M214 24 l5 -8 5 8" fill="#e8b23a" ' + f + '/>' + col +
+      '<path d="M147 122 V58 H173 V122Z" fill="#7a3f6a" ' + k + '/><path d="M153 60 V120 M160 60 V120 M167 60 V120" stroke="#a8659a" stroke-width="2"/><path d="M144 58 H176" stroke="#e8b23a" stroke-width="5"/><path d="M84 128 V121 H236 V128Z M72 136 V128 H248 V136Z M60 144 V136 H260 V144Z" fill="#e6d8b6" ' + k + '/><path d="M0 144 H320 V200 H0Z" fill="#dccba4"/><path d="M0 144 H320" ' + k + '/><path d="M0 160 H320 M0 180 H320 M50 144 L36 160 M130 144 L124 160 M200 144 L206 160 M276 144 L290 160 M80 160 L68 180 M164 160 V180 M250 160 L262 180 M30 180 L14 200 M118 180 L110 200 M212 180 L220 200 M306 180 L322 200" stroke="#bfa97a" stroke-width="1.600" fill="none"/>'; };
+  var MENINO = function (k, f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + '<path d="M-13 1 Q-14 -8 -5 -8 H7 Q17 -7 16 0 Q15 8 5 8 H-5 Q-12 8 -13 1Z" fill="#fbf6e6" ' + k + '/><path d="M-1 -7 L4 8 M7 -8 L11 6" stroke="#c9b98a" stroke-width="1.500"/><circle cx="-9" cy="-1" r="6" fill="#d9a27a" ' + f + '/><path d="M-12 -1 q1.300 1.200 2.600 0 M-8 -1 q1.300 1.200 2.600 0 M-10 2 q1.200 1 2.400 0" stroke="#22303c" stroke-width="1" fill="none"/><path d="M-14 -4 Q-9 -10 -4 -4" stroke="#3a2418" stroke-width="2.200" fill="none"/>' + '</g>'; };
   var estrelinha = function (x, y, r, c) { return d.estrela(x, y, r, c || '#ffc83a'); };
 
   return {
@@ -241,6 +247,19 @@ var CAPAS = (function () {
     'josias': function () {
       var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
       return d.ceu('gold') + d.raios(160, 60, '#fff', .35) + d.templo(160, 150, 1.75) + d.chao(148, '#dcc68e') + '<g transform="translate(112 194)">' + d.P(0, 0, { c: '#3a5aa8', b: '#f4c66a', h: 1, k: 1, r: 1, a: 'segura', s: 1.9 }) + '</g><circle cx="216" cy="138" r="46" fill="#fff3b0" opacity=".45"/>' + d.rolo(216, 142, 1.75) + '<path d="M112 146 h1" ' + k + '/>';
+    },
+    'simeao-ana': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"', f = 'stroke="#22303c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+      return PATIO(d, k, f, 'gold') + d.P(104, 195, { c: '#5b6fa0', b: '#d9b56a', d: '#ece8de', k: 1, h: 3, u: '#efe6cc', a: 'segura', s: 2 }) + MENINO(k, f, 104, 145, 1.9) + d.P(222, 195, { c: '#7d5a86', b: '#d9c7a0', m: 1, v: '#ddd3e4', k: 1, h: 3, a: 'cima', s: 1.95, f: 1 });
+    },
+    'dez-leprosos': function () {
+      return d.ceu('gold') + d.raios(160, 70, '#fff', .35) + d.morros(108, '#cfd49a', '#b4c07c') + d.casa(262, 136, 40, 30, '#f1dcae') + d.chao(142, '#dcc88e') + [[150, 0], [172, 1], [194, 2]].map(function (p) { return d.P(p[0] - 10, 156, { c: ['#4f7a9a', '#8a5a7a', '#c9a24a'][p[1]], k: 1 + p[1] % 2, h: p[1], d: true, s: .75 }); }).join('') +
+        d.P(94, 195, { c: '#b06a4a', b: '#5a3a1c', k: 1, h: 0, d: true, a: 'cima', s: 2.05 }) + d.J(226, 195, { a: 'abertos', s: 2.05, f: 1 });
+    },
+    'bartimeu': function () {
+      var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"', f = 'stroke="#22303c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+      return d.ceu('day') + d.sol(44, 38, 16) + d.morros(112, '#d9c69a', '#b9bf72') + d.palmeira(160, 142, 1.1) + d.palmeira(296, 140, 1.2) + d.chao(144, '#e3c890') + d.P(98, 195, { c: '#b08a5a', b: '#6b4423', k: 2, h: 1, d: true, a: 'cima', s: 2.05 }) + d.J(214, 195, { a: 'abertos', s: 2.05, f: 1 }) +
+        '<g transform="translate(34 192) scale(.9)"><path d="M-34 0 Q-38 -10 -22 -12 Q-12 -20 2 -13 Q18 -18 26 -9 Q38 -7 34 1 Q16 6 0 3 Q-18 7 -34 0Z" fill="#7a4f3a" ' + k + '/><path d="M-30 -4 Q-14 2 4 -2 T32 -3" stroke="#c9a064" stroke-width="2" fill="none"/></g>';
     },
     'doze-espias': function () {
       var k = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';

@@ -289,6 +289,15 @@ var CATALOGO = (function () {
     { id: 'azeite', nome: 'O azeite da viúva', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Uma mãe tinha só um pouco de azeite em casa. Encontre as vasilhas dos vizinhos, encha todas e descubra como Deus cuidou daquela família.', refs: '2 Reis 4:1-7', arquivo: 'js/jogos/azeite.js', motores: ['js/nucleo/cena-busca.js']
     },
+    { id: 'simeao-ana', nome: 'Simeão e Ana no templo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Caminhe com José e Maria até o templo, monte a oração de Simeão e espalhe com Ana a notícia de que o Salvador chegou.', refs: 'Lucas 2:21-40', arquivo: 'js/jogos/simeao-ana.js', motores: ['js/nucleo/epoca.js']
+    },
+    { id: 'dez-leprosos', nome: 'Os dez leprosos', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ouça o pedido dos dez homens, veja cada um ser curado no caminho e volte com o samaritano para dizer obrigado a Jesus.', refs: 'Lucas 17:11-19', arquivo: 'js/jogos/dez-leprosos.js', motores: ['js/nucleo/epoca.js']
+    },
+    { id: 'bartimeu', nome: 'O cego Bartimeu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Descubra os sons da estrada de Jericó, grite com Bartimeu por Jesus e veja com ele o mundo pela primeira vez depois da cura.', refs: 'Marcos 10:46-52', arquivo: 'js/jogos/bartimeu.js', motores: ['js/nucleo/epoca.js']
+    },
     { id: 'zaqueu', nome: 'Zaqueu encontra Jesus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Encontre Zaqueu no sicômoro na rua de Jericó, ouça Jesus chamá-lo pelo nome e ajude Zaqueu a devolver quatro vezes mais.', refs: 'Lucas 19:1-10', arquivo: 'js/jogos/zaqueu.js', motores: ['js/nucleo/cena-busca.js']
     },
@@ -371,7 +380,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 87 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 90 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'
