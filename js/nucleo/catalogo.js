@@ -262,6 +262,9 @@ var CATALOGO = (function () {
     { id: 'josias', nome: 'Josias e o livro perdido', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça o menino que virou rei aos oito anos, conserte o templo, ache o livro da Lei e ajude o povo a voltar para Deus.', refs: '2 Reis 22–23 · 2 Crônicas 34', arquivo: 'js/jogos/josias.js'
     },
+    { id: 'zacarias', nome: 'Zacarias e Isabel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Prepare o altar do incenso, ouça a boa notícia do anjo e escreva na tábua o nome do bebê. Deus ouve as orações!', refs: 'Lucas 1', arquivo: 'js/jogos/zacarias.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'maria-gabriel', nome: 'Maria e o anjo Gabriel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça a casa de Maria em Nazaré, ouça a notícia do anjo, caminhe até as montanhas de Judá e monte o cântico de Maria.', refs: 'Lucas 1', arquivo: 'js/jogos/maria-gabriel.js'
     },
@@ -309,6 +312,12 @@ var CATALOGO = (function () {
     },
     { id: 'zaqueu', nome: 'Zaqueu encontra Jesus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Encontre Zaqueu no sicômoro na rua de Jericó, ouça Jesus chamá-lo pelo nome e ajude Zaqueu a devolver quatro vezes mais.', refs: 'Lucas 19:1-10', arquivo: 'js/jogos/zaqueu.js', motores: ['js/nucleo/cena-busca.js']
+    },
+    { id: 'tome', nome: 'Tomé e a refeição na praia', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Esteja com Tomé quando Jesus aparece, puxe a rede cheia de peixes e coma pão e peixe com Jesus na praia.', refs: 'João 20 · 21', arquivo: 'js/jogos/tome.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'porta-templo', nome: 'O homem na porta do templo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Suba ao templo com Pedro e João, monte as palavras de Pedro e pule de alegria com o homem que Jesus curou.', refs: 'Atos 3', arquivo: 'js/jogos/porta-templo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'pentecostes', nome: 'O dia de Pentecostes', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Espere com os discípulos em Jerusalém, veja o vento e as línguas como de fogo, descubra de onde vinha a multidão e ouça Pedro anunciar Jesus.', refs: 'Atos 1–2', arquivo: 'js/jogos/pentecostes.js'
@@ -389,7 +398,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 93 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 96 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

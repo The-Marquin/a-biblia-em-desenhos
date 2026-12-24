@@ -4,11 +4,14 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (24/12/2026)
 
-- **Versão no ar:** 118. Saiu a Parte 2 da **Fase 15** (plano no ROADMAP): `agar-ismael.js`, `sunamita.js` e `josafa.js`, cada um com cena (`a: 52`), capa e conquista. São 93 cenas e 130 atividades.
+- **Versão no ar:** 119. Saiu a Parte 3 da **Fase 15** (plano no ROADMAP): `zacarias.js`, `tome.js` e `porta-templo.js`, cada um com cena (`a: 52`), capa e conquista. São 96 cenas e 133 atividades.
+  - Já guardam os personagens `zacarias-isabel`, `tome` e `homem-da-porta` (mais `joao-batista` e `pedro`, que já existem); os três novos entram no álbum só na Parte 4.
+  - Em `zacarias.js`, o nome na tábua vem de `T('João')`: são quatro letras em pt, en, es e fr. Numa língua nova, conferir se ele cabe na tábua.
+  - Próximo: Parte 4, v120 (seis histórias na Jornada, álbum, mapa, passaporte, "Trilha da coragem" e revisão geral).
+- Na v118 saiu a Parte 2 da Fase 15: `agar-ismael.js`, `sunamita.js` e `josafa.js`, cada um com cena (`a: 52`), capa e conquista. São 93 cenas e 130 atividades.
   - Os três usam `EPOCA` e `REINOS`. Já guardam os personagens `agar`, `sunamita` e `josafa`, que entram no álbum só na Parte 4.
   - Em `historia.js` e `capas.js`, `ROUPA(x, y, s, o, mais)` desenha a pessoa com a barra bordada (`BAR`), e `PECA` põe um desenho pronto (`POCO`, `GIESTA`, `TEMPLO_S`, `CAMA_M`, `LIRA`, `HARPA`).
   - `sem-traducao.js` corta os textos em 120 letras na tela: ao copiar dali para o `ui_extras.py`, pegar o texto inteiro no jogo.
-  - Próximo: Parte 3, v119 (Zacarias e Isabel, Tomé e a refeição na praia, o homem na porta do templo).
 - Na v117 saiu a Parte 1 da Fase 15.
   - `abraao`, `jerico`, `rute`, `daniel`, `ester` e `neemias` redesenhados, sem mudar textos, ids nem progresso.
   - `js/nucleo/reinos.js` (`window.REINOS`, precisa do `epoca.js` antes em `motores`): Jericó, Babilônia, palácio persa, muralha de pedra, reis, rainha, guarda, ceifeiro, leão em pé ou deitado, jumento montado, cama, trono, cetro. `veste(fig, enfeite)` põe um enfeite dentro da pessoa do `D.P`; `barra`, `xale` e `LISTRAS` são enfeites prontos; `anda(fig, i)` faz a pessoa balançar enquanto caminha.

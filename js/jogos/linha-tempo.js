@@ -1,4 +1,4 @@
-/* Linha do tempo bíblica (E15): as 93 cenas da história completa, nas 9 épocas.
+/* Linha do tempo bíblica (E15): as 96 cenas da história completa, nas 9 épocas.
    1) "Em que época foi?": a cena aparece e a pessoa escolhe a época; a época acende na linha do tempo.
    2) "O que veio primeiro?": duas cenas de épocas diferentes.
    3) No fim, a linha do tempo inteira, com todas as cenas, para passear por ela. */
@@ -20,7 +20,7 @@ Jogos.registrar('linha-tempo', (() => {
       await Painel.conversa(el, { arte: PARTES.map((p, i) => '<rect x="' + (i * 320 / 9) + '" y="80" width="' + (320 / 9 + .5) + '" height="40" fill="' + p.cor + '"/>').join('') +
         '<rect width="320" height="80" fill="url(#g-day)"/><rect y="120" width="320" height="80" fill="#e8dcc6"/>' + PARTES.map((p, i) => '<text x="' + (i * 320 / 9 + 320 / 18) + '" y="106" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="16" fill="#fff">' + (i + 1) + '</text>').join('') +
         '<path d="M8 100 H312" stroke="#22303c" stroke-width="0"/>' + D.P(60, 190, { c: '#e8503a', k: 1, h: 1, a: 'aponta', s: 1 }) + D.rolo(250, 170, 1.4),
-        titulo: T('Linha do tempo bíblica'), fala: T('A Bíblia conta uma só grande história, da criação até a volta de Jesus. Aqui ela está dividida em 9 épocas e 93 cenas. Descubra em que época aconteceu cada cena.'), botao: T('Começar') });
+        titulo: T('Linha do tempo bíblica'), fala: T('A Bíblia conta uma só grande história, da criação até a volta de Jesus. Aqui ela está dividida em 9 épocas e 96 cenas. Descubra em que época aconteceu cada cena.'), botao: T('Começar') });
       for (let k = 0; k < rodadas.length; k++) {
         if (!c.vivo()) return;
         const { e, cena } = rodadas[k];

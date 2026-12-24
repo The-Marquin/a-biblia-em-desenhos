@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 119 — 24/12/2026
+
+Fase 15, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **96 cenas** e **133 atividades**.
+
+- **Zacarias e Isabel** (Lucas 1): preparar o altar do incenso, montar a boa notícia do anjo e escrever na tábua o nome do bebê, letra por letra.
+- **Tomé e a refeição na praia** (João 20–21): a dúvida de Tomé, a rede cheia de peixes, o pão e o peixe na brasa e as três perguntas a Pedro.
+- **O homem na porta do templo** (Atos 3): subir a escada com Pedro e João, montar as palavras de Pedro e pular de alegria no templo.
+- Três conquistas novas: O nome dele é João, Café na praia e Pulo de alegria.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 118 — 24/12/2026
 
 Fase 15, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **93 cenas** e **130 atividades**.
