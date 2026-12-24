@@ -4,10 +4,13 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (23/12/2026)
 
-- **Versão no ar:** 113. Saiu a Parte 1 da **Fase 14** (aprovada em 23/12/2026, 4 partes no ROADMAP): `missao-noe`, `davi`, `jonas`, `jose` e `moises` redesenhados, sem mudar textos, ids nem progresso.
+- **Versão no ar:** 114. Saiu a Parte 2 da **Fase 14** (4 partes no ROADMAP): `doze-espias.js`, `abigail.js` e `ezequiel.js`, cada um com cena (`a: 52`), capa e conquista. São 87 cenas e 124 atividades.
+  - Os três usam `EPOCA`. Já guardam os personagens `calebe`, `abigail` e `ezequiel`, que entram no álbum só na Parte 4.
+  - Quem carrega algo numa vara usa o gesto `abertos` com as mãos desenhadas por cima, para não ficar com três mãos.
+  - Próximo: Parte 3, v115 (Simeão e Ana, o cego Bartimeu, os dez leprosos). `T('Ana')` já é a mãe de Samuel (Hannah em inglês); para a profetisa, usar outro texto, como "A profetisa Ana".
+- Na v113 saiu a Parte 1 da Fase 14: `missao-noe`, `davi`, `jonas`, `jose` e `moises` redesenhados, sem mudar textos, ids nem progresso.
   - `js/nucleo/epoca.js` (`window.EPOCA`): peças de época (tenda, casa, vila, camelo com carga, faraó, palácio, Nilo, sarça, coluna de nuvem, balão de sonho) e posições `ajoelhado`, `curvado` e `sentado`. Quem usa põe o arquivo em `motores` no catálogo. As capas (`capas.js`) não podem usar.
   - `ferramentas/teste/jogador.js` joga também mundo, arcade, construir e cena-busca, e as telas próprias; `galeria.js` fotografa os mapas.
-  - Próximo: Parte 2, v114 (os doze espias, Abigail e Davi, Ezequiel e o vale dos ossos).
 - Na v112 saiu a Parte 4 e **a Fase 13 terminou**.
   - Jornada: 53 capítulos. Álbum: 51 personagens (`ALBUM_AT = 28`). Passaporte: 33 lugares (Jope e Cesareia são novos). Trilhas: 13. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - Dependem do dono: testar num celular de verdade e publicar a extensão.

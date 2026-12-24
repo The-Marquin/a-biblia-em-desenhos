@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 114 — 23/12/2026
+
+Fase 14, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **87 cenas** e **124 atividades**.
+
+- **Os doze espias** (Números 13–14): observar Canaã, colher o cacho gigante no vale de Escol e montar a fala de Josué e Calebe.
+- **Abigail, a pacificadora** (1 Samuel 25): guardar o rebanho com os homens de Davi, carregar os jumentos e usar palavras calmas para impedir uma guerra.
+- **Ezequiel e o vale dos ossos** (Ezequiel 36–37): a visão em desenho sóbrio, os quatro ventos, o coração novo e a volta do povo para casa.
+- Três conquistas novas: O cacho gigante, Quem faz a paz e Os quatro ventos.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 113 — 23/12/2026
 
 Fase 14, parte 1: cinco aventuras antigas redesenhadas.

@@ -178,6 +178,9 @@ var CATALOGO = (function () {
     { id: 'abraao', nome: 'A jornada de Abraão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Leve a caravana de Harã até Canaã levantando altares, conte as estrelas da promessa, receba os visitantes em Manre e suba o monte Moriá.', refs: 'Gênesis 12–22', arquivo: 'js/jogos/abraao.js', motores: ['js/nucleo/mundo.js']
     },
+    { id: 'doze-espias', nome: 'Os doze espias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Ande por Canaã com Josué e Calebe, colha o cacho de uvas gigante no vale de Escol e aprenda a confiar em Deus na hora do medo.', refs: 'Números 13–14', arquivo: 'js/jogos/doze-espias.js', motores: ['js/nucleo/epoca.js']
+    },
     { id: 'jerico', nome: 'As muralhas de Jericó', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ajude Raabe a esconder os espias, atravesse o Jordão com a arca e rodeie a cidade durante sete dias até as muralhas caírem.', refs: 'Josué 1–6', arquivo: 'js/jogos/jerico.js'
     },
@@ -189,6 +192,9 @@ var CATALOGO = (function () {
     },
     { id: 'jonas', nome: 'A aventura de Jonas', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Fuja da tempestade jogando a carga ao mar, ore dentro do grande peixe e leve a mensagem de Deus pela grande cidade de Nínive.', refs: 'Jonas 1–4', arquivo: 'js/jogos/jonas.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/arcade.js', 'js/nucleo/mundo.js']
+    },
+    { id: 'ezequiel', nome: 'Ezequiel e o vale dos ossos', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Veja a visão que Deus mostrou a Ezequiel longe de casa, chame os quatro ventos e descubra a promessa de uma vida nova.', refs: 'Ezequiel 36–37', arquivo: 'js/jogos/ezequiel.js', motores: ['js/nucleo/epoca.js']
     },
     { id: 'daniel', nome: 'Daniel na Babilônia', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escolha os legumes e a água, monte a estátua do sonho do rei, veja quem anda no meio do fogo e confie em Deus na cova dos leões.', refs: 'Daniel 1–6', arquivo: 'js/jogos/daniel.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
@@ -231,6 +237,9 @@ var CATALOGO = (function () {
     },
     { id: 'isaias', nome: 'Isaías e a promessa do Messias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ouça os serafins cantarem no templo, acenda as lamparinas da promessa e ligue o que Isaías escreveu ao que aconteceu com Jesus, uns 700 anos depois.', refs: 'Isaías 6 · Isaías 9 · Isaías 53', arquivo: 'js/jogos/isaias.js'
+    },
+    { id: 'abigail', nome: 'Abigail, a pacificadora', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Proteja o rebanho com os homens de Davi, carregue os jumentos com Abigail e use palavras calmas para impedir uma guerra.', refs: '1 Samuel 25', arquivo: 'js/jogos/abigail.js', motores: ['js/nucleo/epoca.js']
     },
     { id: 'rei-davi', nome: 'O rei Davi e a arca', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Leve a arca a Jerusalém nos ombros dos levitas, chame os músicos, reparta o pão com o povo e monte dois salmos.', refs: '2 Samuel 6 · Salmos 23 · Salmos 24', arquivo: 'js/jogos/rei-davi.js'
@@ -362,7 +371,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 84 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 87 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

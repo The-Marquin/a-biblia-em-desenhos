@@ -1,4 +1,4 @@
-/* A história completa da Bíblia, em 9 partes e 84 cenas.
+/* A história completa da Bíblia, em 9 partes e 87 cenas.
    Cada cena: t título, r referência, x texto, v versículo, vr referência do versículo, s desenho.
    a (cena posta depois): a partir de que semana ela pode virar aula de domingo. Ver CENA_DA_SEMANA, abaixo. */
 var PARTES = (function () {
@@ -9,6 +9,8 @@ var PARTES = (function () {
   /* ---------- peças das cenas que vieram dos jogos (mesmos personagens e lugares) ---------- */
   var K = 'stroke="#22303c" stroke-width="2.4" stroke-linejoin="round"';
   var g = function (x, y, s) { return '<g transform="translate(' + x + ' ' + y + ')">' + s + '</g>'; };
+  var UVAS = function (x, y, s) { var u = ''; [5, 6, 5, 5, 4, 3, 2, 1].forEach(function (n, l) { for (var i = 0; i < n; i++) u += '<circle cx="' + ((i - (n - 1) / 2) * 7.4).toFixed(1) + '" cy="' + (7 + l * 6.4).toFixed(1) + '" r="4.6" fill="' + ['#7a3f9a', '#8d4fb0', '#6a3388'][(i + l) % 3] + '" stroke="#3a1f52" stroke-width="1.2"/>'; });
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + u + '<path d="M-2 4 q-20 4 -28 -10 q12 0 13 -8 q11 3 15 18Z M3 4 q18 7 28 -5 q-10 -3 -10 -10 q-13 0 -18 15Z" fill="#6aa84f" ' + K + ' stroke-width="1.8"/></g>'; };
   var FORMAS = {
     jarro: ['M-11 0 Q-19 -14 -12 -26 Q-7 -31 -7 -37 H7 Q7 -31 12 -26 Q19 -14 11 0Z', 7, -37],
     pote: ['M-13 0 Q-24 -14 -15 -27 H15 Q24 -14 13 0Z', 15, -27],
@@ -174,6 +176,12 @@ var PARTES = (function () {
           '<rect x="60" y="110" width="200" height="66" fill="#fbf4e2" stroke="#22303c" stroke-width="2.5"/>' + [70, 100, 130, 160, 190, 220, 250].map(function (x) { return '<path d="M' + x + ' 110 V176" stroke="#c9b48a" stroke-width="2"/>'; }).join('') +
           '<path d="M130 120 L160 90 L190 120 V176 H130Z" fill="#7a3a8a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round"/><rect x="150" y="140" width="20" height="36" fill="#3aa6dd" stroke="#22303c" stroke-width="2"/>' +
           altar(96, 176) + d.fogo(96, 156, .5) + d.tenda(20, 190, .7, '#a07a4a') + d.tenda(300, 192, .7, '#b08a5a') },
+      { t: 'Os doze espias', a: 52, r: 'Números 13–14',
+        x: 'Deus mandou Moisés enviar doze homens para conhecer Canaã. Eles andaram pela terra durante quarenta dias e trouxeram romãs, figos e um cacho de uvas tão grande que dois homens o carregavam numa vara. Dez deles disseram: a terra é boa, mas o povo é forte demais para nós. Josué e Calebe responderam: não tenham medo, o Senhor está conosco! O povo, porém, preferiu acreditar no medo.',
+        v: 'E o SENHOR está conosco; não os temais.', vr: 'Números 14:9',
+        s: d.ceu('day') + d.sol(78, 40, 14) + d.nuvem(150, 26, .8) + '<path d="M0 116 Q50 78 108 100 T220 92 T320 100 V160 H0Z" fill="#a9c97a" ' + K + '/><path d="M20 108 q40 -14 80 -2 M150 106 q40 -12 70 0 M12 118 q50 -12 96 0" stroke="#8aad5c" stroke-width="2.2" fill="none"/>' + d.muralha(226, 104, 80, 22, '#cfa868') + d.casa(242, 82, 22, 16, '#e6cd9c') + d.casa(268, 82, 22, 22, '#f1dcae') + '<path d="M0 142 Q90 126 180 140 T320 136 V200 H0Z" fill="#8cbf62" ' + K + '/>' +
+          '<g transform="translate(-4 15.5) scale(.92)">' + d.P(70, 194, { c: '#a8683a', b: '#5a3a1c', k: 1, h: 1, d: true, a: 'abertos', s: 1.4 }) + d.P(196, 194, { c: '#4f7a9a', b: '#5a3a1c', k: 2, h: 0, d: true, u: '#efe3c8', a: 'abertos', s: 1.4 }) + UVAS(133, 146, .85) + '<path d="M22 143.600 H244" stroke="#22303c" stroke-width="8" stroke-linecap="round"/><path d="M22 143.600 H244" stroke="#a87444" stroke-width="4.600" stroke-linecap="round"/><circle cx="39" cy="143.6" r="4.8" fill="#c68a5c" ' + K + '/><circle cx="101" cy="143.6" r="4.8" fill="#c68a5c" ' + K + '/><circle cx="165" cy="143.6" r="4.8" fill="#8f5a34" ' + K + '/><circle cx="227" cy="143.6" r="4.8" fill="#8f5a34" ' + K + '/</g>' +
+          d.P(258, 192, { c: '#6a7a5a', b: '#c94f4f', k: 1, h: 1, d: true, a: 'cima', s: 1.15 }) + d.P(297, 195, { c: '#3f7a6a', b: '#e6d3a4', k: 2, h: 0, d: true, u: '#e0c48a', a: 'segura', s: 1.2, f: 1 }) },
       { t: 'Quarenta anos no deserto', r: 'Números · Deuteronômio',
         x: 'Na fronteira da terra prometida, o povo teve medo e não confiou em Deus. Por isso peregrinou quarenta anos no deserto. Quando foram picados por serpentes, Deus mandou Moisés erguer uma serpente de bronze: quem olhasse para ela vivia. Antes de morrer, Moisés lembrou ao povo toda a lei e o chamou a amar a Deus de todo o coração. Josué assumiu a liderança.',
         v: 'Amarás, pois, o Senhor teu Deus de todo o teu coração.', vr: 'Deuteronômio 6:5',
@@ -246,6 +254,13 @@ var PARTES = (function () {
         x: 'Depois da vitória sobre Golias, Jônatas, filho do rei Saul, ficou muito amigo de Davi. Ele deu a Davi a sua capa, a sua espada e o seu arco, e os dois fizeram uma aliança de amizade. Quando Saul, com inveja, quis matar Davi, Jônatas o avisou com um sinal combinado: flechas atiradas no campo. Os dois se despediram chorando, fiéis um ao outro diante de Deus.',
         v: 'O amigo ama em todo tempo.', vr: 'Provérbios 17:17',
         s: d.ceu('dawn') + d.sol(60, 62, 18) + d.raios(60, 62, '#fff', .18) + d.morros(150, '#e0d0a0', '#a9c97a') + d.arvore(276, 186, 1.2) + d.P(138, 190, { c: '#f4c66a', k: 1, h: 2, a: 'abertos' }) + d.P(180, 190, { c: '#3a6fb0', b: '#f4c66a', k: 0, h: 1, d: '#4a2c17', a: 'abertos', f: 1 }) + d.an('an-flutua', '<path d="M159 118 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4Z" fill="#e8503a" ' + d.K + ' stroke-width="1.5"/>') + d.an('an-cai', '<path d="M222 150 L246 142 M246 142 l-6 -1.6 l2 5Z" stroke="#22303c" stroke-width="2" fill="#22303c"/><path d="M232 168 L256 162 M256 162 l-6 -1.4 l2 5Z" stroke="#22303c" stroke-width="2" fill="#22303c"/>') },
+      { t: 'Abigail traz a paz', a: 52, r: '1 Samuel 25',
+        x: 'Davi e os seus homens tinham protegido os pastores de Nabal, um homem muito rico. Mas, quando pediram um pouco de comida, Nabal os tratou com grosseria. Furioso, Davi foi se vingar. Abigail, a esposa de Nabal, carregou jumentos com pães, passas e figos, correu ao encontro de Davi e falou com humildade e sabedoria. Davi ouviu, agradeceu a Deus e desistiu da vingança.',
+        v: 'Bendito seja o SENHOR Deus de Israel, que te enviou para que hoje me encontrasses.', vr: '1 Samuel 25:32',
+        s: d.ceu('day') + d.nuvem(40, 28, .8) + '<path d="M0 112 Q60 74 128 100 T250 88 T320 104 V160 H0Z" fill="#d2c38a" ' + K + '/><path d="M30 104 q30 -14 60 -2 M150 104 q30 -14 60 -4" stroke="#b5a56a" stroke-width="2.2" fill="none"/>' + d.arbusto(150, 124, .7, '#8aa05a') + '<path d="M0 138 Q90 124 180 136 T320 132 V200 H0Z" fill="#dcc48a" ' + K + '/>' +
+          [[44, 158, 1.15], [34, 194, 1.4]].map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')">' + d.jumento(0, 0, 1) + '<path d="M-16 -29 Q-2 -34 12 -29 L14 -16 H-18Z" fill="#a8483a" ' + K + ' stroke-width="1.6"/><path d="M-17 -20 H13" stroke="#f2cf5b" stroke-width="1.6"/><path d="M-19 -27 Q-23 -42 -11 -42 Q0 -42 -3 -27Z" fill="#d9c08a" ' + K + ' stroke-width="1.6"/><path d="M-3 -27 Q-5 -43 6 -43 Q17 -42 14 -27Z" fill="#c9a064" ' + K + ' stroke-width="1.6"/><path d="M-15 -38 q4 3 8 0 M2 -39 q4 3 8 0" stroke="#7a5a34" stroke-width="1.6" fill="none"/></g>'; }).join('') +
+          '<g transform="translate(140 194) scale(1.55)"><path d="M-27 0 Q-27 -11 -10 -13 L10 -12 Q14 -4 12 0Z" fill="#2f7f8a" ' + K + '/><clipPath id="cena-abi"><rect x="-60" y="-120" width="120" height="101"/></clipPath><g transform="translate(0 12)"><g clip-path="url(#cena-abi)">' + d.P(0, 0, { c: '#2f7f8a', b: '#f0d9a4', m: 1, v: '#f4ead2', k: 1, h: 0, a: 'abertos' }) + '</g></g></g>' +
+          d.P(262, 172, { c: '#5a6a7a', b: '#3a2a1c', k: 1, h: 2, d: true, s: 1.1, f: 1 }) + d.P(298, 182, { c: '#7a5a4a', b: '#3a2a1c', k: 2, h: 1, s: 1.15, f: 1 }) + d.P(228, 195, { c: '#d9b56a', b: '#8a5a32', h: '#b5562a', d: '#a04a24', k: 1, a: 'segura', s: 1.55, f: 1 }) },
       { t: 'O rei Davi', r: '2 Samuel · Salmos',
         x: 'Davi se tornou rei, conquistou Jerusalém e levou para lá a arca de Deus dançando de alegria. Ele também errou gravemente, mas se arrependeu de coração. Davi escreveu muitos salmos, cânticos de louvor e oração que cantamos até hoje. Deus lhe prometeu que o seu trono duraria para sempre: o Messias viria da família dele.',
         v: 'O Senhor é o meu pastor; nada me faltará.', vr: 'Salmos 23:1',
@@ -333,6 +348,14 @@ var PARTES = (function () {
         s: d.ceu('storm') + d.an('an-fumaca', '<path d="M100 120 q-14 -30 6 -60 q16 -24 -4 -56" fill="none" stroke="#5a5a5a" stroke-width="14" opacity=".5" stroke-linecap="round"/>') +
           d.chao(150, '#a08a6a') + d.muralha(30, 160, 140, 50, '#bfa06a') + '<path d="M70 110 L84 124 L98 112 L112 126" fill="none" stroke="#22303c" stroke-width="3"/>' + d.fogo(70, 108, .8) + d.fogo(130, 108, .7) +
           d.P(210, 190, { c: '#7a6a55', d: true, h: 3, a: 'ora', o: 1 }) + d.P(250, 192, { c: '#4f7a9a', m: 1, v: '#cfc5b4', k: 1, a: 'ora', o: 1, s: .9 }) + d.P(284, 194, { c: '#e8503a', s: .7, k: 1, o: 1 }) },
+      { t: 'Ezequiel e o vale dos ossos', a: 52, r: 'Ezequiel 36–37',
+        x: 'Longe da sua terra, o povo dizia: a nossa esperança acabou. Então Deus mostrou uma visão ao profeta Ezequiel: um vale cheio de ossos secos. Quando Ezequiel falou a palavra de Deus, os ossos se juntaram, e o Espírito soprou dos quatro ventos. Eles viveram e ficaram em pé, uma multidão enorme! Deus estava dizendo que daria vida nova ao seu povo e o levaria de volta para casa.',
+        v: 'E porei meu espírito em vós, e vivereis.', vr: 'Ezequiel 37:14',
+        s: d.ceu('dawn') + d.raios(160, 70, '#fff', .3) + '<path d="M0 116 Q40 60 96 92 Q132 112 160 114 Q196 112 230 88 Q280 54 320 104 V200 H0Z" fill="#a58c72" ' + K + '/><path d="M0 128 Q160 112 320 128 V200 H0Z" fill="#cbb488" ' + K + '/>' +
+          d.an('an-nuvem', [[60, 36, 1.1], [236, 30, 1.2], [160, 60, .9]].map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M-30 -4 H12 q12 0 12 -9 q0 -8 -8 -8 q-7 0 -7 6 M-22 5 H24 q9 0 9 8 q0 7 -7 7 q-6 0 -6 -5 M-34 14 H4"/></g>'; }).join('')) +
+          [[150, 146, '#4f7a9a', 0, .8], [184, 142, '#a8683a', 1, .78], [218, 146, '#6b8a5a', 0, .8], [254, 142, '#8a5a7a', 1, .78], [290, 148, '#c9a24a', 0, .82], [168, 174, '#7f6bb0', 1, 1.05], [212, 178, '#5a7a8a', 0, 1.08], [258, 176, '#b5562a', 1, 1.05], [298, 184, '#6b8a5a', 0, 1.1]].map(function (p, i) { return d.P(p[0], p[1], { c: p[2], b: '#5a3a1c', m: p[3], v: p[3] ? '#e9d8b4' : 0, k: i % 3, h: i % 3, a: i % 2 ? 'cima' : 'abertos', s: p[4] }); }).join('') +
+          [[130, 186, 14], [24, 186, -18], [20, 150, 30]].map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ') scale(.8)"><path d="M-10 -2 Q-15 -7 -16 -2 Q-20 0 -16 3 Q-14 7 -10 3 H10 Q14 7 16 3 Q20 0 16 -2 Q15 -7 10 -2Z" fill="#f4eedd" stroke="#6b5f4c" stroke-width="1.8"/></g>'; }).join('') +
+          d.P(76, 194, { c: '#f1ead6', b: '#7a4a8a', d: '#8d867c', h: 3, k: 1, u: '#d9c9a8', a: 'abertos', s: 1.6 }) },
       { t: 'A fornalha ardente', r: 'Daniel 3',
         x: 'Na Babilônia, Nabucodonosor fez uma estátua de ouro e mandou todos se ajoelharem diante dela. Sadraque, Mesaque e Abede-Nego se recusaram: nosso Deus pode nos livrar, e se não livrar, mesmo assim não adoraremos. Foram jogados numa fornalha superaquecida. O rei olhou e viu quatro homens andando no fogo, sem se queimar. Deus estava com eles.',
         v: 'O nosso Deus, a quem nós servimos, é que nos pode livrar.', vr: 'Daniel 3:17',
@@ -637,11 +660,11 @@ var JOGO_DA_HISTORIA = (function () {
     'Deus cria o mundo': 'sete-dias', 'O jardim e a desobediência': 'eden', 'Caim e Abel': 'babel', 'A arca de Noé': 'missao-noe', 'A torre de Babel': 'babel',
     'A promessa a Abraão': 'abraao', 'Deus provê o cordeiro': 'abraao', 'Isaque e Rebeca': 'isaque-rebeca', 'A escada de Jacó': 'jaco', 'José e a túnica colorida': 'jose', 'José governa o Egito': 'jose', 'Jó confia em Deus': 'jo',
     'O bebê no cesto': 'moises', 'A sarça que ardia': 'moises', 'As dez pragas': 'moises', 'A Páscoa': 'moises', 'O mar se abre': 'moises', 'Pão do céu': 'moises', 'Os Dez Mandamentos': 'moises',
-    'A tenda do encontro': 'tabernaculo', 'Quarenta anos no deserto': 'corrida-deserto',
+    'A tenda do encontro': 'tabernaculo', 'Os doze espias': 'doze-espias', 'Quarenta anos no deserto': 'corrida-deserto',
     'As muralhas de Jericó': 'jerico', 'Débora, a juíza': 'debora', 'Gideão e os trezentos': 'gideao', 'Sansão': 'sansao', 'Rute, a estrangeira fiel': 'rute',
-    'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'O rei Davi': 'rei-davi', 'Salomão e o templo': 'salomao', 'O reino se divide': 'dois-reinos',
+    'O menino Samuel': 'samuel', 'Davi é escolhido': 'davi', 'Davi e Golias': 'davi', 'Davi e Jônatas': 'davi-jonatas', 'Abigail traz a paz': 'abigail', 'O rei Davi': 'rei-davi', 'Salomão e o templo': 'salomao', 'O reino se divide': 'dois-reinos',
     'Elias e o fogo do céu': 'elias', 'O carro de fogo': 'elias', 'O azeite da viúva': 'azeite', 'Naamã no rio Jordão': 'naama', 'Jonas e o grande peixe': 'jonas', 'Isaías anuncia o Messias': 'isaias', 'Josias e o livro perdido': 'josias', 'Jerusalém cai': 'jeremias',
-    'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
+    'Ezequiel e o vale dos ossos': 'ezequiel', 'A fornalha ardente': 'daniel', 'Daniel na cova dos leões': 'daniel', 'A rainha Ester': 'ester', 'A volta e os muros': 'neemias',
     'O anjo visita Maria': 'maria-gabriel', 'Nasce Jesus': 'aventura', 'Os magos e a estrela': 'aventura', 'Jesus no templo aos doze anos': 'aventura', 'O batismo no Jordão': 'aventura',
     'Venham, sigam-me': 'pesca', 'A água vira vinho': 'cana', 'Nicodemos visita Jesus à noite': 'nicodemos', 'A mulher junto ao poço': 'samaritana', 'O Sermão do Monte': 'sermao-monte',
     'O semeador': 'parabolas', 'Jesus acalma a tempestade': 'acalma-mar', 'A filha de Jairo': 'filha-jairo', 'Pães e peixes para todos': 'paes-peixes', 'Jesus anda sobre as águas': 'sobre-aguas', 'Jesus cura os doentes': 'milagres', 'Os quatro amigos e o telhado': 'quatro-amigos',
@@ -652,6 +675,7 @@ var JOGO_DA_HISTORIA = (function () {
   /* jogos que contam parte de uma cena cujo botão leva a outro jogo: só para o "Ler a história" no fim */
   var TAMBEM = {};
   var NOMES = {
+    'doze-espias': 'Os doze espias', 'abigail': 'Abigail, a pacificadora', 'ezequiel': 'Ezequiel e o vale dos ossos',
     'filha-jairo': 'A filha de Jairo', 'marta-maria': 'Marta e Maria', 'dorcas-cornelio': 'Dorcas e Cornélio',
     'isaque-rebeca': 'Isaque e Rebeca', 'jo': 'Jó, confiar na tristeza', 'josias': 'Josias e o livro perdido',
     'azeite': 'O azeite da viúva', 'naama': 'Naamã e Eliseu', 'quatro-amigos': 'Os quatro amigos e o telhado', 'emaus': 'O caminho de Emaús', 'filipe': 'Filipe e o etíope', 'pedro-anjo': 'Pedro e o anjo',
