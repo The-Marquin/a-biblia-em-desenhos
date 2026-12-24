@@ -2,14 +2,18 @@
 
 Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de trabalho.
 
-## Estado atual (23/12/2026)
+## Estado atual (24/12/2026)
 
-- **Versão no ar:** 115. Saiu a Parte 3 da **Fase 14** (4 partes no ROADMAP): `simeao-ana.js`, `bartimeu.js` e `dez-leprosos.js`, cada um com cena (`a: 52`), capa e conquista. São 90 cenas e 127 atividades.
-  - Já guardam os personagens `simeao`, `ana-profetisa`, `bartimeu` e `samaritano-grato` e o lugar `Samaria`, que ainda não estão no álbum nem no passaporte: pôr na Parte 4, junto com `calebe`, `abigail` e `ezequiel`.
+- **Versão no ar:** 116. Saiu a Parte 4 e **a Fase 14 terminou**. A próxima fase é decisão do dono.
+  - Jornada: 59 capítulos. Álbum: 58 personagens (`ALBUM_AT = 31`). Passaporte: 35 lugares (Hebrom e Samaria são novos). Trilhas: 14. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
+  - Texto escrito pela pessoa (nome, equipe, oração, título) leva `data-sem-traducao` no elemento, para o `idioma.js` não traduzir.
+  - `sem-traducao.js` só acha `T('…')` escrito no código; textos em listas (fichas, capítulos, trilhas, mapa) precisam ser conferidos à parte.
+  - Num teste da v115 o jogo de Samuel não abriu sem internet; não se repetiu, e a causa não foi achada. A v116 confere os arquivos no fim do download.
+  - Dependem do dono: testar num celular de verdade e publicar a extensão.
+- Na v115 saiu a Parte 3 da Fase 14: `simeao-ana.js`, `bartimeu.js` e `dez-leprosos.js`, cada um com cena (`a: 52`), capa e conquista. São 90 cenas e 127 atividades.
   - O pátio do templo está em três lugares: no jogo (`TEMPLO`) e, como `PATIO`, em `historia.js` e `capas.js`, porque a página inicial e as capas não carregam `EPOCA`.
-  - Próximo: Parte 4, v116 (Jornada com 59 capítulos, álbum, mapa, passaporte, "Trilha da gratidão" e revisão geral).
 - Na v114 saiu a Parte 2 da Fase 14: `doze-espias.js`, `abigail.js` e `ezequiel.js`, cada um com cena (`a: 52`), capa e conquista. São 87 cenas e 124 atividades.
-  - Os três usam `EPOCA`. Já guardam os personagens `calebe`, `abigail` e `ezequiel`, que entram no álbum só na Parte 4.
+  - Os três usam `EPOCA`.
   - Quem carrega algo numa vara usa o gesto `abertos` com as mãos desenhadas por cima, para não ficar com três mãos.
   - `T('Ana')` é a mãe de Samuel (Hannah em inglês); para a profetisa de Lucas 2, usar "A profetisa Ana".
 - Na v113 saiu a Parte 1 da Fase 14: `missao-noe`, `davi`, `jonas`, `jose` e `moises` redesenhados, sem mudar textos, ids nem progresso.

@@ -52,7 +52,12 @@ var Baixar = (function () {
           return new Promise(function (ok) { setTimeout(ok, 800); }).then(function () { return rodada(falhou, tentativas - 1); });
         });
       }
-      return rodada(fila, 2);
+      /* confere no fim se cada arquivo ficou mesmo guardado; o que faltar é baixado de novo antes de dizer "Pronto" */
+      function faltando(l) { return Promise.all(l.map(function (u) { return c.match(u).then(function (x) { return x ? null : u; }); })).then(function (r) { return r.filter(Boolean); }); }
+      var todos = fila.slice();
+      return rodada(fila, 2).then(function (falhas) {
+        return falhas ? falhas : faltando(todos).then(function (f) { if (!f.length) return 0; feitos -= f.length; return rodada(f, 1); });
+      });
     });
   }
 

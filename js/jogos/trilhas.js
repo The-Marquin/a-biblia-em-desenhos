@@ -117,7 +117,16 @@ Jogos.registrar('trilhas', (() => {
         ['marta-maria', 'Marta servia com amor. Descubra o que Jesus ensinou a ela.'],
         ['ressurreicao', 'Na noite da ceia, Jesus lavou os pés dos discípulos. Acompanhe os últimos dias dele.'],
         ['dorcas-cornelio', 'Dorcas costurava para as viúvas de Jope. Use a agulha com ela.'],
-        ['cartoes', 'Faça um cartão para agradecer a alguém que serve você todos os dias.']] }
+        ['cartoes', 'Faça um cartão para agradecer a alguém que serve você todos os dias.']] },
+    { id: 'gratidao', t: 'Trilha da gratidão', ic: '💐', ref: '1 Tessalonicenses 5:18', verso: 'Deem graças a Deus em todas as situações.',
+      x: 'Gente que se lembrou de dizer obrigado a Deus: depois da chuva, na festa, no templo e no caminho.',
+      passos: [
+        ['missao-noe', 'Quando saiu da arca, Noé fez um altar para agradecer a Deus. Viva essa aventura com ele.'],
+        ['rei-davi', 'Davi cantou e dançou de alegria diante de Deus. Leve a arca para Jerusalém com ele.'],
+        ['simeao-ana', 'A profetisa Ana viu o menino Jesus e logo deu graças a Deus.'],
+        ['paes-peixes', 'Antes de repartir o pão, Jesus agradeceu ao Pai. Ajude a servir a multidão.'],
+        ['dez-leprosos', 'Dez homens foram curados, e um voltou para agradecer. Volte com ele até Jesus.'],
+        ['diario', 'Escreva no seu diário três coisas boas que Deus deu a você.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 
@@ -186,7 +195,7 @@ Jogos.registrar('trilhas', (() => {
       return '<div class="pf-cert jn-cert tr-cert"><div class="pf-cert-in">' +
         '<p class="pf-cert-igreja">' + esc(T(NOME_SITE)) + '</p><h1>' + esc(T('Certificado')) + '</h1>' +
         '<p class="pf-cert-motivo">' + tr.ic + ' ' + esc(T(tr.t)) + '</p><p>' + esc(T('Certificamos que')) + '</p>' +
-        '<p class="pf-cert-nome">' + esc(nome || '________________________') + '</p>' +
+        '<p class="pf-cert-nome" data-sem-traducao>' + esc(nome || '________________________') + '</p>' +
         '<p>' + esc(T('completou as {n} atividades da trilha e aprendeu mais sobre a Palavra de Deus.', { n: tr.passos.length })) + '</p>' +
         '<blockquote>“' + esc(T(tr.verso)) + '” <cite>' + esc(c.ref(tr.ref)) + '</cite></blockquote>' +
         '<div class="pf-cert-ass"><span>' + esc(new Date().toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })) + '</span><span class="pf-ass"><i></i>' + esc(T('Assinatura')) + '</span></div></div></div>';

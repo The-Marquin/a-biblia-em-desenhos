@@ -1858,8 +1858,8 @@ Object.assign(TRAD.fr, {
   "Complete a aventura Deixem vir as crianças.": "Terminez l’aventure Laissez venir les enfants.",
   "Ele vem!": "Il vient !",
   "Complete a aventura Jesus vai voltar.": "Terminez l’aventure Jésus va revenir.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, Pentecôte, Création, vie de Jésus, héros de la foi, pardon, missions, amitié, prière, espérance, service et un parcours pour les petits : des activités du site à la suite, avec progression et certificat.",
-  "Complete as 13 Trilhas por tema.": "Terminez les 13 parcours à thème.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, Pentecôte, Création, vie de Jésus, héros de la foi, pardon, missions, amitié, prière, espérance, service, gratitude et un parcours pour les petits : des activités du site à la suite, avec progression et certificat.",
+  "Complete as 14 Trilhas por tema.": "Terminez les 14 parcours à thème.",
   "Aula sem internet": "Un cours sans internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "Vous enseignez dans un lieu sans internet ? Préparez-vous avant, en Wi-Fi : le bouton enregistre sur cet appareil le site, la Bible et toutes les activités. Environ 3 Mo. Les vidéos YouTube ne se lisent qu’avec internet.",
   "Baixando: {n} de {t}": "Téléchargement : {n} sur {t}",
@@ -1960,6 +1960,7 @@ Object.assign(TRAD.fr, {
   "Pelo caminho": "En chemin",
   "Ele voltou": "Il revint",
   "Os dez": "Les dix",
+  "O samaritano": "Le Samaritain",
   "Simeão e Ana no templo": "Siméon et Anne au temple",
   "Simeão": "Siméon",
   "Uma luz": "Une lumière",
@@ -1977,7 +1978,8 @@ Object.assign(TRAD.fr, {
   "Muito obrigado!": "Merci beaucoup !",
   "Complete a aventura dos dez leprosos.": "Terminez l’aventure des dix lépreux.",
   "Olhos abertos": "Les yeux ouverts",
-  "Complete a aventura de Bartimeu.": "Terminez l’aventure de Bartimée."
+  "Complete a aventura de Bartimeu.": "Terminez l’aventure de Bartimée.",
+  "O samaritano grato": "Le Samaritain reconnaissant"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

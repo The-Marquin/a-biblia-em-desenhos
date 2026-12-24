@@ -201,7 +201,7 @@ var Sorteio = (function () {
   /* ---------- placar ---------- */
   function placar(eq, vez, ajustar) {
     return '<div class="st-placar" aria-label="' + esc(T('Placar')) + '">' + eq.map(function (x, i) {
-      return '<span class="st-eq' + (i === vez ? ' vez' : '') + '" style="--c:' + x.cor + '"><i aria-hidden="true"></i><b>' + esc(x.nome) + '</b><em>' + x.p + '</em>' +
+      return '<span class="st-eq' + (i === vez ? ' vez' : '') + '" style="--c:' + x.cor + '"><i aria-hidden="true"></i><b data-sem-traducao>' + esc(x.nome) + '</b><em>' + x.p + '</em>' +
         (ajustar ? '<button class="st-aj" type="button" data-aj="' + i + ',-1" aria-label="' + esc(T('Tirar 1 ponto de {n}', { n: x.nome })) + '">−</button><button class="st-aj" type="button" data-aj="' + i + ',1" aria-label="' + esc(T('Dar 1 ponto para {n}', { n: x.nome })) + '">+</button>' : '') + '</span>';
     }).join('') + '</div>';
   }
@@ -424,7 +424,7 @@ var Sorteio = (function () {
     var tit = venc.length === 1 ? T('{n} venceu!', { n: venc[0].nome }) : T('Deu empate no primeiro lugar!');
     el.innerHTML = '<div class="painel-jogo"><div class="corpo final st-fim"><div class="st-trofeu" aria-hidden="true">🏆</div>' +
       '<h3 class="grande">' + esc(tit) + '</h3><ol class="st-rank">' + ord.map(function (x) {
-        return '<li style="--c:' + x.cor + '"' + (x.p === topo ? ' class="ganhou"' : '') + '><i aria-hidden="true"></i><b>' + esc(x.nome) + '</b><em>' + esc(T(x.p === 1 ? '1 ponto' : '{n} pontos', { n: x.p })) + '</em></li>';
+        return '<li style="--c:' + x.cor + '"' + (x.p === topo ? ' class="ganhou"' : '') + '><i aria-hidden="true"></i><b data-sem-traducao>' + esc(x.nome) + '</b><em>' + esc(T(x.p === 1 ? '1 ponto' : '{n} pontos', { n: x.p })) + '</em></li>';
       }).join('') + '</ol><p>' + esc(T('Parabéns a todos! O mais importante é aprender juntos a Palavra de Deus.')) + '</p>' +
       '<div class="btns" style="justify-content:center">' + Jogos.biblia('Salmos 133:1') + '<button class="btn sol" type="button" data-de-novo>' + esc(T('Jogar de novo')) + '</button>' +
       '<a class="btn clara" href="#">' + esc(T('Todas as atividades')) + '</a></div></div></div>';

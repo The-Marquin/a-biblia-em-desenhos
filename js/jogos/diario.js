@@ -53,8 +53,8 @@ Jogos.registrar('diario', (() => {
       $('.dr-lista').innerHTML = (lista.length ? '<p class="dr-resumo">' + esc(T('Orações no diário: {n} · respondidas: {r}', { n: lista.length, r: respondidas })) + '</p>' : '') +
         (ver.length ? ver.map((x) => '<article class="dr-item' + (x.r ? ' respondida' : '') + '" data-id="' + x.d + '">' +
           '<header><span class="dr-tipo">' + esc(nomeTipo(x.k)) + '</span><time>' + esc(data(x.d)) + '</time></header>' +
-          '<p class="dr-t">' + esc(x.t) + '</p>' +
-          (x.r ? '<p class="dr-resp">✔ ' + esc(T('Deus respondeu em {d}', { d: data(x.r) })) + (x.n ? ': ' + esc(x.n) : '') + '</p>' : '') +
+          '<p class="dr-t" data-sem-traducao>' + esc(x.t) + '</p>' +
+          (x.r ? '<p class="dr-resp" data-sem-traducao>✔ ' + esc(T('Deus respondeu em {d}', { d: data(x.r) })) + (x.n ? ': ' + esc(x.n) : '') + '</p>' : '') +
           '<div class="btns">' + (!x.r && x.k !== 'obrigado' && x.k !== 'louvor' ? '<button class="chip" type="button" data-respondeu>✔ ' + esc(T('Deus respondeu')) + '</button>' : '') +
           (x.r ? '<button class="chip" type="button" data-desfaz>↩️ ' + esc(T('Ainda esperando')) + '</button>' : '') +
           '<button class="chip" type="button" data-apagar>🗑️ ' + esc(T('Apagar')) + '</button></div></article>').join('')

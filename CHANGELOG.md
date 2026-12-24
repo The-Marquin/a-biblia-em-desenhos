@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 116 — 24/12/2026
+
+Fase 14, parte 4: as histórias novas em toda parte. **A Fase 14 está completa.**
+
+- **A Grande Jornada Bíblica** agora tem 59 capítulos (eram 53), com os doze espias, Abigail, Ezequiel, Simeão e Ana, os dez leprosos e Bartimeu.
+- **Álbum** com Calebe, Abigail, Ezequiel, Simeão, a profetisa Ana, o samaritano grato e Bartimeu (58 personagens).
+- **Passaporte e mapa** com Hebrom e Samaria (35 lugares).
+- **Trilha da gratidão** (1 Tessalonicenses 5:18), a 14ª trilha, com certificado.
+- Corrigido: em inglês, espanhol e francês, o site traduzia o nome escrito no certificado ("Ana" virava "Anne"). O que a pessoa escreve no certificado, no nome da equipe, na prova e no diário agora fica como ela escreveu.
+- Baixar para usar sem internet: o site confere se cada arquivo ficou guardado antes de dizer "Pronto!".
+- Revisão geral das 127 atividades nos quatro idiomas e sem internet.
+
 ## 115 — 23/12/2026
 
 Fase 14, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **90 cenas** e **127 atividades**.

@@ -26,6 +26,8 @@
       x: 'Jó perdeu quase tudo e chorou muito, mas não deixou de falar com Deus. E Deus ficou perto dele e o consolou.' },
     { id: 'moises', pers: 'moises', t: 'Moisés e a saída do Egito', ic: '🌊', jogos: ['moises'], cena: 'O mar se abre', ref: 'Êxodo 14:21', lugar: 'Monte Sinai',
       x: 'Deus usou Moisés para libertar o seu povo do Egito e guiá-lo pelo deserto até o monte Sinai.' },
+    { id: 'doze-espias', pers: 'calebe', t: 'Os doze espias', ic: '🍇', jogos: ['doze-espias'], cena: 'Os doze espias', ref: 'Números 13:30', lugar: 'Hebrom',
+      x: 'Doze homens foram conhecer a terra prometida. Dez voltaram com medo, mas Josué e Calebe confiaram em Deus.' },
     { id: 'jerico', pers: 'josue', jogos: ['jerico'], t: 'As muralhas de Jericó', ic: '🎺', cenas: ['Quarenta anos no deserto', 'As muralhas de Jericó'], ref: 'Josué 6:20', lugar: 'Jericó',
       x: 'Depois de quarenta anos no deserto, Josué levou o povo para a terra prometida. A primeira cidade era Jericó.',
       q: [['Quem liderou o povo de Israel em Jericó?', 'Josué', 'Moisés', 'Sansão'],
@@ -43,6 +45,8 @@
       x: 'O jovem pastor Davi enfrentou o gigante Golias confiando no nome do Senhor.' },
     { id: 'jonatas', pers: 'jonatas', t: 'Davi e Jônatas', ic: '🏹', jogos: ['davi-jonatas'], cena: 'Davi e Jônatas', ref: '1 Samuel 20:42',
       x: 'Jônatas era filho do rei Saul e amava Davi como a si mesmo. Os dois fizeram uma promessa de amizade diante de Deus.' },
+    { id: 'abigail', pers: 'abigail', t: 'Abigail, a pacificadora', ic: '🕊️', jogos: ['abigail'], cena: 'Abigail traz a paz', ref: '1 Samuel 25:32',
+      x: 'Nabal respondeu mal a Davi, e uma guerra ia começar. Abigail correu ao encontro dele com pão e palavras de paz.' },
     { id: 'rei-davi', pers: 'davi', t: 'O rei Davi e a arca', ic: '🎵', jogos: ['rei-davi'], cena: 'O rei Davi', ref: '2 Samuel 6:15', lugar: 'Jerusalém',
       x: 'Davi se tornou rei e levou a arca de Deus para Jerusalém, com música, dança e muita alegria.' },
     { id: 'salomao', pers: 'salomao', t: 'A sabedoria de Salomão', ic: '⚖️', jogos: ['salomao'], cena: 'Salomão e o templo', ref: '1 Reis 3:9', lugar: 'Jerusalém',
@@ -66,6 +70,8 @@
       x: 'Josias virou rei com oito anos. No templo, acharam o livro da Lei que estava perdido, e o povo voltou a obedecer a Deus.' },
     { id: 'jeremias', pers: 'jeremias', t: 'Jeremias e a esperança', ic: '✉️', jogos: ['jeremias'], cena: 'Jerusalém cai', ref: 'Jeremias 29:11', lugar: 'Jerusalém',
       x: 'Jerusalém caiu, e muita gente foi levada para longe. Por meio de Jeremias, Deus prometeu um futuro com esperança.' },
+    { id: 'ezequiel', pers: 'ezequiel', t: 'Ezequiel e o vale dos ossos', ic: '🌬️', jogos: ['ezequiel'], cena: 'Ezequiel e o vale dos ossos', ref: 'Ezequiel 37:5', lugar: 'Babilônia',
+      x: 'Longe de casa, o povo tinha perdido a esperança. Deus mostrou a Ezequiel que pode dar vida nova a quem parece não ter mais jeito.' },
     { id: 'daniel', pers: 'daniel', jogos: ['daniel'], t: 'Daniel na cova dos leões', ic: '🦁', cenas: ['A fornalha ardente', 'Daniel na cova dos leões'], ref: 'Daniel 6:22', lugar: 'Babilônia',
       x: 'Longe de casa, na Babilônia, Daniel e seus amigos continuaram fiéis a Deus.',
       q: [['Quantas vezes por dia Daniel orava a Deus?', 'Três vezes', 'Uma vez', 'Nenhuma vez'],
@@ -80,6 +86,8 @@
       x: 'O anjo Gabriel contou a Maria, em Nazaré, que ela seria a mãe do Filho de Deus. Ela creu e obedeceu.' },
     { id: 'jesus', t: 'Jesus, o Salvador', ic: '⭐', jogos: ['aventura'], cena: 'Nasce Jesus', ref: 'Lucas 2:11', lugar: 'Belém',
       x: 'Deus cumpriu a promessa: Jesus, o Salvador, nasceu em Belém. Acompanhe a vida dele, da manjedoura ao túmulo vazio.' },
+    { id: 'simeao-ana', pers: 'simeao', t: 'Simeão e Ana no templo', ic: '🕯️', jogos: ['simeao-ana'], cena: 'Simeão e Ana no templo', ref: 'Lucas 2:30', lugar: 'Jerusalém',
+      x: 'José e Maria levaram Jesus ao templo. Simeão e Ana esperavam por ele havia muitos anos e louvaram a Deus.' },
     { id: 'cana', pers: 'maria', t: 'O casamento em Caná', ic: '🍇', jogos: ['cana'], cena: 'A água vira vinho', ref: 'João 2:11', lugar: 'Caná',
       x: 'Numa festa de casamento, Jesus transformou água em vinho. Foi o primeiro sinal dele, e os discípulos creram.' },
     { id: 'nicodemos', pers: 'nicodemos', t: 'Nicodemos, a visita à noite', ic: '🌙', jogos: ['nicodemos'], cena: 'Nicodemos visita Jesus à noite', ref: 'João 3:16', lugar: 'Jerusalém',
@@ -104,8 +112,12 @@
       x: 'Marta corria com o trabalho da casa, e Maria se sentou para ouvir Jesus. Ele mostrou o que vem em primeiro lugar.' },
     { id: 'prodigo', t: 'O filho pródigo', ic: '💍', jogos: ['filho-prodigo'], cena: 'O filho que voltou', ref: 'Lucas 15:20',
       x: 'Jesus contou a história de um filho que foi embora e gastou tudo, e de um pai que correu para abraçá-lo na volta.' },
+    { id: 'dez-leprosos', pers: 'samaritano-grato', t: 'Os dez leprosos', ic: '💐', jogos: ['dez-leprosos'], cena: 'Os dez leprosos', ref: 'Lucas 17:15', lugar: 'Samaria',
+      x: 'Dez homens doentes pediram ajuda, e Jesus curou todos. Só um voltou para dizer obrigado, e ele era samaritano.' },
     { id: 'criancas-jesus', t: 'Deixem vir as crianças', ic: '🧒', jogos: ['criancas-jesus'], cena: 'Deixem vir as crianças', ref: 'Marcos 10:14',
       x: 'Os discípulos repreenderam quem trazia as crianças, mas Jesus as chamou, pegou no colo e abençoou.' },
+    { id: 'bartimeu', pers: 'bartimeu', t: 'O cego Bartimeu', ic: '👀', jogos: ['bartimeu'], cena: 'O cego Bartimeu', ref: 'Marcos 10:52', lugar: 'Jericó',
+      x: 'Na saída de Jericó, Bartimeu gritou por Jesus e não se calou. Jesus parou, chamou o cego e lhe deu a visão.' },
     { id: 'zaqueu', pers: 'zaqueu', t: 'Zaqueu encontra Jesus', ic: '🌳', jogos: ['zaqueu'], cena: 'Zaqueu na árvore', ref: 'Lucas 19:10', lugar: 'Jericó',
       x: 'Em Jericó, Zaqueu subiu numa árvore para ver Jesus, mas foi Jesus quem foi procurar Zaqueu.' },
     { id: 'lazaro', pers: 'lazaro', t: 'Lázaro volta a viver', ic: '🌅', jogos: ['lazaro'], cena: 'Lázaro, sai para fora', ref: 'João 11:25', lugar: 'Betânia',
@@ -214,7 +226,7 @@
         estado.ja = true;
         guardar();
         /* cada capítulo feito vale uma marca (para as conquistas), o personagem no álbum e o carimbo no passaporte */
-        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); if (x.lugar) P.lugar(x.lugar); if (x.id === 'dorcas-cornelio') { P.personagem('cornelio'); P.lugar('Cesareia'); } });
+        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); if (x.lugar) P.lugar(x.lugar); if (x.id === 'dorcas-cornelio') { P.personagem('cornelio'); P.lugar('Cesareia'); } if (x.id === 'simeao-ana') P.personagem('ana-profetisa'); });
         if (a >= DE && !(P.jogo('jornada') || {}).vezes) P.concluir('jornada', { estrelas: 3 });
         if (chegou && !parado) setTimeout(function () { if (parado) return; c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(140); }, 700);
       }
@@ -235,7 +247,7 @@
         return '<div class="pf-cert jn-cert"><div class="pf-cert-in">' +
           '<p class="pf-cert-igreja">' + esc(T('A Bíblia em Desenhos')) + '</p><h1>' + esc(T('Certificado')) + '</h1>' +
           '<p class="pf-cert-motivo">' + esc(T('A Grande Jornada Bíblica')) + '</p><p>' + esc(T('Certificamos que')) + '</p>' +
-          '<p class="pf-cert-nome">' + esc(nome || '________________________') + '</p>' +
+          '<p class="pf-cert-nome" data-sem-traducao>' + esc(nome || '________________________') + '</p>' +
           '<p>' + esc(T('viajou por toda a Bíblia, de Gênesis a Apocalipse, e completou os {n} capítulos da Grande Jornada Bíblica.', { n: DE })) + '</p>' +
           '<p class="jn-cert-selos" aria-hidden="true">' + CAPS.map(function (x) { return x.ic; }).join(' ') + '</p>' +
           '<blockquote>“' + esc(T(VERSO)) + '” <cite>' + esc(c.ref('João 3:16')) + '</cite></blockquote>' +

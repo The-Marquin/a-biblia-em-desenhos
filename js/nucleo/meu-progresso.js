@@ -10,7 +10,8 @@ var LUGARES = [
   ['Betel', 'Gênesis 28:19'], ['Gaza', 'Atos 8:26'],
   ['Monte Tabor', 'Juízes 4:6'], ['Sicar', 'João 4:5'], ['Betânia', 'João 11:1'], ['Emaús', 'Lucas 24:13'],
   ['Babel', 'Gênesis 11:9'], ['Caná', 'João 2:1'], ['Cafarnaum', 'Marcos 2:1'], ['Filipos', 'Atos 16:25'],
-  ['Siquém', '1 Reis 12:1'], ['Jope', 'Atos 9:36'], ['Cesareia', 'Atos 10:1']
+  ['Siquém', '1 Reis 12:1'], ['Jope', 'Atos 9:36'], ['Cesareia', 'Atos 10:1'],
+  ['Hebrom', 'Números 13:22'], ['Samaria', 'Lucas 17:11']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -167,7 +168,28 @@ var FICHAS = [
     ensino: 'O que sabemos fazer pode virar amor para quem precisa.' },
   { id: 'cornelio', nome: 'Cornélio', p: { c: '#a8322a', b: '#d9b13b', k: 0, h: 1 }, resumo: 'Centurião romano que morava em Cesareia. Orava sempre e dava ajuda aos pobres, mesmo antes de Pedro ir falar de Jesus a ele.',
     fatos: ['Um anjo mandou que ele chamasse Pedro', 'Juntou parentes e amigos para ouvir a palavra de Deus', 'Recebeu o Espírito Santo e foi batizado com os de sua casa'], refs: 'Atos 10 · Atos 11:12-18',
-    ensino: 'Deus recebe gente de todos os povos.' }
+    ensino: 'Deus recebe gente de todos os povos.' },
+  { id: 'calebe', nome: 'Calebe', p: { c: '#3f7a6a', b: '#e6d3a4', k: 2, h: 0, d: true, u: '#e0c48a' }, resumo: 'Um dos doze espias que Moisés mandou conhecer Canaã. Ele e Josué confiaram na promessa de Deus.',
+    fatos: ['Pediu que o povo não tivesse medo', 'Entrou na terra prometida, quarenta anos depois', 'Com 85 anos, ainda tinha força e recebeu Hebrom como herança'], refs: 'Números 13–14 · Josué 14:6-15',
+    ensino: 'Confiar em Deus é mais forte do que seguir o medo dos outros.' },
+  { id: 'abigail', nome: 'Abigail', p: { c: '#2f7f8a', b: '#f0d9a4', m: 1, v: '#f4ead2', k: 1, h: 0 }, resumo: 'Mulher sábia que vivia em Maom, casada com Nabal, um homem rico e grosseiro. Ela evitou uma guerra com palavras de paz.',
+    fatos: ['Levou pão, frutas e carne para Davi e os homens dele', 'Pediu a Davi que não fizesse vingança', 'Davi agradeceu a Deus por ela ter vindo'], refs: '1 Samuel 25',
+    ensino: 'Uma palavra calma pode parar uma briga.' },
+  { id: 'ezequiel', nome: 'Ezequiel', p: { c: '#f1ead6', b: '#7a4a8a', d: '#8d867c', h: 3, k: 1, u: '#d9c9a8' }, resumo: 'Sacerdote e profeta que foi levado para a Babilônia com o povo. Deus lhe mostrou muitas visões.',
+    fatos: ['Morava com os exilados junto ao rio Quebar', 'Viu um vale de ossos secos ganhar vida', 'Anunciou que Deus daria um coração novo ao seu povo'], refs: 'Ezequiel 1–3 · Ezequiel 36:26 · Ezequiel 37:1-14',
+    ensino: 'Para Deus, nada está perdido demais.' },
+  { id: 'simeao', nome: 'Simeão', p: { c: '#5b6fa0', b: '#d9b56a', d: '#ece8de', k: 1, h: 3, u: '#efe6cc' }, resumo: 'Homem justo de Jerusalém que esperava o Salvador. O Espírito Santo lhe disse que ele não morreria antes de vê-lo.',
+    fatos: ['Foi ao templo guiado pelo Espírito Santo', 'Pegou o menino Jesus nos braços', 'Chamou Jesus de luz para todos os povos'], refs: 'Lucas 2:25-35',
+    ensino: 'Vale a pena esperar pelas promessas de Deus.' },
+  { id: 'ana-profetisa', nome: 'A profetisa Ana', p: { c: '#7d5a86', b: '#d9c7a0', m: 1, v: '#ddd3e4', k: 1, h: 3 }, resumo: 'Viúva já bem idosa, que servia a Deus no templo de dia e de noite, com jejum e oração.',
+    fatos: ['Era filha de Fanuel, da tribo de Aser', 'Chegou na mesma hora em que Jesus estava no templo', 'Falou do menino a todos os que esperavam o Salvador'], refs: 'Lucas 2:36-38',
+    ensino: 'Em qualquer idade podemos falar de Jesus.' },
+  { id: 'samaritano-grato', nome: 'O samaritano grato', p: { c: '#b06a4a', b: '#5a3a1c', k: 1, h: 0, d: true }, resumo: 'Um dos dez homens com lepra que Jesus curou. Foi o único que voltou para agradecer.',
+    fatos: ['Pediu ajuda a Jesus de longe, com os outros nove', 'Voltou louvando a Deus em voz alta', 'Ouviu de Jesus: “Levante-se e vá; a sua fé salvou você”'], refs: 'Lucas 17:11-19',
+    ensino: 'Depois de receber algo bom, vale a pena voltar e dizer obrigado a Deus.' },
+  { id: 'bartimeu', nome: 'Bartimeu', p: { c: '#b08a5a', b: '#6b4423', k: 2, h: 1, d: true }, resumo: 'Homem cego que pedia ajuda sentado à beira da estrada de Jericó, filho de Timeu.',
+    fatos: ['Gritou por Jesus, mesmo quando mandaram que se calasse', 'Deixou a capa para trás e foi depressa até ele', 'Voltou a ver e seguiu Jesus pelo caminho'], refs: 'Marcos 10:46-52',
+    ensino: 'Jesus ouve quem o chama, mesmo no meio do barulho.' }
 ];
 
 var MeuProgresso = (function () {

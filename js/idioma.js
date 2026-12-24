@@ -3,7 +3,7 @@
    textos (frase em português → tradução), padroes (frases com números), e os dados traduzidos
    (histórias, livros, versículos). Este arquivo carrega antes de todos os outros. */
 var I18N = (function () {
-  var V = '115';
+  var V = '116';
   /* endereço sem .html (o GitHub Pages serve /atividades como atividades.html) */
   if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && history.replaceState) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash);
@@ -67,6 +67,7 @@ var I18N = (function () {
     return s;
   }
   var PULA = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|svg|SVG)$/;
+  /* o que a pessoa escreveu (nome no certificado, equipe, oração) leva data-sem-traducao: "Ana" não pode virar "Hannah" */
   var SEM = '[data-sem-traducao], .versos, .texto-b, .busca-res-texto, .lista-louvores .t, .lista-louvores .a';
   var ATR = ['placeholder', 'aria-label', 'title', 'alt'];
   function traduzirNo(raiz) {

@@ -161,7 +161,7 @@
 
   function htmlFolha() {
     var f = folhaAtual, n = 0;
-    var cab = '<header class="pf-cab"><h1>' + esc(tituloProva()) + '</h1><div class="pf-campos"><span>' + esc(T('Nome')) + ': <i></i></span><span>' + esc(T('Turma')) + ': <i></i></span><span>' + esc(T('Data')) + ': <i></i></span>' +
+    var cab = '<header class="pf-cab"><h1 data-sem-traducao>' + esc(tituloProva()) + '</h1><div class="pf-campos"><span>' + esc(T('Nome')) + ': <i></i></span><span>' + esc(T('Turma')) + ': <i></i></span><span>' + esc(T('Data')) + ': <i></i></span>' +
       (opProva.tipo === 'prova' ? '<span>' + esc(T('Nota')) + ': <i></i></span>' : '') + '</div></header>';
     var corpo = f.partes.map(function (p, k) {
       var h = '<section class="pf-parte"><h2>' + (k + 1) + '. ' + esc(nomeParte(p.id)) + '</h2><p class="pf-instr">' + esc(T(INSTR[p.id])) + '</p>';
@@ -181,7 +181,7 @@
   }
   function htmlGabarito() {
     var f = folhaAtual;
-    return '<div class="pf-folha pf-gab"><header class="pf-cab"><h1>' + esc(T('Gabarito')) + ': ' + esc(tituloProva()) + '</h1></header>' + f.partes.map(function (p, k) {
+    return '<div class="pf-folha pf-gab"><header class="pf-cab"><h1 data-sem-traducao>' + esc(T('Gabarito')) + ': ' + esc(tituloProva()) + '</h1></header>' + f.partes.map(function (p, k) {
       var h = '<section class="pf-parte"><h2>' + (k + 1) + '. ' + esc(nomeParte(p.id)) + '</h2>';
       if (p.id === 'me') h += '<ol class="pf-q">' + p.itens.map(function (x) { var i = x.ops.findIndex(function (o) { return o.c; }); return '<li>' + LETRAS[i] + ') ' + esc(x.ops[i].t) + ' <small>' + esc(ref(x.r)) + '</small></li>'; }).join('') + '</ol>';
       if (p.id === 'vf') h += '<ol class="pf-q">' + p.itens.map(function (x) { return '<li><b>' + esc(T(x.v ? 'V' : 'F')) + '</b> <small>' + esc(ref(x.r)) + '</small></li>'; }).join('') + '</ol>';
@@ -295,11 +295,11 @@
     var igreja = campo(el, '[data-c-igreja]'), prof = campo(el, '[data-c-prof]');
     var orn = '<svg class="pf-cert-orn" viewBox="0 0 160 70" aria-hidden="true"><path d="M20 22 Q50 12 80 22 Q110 12 140 22 V60 Q110 50 80 60 Q50 50 20 60Z" fill="#fff8e4" stroke="#8a6a1c" stroke-width="3" stroke-linejoin="round"/><path d="M80 22 V60" stroke="#8a6a1c" stroke-width="3"/><path d="M36 30 H68 M36 38 H66 M36 46 H64 M92 30 H124 M94 38 H124 M96 46 H124" stroke="#d8c08a" stroke-width="2.5" stroke-linecap="round"/>' +
       D.estrela(10, 14, 7, '#ffc83a') + D.estrela(150, 14, 7, '#ffc83a') + '</svg>';
-    return '<div class="pf-cert"><div class="pf-cert-in">' + orn + (igreja ? '<p class="pf-cert-igreja">' + esc(igreja) + '</p>' : '') +
-      '<h1>' + esc(T('Certificado')) + '</h1><p>' + esc(T('Certificamos que')) + '</p><p class="pf-cert-nome">' + esc(nome || '________________________') + '</p>' +
-      '<p class="pf-cert-motivo">' + esc(motivo) + '</p>' +
+    return '<div class="pf-cert"><div class="pf-cert-in">' + orn + (igreja ? '<p class="pf-cert-igreja" data-sem-traducao>' + esc(igreja) + '</p>' : '') +
+      '<h1>' + esc(T('Certificado')) + '</h1><p>' + esc(T('Certificamos que')) + '</p><p class="pf-cert-nome" data-sem-traducao>' + esc(nome || '________________________') + '</p>' +
+      '<p class="pf-cert-motivo" data-sem-traducao>' + esc(motivo) + '</p>' +
       (v ? '<blockquote>“' + esc(v[1]) + '” <cite>' + esc(v[0]) + '</cite></blockquote>' : '') +
-      '<div class="pf-cert-ass"><span>' + esc(dia) + '</span><span class="pf-ass"><i></i>' + esc(prof || T('Professor ou professora')) + '</span></div></div></div>';
+      '<div class="pf-cert-ass"><span>' + esc(dia) + '</span><span class="pf-ass" data-sem-traducao><i></i>' + esc(prof || T('Professor ou professora')) + '</span></div></div></div>';
   }
   function telaCert(el) {
     var hoje = new Date(), iso = hoje.getFullYear() + '-' + ('0' + (hoje.getMonth() + 1)).slice(-2) + '-' + ('0' + hoje.getDate()).slice(-2);
