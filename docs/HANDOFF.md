@@ -4,7 +4,12 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (24/12/2026)
 
-- **Versão no ar:** 120. Saiu a Parte 4 e **a Fase 15 terminou**. A próxima fase é decisão do dono.
+- **Versão no ar:** 121. Saiu a Parte 1 da **Fase 16** (aprovada em 24/12/2026, 4 partes no ROADMAP). A próxima é a Parte 2 (Eliseu e os carros de fogo, Joás e Ezequias).
+  - `jaco`, `gideao`, `sansao`, `samuel`, `salomao` e `elias` redesenhados, sem mudar textos, ids nem progresso. Os seis agora usam `EPOCA` e `REINOS`.
+  - Novo em `reinos.js`: `dorme` (deitado, com pedra ou esteira), `braco` e `semBraco` (trocar a posição de um braço sem ficar com três) e `abraco` (duas pessoas).
+  - `const g = E.g` nas aventuras: dentro de um `forEach((g) => …)` ou `(g) => …` o nome muda de sentido; ali use `E.g`.
+  - `galeria.js` agora passa pelas telas próprias até o fim e mostra o que se procura no "encontre na cena".
+- Na v120 saiu a Parte 4 e **a Fase 15 terminou**.
   - Jornada: 65 capítulos. Álbum: 64 personagens (`ALBUM_AT = 34`). Passaporte: 37 lugares (Berseba e Suném são novos). Trilhas: 15. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - Certificado da Jornada: os selos são imagens (`selo()`, em `jornada.js`). Com mais de uns 45 emojis em texto, o Edge trava ao gerar a impressão. Não pôr dezenas de emojis em texto numa folha impressa.
   - Passo novo numa trilha antiga: `passoNovo()`, em `trilhas.js`, conta o passo como feito para quem já tinha completado a trilha.

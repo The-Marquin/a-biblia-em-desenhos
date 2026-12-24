@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 121 — 24/12/2026
+
+Fase 16, parte 1: seis aventuras com desenhos novos, no mesmo padrão das mais recentes. Os textos, as perguntas e o progresso guardado não mudaram.
+
+- **Jacó**: tendas de pelo de cabra, a panela de lentilhas no fogo, a escada de Betel com degraus de luz, a pedra ungida com óleo, o poço de Harã e o abraço dos irmãos.
+- **Gideão**: o lagar cavado na rocha, a eira com a lã, os homens nas duas margens do ribeiro e a noite das tochas, dos jarros e das trombetas de chifre.
+- **Sansão**: o leão, as vinhas, a casa de Dalila, os filisteus com couraça e o templo com a parede pintada.
+- **Samuel**: a tenda do Senhor em Siló com o cercado de linho, o candelabro de ouro, o véu, a arca e o éfode de linho do menino.
+- **Salomão**: o salão de cedro, o trono de marfim com seis degraus e leões, e a caravana da rainha de Sabá.
+- **Elias**: o manto de pelos, os corvos, o ribeiro de Querite, o altar de doze pedras no Carmelo, a caverna do Horebe e o carro com cavalos de fogo.
+- As seis capas da página de Atividades também são novas.
+
 ## 120 — 24/12/2026
 
 Fase 15, parte 4: as histórias novas em toda parte. **A Fase 15 está completa.**

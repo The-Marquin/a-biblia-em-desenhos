@@ -1,4 +1,4 @@
-/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15, parte 1).
+/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16).
    Quadro de 320 × 200; x, y = pés ou base. Precisa do js/nucleo/epoca.js. O que cada peça segue:
    Canaã: muralha de tijolo de barro sobre uma base de pedra, em cima de um monte; altares de pedra bruta (Êxodo 20:25).
    Babilônia: a porta azul de tijolos esmaltados com touros e leões, o zigurate em degraus, o rei de chapéu alto em ponta.
@@ -211,10 +211,26 @@ var REINOS = (function () {
   function taca(x, y, s) { return g(x, y, s, '<path d="M-7 -16 H7 Q7 -6 1.5 -4 L2 0 H6 V3 H-6 V0 H-2 L-1.5 -4 Q-7 -6 -7 -16Z" fill="#f2cf5b" ' + F + '/><path d="M-6 -13 H6" stroke="#7a2f2a" stroke-width="2"/>'); }
   function lampada(x, y, s) { return g(x, y, s, '<g class="an-pulsa"><circle cx="8" cy="-10" r="24" fill="#ffe08a" fill-opacity=".14"/><circle cx="12" cy="-10" r="14" fill="#fff0b8" fill-opacity=".22"/></g><path d="M-10 -2 Q-10 5 0 5 Q9 5 10 0 L16 -4 L12 -6 Q0 -4 -10 -2Z" fill="#c9774a" ' + F + '/>' + D.fogo(15, -5, .26)); }
   function raposa(x, y, s) { return g(x, y, s, '<g class="an-resp"><path d="M-14 -8 Q-34 -14 -38 -2 Q-28 5 -13 -3Z" fill="#d9732a" ' + F + '/><path d="M-38 -2 Q-36 -8 -31 -9 Q-32 -3 -30 1 Q-35 1 -38 -2Z" fill="#fff" ' + F + '/><path d="M-13 0 V-8 M-7 0 V-8 M9 0 V-8 M14 0 V-8" stroke="' + L + '" stroke-width="4"/><path d="M-16 -5 Q-17 -15 -4 -15 H9 L15 -21 L17 -26 L20 -22 L23 -26 L25 -20 Q32 -16 35 -12 Q28 -9 23 -10 Q18 -4 14 -4Z" fill="#d9732a" ' + F + '/><path d="M35 -12 Q28 -9 23 -10 L26 -14Z" fill="#fff"/><circle cx="24" cy="-17" r="1.3" fill="' + L + '"/><circle cx="35" cy="-12" r="1.4" fill="' + L + '"/></g>'); }
+  /* deitado de lado, coberto com o manto. o: cor (manta), pele, cab (cor do turbante ou do cabelo), barba (cor), apoio: 'pedra' ou 'esteira' */
+  function dorme(x, y, s, o) {
+    var pele = o.pele || '#c98d62';
+    return g(x, y, s, '<ellipse cx="8" cy="1" rx="52" ry="4.500" opacity=".2"/>' + (o.apoio === 'pedra' ? '<path d="M-45 1 Q-47 -9 -36 -10 Q-22 -11 -17 -5 L-16 1Z" fill="#aaa08c" ' + F + '/><path d="M-41 -4 q7 -3 12 -1" stroke="#fff" stroke-width="1.500" opacity=".5" fill="none"/>' : '<path d="M-48 3 L-42 -5 H60 L64 3Z" fill="#c9a064" ' + F + '/><path d="M-38 -5 L-42 3 M-22 -5 L-25 3 M36 -5 L38 3 M50 -5 L53 3" stroke="#8b6a3a" stroke-width="1.300"/><path d="M-42 -5 Q-42 -13 -30 -13 Q-18 -13 -17 -5Z" fill="#f1e2bd" ' + F + '/>') +
+      '<g class="an-resp"><circle cx="-28" cy="-17" r="9.500" fill="' + pele + '" ' + K + '/><path d="M-30.500 -17 q2 1.600 4 0 M-24 -17.500 q1.600 1.400 3 .2 M-26 -13 q2 1.200 3.600 0" stroke="' + L + '" stroke-width="1.300" fill="none"/>' + (o.barba ? '<path d="M-30 -11 Q-20 -13 -18.500 -18 L-10 -11 Q-15 -4 -26 -6Z" fill="' + o.barba + '" ' + F + '/>' : '') +
+      '<path d="M-37.500 -14 Q-41 -29 -28 -29 Q-20 -29 -18.500 -21 Q-28 -25 -32 -13Z" fill="' + (o.cab || '#2a1a10') + '" ' + F + '/><path d="M54 -8 q8 -1 8 4 q0 4 -8 3Z" fill="' + pele + '" ' + F + '/>' +
+      '<path d="M-18 0 Q-21 -17 -5 -19 Q16 -23 34 -16 Q48 -18 54 -10 L56 0Z" fill="' + o.cor + '" ' + K + '/><path d="M-9 -17 Q-12 -8 -9 -1 M10 -20 Q8 -10 11 -1 M31 -16 Q28 -8 31 -1" stroke="' + (o.lista || '#fff') + '" stroke-width="2" opacity=".5" fill="none"/></g>');
+  }
+  /* braço a mais, por cima da roupa (dentro da pessoa): d = caminho a partir do ombro, com a mão no fim */
+  function braco(d, cor, pele) { var p = d.split(' L').pop().split(' '); return '<path d="' + d + '" fill="none" stroke="' + L + '" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + cor + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.600" fill="' + (pele || '#c98d62') + '" ' + F + '/>'; }
+  /* a pessoa na posição "baixo" sem o braço direito, para receber um R.braco */
+  function semBraco(fig) { return fig.replace(/<path d="M6 -34 L10 -16"[^>]*>/g, '').replace(/<circle cx="10" cy="-16"[^>]*>/, ''); }
+  /* dois que se abraçam: a (olhando para a direita) e b (olhando para a esquerda), cada um uma pessoa em D.P(0,0) sem escala */
+  function abraco(x, y, s, a, b, corA, corB, pA, pB) {
+    return g(x, y, s, g(10, 0, [-1, 1], semBraco(b)) + g(-10, 0, 1, semBraco(a)) + g(-10, 0, 1, braco('M6 -33 L17 -28 L27 -31', corA, pA)) + g(10, 0, [-1, 1], braco('M6 -29 L17 -22 L27 -24', corB, pB)));
+  }
   /* faz quem anda balançar de leve, cada um no seu passo */
   function anda(s, i) { return '<g class="an-anda" style="animation-delay:-' + ((i || 0) * .17 % .8).toFixed(2) + 's">' + s + '</g>'; }
 
   return { g: g, veste: veste, barra: barra, xale: xale, LISTRAS: LISTRAS, bebe: bebe, noTrono: noTrono, reiPersa: reiPersa, reiBabilonia: reiBabilonia, rainha: rainha, guarda: guarda, ceifeiro: ceifeiro,
     carvalho: carvalho, altar: altar, carneiro: carneiro, jumento: jumento, montado: montado, cevada: cevada, FEIXE: FEIXE, muro: muro, jerico: jerico, raabe: raabe, jericoCaida: jericoCaida, babilonia: babilonia, eufrates: eufrates, zigurate: zigurate,
-    salaBabilonia: salaBabilonia, cama: cama, leao: leao, coluna: coluna, salaPersa: salaPersa, trono: trono, cetro: cetro, taca: taca, lampada: lampada, raposa: raposa, anda: anda };
+    salaBabilonia: salaBabilonia, cama: cama, leao: leao, coluna: coluna, salaPersa: salaPersa, trono: trono, cetro: cetro, taca: taca, lampada: lampada, raposa: raposa, anda: anda, dorme: dorme, braco: braco, semBraco: semBraco, abraco: abraco };
 })();

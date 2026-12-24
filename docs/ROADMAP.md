@@ -189,6 +189,15 @@ Plano aprovado pelo dono em 24/12/2026, em 4 partes. A história vai de 90 para 
 - ✅ Parte 3, v119: Novo Testamento, cada um com cena e aventura: Zacarias e Isabel (Lucas 1), Tomé e a refeição na praia (João 20–21) e o homem na porta do templo (Atos 3).
 - ✅ Parte 4, v120 (Fase 15 concluída): as seis histórias na Jornada (65 capítulos), álbum, mapa e passaporte; "Trilha da coragem" (15ª, Josué 1:9) com certificado; revisão geral.
 
+## Fase 16 — Histórias de fé e confiança
+
+Plano aprovado pelo dono em 24/12/2026, em 4 partes. A história vai de 96 para 102 cenas, e o site de 133 para 139 atividades:
+
+- ✅ Parte 1, v121: rever Jacó, Gideão, Sansão, Samuel, Salomão e Elias (roupas, casas e objetos da época, movimento mais natural), sem mudar textos nem perder o progresso guardado.
+- ⬜ Parte 2, v122: Antigo Testamento, cada um com cena e aventura: Eliseu e os carros de fogo (2 Reis 6:8-23), Joás, o menino rei (2 Reis 11–12; a parte triste contada com cuidado) e o rei Ezequias (2 Reis 18–20: o túnel, a carta e a oração, sem guerra).
+- ⬜ Parte 3, v123: Novo Testamento, cada um com cena e aventura: o centurião e a viúva de Naim (Lucas 7:1-17), o homem do tanque de Betesda (João 5:1-15) e o cego de nascença (João 9).
+- ⬜ Parte 4, v124: as seis histórias na Jornada (71 capítulos), álbum, mapa e passaporte (Dotã e Naim, 39 lugares); "Trilha da confiança" (16ª, Provérbios 3:5) com certificado; revisão geral.
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.

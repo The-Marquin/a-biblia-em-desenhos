@@ -27,7 +27,7 @@ var Galeria = (function () {
         return Promise.resolve(0);
       }
     });
-    Busca.criar = function (el, o) { artes.push([o.titulo, o.cena]); setTimeout(function () { o.aoFim({ erros: 0 }); }, 0); return { parar: function () { } }; };
+    Busca.criar = function (el, o) { artes.push([o.titulo, o.cena + (o.cena2 ? '' : (o.alvos || []).map(function (a) { return a.svg || ''; }).join('')) + (o.frente || '')]); setTimeout(function () { o.aoFim({ erros: 0 }); }, 0); return { parar: function () { } }; };
     /* motores de mapa, de pegar e de construir: guardam o desenho e passam adiante sozinhos */
     const M = Mundo.criar, A = Arcade.criar, C = Construir.criar;
     Construir.criar = function (el, o) {
@@ -73,7 +73,7 @@ var Galeria = (function () {
         if (!casa.isConnected) return clearInterval(olho);
         /* telas próprias do jogo (como a funda de Davi): fotografa e joga */
         const s = dentro.querySelector('svg[viewBox]'); if (s && s !== visto) { visto = s; artes.push(['tela própria', s.innerHTML]); }
-        if (window.Jogador && Jogador.proprias) Jogador.proprias(dentro);
+        if (window.Jogador && Jogador.proprias) Jogador.proprias(dentro); const ok = dentro.querySelector('[data-ok]'); if (ok) ok.click();
       }, 30);
       def.iniciar(dentro, c);
     });

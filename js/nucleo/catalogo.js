@@ -209,13 +209,13 @@ var CATALOGO = (function () {
       desc: 'Ore com Neemias diante do rei, reconstrua as portas da muralha de Jerusalém com cada família e não desista diante dos inimigos.', refs: 'Neemias 1–8', arquivo: 'js/jogos/neemias.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/construir.js']
     },
     { id: 'elias', nome: 'Elias e o fogo do céu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Pegue o pão que os corvos trazem, monte o altar no monte Carmelo e veja o fogo do Senhor cair, a chuva voltar e o carro de fogo levar Elias.', refs: '1 Reis 17–19 · 2 Reis 2', arquivo: 'js/jogos/elias.js', motores: ['js/nucleo/arcade.js', 'js/nucleo/construir.js']
+      desc: 'Pegue o pão que os corvos trazem, monte o altar no monte Carmelo e veja o fogo do Senhor cair, a chuva voltar e o carro de fogo levar Elias.', refs: '1 Reis 17–19 · 2 Reis 2', arquivo: 'js/jogos/elias.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js']
     },
     { id: 'gideao', nome: 'Gideão e os trezentos', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Veja o sinal da lã, escolha os homens que bebem a água com a mão e cerque o acampamento com trombetas, jarros e tochas.', refs: 'Juízes 6–7', arquivo: 'js/jogos/gideao.js'
+      desc: 'Veja o sinal da lã, escolha os homens que bebem a água com a mão e cerque o acampamento com trombetas, jarros e tochas.', refs: 'Juízes 6–7', arquivo: 'js/jogos/gideao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'samuel', nome: 'Samuel, o menino que ouviu Deus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Ore com Ana em Siló, encontre as coisas da casa do Senhor e ajude Samuel a responder quando Deus o chama de noite.', refs: '1 Samuel 1–3', arquivo: 'js/jogos/samuel.js', motores: ['js/nucleo/cena-busca.js']
+      desc: 'Ore com Ana em Siló, encontre as coisas da casa do Senhor e ajude Samuel a responder quando Deus o chama de noite.', refs: '1 Samuel 1–3', arquivo: 'js/jogos/samuel.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/cena-busca.js']
     },
     { id: 'isaque-rebeca', nome: 'Isaque e Rebeca', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Prepare a caravana, monte a oração do servo junto ao poço e dê água aos camelos com Rebeca. Veja como Deus guiou cada passo.', refs: 'Gênesis 24', arquivo: 'js/jogos/isaque-rebeca.js'
@@ -224,7 +224,7 @@ var CATALOGO = (function () {
       desc: 'Conheça a família de Jó, traga os amigos para perto no dia triste e veja as maravilhas que Deus mostrou do meio do redemoinho.', refs: 'Jó 1–2 · Jó 38 · Jó 42', arquivo: 'js/jogos/jo.js'
     },
     { id: 'jaco', nome: 'Jacó e a escada de Betel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'O prato de lentilhas, a fuga para Harã, o sonho da escada com os anjos subindo e descendo, os anos com Labão e o abraço de Esaú na volta para casa.', refs: 'Gênesis 25–33', arquivo: 'js/jogos/jaco.js'
+      desc: 'O prato de lentilhas, a fuga para Harã, o sonho da escada com os anjos subindo e descendo, os anos com Labão e o abraço de Esaú na volta para casa.', refs: 'Gênesis 25–33', arquivo: 'js/jogos/jaco.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'sunamita', nome: 'Eliseu e a sunamita', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Arrume um quarto para o profeta, suba com a mãe ao monte Carmelo e conte os sete espirros do menino que Deus devolveu à vida.', refs: '2 Reis 4:8-37', arquivo: 'js/jogos/sunamita.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
@@ -233,13 +233,13 @@ var CATALOGO = (function () {
       desc: 'Uma menina fala do profeta de Israel, e o comandante Naamã viaja até Eliseu. Mergulhe com ele sete vezes no rio Jordão e veja Deus curá-lo de graça.', refs: '2 Reis 5', arquivo: 'js/jogos/naama.js'
     },
     { id: 'salomao', nome: 'A sabedoria de Salomão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Escolha com Salomão o que pedir a Deus, ajude o rei num caso difícil, complete os provérbios e encontre os presentes da rainha de Sabá no salão do trono.', refs: '1 Reis 3 · 1 Reis 10', arquivo: 'js/jogos/salomao.js', motores: ['js/nucleo/cena-busca.js']
+      desc: 'Escolha com Salomão o que pedir a Deus, ajude o rei num caso difícil, complete os provérbios e encontre os presentes da rainha de Sabá no salão do trono.', refs: '1 Reis 3 · 1 Reis 10', arquivo: 'js/jogos/salomao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/cena-busca.js']
     },
     { id: 'babel', nome: 'Caim, Abel e a torre de Babel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça os dois irmãos e o aviso que Deus deu a Caim. Depois erga a torre, andar por andar, e veja o que acontece quando ninguém mais se entende.', refs: 'Gênesis 4 · Gênesis 11', arquivo: 'js/jogos/babel.js'
     },
     { id: 'sansao', nome: 'Sansão, força que vem de Deus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Ouça a promessa do anjo, arrebente as cordas dos filisteus, mova o moinho na prisão e descubra de onde vinha a força de Sansão.', refs: 'Juízes 13–16', arquivo: 'js/jogos/sansao.js'
+      desc: 'Ouça a promessa do anjo, arrebente as cordas dos filisteus, mova o moinho na prisão e descubra de onde vinha a força de Sansão.', refs: 'Juízes 13–16', arquivo: 'js/jogos/sansao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'isaias', nome: 'Isaías e a promessa do Messias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ouça os serafins cantarem no templo, acenda as lamparinas da promessa e ligue o que Isaías escreveu ao que aconteceu com Jesus, uns 700 anos depois.', refs: 'Isaías 6 · Isaías 9 · Isaías 53', arquivo: 'js/jogos/isaias.js'
