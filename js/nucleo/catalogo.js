@@ -289,8 +289,14 @@ var CATALOGO = (function () {
     { id: 'criancas-jesus', nome: 'Deixem vir as crianças', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Uma aventura calma para os pequenos: chame as famílias, leve cada criança até Jesus e descubra como ele as recebeu.', refs: 'Marcos 10 · Lucas 18', arquivo: 'js/jogos/criancas-jesus.js'
     },
+    { id: 'centuriao', nome: 'O centurião e a viúva de Naim', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Construa a sinagoga, monte o recado do centurião e veja Jesus trazer alegria de volta para uma mãe em Naim.', refs: 'Lucas 7:1-17', arquivo: 'js/jogos/centuriao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'filha-jairo', nome: 'A filha de Jairo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Abra caminho na multidão com Jesus e Jairo, veja quem entrou no quarto, monte "Talita cumi" e prepare a comida da menina.', refs: 'Marcos 5 · Lucas 8', arquivo: 'js/jogos/filha-jairo.js'
+    },
+    { id: 'betesda', nome: 'O homem do tanque de Betesda', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Conte os cinco corredores do tanque, enrole a esteira e dê os primeiros passos com o homem que Jesus curou.', refs: 'João 5:1-15', arquivo: 'js/jogos/betesda.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'marta-maria', nome: 'Marta e Maria', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ajude Marta com o trabalho da casa, sente-se com Maria para ouvir Jesus e entregue a Deus cada preocupação.', refs: 'Lucas 10 · João 12', arquivo: 'js/jogos/marta-maria.js'
@@ -312,6 +318,9 @@ var CATALOGO = (function () {
     },
     { id: 'simeao-ana', nome: 'Simeão e Ana no templo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Caminhe com José e Maria até o templo, monte a oração de Simeão e espalhe com Ana a notícia de que o Salvador chegou.', refs: 'Lucas 2:21-40', arquivo: 'js/jogos/simeao-ana.js', motores: ['js/nucleo/epoca.js']
+    },
+    { id: 'cego-nascenca', nome: 'O cego de nascença', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Acenda as luzes da rua, vá até o tanque de Siloé e descubra as cores com o homem que viu pela primeira vez.', refs: 'João 9', arquivo: 'js/jogos/cego-nascenca.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'dez-leprosos', nome: 'Os dez leprosos', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ouça o pedido dos dez homens, veja cada um ser curado no caminho e volte com o samaritano para dizer obrigado a Jesus.', refs: 'Lucas 17:11-19', arquivo: 'js/jogos/dez-leprosos.js', motores: ['js/nucleo/epoca.js']
@@ -407,7 +416,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 99 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 102 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

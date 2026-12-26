@@ -1,4 +1,4 @@
-/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16).
+/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16), e do tempo de Jesus.
    Quadro de 320 × 200; x, y = pés ou base. Precisa do js/nucleo/epoca.js. O que cada peça segue:
    Canaã: muralha de tijolo de barro sobre uma base de pedra, em cima de um monte; altares de pedra bruta (Êxodo 20:25).
    Babilônia: a porta azul de tijolos esmaltados com touros e leões, o zigurate em degraus, o rei de chapéu alto em ponta.
@@ -258,8 +258,31 @@ var REINOS = (function () {
       (sem ? '' : '<path d="M13 -74 V0" stroke="' + L + '" stroke-width="4.400"/><path d="M13 -74 V0" stroke="#8a5a32" stroke-width="2.200"/><path d="M13 -86 l3.800 12 h-7.600Z" fill="#c3ccd3" ' + F + '/><circle cx="-8" cy="-22" r="9.500" fill="#a8702f" ' + F + '/><circle cx="-8" cy="-22" r="5.500" fill="none" stroke="#e0b860" stroke-width="1.500"/><circle cx="-8" cy="-22" r="2" fill="#e0b860"/>'));
   }
 
+  /* ---------- Judeia e Galileia no tempo de Jesus (Fase 16) ---------- */
+  /* coluna alta do pátio do templo: x no meio, do topo até a base, l = meia largura */
+  var colunata = function (x, y0, y1, l) { return '<path d="M' + (x - l) + ' ' + y1 + ' V' + y0 + ' H' + (x + l) + ' V' + y1 + 'Z" fill="#fffaf0" ' + F + '/><path d="M' + (x + l * .3) + ' ' + y0 + ' V' + y1 + '" stroke="#d9c9a4" stroke-width="' + (l * .7) + '"/><path d="M' + (x - l - 3) + ' ' + y0 + ' v-7 h' + (l * 2 + 6) + ' v7Z" fill="#e8b23a" ' + F + '/><path d="M' + (x - l - 3) + ' ' + y1 + ' v-6 h' + (l * 2 + 6) + ' v6Z" fill="#efe0bc" ' + F + '/>' ; };
+  /* o pórtico de Salomão: colunas altas, teto de cedro, o pátio ao fundo */
+  var portico = function (ceu) { return D.ceu(ceu || 'day') + '<path d="M96 130 V74 H224 V130Z" fill="#fbf4e2" ' + K + '/><path d="M90 74 v-9 H230 v9Z" fill="#e8b23a" ' + K + '/><path d="M146 128 V88 H174 V128Z" fill="#7a3f6a" ' + F + '/><path d="M112 128 V80 M130 128 V80 M190 128 V80 M208 128 V80" stroke="#d9c9a4" stroke-width="6"/><path d="M0 130 H320 V200 H0Z" fill="#dccba4"/><path d="M0 130 H320" ' + K + '/><path d="M0 0 H320 V24 H0Z" fill="#8a5a32"/><path d="M0 24 H320" ' + K + '/><path d="M20 0 V24 M60 0 V24 M100 0 V24 M140 0 V24 M180 0 V24 M220 0 V24 M260 0 V24 M300 0 V24" stroke="#5e3b1d" stroke-width="3"/>' + colunata(26, 34, 142, 10) + colunata(88, 34, 142, 10) + colunata(232, 34, 142, 10) + colunata(294, 34, 142, 10) +
+  '<path d="M0 162 H320 M0 182 H320 M50 142 L36 162 M130 130 L124 162 M200 130 L206 162 M276 142 L290 162 M80 162 L68 182 M164 162 V182 M250 162 L262 182" stroke="#bfa97a" stroke-width="1.600" fill="none"/>'; };
+  /* romano de rosto barbeado, com couraça e capacete; chefe = centurião (crista atravessada, capa) */
+  function romano(o) {
+    o = o || {}; var ch = o.chefe, c = o.c || (ch ? '#b8362e' : '#a8583a');
+    return veste(D.P(0, 0, { c: c, b: '#6b4423', k: o.k || 0, h: o.h || 1, a: o.a || 'baixo', s: o.s, f: o.f }),
+      '<path d="M-11.600 -12 H11.600 L12.300 -4 H-12.300Z" fill="#8a5a32" stroke="' + L + '" stroke-width="1.100"/><path d="M-8 -12 L-8.500 -4 M-4 -12 V-4 M0 -12 V-4 M4 -12 V-4 M8 -12 L8.500 -4" stroke="#e8c88a" stroke-width="1.300"/>' +
+      '<path d="M-6.600 -37.600 Q0 -33 6.600 -37.600 L7.600 -20 Q0 -17.500 -7.600 -20Z" fill="' + (ch ? '#cfa04a' : '#aab4bd') + '" ' + F + '/><path d="M-6.800 -32 Q0 -29 6.800 -32 M-7.100 -27.500 Q0 -24.500 7.100 -27.500 M-7.400 -23.500 Q0 -20.500 7.400 -23.500" stroke="' + (ch ? '#8a5f1a' : '#6d7882') + '" stroke-width="1.200" fill="none"/>' +
+      (ch ? '<circle cx="-3.400" cy="-29.500" r="1.700" fill="#f6e3a0" stroke="' + L + '" stroke-width=".800"/><circle cx="3.400" cy="-29.500" r="1.700" fill="#f6e3a0" stroke="' + L + '" stroke-width=".800"/>' : '') +
+      (o.semElmo ? '' : (ch ? '<path d="M-15 -58 Q-14 -75 0 -75 Q14 -75 15 -58 Q8 -65 0 -65 Q-8 -65 -15 -58Z" fill="#c8402f" ' + F + '/><path d="M-11 -62 L-12.500 -68 M-6 -65 L-7 -72.500 M0 -65.500 V-74 M6 -65 L7 -72.500 M11 -62 L12.500 -68" stroke="#7a2018" stroke-width="1.200"/>' : '') +
+        '<path d="M-10.800 -47 Q-12 -63 0 -63 Q12 -63 10.800 -47 L8.400 -41 L8 -50.500 Q4 -53 0 -53 Q-4 -53 -8 -50.500 L-8.400 -41Z" fill="' + (ch ? '#d9b45a' : '#b9c2ca') + '" ' + F + '/><path d="M-9.800 -54.500 Q0 -58 9.800 -54.500" stroke="' + (ch ? '#8a5f1a' : '#6d7882') + '" stroke-width="1.500" fill="none"/>'));
+  }
+  /* mulher em luto ou idosa, homem comum da Galileia: cores e tecidos da época; i = variação */
+  function galileu(i, s, a, f, o) {
+    var c = [['#6b8a5a', '#3f5535'], ['#8a6a9a', '#5a4068'], ['#c9974a', '#8a5f1f'], ['#4f8a8a', '#2c5656'], ['#a8683a', '#6a3d1c'], ['#a8486a', '#6a2840'], ['#7a86a0', '#4a546e']][i % 7];
+    var m = i % 2 === 1;
+    return veste(D.P(0, 0, Object.assign({ c: c[0], b: '#5a3a1c', m: m, v: m ? ['#e9d8b4', '#f1e6cf', '#d9c4a0'][i % 3] : 0, k: (i + 1) % 3, h: i % 4, d: !m && i % 4 !== 2, u: !m && i % 3 === 0 ? '#efe3c8' : 0, a: a || 'baixo', s: s, f: f }, o || {})), barra(c[1], '#e8d3a0'));
+  }
+
   return { g: g, veste: veste, barra: barra, xale: xale, LISTRAS: LISTRAS, bebe: bebe, noTrono: noTrono, reiPersa: reiPersa, reiBabilonia: reiBabilonia, rainha: rainha, guarda: guarda, ceifeiro: ceifeiro,
     carvalho: carvalho, altar: altar, carneiro: carneiro, jumento: jumento, montado: montado, cevada: cevada, FEIXE: FEIXE, muro: muro, jerico: jerico, raabe: raabe, jericoCaida: jericoCaida, babilonia: babilonia, eufrates: eufrates, zigurate: zigurate,
     salaBabilonia: salaBabilonia, cama: cama, leao: leao, coluna: coluna, salaPersa: salaPersa, trono: trono, cetro: cetro, taca: taca, lampada: lampada, raposa: raposa, anda: anda, dorme: dorme, braco: braco, semBraco: semBraco, abraco: abraco,
-    templo: templo, cavalo: cavalo, carro: carro, sirio: sirio };
+    templo: templo, cavalo: cavalo, carro: carro, sirio: sirio, colunata: colunata, portico: portico, romano: romano, galileu: galileu };
 })();

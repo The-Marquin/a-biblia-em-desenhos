@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 123 — 26/12/2026
+
+Fase 16, parte 3: três encontros com Jesus, cada um com cena na página inicial e aventura. Agora são **102 cenas** e **139 atividades**.
+
+- **O centurião e a viúva de Naim** (Lucas 7:1-17): construir a sinagoga, montar o recado do centurião, dar as ordens aos soldados e espalhar a alegria em Naim. A tristeza da viúva é contada com cuidado.
+- **O homem do tanque de Betesda** (João 5:1-15): contar os cinco corredores cobertos do tanque, montar a ordem de Jesus, enrolar a esteira e dar os primeiros passos até o templo.
+- **O cego de nascença** (João 9): acender as luzes da rua, ir até o tanque de Siloé, lavar os olhos e descobrir as cores. O jogo diz com clareza que doença e deficiência não são castigo.
+- Três conquistas novas: Só uma palavra, Esteira no ombro e Agora vejo!
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 122 — 24/12/2026
 
 Fase 16, parte 2: três histórias do tempo dos reis, cada uma com cena na página inicial e aventura. Agora são **99 cenas** e **136 atividades**.

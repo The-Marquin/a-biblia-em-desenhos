@@ -2,13 +2,16 @@
 
 Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de trabalho.
 
-## Estado atual (24/12/2026)
+## Estado atual (26/12/2026)
 
-- **Versão no ar:** 122. Saiu a Parte 2 da **Fase 16** (aprovada em 24/12/2026, 4 partes no ROADMAP): `carros-fogo.js`, `joas.js` e `ezequias.js`, cada um com cena (`a: 52`), capa e conquista. São 99 cenas e 136 atividades.
+- **Versão no ar:** 123. Saiu a Parte 3 da **Fase 16** (aprovada em 24/12/2026, 4 partes no ROADMAP): `centuriao.js`, `betesda.js` e `cego-nascenca.js`, cada um com cena (`a: 52`), capa e conquista. São 102 cenas e 139 atividades.
+  - Já guardam os personagens `centuriao`, `viuva-naim`, `homem-betesda` e `cego-nascenca`, e o lugar `Naim`. O que é novo entra no álbum, no mapa e no passaporte só na Parte 4.
+  - Novo em `reinos.js`: `colunata` e `portico` (saíram do `porta-templo.js`), `romano` (centurião ou soldado) e `galileu` (povo do tempo de Jesus, 7 variações).
+  - Próximo: Parte 4, v124 (Jornada com 71 capítulos, álbum, Dotã e Naim no mapa, Trilha da confiança e revisão geral).
+- Na v122 saiu a Parte 2 da Fase 16: `carros-fogo.js`, `joas.js` e `ezequias.js`.
   - Já guardam os personagens `eliseu`, `ajudante-eliseu`, `joas`, `ezequias` e `isaias`, e o lugar `Dotã`. O que é novo entra no álbum, no mapa e no passaporte só na Parte 4.
   - Novo em `reinos.js`: `templo(ceu)` (saiu do `josafa.js`), `cavalo`, `carro` (com ou sem fogo) e `sirio` (soldado da Síria).
   - Conquista nova: conferir se o id já existe em `conquistas.js` (`olhos-abertos` é a de Bartimeu).
-  - Próximo: Parte 3, v123 (o centurião e a viúva de Naim, o homem do tanque de Betesda, o cego de nascença).
 - Na v121 saiu a Parte 1 da Fase 16.
   - `jaco`, `gideao`, `sansao`, `samuel`, `salomao` e `elias` redesenhados, sem mudar textos, ids nem progresso. Os seis agora usam `EPOCA` e `REINOS`.
   - Novo em `reinos.js`: `dorme` (deitado, com pedra ou esteira), `braco` e `semBraco` (trocar a posição de um braço sem ficar com três) e `abraco` (duas pessoas).
