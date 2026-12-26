@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 126 — 26/12/2026
+
+Fase 17, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **105 cenas** e **142 atividades**.
+
+- **Raabe e os espias** (Josué 2): esconder os espias debaixo do linho, montar as palavras de fé de Raabe, descer pela corda e reunir a família na casa do cordão vermelho.
+- **A serpente de bronze** (Números 21:4-9): lembrar os presentes de Deus no deserto, moldar o bronze, ajudar cada pessoa a olhar para o alto e descobrir o que Jesus ensinou a Nicodemos (João 3:14-15). As serpentes são pequenas e ninguém aparece sendo picado.
+- **Mefibosete à mesa do rei** (2 Samuel 9): viajar de Lo-Debar a Jerusalém, preparar os campos da família e pôr a mesa do rei. A deficiência é mostrada com respeito.
+- Três conquistas novas: Cordão na janela, Olhos no alto e Um lugar à mesa.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 125 — 26/12/2026
 
 Fase 17, parte 1: seis aventuras antigas redesenhadas com roupas, casas e objetos da época. Os textos e o progresso guardado continuam iguais.

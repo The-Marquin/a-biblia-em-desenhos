@@ -203,7 +203,7 @@ Plano aprovado pelo dono em 24/12/2026, em 4 partes. A história vai de 96 para 
 Plano aprovado pelo dono em 26/12/2026, em 4 partes. A história vai de 102 para 108 cenas, e o site de 139 para 145 atividades:
 
 - ✅ Parte 1, v125: rever Isaque e Rebeca, Jó, Débora, O rei Davi, Naamã e O filho pródigo (roupas, casas e objetos da época, movimento mais natural), sem mudar textos nem perder o progresso guardado.
-- ⬜ Parte 2, v126: Antigo Testamento, cada um com cena e aventura: Raabe e os espias (Josué 2), a serpente de bronze (Números 21:4-9, ligada a João 3:14-15, sem assustar) e Mefibosete à mesa do rei (2 Samuel 9, com respeito à deficiência).
+- ✅ Parte 2, v126: Antigo Testamento, cada um com cena e aventura: Raabe e os espias (Josué 2), a serpente de bronze (Números 21:4-9, ligada a João 3:14-15, sem assustar) e Mefibosete à mesa do rei (2 Samuel 9, com respeito à deficiência).
 - ⬜ Parte 3, v127: Novo Testamento, cada um com cena e aventura: a transfiguração (Mateus 17:1-9), a oferta da viúva (Marcos 12:41-44, sobre o coração, sem pedir dinheiro) e Onésimo volta para casa (Filemom; a escravidão explicada com cuidado, como injusta).
 - ⬜ Parte 4, v128: as seis histórias na Jornada (77 capítulos), álbum (74 personagens), mapa e passaporte (Colossos, 40 lugares); "Trilha da bondade" (17ª, Efésios 4:32) com certificado; revisão geral.
 

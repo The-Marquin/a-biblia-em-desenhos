@@ -4,10 +4,12 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (26/12/2026)
 
-- **Versão no ar:** 125. Saiu a Parte 1 da **Fase 17** (aprovada em 26/12/2026, 4 partes no ROADMAP): Isaque e Rebeca, Jó, Débora, O rei Davi, Naamã e O filho pródigo redesenhados.
+- **Versão no ar:** 126. Saiu a Parte 2 da **Fase 17** (aprovada em 26/12/2026, 4 partes no ROADMAP): `raabe.js`, `serpente-bronze.js` e `mefibosete.js`, cada um com cena (`a: 52`), capa e conquista. São 105 cenas e 142 atividades.
+  - Já guardam os personagens `raabe` e `mefibosete`. O que é novo entra no álbum e na Jornada só na Parte 4.
+  - Próximo: Parte 3, v127 (a transfiguração, a oferta da viúva, Onésimo volta para casa).
+- Na v125 saiu a Parte 1 da Fase 17: Isaque e Rebeca, Jó, Débora, O rei Davi, Naamã e O filho pródigo redesenhados.
   - Os seis jogos agora pedem `epoca.js` e `reinos.js` (`motores` no catálogo). Só mudaram os desenhos: textos, referências e etapas são os mesmos.
   - As seis capas em `js/nucleo/capas.js` foram geradas a partir das peças dos jogos; `TK` e `TF` são o traço grosso e o fino, para o arquivo ficar menor (55 KB compactado).
-  - Próximo: Parte 2, v126 (Raabe e os espias, a serpente de bronze, Mefibosete à mesa do rei).
 - Na v124 saiu a Parte 4 e **a Fase 16 terminou**.
   - Jornada: 71 capítulos. Álbum: 70 personagens (`ALBUM_AT = 36`). Passaporte: 39 lugares (Dotã e Naim são novos). Trilhas: 16. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - Ficha do álbum com figura pronta: campo `svg` em `FICHAS` (o centurião, com o capacete); `figura()` usa esse campo no lugar de `p`.

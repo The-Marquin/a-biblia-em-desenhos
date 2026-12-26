@@ -184,6 +184,12 @@ var CATALOGO = (function () {
     { id: 'doze-espias', nome: 'Os doze espias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ande por Canaã com Josué e Calebe, colha o cacho de uvas gigante no vale de Escol e aprenda a confiar em Deus na hora do medo.', refs: 'Números 13–14', arquivo: 'js/jogos/doze-espias.js', motores: ['js/nucleo/epoca.js']
     },
+    { id: 'serpente-bronze', nome: 'A serpente de bronze', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Lembre os presentes de Deus no deserto, ajude Moisés a moldar o bronze e descubra o que Jesus ensinou com esta história.', refs: 'Números 21:4-9 · João 3:14-15', arquivo: 'js/jogos/serpente-bronze.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'raabe', nome: 'Raabe e os espias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Esconda os espias debaixo do linho, desça pela corda da muralha e reúna a família de Raabe na casa do cordão vermelho.', refs: 'Josué 2', arquivo: 'js/jogos/raabe.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'jerico', nome: 'As muralhas de Jericó', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ajude Raabe a esconder os espias, atravesse o Jordão com a arca e rodeie a cidade durante sete dias até as muralhas caírem.', refs: 'Josué 1–6', arquivo: 'js/jogos/jerico.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
@@ -231,6 +237,9 @@ var CATALOGO = (function () {
     },
     { id: 'naama', nome: 'Naamã e Eliseu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Uma menina fala do profeta de Israel, e o comandante Naamã viaja até Eliseu. Mergulhe com ele sete vezes no rio Jordão e veja Deus curá-lo de graça.', refs: '2 Reis 5', arquivo: 'js/jogos/naama.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'mefibosete', nome: 'Mefibosete à mesa do rei', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Leve Mefibosete de Lo-Debar até Jerusalém, prepare os campos da família e ponha a mesa com o rei Davi, que cumpriu uma promessa.', refs: '2 Samuel 9', arquivo: 'js/jogos/mefibosete.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'salomao', nome: 'A sabedoria de Salomão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escolha com Salomão o que pedir a Deus, ajude o rei num caso difícil, complete os provérbios e encontre os presentes da rainha de Sabá no salão do trono.', refs: '1 Reis 3 · 1 Reis 10', arquivo: 'js/jogos/salomao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/cena-busca.js']
@@ -416,7 +425,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 102 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 105 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'
