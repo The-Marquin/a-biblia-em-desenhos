@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 127 — 26/12/2026
+
+Fase 17, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **108 cenas** e **145 atividades**.
+
+- **A transfiguração** (Mateus 17:1-9): subir o monte com Pedro, Tiago e João, acordar os amigos, lembrar quem foram Moisés e Elias e montar o que a voz da nuvem disse. Deus não é desenhado: aparecem a nuvem e a luz.
+- **A oferta da viúva** (Marcos 12:41-44): conhecer o pátio do templo, ver as duas moedinhas e descobrir presentes que não custam dinheiro. O jogo fala do coração, nunca pede dinheiro e diz que ninguém deve ser obrigado a dar.
+- **Onésimo volta para casa** (Filemom): seguir a viagem, preparar a carta de Paulo e acender as lâmpadas da igreja na casa de Filemom. A escravidão é explicada com cuidado, como injusta.
+- Três conquistas novas: No alto do monte, Duas moedinhas e Irmão amado.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 126 — 26/12/2026
 
 Fase 17, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **105 cenas** e **142 atividades**.

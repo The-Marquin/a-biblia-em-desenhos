@@ -4,9 +4,10 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (26/12/2026)
 
-- **Versão no ar:** 126. Saiu a Parte 2 da **Fase 17** (aprovada em 26/12/2026, 4 partes no ROADMAP): `raabe.js`, `serpente-bronze.js` e `mefibosete.js`, cada um com cena (`a: 52`), capa e conquista. São 105 cenas e 142 atividades.
-  - Já guardam os personagens `raabe` e `mefibosete`. O que é novo entra no álbum e na Jornada só na Parte 4.
-  - Próximo: Parte 3, v127 (a transfiguração, a oferta da viúva, Onésimo volta para casa).
+- **Versão no ar:** 127. Saiu a Parte 3 da **Fase 17** (aprovada em 26/12/2026, 4 partes no ROADMAP): `transfiguracao.js`, `oferta-viuva.js` e `onesimo.js`, cada um com cena (`a: 52`), capa e conquista. São 108 cenas e 145 atividades.
+  - Já guardam os personagens `viuva-pobre` e `onesimo`. Onésimo ainda não guarda o lugar `Colossos`: ligar em `onesimo.js` quando ele entrar no mapa e no passaporte (Parte 4).
+  - Próximo: Parte 4, v128 (Jornada com 77 capítulos, álbum com 74 personagens, Colossos no mapa, Trilha da bondade e revisão geral).
+- Na v126 saiu a Parte 2: Raabe e os espias, a serpente de bronze e Mefibosete à mesa do rei (personagens `raabe` e `mefibosete` já guardados; entram no álbum na Parte 4).
 - Na v125 saiu a Parte 1 da Fase 17: Isaque e Rebeca, Jó, Débora, O rei Davi, Naamã e O filho pródigo redesenhados.
   - Os seis jogos agora pedem `epoca.js` e `reinos.js` (`motores` no catálogo). Só mudaram os desenhos: textos, referências e etapas são os mesmos.
   - As seis capas em `js/nucleo/capas.js` foram geradas a partir das peças dos jogos; `TK` e `TF` são o traço grosso e o fino, para o arquivo ficar menor (55 KB compactado).

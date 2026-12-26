@@ -385,6 +385,15 @@ var CATALOGO = (function () {
     { id: 'moises', nome: 'A jornada de Moisés', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do cesto no Nilo ao monte Sinai: siga a coluna de nuvem pelo deserto, recolha o maná, aprenda os dez mandamentos e monte o tabernáculo.', refs: 'Êxodo 2–40', arquivo: 'js/jogos/moises.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/mundo.js', 'js/nucleo/arcade.js', 'js/nucleo/construir.js']
     },
+    { id: 'transfiguracao', nome: 'A transfiguração', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Suba o monte com Pedro, Tiago e João, veja o rosto de Jesus brilhar como o sol e escute a voz que veio da nuvem.', refs: 'Mateus 17:1-9 · Lucas 9:28-36', arquivo: 'js/jogos/transfiguracao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'oferta-viuva', nome: 'A oferta da viúva', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Conheça o pátio do templo, veja as duas moedinhas da viúva e descubra por que, para Deus, o coração vale mais do que o dinheiro.', refs: 'Marcos 12:41-44', arquivo: 'js/jogos/oferta-viuva.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'onesimo', nome: 'Onésimo volta para casa', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Siga a viagem de Onésimo, prepare a carta de Paulo e acenda as lâmpadas na casa de Filemom, onde todos são irmãos.', refs: 'Filemom', arquivo: 'js/jogos/onesimo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'filipos', nome: 'Paulo e Silas: louvor na prisão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'À meia-noite, na cela mais funda, dois presos cantam a Deus. Leve o louvor às outras celas, sinta o terremoto e ouça a pergunta do carcereiro.', refs: 'Atos 16', arquivo: 'js/jogos/filipos.js'
     },
@@ -425,7 +434,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 105 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 108 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

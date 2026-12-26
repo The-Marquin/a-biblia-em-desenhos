@@ -70,6 +70,7 @@ var HISTORIA_PEQUENOS = {
   'Pães e peixes para todos': 'Um menino deu cinco pães e dois peixinhos para Jesus. Jesus agradeceu a Deus e deu comida para uma multidão, e ainda sobrou!',
   'Jesus cura os doentes': 'Jesus ajudava quem estava doente: o cego passou a ver e quem não andava começou a andar. Jesus ama e cuida das pessoas.',
   'Os quatro amigos e o telhado': 'Um homem não podia andar. Quatro amigos o levaram até Jesus, mas a casa estava cheia. Então eles subiram no telhado e o desceram por um buraco! Jesus perdoou e curou o homem, e ele saiu andando.',
+  'A transfiguração': 'Jesus subiu um monte com Pedro, Tiago e João. O rosto dele brilhou como o sol! Uma voz do céu disse: este é o meu Filho amado, escutem! Os amigos ficaram com medo, mas Jesus disse: não tenham medo.',
   'O filho que voltou': 'Um filho foi embora de casa e ficou sem nada. Quando voltou, o pai correu, deu um abraço e fez uma festa. Deus é assim: ama e perdoa.',
   'O bom samaritano': 'Um homem estava machucado na estrada. Muitos passaram direto, mas um samaritano parou e cuidou dele. Jesus disse: faça o mesmo.',
   'Marta e Maria': 'Jesus foi visitar Marta e Maria. Marta trabalhava sem parar. Maria se sentou pertinho de Jesus para ouvir as histórias dele. Jesus ensinou: ouvir a palavra de Deus vem em primeiro lugar!',
@@ -81,6 +82,7 @@ var HISTORIA_PEQUENOS = {
   'Deixem vir as crianças': 'Umas mães levaram as crianças até Jesus. Os discípulos não queriam deixar, mas Jesus disse: deixem as crianças virem a mim! E as abençoou.',
   'Lázaro, sai para fora': 'Lázaro, amigo de Jesus, tinha morrido. Jesus chorou com as irmãs dele e depois chamou: Lázaro, sai para fora! E Lázaro saiu, vivo!',
   'A entrada em Jerusalém': 'Jesus entrou em Jerusalém montado num jumentinho. O povo balançava ramos e cantava: hosana! Bendito o que vem em nome do Senhor!',
+  'A oferta da viúva': 'No templo, muita gente rica dava bastante dinheiro. Uma viúva pobre deu só duas moedinhas. Era tudo o que ela tinha! Jesus viu e disse: ela deu mais do que todos. Deus olha para o coração.',
   'A última ceia': 'Jesus jantou com os seus amigos. Ele partiu o pão, deu o cálice e pediu: façam isto para lembrar de mim.',
   'A cruz': 'Jesus morreu na cruz por amor de nós, para nos perdoar. Foi o maior presente de amor que existe.',
   'Ele ressuscitou!': 'No terceiro dia, as mulheres foram ao túmulo e ele estava vazio. Um anjo disse: Jesus está vivo! Ele ressuscitou!',
@@ -106,4 +108,5 @@ var HISTORIA_PEQUENOS = {
   'O semeador': 'Jesus contou a história de um homem que jogava sementes. Algumas caíram em lugares ruins, mas as que caíram em terra boa cresceram muito! O nosso coração é como a terra boa quando ouvimos e obedecemos a Deus.',
   'Jesus anda sobre as águas': 'Os amigos de Jesus estavam num barco, de noite, com muito vento. Jesus veio andando por cima da água! Pedro tentou andar também, ficou com medo e começou a afundar, mas Jesus segurou a mão dele.',
   'Paulo e Silas na prisão': 'Paulo e Silas estavam presos, mas, em vez de ficar tristes, cantavam louvores a Deus. Então a terra tremeu, as portas se abriram, e o guarda da prisão também passou a crer em Jesus!',
+  'Onésimo volta para casa': 'Onésimo não era livre, e isso era muito triste. Ele conheceu Paulo e aprendeu a amar Jesus. Paulo escreveu uma carta ao amigo Filemom: receba Onésimo como um irmão querido!',
 };
