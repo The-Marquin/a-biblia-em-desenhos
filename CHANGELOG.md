@@ -2,6 +2,19 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 129 — 26/12/2026
+
+Fase 18, parte 1: seis aventuras antigas redesenhadas com roupas, casas e objetos da época. Os textos e o progresso guardado continuam iguais.
+
+- **Caná:** pátio de pedra com cobertura de esteira, guirlanda, lamparinas, noivos com coroa de flores e as seis talhas de pedra.
+- **Os quatro amigos:** casa de pedra escura de Cafarnaum com escada para o telhado, o lago ao fundo, a maca com cordas e os escribas sentados.
+- **A filha de Jairo:** as ruas de Cafarnaum, Jairo de joelhos e janelas sem vidro.
+- **Zaqueu:** Jericó com palmeiras e montanhas, o sicômoro de galhos baixos e figos, e a casa rica com colunas.
+- **Lázaro:** Betânia entre oliveiras, o túmulo na rocha e o abraço da irmã.
+- **O caminho de Emaús:** Jerusalém com o templo, a estrada entre oliveiras e a casa de pedra com a mesa posta.
+- As seis capas da vitrine também são novas.
+- Corrigido: em algumas aventuras o desenho dentro do balão de pensamento podia sumir quando a vitrine estava aberta.
+
 ## 128 — 26/12/2026
 
 Fase 17, parte 4: as histórias novas em toda parte. **A Fase 17 está completa.**

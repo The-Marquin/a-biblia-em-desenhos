@@ -302,7 +302,7 @@ var CATALOGO = (function () {
       desc: 'Construa a sinagoga, monte o recado do centurião e veja Jesus trazer alegria de volta para uma mãe em Naim.', refs: 'Lucas 7:1-17', arquivo: 'js/jogos/centuriao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'filha-jairo', nome: 'A filha de Jairo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Abra caminho na multidão com Jesus e Jairo, veja quem entrou no quarto, monte "Talita cumi" e prepare a comida da menina.', refs: 'Marcos 5 · Lucas 8', arquivo: 'js/jogos/filha-jairo.js'
+      desc: 'Abra caminho na multidão com Jesus e Jairo, veja quem entrou no quarto, monte "Talita cumi" e prepare a comida da menina.', refs: 'Marcos 5 · Lucas 8', arquivo: 'js/jogos/filha-jairo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'betesda', nome: 'O homem do tanque de Betesda', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conte os cinco corredores do tanque, enrole a esteira e dê os primeiros passos com o homem que Jesus curou.', refs: 'João 5:1-15', arquivo: 'js/jogos/betesda.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
@@ -338,7 +338,7 @@ var CATALOGO = (function () {
       desc: 'Descubra os sons da estrada de Jericó, grite com Bartimeu por Jesus e veja com ele o mundo pela primeira vez depois da cura.', refs: 'Marcos 10:46-52', arquivo: 'js/jogos/bartimeu.js', motores: ['js/nucleo/epoca.js']
     },
     { id: 'zaqueu', nome: 'Zaqueu encontra Jesus', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Encontre Zaqueu no sicômoro na rua de Jericó, ouça Jesus chamá-lo pelo nome e ajude Zaqueu a devolver quatro vezes mais.', refs: 'Lucas 19:1-10', arquivo: 'js/jogos/zaqueu.js', motores: ['js/nucleo/cena-busca.js']
+      desc: 'Encontre Zaqueu no sicômoro na rua de Jericó, ouça Jesus chamá-lo pelo nome e ajude Zaqueu a devolver quatro vezes mais.', refs: 'Lucas 19:1-10', arquivo: 'js/jogos/zaqueu.js', motores: ['js/nucleo/cena-busca.js', 'js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'tome', nome: 'Tomé e a refeição na praia', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Esteja com Tomé quando Jesus aparece, puxe a rede cheia de peixes e coma pão e peixe com Jesus na praia.', refs: 'João 20 · 21', arquivo: 'js/jogos/tome.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
@@ -359,19 +359,19 @@ var CATALOGO = (function () {
       desc: 'Encontre a carruagem na estrada de Gaza, leia o rolo de Isaías com Filipe e descubra como o profeta já falava de Jesus.', refs: 'Atos 8:26-40', arquivo: 'js/jogos/filipe.js', motores: ['js/nucleo/cena-busca.js']
     },
     { id: 'cana', nome: 'O casamento em Caná', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'O vinho da festa acabou! Encha as seis talhas de pedra até a borda, leve um pouco ao mestre do banquete e descubra o primeiro sinal de Jesus.', refs: 'João 2', arquivo: 'js/jogos/cana.js'
+      desc: 'O vinho da festa acabou! Encha as seis talhas de pedra até a borda, leve um pouco ao mestre do banquete e descubra o primeiro sinal de Jesus.', refs: 'João 2', arquivo: 'js/jogos/cana.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'quatro-amigos', nome: 'Os quatro amigos e o telhado', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'A casa está cheia e a porta, fechada pela multidão. Abra o telhado, baixe a maca com as cordas e veja o que Jesus faz pelo homem que não podia andar.', refs: 'Marcos 2', arquivo: 'js/jogos/quatro-amigos.js'
+      desc: 'A casa está cheia e a porta, fechada pela multidão. Abra o telhado, baixe a maca com as cordas e veja o que Jesus faz pelo homem que não podia andar.', refs: 'Marcos 2', arquivo: 'js/jogos/quatro-amigos.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'samaritana', nome: 'A mulher samaritana', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ao meio-dia, junto ao poço de Jacó, Jesus pede água a uma mulher. Puxe o balde, descubra o que é a água viva e chame a cidade inteira para conhecer Jesus.', refs: 'João 4', arquivo: 'js/jogos/samaritana.js'
     },
     { id: 'lazaro', nome: 'Lázaro, venha para fora!', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Marta e Maria estão tristes, e Jesus chora com elas. Ajude a rolar a pedra, ouça Jesus chamar Lázaro e solte as faixas do amigo que voltou a viver.', refs: 'João 11', arquivo: 'js/jogos/lazaro.js'
+      desc: 'Marta e Maria estão tristes, e Jesus chora com elas. Ajude a rolar a pedra, ouça Jesus chamar Lázaro e solte as faixas do amigo que voltou a viver.', refs: 'João 11', arquivo: 'js/jogos/lazaro.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'emaus', nome: 'O caminho de Emaús', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Dois amigos tristes andam pela estrada, e um viajante se junta a eles. Caminhe com os três, ligue as profecias e descubra quem ele é quando o pão é partido.', refs: 'Lucas 24:13-35', arquivo: 'js/jogos/emaus.js'
+      desc: 'Dois amigos tristes andam pela estrada, e um viajante se junta a eles. Caminhe com os três, ligue as profecias e descubra quem ele é quando o pão é partido.', refs: 'Lucas 24:13-35', arquivo: 'js/jogos/emaus.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'ressurreicao', nome: 'A cruz e a ressurreição', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'A última semana de Jesus: prepare o caminho com ramos, descubra o que a ceia ensina, ore no Getsêmani, fique junto à cruz e veja o túmulo vazio na manhã de domingo.', refs: 'Mateus 21–28 · João 13–20', arquivo: 'js/jogos/ressurreicao.js'

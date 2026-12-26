@@ -1,4 +1,4 @@
-/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16), de Isaque, Jó, Débora, Davi e Naamã (Fase 17), e do tempo de Jesus.
+/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16), de Isaque, Jó, Débora, Davi e Naamã (Fase 17), e do tempo de Jesus (Fases 16 e 18).
    Quadro de 320 × 200; x, y = pés ou base. Precisa do js/nucleo/epoca.js. O que cada peça segue:
    Canaã: muralha de tijolo de barro sobre uma base de pedra, em cima de um monte; altares de pedra bruta (Êxodo 20:25).
    Babilônia: a porta azul de tijolos esmaltados com touros e leões, o zigurate em degraus, o rei de chapéu alto em ponta.
@@ -281,8 +281,16 @@ var REINOS = (function () {
     return veste(D.P(0, 0, Object.assign({ c: c[0], b: '#5a3a1c', m: m, v: m ? ['#e9d8b4', '#f1e6cf', '#d9c4a0'][i % 3] : 0, k: (i + 1) % 3, h: i % 4, d: !m && i % 4 !== 2, u: !m && i % 3 === 0 ? '#efe3c8' : 0, a: a || 'baixo', s: s, f: f }, o || {})), barra(c[1], '#e8d3a0'));
   }
 
+  /* oliveira: tronco grosso e torcido, copa verde-prateada */
+  function oliveira(x, y, s) {
+    return g(x, y, s, '<ellipse cx="3" cy="1" rx="24" ry="3.600" opacity=".16"/><g class="an-vento"><path d="M-9 0 Q-3 -9 -8 -19 Q-11 -26 -17 -30 L-12 -33 Q-5 -28 -2 -23 Q1 -31 9 -36 L14 -32 Q6 -26 5 -17 Q4 -8 10 0Z" fill="#8a7458" ' + K + '/><path d="M-3 -2 Q1 -10 -2 -19 M3 -3 Q1 -9 3 -15" stroke="#5f4d38" stroke-width="1.500" fill="none"/>' +
+      '<path d="M-28 -32 Q-36 -44 -23 -50 Q-19 -63 -4 -59 Q10 -67 20 -55 Q34 -52 28 -39 Q27 -29 14 -31 Q4 -26 -6 -31 Q-19 -25 -28 -32Z" fill="#8a9f6c" ' + K + '/><path d="M-21 -42 l6 -3 M-12 -52 l6 -2 M-3 -42 l6 -3 M7 -53 l6 -1 M14 -43 l6 -2 M-14 -35 l6 -2 M5 -35 l6 -2" stroke="#c3d0a8" stroke-width="2" stroke-linecap="round"/><path d="M-8 -46 l5 2 M3 -48 l5 2 M18 -49 l4 2" stroke="#5f7548" stroke-width="1.800" stroke-linecap="round"/></g>'); }
+  /* janela alta e pequena da época: só a abertura na parede, com uma folha de madeira (não havia vidro nas casas) */
+  function janela(x, y, w, h, fundo, dentro) {
+    return '<path d="M' + x + ' ' + (y + h) + ' V' + (y + w / 2) + ' a' + (w / 2) + ' ' + (w / 2) + ' 0 0 1 ' + w + ' 0 V' + (y + h) + 'Z" fill="' + (fundo || '#a9dcf2') + '" ' + K + '/>' + (dentro || '') + '<path d="M' + (x + w) + ' ' + (y + w * .42) + ' l' + (w * .42) + ' -5 v' + (h - w * .42 + 9) + ' l' + (-w * .42) + ' -4Z" fill="#8a5a32" ' + F + '/><path d="M' + (x + w * 1.21) + ' ' + (y + w * .42 - 1) + ' v' + (h - w * .42 + 1) + '" stroke="#5e3b1d" stroke-width="1.400"/><path d="M' + (x - 5) + ' ' + (y + h) + ' h' + (w + 10) + ' v5 h' + (-w - 10) + 'Z" fill="#c9a66a" ' + F + '/>'; }
+
   return { g: g, veste: veste, barra: barra, xale: xale, LISTRAS: LISTRAS, bebe: bebe, noTrono: noTrono, reiPersa: reiPersa, reiBabilonia: reiBabilonia, rainha: rainha, guarda: guarda, ceifeiro: ceifeiro,
     carvalho: carvalho, altar: altar, carneiro: carneiro, jumento: jumento, montado: montado, cevada: cevada, FEIXE: FEIXE, muro: muro, jerico: jerico, raabe: raabe, jericoCaida: jericoCaida, babilonia: babilonia, eufrates: eufrates, zigurate: zigurate,
     salaBabilonia: salaBabilonia, cama: cama, leao: leao, coluna: coluna, salaPersa: salaPersa, trono: trono, cetro: cetro, taca: taca, lampada: lampada, raposa: raposa, anda: anda, dorme: dorme, braco: braco, semBraco: semBraco, abraco: abraco,
-    templo: templo, cavalo: cavalo, carro: carro, sirio: sirio, colunata: colunata, portico: portico, romano: romano, galileu: galileu };
+    templo: templo, cavalo: cavalo, carro: carro, sirio: sirio, colunata: colunata, portico: portico, romano: romano, galileu: galileu, oliveira: oliveira, janela: janela };
 })();
