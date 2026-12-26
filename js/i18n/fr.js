@@ -1868,8 +1868,8 @@ Object.assign(TRAD.fr, {
   "Complete a aventura Deixem vir as crianças.": "Terminez l’aventure Laissez venir les enfants.",
   "Ele vem!": "Il vient !",
   "Complete a aventura Jesus vai voltar.": "Terminez l’aventure Jésus va revenir.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão, coragem, confiança e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, Pentecôte, Création, vie de Jésus, héros de la foi, pardon, missions, amitié, prière, espérance, service, gratitude, courage, confiance et un parcours pour les petits : des activités du site à la suite, avec progression et certificat.",
-  "Complete as 16 Trilhas por tema.": "Terminez les 16 parcours à thème.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão, coragem, confiança, bondade e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Noël, Pâques, Pentecôte, Création, vie de Jésus, héros de la foi, pardon, missions, amitié, prière, espérance, service, gratitude, courage, confiance, bonté et un parcours pour les petits : des activités du site à la suite, avec progression et certificat.",
+  "Complete as 17 Trilhas por tema.": "Terminez les 17 parcours à thème.",
   "Aula sem internet": "Un cours sans internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "Vous enseignez dans un lieu sans internet ? Préparez-vous avant, en Wi-Fi : le bouton enregistre sur cet appareil le site, la Bible et toutes les activités. Environ 3 Mo. Les vidéos YouTube ne se lisent qu’avec internet.",
   "Baixando: {n} de {t}": "Téléchargement : {n} sur {t}",
@@ -2111,6 +2111,7 @@ Object.assign(TRAD.fr, {
   "Uma viúva pobre": "Une veuve pauvre",
   "deu mais": "a donné plus",
   "do que todos.": "que tous les autres.",
+  "A viúva pobre": "La veuve pauvre",
   "Onésimo volta para casa": "Onésime rentre à la maison",
   "não mais como escravo,": "non plus comme un esclave,",
   "mas como um irmão amado.": "mais comme un frère bien-aimé.",
@@ -2137,7 +2138,8 @@ Object.assign(TRAD.fr, {
   "Complete a aventura da transfiguração.": "Terminez l’aventure de la transfiguration.",
   "Complete a aventura da oferta da viúva.": "Terminez l’aventure de l’offrande de la veuve.",
   "Irmão amado": "Frère bien-aimé",
-  "Complete a aventura de Onésimo.": "Terminez l’aventure d’Onésime."
+  "Complete a aventura de Onésimo.": "Terminez l’aventure d’Onésime.",
+  "Colossos": "Colosses"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Adresse officielle du site : <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

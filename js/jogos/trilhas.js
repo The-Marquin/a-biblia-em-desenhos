@@ -145,7 +145,16 @@ Jogos.registrar('trilhas', (() => {
         ['ezequias', 'O rei Ezequias recebeu uma carta que dava medo. Leve a carta a Deus com ele.'],
         ['centuriao', 'O centurião creu que uma palavra de Jesus bastava. Monte o recado dele.'],
         ['cego-nascenca', 'O cego foi até o tanque de Siloé sem ver nada ainda, só porque Jesus mandou. Vá com ele.'],
-        ['diario', 'Escreva no seu diário uma preocupação e entregue a Deus em oração.']] }
+        ['diario', 'Escreva no seu diário uma preocupação e entregue a Deus em oração.']] },
+    { id: 'bondade', t: 'Trilha da bondade', ic: '🌻', ref: 'Efésios 4:32', verso: 'Sejam bondosos uns com os outros e cheios de compaixão.',
+      x: 'Gente que fez o bem sem esperar nada em troca, como Deus faz conosco.',
+      passos: [
+        ['rute', 'Rute cuidou de Noemi, e Boaz deixou espigas a mais para ela no campo. Colha com ela.'],
+        ['mefibosete', 'O rei Davi procurou alguém para fazer o bem. Prepare a mesa para Mefibosete.'],
+        ['oferta-viuva', 'Para dar, ninguém precisa ter muito. Descubra presentes que não custam dinheiro.'],
+        ['dorcas-cornelio', 'Dorcas fazia roupas para as viúvas da cidade. Costure com ela.'],
+        ['onesimo', 'Paulo escreveu uma carta para ajudar um amigo. Prepare a carta com ele.'],
+        ['cartoes', 'Faça um cartão com uma palavra boa e entregue a alguém hoje.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

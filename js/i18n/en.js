@@ -1868,8 +1868,8 @@ Object.assign(TRAD.en, {
   "Complete a aventura Deixem vir as crianças.": "Complete the adventure Let the children come.",
   "Ele vem!": "He is coming!",
   "Complete a aventura Jesus vai voltar.": "Complete the adventure Jesus will come back.",
-  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão, coragem, confiança e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship, prayer, hope, serving, gratitude, courage, trust and a trail for little ones: activities from the site in sequence, with progress and a certificate.",
-  "Complete as 16 Trilhas por tema.": "Complete the 16 themed trails.",
+  "Natal, Páscoa, Pentecostes, Criação, vida de Jesus, heróis da fé, perdão, missões, amizade, oração, esperança, serviço, gratidão, coragem, confiança, bondade e uma trilha para os pequenos: atividades do site em sequência, com progresso e certificado.": "Christmas, Easter, Pentecost, Creation, the life of Jesus, heroes of faith, forgiveness, missions, friendship, prayer, hope, serving, gratitude, courage, trust, kindness and a trail for little ones: activities from the site in sequence, with progress and a certificate.",
+  "Complete as 17 Trilhas por tema.": "Complete the 17 themed trails.",
   "Aula sem internet": "Lessons without internet",
   "Vai dar aula num lugar sem internet? Prepare antes, no Wi-Fi: o botão guarda neste aparelho o site, a Bíblia e todas as atividades. São cerca de 3 MB. Os vídeos do YouTube só tocam com internet.": "Teaching somewhere without internet? Get ready beforehand, on Wi-Fi: the button saves the site, the Bible and all the activities on this device. It is about 3 MB. YouTube videos only play with internet.",
   "Baixando: {n} de {t}": "Downloading: {n} of {t}",
@@ -2111,6 +2111,7 @@ Object.assign(TRAD.en, {
   "Uma viúva pobre": "A poor widow",
   "deu mais": "gave more",
   "do que todos.": "than all the others.",
+  "A viúva pobre": "The poor widow",
   "Onésimo volta para casa": "Onesimus goes back home",
   "não mais como escravo,": "no longer as a slave,",
   "mas como um irmão amado.": "but as a beloved brother.",
@@ -2137,7 +2138,8 @@ Object.assign(TRAD.en, {
   "Complete a aventura da transfiguração.": "Complete the adventure of the transfiguration.",
   "Complete a aventura da oferta da viúva.": "Complete the adventure of the widow’s offering.",
   "Irmão amado": "Beloved brother",
-  "Complete a aventura de Onésimo.": "Complete the adventure of Onesimus."
+  "Complete a aventura de Onésimo.": "Complete the adventure of Onesimus.",
+  "Colossos": "Colossae"
  },
  "html": {
   "Endereço oficial do site: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>": "Official site address: <a href=\"https://abibliaemdesenhos.com.br\">abibliaemdesenhos.com.br</a>",

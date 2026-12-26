@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 128 — 26/12/2026
+
+Fase 17, parte 4: as histórias novas em toda parte. **A Fase 17 está completa.**
+
+- **A Grande Jornada Bíblica** agora tem 77 capítulos (eram 71), com a serpente de bronze, Raabe, Mefibosete, a transfiguração, a oferta da viúva e Onésimo.
+- **Álbum** com quatro personagens novos: Raabe, Mefibosete, a viúva pobre e Onésimo (74 no total).
+- **Passaporte e mapa** com Colossos (40 lugares).
+- **Trilha da bondade** (Efésios 4:32), a 17ª trilha, com certificado.
+- Revisão geral das 145 atividades nos quatro idiomas e sem internet.
+
 ## 127 — 26/12/2026
 
 Fase 17, parte 3: três histórias do Novo Testamento, cada uma com cena na página inicial e aventura. Agora são **108 cenas** e **145 atividades**.

@@ -128,7 +128,7 @@ Jogos.registrar('onesimo', (() => {
       erros += await Painel.ligar(el, { arte: CASA() + g(52, 195, 1, ONES(1.6, 'baixo')) + g(124, 195, 1, PAULO(1.65, 'abertos')) + g(200, 195, 1, FILEMOM(1.6, 'baixo', true)) + g(272, 194, 1, TIQUICO(1.6, 'cajado', true)),
         sub: T('Cada um na história'), titulo: T('Quem é quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('onesimo'); Progresso.personagem('paulo'); }
+      if (window.Progresso) { Progresso.personagem('onesimo'); Progresso.personagem('paulo'); Progresso.lugar('Colossos'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: CASA() + D.raios(160, 80, '#fff', .3) + g(160, 196, 1, ONES(1.8, 'cima')) + g(88, 195, 1, FILEMOM(1.7, 'abertos')) + g(232, 195, 1, APIA(1.65, 'abertos', true)) + g(34, 193, 1, TIQUICO(1.5, 'cima')) + g(290, 193, 1, ARQUIPO(1.5, 'cima', true)),
         titulo: T('Na família de Deus, somos irmãos'), texto: T('Onésimo saiu como escravo e voltou como irmão. Jesus pagou a nossa conta e abre a porta da casa de Deus para todos. Quem você pode receber com carinho hoje?'),
         verso: T('Receba-o não mais como escravo, mas como um irmão amado.'), ref: 'Filemom 1:16', deNovo: () => iniciar(el, c) });

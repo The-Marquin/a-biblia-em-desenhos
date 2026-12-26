@@ -205,7 +205,16 @@ Plano aprovado pelo dono em 26/12/2026, em 4 partes. A história vai de 102 para
 - ✅ Parte 1, v125: rever Isaque e Rebeca, Jó, Débora, O rei Davi, Naamã e O filho pródigo (roupas, casas e objetos da época, movimento mais natural), sem mudar textos nem perder o progresso guardado.
 - ✅ Parte 2, v126: Antigo Testamento, cada um com cena e aventura: Raabe e os espias (Josué 2), a serpente de bronze (Números 21:4-9, ligada a João 3:14-15, sem assustar) e Mefibosete à mesa do rei (2 Samuel 9, com respeito à deficiência).
 - ✅ Parte 3, v127: Novo Testamento, cada um com cena e aventura: a transfiguração (Mateus 17:1-9), a oferta da viúva (Marcos 12:41-44, sobre o coração, sem pedir dinheiro) e Onésimo volta para casa (Filemom; a escravidão explicada com cuidado, como injusta).
-- ⬜ Parte 4, v128: as seis histórias na Jornada (77 capítulos), álbum (74 personagens), mapa e passaporte (Colossos, 40 lugares); "Trilha da bondade" (17ª, Efésios 4:32) com certificado; revisão geral.
+- ✅ Parte 4, v128 (Fase 17 concluída): as seis histórias na Jornada (77 capítulos), álbum (74 personagens), mapa e passaporte (Colossos, 40 lugares); "Trilha da bondade" (17ª, Efésios 4:32) com certificado; revisão geral.
+
+## Fase 18 — Ninguém caminha sozinho
+
+Plano aprovado pelo dono em 26/12/2026, em 4 partes. A história vai de 108 para 114 cenas, e o site de 145 para 151 atividades:
+
+- ⬜ Parte 1, v129: rever Caná, Os quatro amigos, A filha de Jairo, Zaqueu, Lázaro e O caminho de Emaús (roupas, casas e objetos da época, movimento mais natural), sem mudar textos nem perder o progresso guardado.
+- ⬜ Parte 2, v130: Antigo Testamento, cada um com cena e aventura: as mãos erguidas de Moisés (Êxodo 17:8-16, sem mostrar violência), Bezalel e as mãos que criam (Êxodo 35–36, sem pedir dinheiro) e o machado que flutuou (2 Reis 6:1-7).
+- ⬜ Parte 3, v131: Novo Testamento, cada um com cena e aventura: Barnabé, o amigo que anima (Atos 4, 9, 11 e 15), Áquila, Priscila e Apolo (Atos 18) e Timóteo, a mãe e a avó (Atos 16:1-3; 2 Timóteo 1:5; 3:15).
+- ⬜ Parte 4, v132: as seis histórias na Jornada (83 capítulos), álbum (79 personagens: Arão, Bezalel, Barnabé, Áquila e Priscila, Timóteo), mapa e passaporte (Refidim, Antioquia, Éfeso e Listra, 44 lugares); "Trilha da união" (18ª, Eclesiastes 4:9-10) com certificado; revisão geral.
 
 ## Fora do plano (decidido)
 
