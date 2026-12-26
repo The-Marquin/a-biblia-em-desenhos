@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 124 — 26/12/2026
+
+Fase 16, parte 4: as histórias novas em toda parte. **A Fase 16 está completa.**
+
+- **A Grande Jornada Bíblica** agora tem 71 capítulos (eram 65), com os carros de fogo, Joás, Ezequias, o centurião e a viúva de Naim, o homem do tanque de Betesda e o cego de nascença.
+- **Álbum** com seis personagens novos: Joás, Ezequias, o centurião, a viúva de Naim, o homem do tanque e o cego de nascença (70 no total).
+- **Passaporte e mapa** com Dotã e Naim (39 lugares). Monte Tabor e Fonte de Harode mudaram um pouco de lugar no desenho, para nenhum nome ficar coberto.
+- **Trilha da confiança** (Provérbios 3:5), a 16ª trilha, com certificado.
+- Revisão geral das 139 atividades nos quatro idiomas e sem internet.
+
 ## 123 — 26/12/2026
 
 Fase 16, parte 3: três encontros com Jesus, cada um com cena na página inicial e aventura. Agora são **102 cenas** e **139 atividades**.

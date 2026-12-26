@@ -74,7 +74,7 @@ var CONQUISTAS = [
   ['autor-de-livro', 'Autor de livro', 'Apresente, salve ou imprima um livro ilustrado.', '📖', function (p) { return p.marcou('livro-ilustrado'); }],
   ['coracao-que-ora', 'Coração que ora', 'Escreva uma oração no diário.', '🙏', function (p) { return p.fez('diario'); }],
   ['primeira-trilha', 'Na trilha certa', 'Complete uma das Trilhas por tema.', '🧩', function (p) { return p.marcas('trilha-') >= 1; }],
-  ['todas-as-trilhas', 'Conhecedor dos caminhos', 'Complete as 15 Trilhas por tema.', '🏞️', function (p) { return p.marcas('trilha-') >= 15; }],
+  ['todas-as-trilhas', 'Conhecedor dos caminhos', 'Complete as 16 Trilhas por tema.', '🏞️', function (p) { return p.marcas('trilha-') >= 16; }],
   ['palavra-no-coracao', 'Palavra no coração', 'Complete a Memória de versículos.', '📜', function (p) { return p.fez('memoria-versiculos'); }],
   ['leitor-de-simbolos', 'Leitor de símbolos', 'Complete a Associação de símbolos.', '🕊️', function (p) { return p.fez('simbolos'); }],
   ['primeira-melodia', 'Primeira melodia', 'Toque uma melodia inteira.', '🎼', function (p) { return p.fez('melodias'); }],
@@ -127,6 +127,6 @@ var CONQUISTAS = [
   ['perto-de-jesus', 'Perto de Jesus', 'Complete a aventura Deixem vir as crianças.', '🧒', function (p) { return p.fez('criancas-jesus'); }],
   ['ele-vem', 'Ele vem!', 'Complete a aventura Jesus vai voltar.', '☁️', function (p) { return p.fez('jesus-voltara'); }],
   ['album-completo', 'Álbum completo', 'Encontre todos os personagens do álbum.', '📗', function (p) { return ALBUM.every(function (a) { return p.temPersonagem(a.id); }); }],
-  ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 37; /* os 37 lugares de LUGARES, em meu-progresso.js */ }],
+  ['passaporte-cheio', 'Passaporte cheio', 'Carimbe todos os lugares do passaporte.', '🛂', function (p) { return p.lugares() >= 39; /* os 39 lugares de LUGARES, em meu-progresso.js */ }],
   ['grande-explorador', 'Grande explorador', 'Termine todas as atividades.', '🏆', function (p) { return p.feitos() >= CATALOGO.length; }]
 ];

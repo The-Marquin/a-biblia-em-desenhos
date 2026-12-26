@@ -136,7 +136,16 @@ Jogos.registrar('trilhas', (() => {
         ['josafa', 'O rei Josafá teve medo e orou. Ponha o coral na frente do exército com ele.'],
         ['ester', 'Ester arriscou a vida para falar com o rei. Ajude-a a salvar o seu povo.'],
         ['sobre-aguas', 'No meio do mar, Jesus disse: “Coragem! Sou eu. Não tenham medo!” Vá até ele com Pedro.'],
-        ['cartoes', 'Faça um cartão com Josué 1:9 para alguém que está com medo.']] }
+        ['cartoes', 'Faça um cartão com Josué 1:9 para alguém que está com medo.']] },
+    { id: 'confianca', t: 'Trilha da confiança', ic: '⚓', ref: 'Provérbios 3:5', verso: 'Confie no Senhor de todo o coração, e não só no que você entende.',
+      x: 'Gente que confiou em Deus mesmo sem ver o que ia acontecer.',
+      passos: [
+        ['abraao', 'Abraão saiu de casa sem saber para onde ia, porque confiou na promessa de Deus.'],
+        ['carros-fogo', 'O ajudante de Eliseu só via os soldados. Ore com o profeta e veja quem estava cuidando deles.'],
+        ['ezequias', 'O rei Ezequias recebeu uma carta que dava medo. Leve a carta a Deus com ele.'],
+        ['centuriao', 'O centurião creu que uma palavra de Jesus bastava. Monte o recado dele.'],
+        ['cego-nascenca', 'O cego foi até o tanque de Siloé sem ver nada ainda, só porque Jesus mandou. Vá com ele.'],
+        ['diario', 'Escreva no seu diário uma preocupação e entregue a Deus em oração.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

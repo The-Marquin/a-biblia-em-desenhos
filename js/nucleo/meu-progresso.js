@@ -12,7 +12,8 @@ var LUGARES = [
   ['Babel', 'Gênesis 11:9'], ['Caná', 'João 2:1'], ['Cafarnaum', 'Marcos 2:1'], ['Filipos', 'Atos 16:25'],
   ['Siquém', '1 Reis 12:1'], ['Jope', 'Atos 9:36'], ['Cesareia', 'Atos 10:1'],
   ['Hebrom', 'Números 13:22'], ['Samaria', 'Lucas 17:11'],
-  ['Berseba', 'Gênesis 21:14'], ['Suném', '2 Reis 4:8']
+  ['Berseba', 'Gênesis 21:14'], ['Suném', '2 Reis 4:8'],
+  ['Dotã', '2 Reis 6:13'], ['Naim', 'Lucas 7:11']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -208,7 +209,25 @@ var FICHAS = [
     ensino: 'Podemos contar as nossas dúvidas a Jesus.' },
   { id: 'homem-da-porta', nome: 'O homem na porta do templo', p: { c: '#a08a5a', b: '#6b4423', k: 2, h: 0, d: true }, resumo: 'Ele nunca tinha andado e pedia ajuda todos os dias na porta do templo chamada Formosa.',
     fatos: ['Tinha mais de quarenta anos', 'Pedro o segurou pela mão, e ele ficou de pé em nome de Jesus', 'Entrou no templo andando, saltando e louvando a Deus'], refs: 'Atos 3:1-16 · Atos 4:22',
-    ensino: 'O nome de Jesus vale mais do que ouro e prata.' }
+    ensino: 'O nome de Jesus vale mais do que ouro e prata.' },
+  { id: 'joas', nome: 'Joás', p: { c: '#c05a3a', b: '#e3b23c', k: 1, h: 0, r: 1 }, resumo: 'Menino que ficou escondido no templo e virou rei de Judá aos sete anos.',
+    fatos: ['A tia Jeoseba o salvou quando ele era bebê', 'O sacerdote Joiada pôs a coroa na cabeça dele', 'Mandou consertar o templo com as ofertas do povo'], refs: '2 Reis 11–12 · 2 Crônicas 24:1-14',
+    ensino: 'Deus também conta com as crianças.' },
+  { id: 'ezequias', nome: 'Ezequias', p: { c: '#2f6a9a', b: '#f2cf5b', k: 1, h: 0, d: true, r: 1 }, resumo: 'Rei de Judá que confiou no Senhor e abriu de novo as portas do templo.',
+    fatos: ['Mandou cavar um túnel para levar água a Jerusalém', 'Abriu diante de Deus a carta do rei da Assíria', 'Orou quando ficou doente, e Deus lhe deu mais quinze anos'], refs: '2 Reis 18–20 · 2 Crônicas 29:1-3',
+    ensino: 'Podemos levar a Deus tudo o que nos preocupa.' },
+  { id: 'centuriao', nome: 'O centurião', p: { c: '#b8362e', b: '#cfa04a', k: 0, h: 1 }, svg: '<g transform="translate(0 0) scale(1 1)"><g class="an-resp"><ellipse cx="2" cy="0" rx="15" ry="3.2" fill="#000" opacity=".16"/><path d="M-8 -37 Q0 -41 8 -37 L13 0 L-13 0Z" fill="#b8362e" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 -38 L13 0 L5 0Z" fill="#000" opacity=".13"/><path d="M-12.4 -4.5 L12.4 -4.5" stroke="#fff" stroke-width="1.8" opacity=".3"/><path d="M-4.5 -38.6 L0 -33.5 L4.5 -38.6" fill="none" stroke="#22303c" stroke-width="1.3" stroke-linejoin="round" opacity=".75"/><path d="M-9.5 0.2 q0 -3.2 4.2 -3 q2.4 .2 2.4 3Z M2.9 0.2 q0 -3.2 4.2 -3 q2.6 .2 2.6 3Z" fill="#7a4a24" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4"/><path d="M-6 -36 L-9 -6" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/><path d="M-10 -22 L10 -24" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><path d="M-6 -34 L-10 -16" fill="none" stroke="#22303c" stroke-width="7.5" stroke-linecap="round"/><path d="M-6 -34 L-10 -16" fill="none" stroke="#b8362e" stroke-width="4" stroke-linecap="round"/><path d="M6 -34 L10 -16" fill="none" stroke="#22303c" stroke-width="7.5" stroke-linecap="round"/><path d="M6 -34 L10 -16" fill="none" stroke="#b8362e" stroke-width="4" stroke-linecap="round"/><circle cx="-10" cy="-16" r="3.6" fill="#e8b48a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/><circle cx="10" cy="-16" r="3.6" fill="#e8b48a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/><circle cx="0" cy="-47" r="9.5" fill="#e8b48a" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-3.2" cy="-47.5" r="1.5" fill="#22303c"/><circle cx="3.2" cy="-47.5" r="1.5" fill="#22303c"/><circle cx="-2.7" cy="-48" r=".5" fill="#fff"/><circle cx="3.7" cy="-48" r=".5" fill="#fff"/><path d="M-5.2 -50.6 q2 -1.3 3.8 0 M1.4 -50.6 q2 -1.3 3.8 0" stroke="#22303c" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/><path d="M.2 -46.4 q1.3 1.4 -.3 2.2" stroke="#22303c" stroke-width="1" fill="none" stroke-linecap="round" opacity=".55"/><path d="M3 -53 a9.5 9.5 0 0 1 5.6 7" stroke="#000" stroke-width="2.4" fill="none" opacity=".1"/><path d="M-2.5 -42.5 q2.5 2 5 0" stroke="#22303c" stroke-width="1.3" fill="none"/><circle cx="-5.5" cy="-44" r="1.8" fill="#ff8a7a" opacity=".45"/><circle cx="5.5" cy="-44" r="1.8" fill="#ff8a7a" opacity=".45"/><path d="M-9.5 -48 Q-8 -58 0 -57.5 Q8 -58 9.5 -48 Q6 -52 0 -52 Q-6 -52 -9.5 -48Z" fill="#2a1a10" stroke="#22303c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/><path d="M-5 -55 q4 -2.2 8 -.6" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".3"/><path d="M-11.6 -12 H11.6 L12.3 -4 H-12.3Z" fill="#8a5a32" stroke="#22303c" stroke-width="1.1"/><path d="M-8 -12 L-8.5 -4 M-4 -12 V-4 M0 -12 V-4 M4 -12 V-4 M8 -12 L8.5 -4" stroke="#e8c88a" stroke-width="1.3"/><path d="M-6.6 -37.6 Q0 -33 6.6 -37.6 L7.6 -20 Q0 -17.5 -7.6 -20Z" fill="#cfa04a" stroke="#22303c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-6.8 -32 Q0 -29 6.8 -32 M-7.1 -27.5 Q0 -24.5 7.1 -27.5 M-7.4 -23.5 Q0 -20.5 7.4 -23.5" stroke="#8a5f1a" stroke-width="1.2" fill="none"/><circle cx="-3.4" cy="-29.5" r="1.7" fill="#f6e3a0" stroke="#22303c" stroke-width=".800"/><circle cx="3.4" cy="-29.5" r="1.7" fill="#f6e3a0" stroke="#22303c" stroke-width=".800"/><path d="M-15 -58 Q-14 -75 0 -75 Q14 -75 15 -58 Q8 -65 0 -65 Q-8 -65 -15 -58Z" fill="#c8402f" stroke="#22303c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-11 -62 L-12.5 -68 M-6 -65 L-7 -72.5 M0 -65.5 V-74 M6 -65 L7 -72.5 M11 -62 L12.5 -68" stroke="#7a2018" stroke-width="1.2"/><path d="M-10.8 -47 Q-12 -63 0 -63 Q12 -63 10.8 -47 L8.4 -41 L8 -50.5 Q4 -53 0 -53 Q-4 -53 -8 -50.5 L-8.4 -41Z" fill="#d9b45a" stroke="#22303c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-9.8 -54.5 Q0 -58 9.8 -54.5" stroke="#8a5f1a" stroke-width="1.5" fill="none"/></g></g>', resumo: 'Chefe de cem soldados romanos em Cafarnaum. Ele amava o povo de Israel e cuidava bem do seu servo.',
+    fatos: ['Mandou construir uma sinagoga', 'Não se achava digno de receber Jesus em casa', 'Jesus ficou admirado com a fé dele'], refs: 'Lucas 7:1-10 · Mateus 8:5-13',
+    ensino: 'Ter fé é confiar na palavra de Jesus.' },
+  { id: 'viuva-naim', nome: 'A viúva de Naim', p: { c: '#5a5468', b: '#a9a2bb', m: 1, v: '#7d768e', k: 1, h: 2 }, resumo: 'Mãe que tinha perdido o marido e o único filho.',
+    fatos: ['Encontrou Jesus na porta da cidade', 'Jesus teve pena dela e disse: “Não chore”', 'Recebeu de volta o filho, vivo'], refs: 'Lucas 7:11-17',
+    ensino: 'Jesus vê quem está triste e chega perto.' },
+  { id: 'homem-betesda', nome: 'O homem do tanque', p: { c: '#8f7a5a', b: '#5e4a2c', k: 1, h: 3, d: true }, resumo: 'Homem que esperava ajuda junto ao tanque de Betesda, em Jerusalém.',
+    fatos: ['Fazia trinta e oito anos que não andava', 'Não tinha ninguém para ajudá-lo', 'Levantou-se e saiu carregando a sua esteira'], refs: 'João 5:1-15',
+    ensino: 'Jesus se importa com quem está sozinho.' },
+  { id: 'cego-nascenca', nome: 'O cego de nascença', p: { c: '#5f8f8a', b: '#356360', k: 2, h: 0 }, resumo: 'Homem que nunca tinha visto nada, até lavar os olhos no tanque de Siloé.',
+    fatos: ['Jesus disse que a cegueira não era culpa de ninguém', 'Contou a verdade, mesmo quando os líderes ficaram bravos', 'Creu em Jesus e o adorou'], refs: 'João 9',
+    ensino: 'Podemos contar aos outros o que Jesus fez por nós.' }
 ];
 
 var MeuProgresso = (function () {
@@ -234,6 +253,7 @@ var MeuProgresso = (function () {
     });
   }
   function figura(c) {
+    if (c.svg) return '<svg viewBox="-25 -78 50 80" aria-hidden="true">' + c.svg + '</svg>'; /* figura pronta (o centurião, com o capacete) */
     if (c.p2) return '<svg viewBox="-30 -66 60 68" aria-hidden="true">' + D.P(-12, 0, Object.assign({ s: .8 }, c.p)) + D.P(12, 0, Object.assign({ s: .8 }, c.p2)) + '</svg>';
     return '<svg viewBox="' + (c.p && c.p.r ? '-24 -68 48 70' : '-21 -60 42 62') + '" aria-hidden="true">' + (c.jesus ? D.J(0, 0, {}) : D.P(0, 0, c.p)) + '</svg>';
   }

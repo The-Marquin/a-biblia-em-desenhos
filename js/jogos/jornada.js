@@ -68,10 +68,16 @@
       x: 'Uma mulher de Suném preparou um quarto para o profeta Eliseu. No dia mais triste dela, Deus devolveu a vida ao seu filho.' },
     { id: 'naama', pers: 'naama', t: 'Naamã e Eliseu', ic: '💧', jogos: ['naama'], cena: 'Naamã no rio Jordão', ref: '2 Reis 5:14', lugar: 'Rio Jordão',
       x: 'Eliseu continuou o trabalho de Elias. Por meio dele, Deus curou Naamã, um comandante da Síria, no rio Jordão.' },
+    { id: 'carros-fogo', pers: 'eliseu', t: 'Eliseu e os carros de fogo', ic: '🐎', jogos: ['carros-fogo'], cena: 'Eliseu e os carros de fogo', ref: '2 Reis 6:16', lugar: 'Dotã',
+      x: 'Soldados cercaram a cidade de Dotã, e o ajudante de Eliseu teve medo. Eliseu orou, e ele viu o monte cheio de carros de fogo.' },
+    { id: 'joas', pers: 'joas', t: 'Joás, o menino rei', ic: '👑', jogos: ['joas'], cena: 'Joás, o menino rei', ref: '2 Reis 11:12', lugar: 'Jerusalém',
+      x: 'O pequeno Joás ficou escondido no templo por seis anos. Aos sete, virou rei e, depois de crescer, mandou consertar a casa do Senhor.' },
     { id: 'jonas', pers: 'jonas', t: 'Jonas e o grande peixe', ic: '🐋', jogos: ['jonas'], cena: 'Jonas e o grande peixe', ref: 'Jonas 3:3', lugar: 'Nínive',
       x: 'Jonas fugiu de Deus, mas Deus o salvou dentro de um grande peixe e o mandou a Nínive.' },
     { id: 'isaias', pers: 'isaias', t: 'Isaías e a promessa do Messias', ic: '📯', jogos: ['isaias'], cena: 'Isaías anuncia o Messias', ref: 'Isaías 9:6', lugar: 'Jerusalém',
       x: 'Isaías respondeu: “Eis-me aqui!” Uns 700 anos antes, ele anunciou que Deus mandaria o Salvador.' },
+    { id: 'ezequias', pers: 'ezequias', t: 'O rei Ezequias', ic: '📜', jogos: ['ezequias'], cena: 'O rei Ezequias', ref: '2 Reis 20:5', lugar: 'Jerusalém',
+      x: 'Ezequias confiou em Deus e levou uma carta com ameaças ao templo para orar. Deus livrou Jerusalém e ouviu o rei também na doença.' },
     { id: 'josias', pers: 'josias', t: 'Josias e o livro perdido', ic: '📖', jogos: ['josias'], cena: 'Josias e o livro perdido', ref: '2 Reis 22:8', lugar: 'Jerusalém',
       x: 'Josias virou rei com oito anos. No templo, acharam o livro da Lei que estava perdido, e o povo voltou a obedecer a Deus.' },
     { id: 'jeremias', pers: 'jeremias', t: 'Jeremias e a esperança', ic: '✉️', jogos: ['jeremias'], cena: 'Jerusalém cai', ref: 'Jeremias 29:11', lugar: 'Jerusalém',
@@ -106,18 +112,24 @@
       x: 'Quatro amigos abriram o telhado para levar um homem até Jesus, que perdoou os pecados dele e o fez andar.' },
     { id: 'sermao-monte', t: 'O Sermão do Monte', ic: '⛰️', jogos: ['sermao-monte'], cena: 'O Sermão do Monte', ref: 'Mateus 5:16', lugar: 'O monte',
       x: 'Sentado num monte, Jesus ensinou o povo a amar, a orar e a confiar no Pai do céu.' },
+    { id: 'centuriao', pers: 'centuriao', t: 'O centurião e a viúva de Naim', ic: '🛡️', jogos: ['centuriao'], cena: 'O centurião e a viúva de Naim', ref: 'Lucas 7:7', lugar: 'Naim',
+      x: 'Um centurião creu que bastava uma palavra de Jesus para curar o seu servo. Em Naim, Jesus devolveu a uma viúva o seu único filho.' },
     { id: 'milagres', t: 'Os milagres de Jesus', ic: '🐟', jogos: ['pesca', 'paes-peixes'], cena: 'Pães e peixes para todos', ref: 'João 6:11', lugar: 'Mar da Galileia',
       x: 'Jesus encheu as redes dos pescadores e multiplicou cinco pães e dois peixes. Nada é impossível para ele.' },
     { id: 'tempestade', t: 'Jesus acalma a tempestade', ic: '⛈️', jogos: ['acalma-mar'], cena: 'Jesus acalma a tempestade', ref: 'Marcos 4:39', lugar: 'Mar da Galileia',
       x: 'As ondas enchiam o barco, e Jesus dormia. Com uma palavra, ele fez o vento parar e o mar ficar calmo.' },
     { id: 'filha-jairo', pers: 'jairo', t: 'A filha de Jairo', ic: '🌷', jogos: ['filha-jairo'], cena: 'A filha de Jairo', ref: 'Marcos 5:41', lugar: 'Cafarnaum',
       x: 'Jairo pediu ajuda, e Jesus foi com ele até em casa. Jesus pegou a mão da menina e disse: “Levante-se!”' },
+    { id: 'betesda', pers: 'homem-betesda', t: 'O homem do tanque de Betesda', ic: '🚶', jogos: ['betesda'], cena: 'O homem do tanque de Betesda', ref: 'João 5:8', lugar: 'Jerusalém',
+      x: 'Um homem não andava havia trinta e oito anos e não tinha quem o ajudasse. Jesus falou com ele, e ele se levantou e andou.' },
     { id: 'parabolas', t: 'As parábolas de Jesus', ic: '🌱', jogos: ['parabolas'], cena: 'O semeador', ref: 'Mateus 13:3', lugar: 'Mar da Galileia',
       x: 'Jesus ensinava com histórias do dia a dia, as parábolas, que mostram como é o reino de Deus.' },
     { id: 'sobre-aguas', t: 'Jesus anda sobre as águas', ic: '🚣', jogos: ['sobre-aguas'], cena: 'Jesus anda sobre as águas', ref: 'Mateus 14:27', lugar: 'Mar da Galileia',
       x: 'De madrugada, Jesus foi até o barco andando sobre o mar. Pedro foi ao encontro dele e, quando afundou, Jesus o segurou.' },
     { id: 'marta-maria', pers: 'marta-maria', t: 'Marta e Maria', ic: '🏡', jogos: ['marta-maria'], cena: 'Marta e Maria', ref: 'Lucas 10:42', lugar: 'Betânia',
       x: 'Marta corria com o trabalho da casa, e Maria se sentou para ouvir Jesus. Ele mostrou o que vem em primeiro lugar.' },
+    { id: 'cego-nascenca', pers: 'cego-nascenca', t: 'O cego de nascença', ic: '🌈', jogos: ['cego-nascenca'], cena: 'O cego de nascença', ref: 'João 9:25', lugar: 'Jerusalém',
+      x: 'Jesus curou um homem que nunca tinha visto nada e disse que a cegueira não era culpa de ninguém. O homem creu nele e o adorou.' },
     { id: 'prodigo', t: 'O filho pródigo', ic: '💍', jogos: ['filho-prodigo'], cena: 'O filho que voltou', ref: 'Lucas 15:20',
       x: 'Jesus contou a história de um filho que foi embora e gastou tudo, e de um pai que correu para abraçá-lo na volta.' },
     { id: 'dez-leprosos', pers: 'samaritano-grato', t: 'Os dez leprosos', ic: '💐', jogos: ['dez-leprosos'], cena: 'Os dez leprosos', ref: 'Lucas 17:15', lugar: 'Samaria',
@@ -238,7 +250,7 @@
         estado.ja = true;
         guardar();
         /* cada capítulo feito vale uma marca (para as conquistas), o personagem no álbum e o carimbo no passaporte */
-        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); if (x.lugar) P.lugar(x.lugar); if (x.id === 'dorcas-cornelio') { P.personagem('cornelio'); P.lugar('Cesareia'); } if (x.id === 'simeao-ana') P.personagem('ana-profetisa'); if (x.id === 'zacarias') P.personagem('joao-batista'); });
+        CAPS.forEach(function (x) { if (!feito(x)) return; P.marcar('jornada-' + x.id); if (x.pers) P.personagem(x.pers); if (x.lugar) P.lugar(x.lugar); if (x.id === 'dorcas-cornelio') { P.personagem('cornelio'); P.lugar('Cesareia'); } if (x.id === 'simeao-ana') P.personagem('ana-profetisa'); if (x.id === 'zacarias') P.personagem('joao-batista'); if (x.id === 'centuriao') { P.personagem('viuva-naim'); P.lugar('Cafarnaum'); } });
         if (a >= DE && !(P.jogo('jornada') || {}).vezes) P.concluir('jornada', { estrelas: 3 });
         if (chegou && !parado) setTimeout(function () { if (parado) return; c.som('pessoa'); if (c.voz && c.voz.confete) c.voz.confete(140); }, 700);
       }

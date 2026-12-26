@@ -4,12 +4,15 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (26/12/2026)
 
-- **Versão no ar:** 123. Saiu a Parte 3 da **Fase 16** (aprovada em 24/12/2026, 4 partes no ROADMAP): `centuriao.js`, `betesda.js` e `cego-nascenca.js`, cada um com cena (`a: 52`), capa e conquista. São 102 cenas e 139 atividades.
-  - Já guardam os personagens `centuriao`, `viuva-naim`, `homem-betesda` e `cego-nascenca`, e o lugar `Naim`. O que é novo entra no álbum, no mapa e no passaporte só na Parte 4.
+- **Versão no ar:** 124. Saiu a Parte 4 e **a Fase 16 terminou**. A próxima fase é decisão do dono.
+  - Jornada: 71 capítulos. Álbum: 70 personagens (`ALBUM_AT = 36`). Passaporte: 39 lugares (Dotã e Naim são novos). Trilhas: 16. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
+  - Ficha do álbum com figura pronta: campo `svg` em `FICHAS` (o centurião, com o capacete); `figura()` usa esse campo no lugar de `p`.
+  - Dependem do dono: testar num celular de verdade e publicar a extensão.
+- Na v123 saiu a Parte 3 da Fase 16: `centuriao.js`, `betesda.js` e `cego-nascenca.js`, cada um com cena (`a: 52`), capa e conquista. São 102 cenas e 139 atividades.
+  - Já guardam os personagens `centuriao`, `viuva-naim`, `homem-betesda` e `cego-nascenca`, e o lugar `Naim`.
   - Novo em `reinos.js`: `colunata` e `portico` (saíram do `porta-templo.js`), `romano` (centurião ou soldado) e `galileu` (povo do tempo de Jesus, 7 variações).
-  - Próximo: Parte 4, v124 (Jornada com 71 capítulos, álbum, Dotã e Naim no mapa, Trilha da confiança e revisão geral).
 - Na v122 saiu a Parte 2 da Fase 16: `carros-fogo.js`, `joas.js` e `ezequias.js`.
-  - Já guardam os personagens `eliseu`, `ajudante-eliseu`, `joas`, `ezequias` e `isaias`, e o lugar `Dotã`. O que é novo entra no álbum, no mapa e no passaporte só na Parte 4.
+  - Já guardam os personagens `eliseu`, `ajudante-eliseu`, `joas`, `ezequias` e `isaias`, e o lugar `Dotã`.
   - Novo em `reinos.js`: `templo(ceu)` (saiu do `josafa.js`), `cavalo`, `carro` (com ou sem fogo) e `sirio` (soldado da Síria).
   - Conquista nova: conferir se o id já existe em `conquistas.js` (`olhos-abertos` é a de Bartimeu).
 - Na v121 saiu a Parte 1 da Fase 16.
