@@ -218,10 +218,10 @@ var CATALOGO = (function () {
       desc: 'Ore com Ana em Siló, encontre as coisas da casa do Senhor e ajude Samuel a responder quando Deus o chama de noite.', refs: '1 Samuel 1–3', arquivo: 'js/jogos/samuel.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/cena-busca.js']
     },
     { id: 'isaque-rebeca', nome: 'Isaque e Rebeca', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Prepare a caravana, monte a oração do servo junto ao poço e dê água aos camelos com Rebeca. Veja como Deus guiou cada passo.', refs: 'Gênesis 24', arquivo: 'js/jogos/isaque-rebeca.js'
+      desc: 'Prepare a caravana, monte a oração do servo junto ao poço e dê água aos camelos com Rebeca. Veja como Deus guiou cada passo.', refs: 'Gênesis 24', arquivo: 'js/jogos/isaque-rebeca.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'jo', nome: 'Jó, confiar na tristeza', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Conheça a família de Jó, traga os amigos para perto no dia triste e veja as maravilhas que Deus mostrou do meio do redemoinho.', refs: 'Jó 1–2 · Jó 38 · Jó 42', arquivo: 'js/jogos/jo.js'
+      desc: 'Conheça a família de Jó, traga os amigos para perto no dia triste e veja as maravilhas que Deus mostrou do meio do redemoinho.', refs: 'Jó 1–2 · Jó 38 · Jó 42', arquivo: 'js/jogos/jo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'jaco', nome: 'Jacó e a escada de Betel', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'O prato de lentilhas, a fuga para Harã, o sonho da escada com os anjos subindo e descendo, os anos com Labão e o abraço de Esaú na volta para casa.', refs: 'Gênesis 25–33', arquivo: 'js/jogos/jaco.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
@@ -230,7 +230,7 @@ var CATALOGO = (function () {
       desc: 'Arrume um quarto para o profeta, suba com a mãe ao monte Carmelo e conte os sete espirros do menino que Deus devolveu à vida.', refs: '2 Reis 4:8-37', arquivo: 'js/jogos/sunamita.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'naama', nome: 'Naamã e Eliseu', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Uma menina fala do profeta de Israel, e o comandante Naamã viaja até Eliseu. Mergulhe com ele sete vezes no rio Jordão e veja Deus curá-lo de graça.', refs: '2 Reis 5', arquivo: 'js/jogos/naama.js'
+      desc: 'Uma menina fala do profeta de Israel, e o comandante Naamã viaja até Eliseu. Mergulhe com ele sete vezes no rio Jordão e veja Deus curá-lo de graça.', refs: '2 Reis 5', arquivo: 'js/jogos/naama.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'salomao', nome: 'A sabedoria de Salomão', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Escolha com Salomão o que pedir a Deus, ajude o rei num caso difícil, complete os provérbios e encontre os presentes da rainha de Sabá no salão do trono.', refs: '1 Reis 3 · 1 Reis 10', arquivo: 'js/jogos/salomao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js', 'js/nucleo/cena-busca.js']
@@ -248,7 +248,7 @@ var CATALOGO = (function () {
       desc: 'Proteja o rebanho com os homens de Davi, carregue os jumentos com Abigail e use palavras calmas para impedir uma guerra.', refs: '1 Samuel 25', arquivo: 'js/jogos/abigail.js', motores: ['js/nucleo/epoca.js']
     },
     { id: 'rei-davi', nome: 'O rei Davi e a arca', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Leve a arca a Jerusalém nos ombros dos levitas, chame os músicos, reparta o pão com o povo e monte dois salmos.', refs: '2 Samuel 6 · Salmos 23 · Salmos 24', arquivo: 'js/jogos/rei-davi.js'
+      desc: 'Leve a arca a Jerusalém nos ombros dos levitas, chame os músicos, reparta o pão com o povo e monte dois salmos.', refs: '2 Samuel 6 · Salmos 23 · Salmos 24', arquivo: 'js/jogos/rei-davi.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'dois-reinos', nome: 'Um povo, dois reinos', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ouça o pedido do povo, compare os dois conselhos que o rei Roboão recebeu e descubra no mapa como Israel se dividiu.', refs: '1 Reis 11–12 · 2 Crônicas 7', arquivo: 'js/jogos/dois-reinos.js'
@@ -308,7 +308,7 @@ var CATALOGO = (function () {
       desc: 'Do monte das Oliveiras à cidade santa: a missão dos discípulos, a promessa de Jesus e o dia em que Deus fará tudo novo.', refs: 'Atos 1 · João 14 · Apocalipse 21–22', arquivo: 'js/jogos/jesus-voltara.js'
     },
     { id: 'debora', nome: 'Débora, a juíza', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Conheça a juíza que ouvia a Deus debaixo da palmeira. Leve a mensagem a Baraque, chame as tribos ao monte Tabor e cante a vitória que Deus deu a Israel.', refs: 'Juízes 4–5', arquivo: 'js/jogos/debora.js'
+      desc: 'Conheça a juíza que ouvia a Deus debaixo da palmeira. Leve a mensagem a Baraque, chame as tribos ao monte Tabor e cante a vitória que Deus deu a Israel.', refs: 'Juízes 4–5', arquivo: 'js/jogos/debora.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'davi-jonatas', nome: 'Davi e Jônatas', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Uma amizade de verdade: entregue os presentes de Jônatas, atire as três flechas do sinal secreto e veja como o rei Davi cumpriu a promessa feita ao amigo.', refs: '1 Samuel 18–20 · 2 Samuel 9', arquivo: 'js/jogos/davi-jonatas.js'
@@ -341,7 +341,7 @@ var CATALOGO = (function () {
       desc: 'Espere com os discípulos em Jerusalém, veja o vento e as línguas como de fogo, descubra de onde vinha a multidão e ouça Pedro anunciar Jesus.', refs: 'Atos 1–2', arquivo: 'js/jogos/pentecostes.js'
     },
     { id: 'filho-prodigo', nome: 'O filho pródigo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Acompanhe o filho que saiu de casa e gastou tudo. Faça o pai correr ao encontro dele, entregue a melhor roupa, o anel e as sandálias e descubra o que Jesus ensinou.', refs: 'Lucas 15:11-32', arquivo: 'js/jogos/filho-prodigo.js'
+      desc: 'Acompanhe o filho que saiu de casa e gastou tudo. Faça o pai correr ao encontro dele, entregue a melhor roupa, o anel e as sandálias e descubra o que Jesus ensinou.', refs: 'Lucas 15:11-32', arquivo: 'js/jogos/filho-prodigo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'acalma-mar', nome: 'Jesus acalma a tempestade', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Tire a água do barco com os discípulos, acorde Jesus no meio da tempestade e veja o vento e o mar obedecerem à sua palavra.', refs: 'Marcos 4:35-41', arquivo: 'js/jogos/acalma-mar.js'

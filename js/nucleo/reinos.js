@@ -1,4 +1,4 @@
-/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16), e do tempo de Jesus.
+/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16), de Isaque, Jó, Débora, Davi e Naamã (Fase 17), e do tempo de Jesus.
    Quadro de 320 × 200; x, y = pés ou base. Precisa do js/nucleo/epoca.js. O que cada peça segue:
    Canaã: muralha de tijolo de barro sobre uma base de pedra, em cima de um monte; altares de pedra bruta (Êxodo 20:25).
    Babilônia: a porta azul de tijolos esmaltados com touros e leões, o zigurate em degraus, o rei de chapéu alto em ponta.

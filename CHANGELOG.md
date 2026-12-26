@@ -2,6 +2,18 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 125 — 26/12/2026
+
+Fase 17, parte 1: seis aventuras antigas redesenhadas com roupas, casas e objetos da época. Os textos e o progresso guardado continuam iguais.
+
+- **Isaque e Rebeca:** tenda de pelo de cabra, camelos com manta e carga, poço de pedras e Rebeca com o cântaro no ombro.
+- **Jó:** casas de tijolo de barro, roupa de pano de saco, o monte de cinza, o corvo com os filhotes e a refeição em volta do tapete.
+- **Débora:** carros de ferro com cavalos arreados, condutores de capacete de bronze, o monte Tabor com carvalhos e tamborins na festa.
+- **O rei Davi e a arca:** muralha de pedra, casas de terraço, levitas com roupa de barra azul.
+- **Naamã e Eliseu:** cenas bem maiores, Damasco com as montanhas de neve, a casa síria e o Jordão com juncos; os mergulhos agora fazem ondas e respingos.
+- **O filho pródigo:** o sítio da família, a cidade distante, os porcos com as vagens, o abraço do pai e a festa com lamparinas.
+- As seis capas da vitrine também são novas.
+
 ## 124 — 26/12/2026
 
 Fase 16, parte 4: as histórias novas em toda parte. **A Fase 16 está completa.**
