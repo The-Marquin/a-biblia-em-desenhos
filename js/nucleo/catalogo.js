@@ -184,6 +184,12 @@ var CATALOGO = (function () {
     { id: 'doze-espias', nome: 'Os doze espias', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Ande por Canaã com Josué e Calebe, colha o cacho de uvas gigante no vale de Escol e aprenda a confiar em Deus na hora do medo.', refs: 'Números 13–14', arquivo: 'js/jogos/doze-espias.js', motores: ['js/nucleo/epoca.js']
     },
+    { id: 'maos-erguidas', nome: 'As mãos erguidas de Moisés', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Suba o morro com Moisés, Arão e Hur, traga a pedra e ajude os amigos a segurar as mãos dele até o pôr do sol.', refs: 'Êxodo 17:8-16', arquivo: 'js/jogos/maos-erguidas.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'bezalel', nome: 'Bezalel e as mãos que criam', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Receba os presentes do povo, teça a cortina colorida, dê forma ao candelabro de ouro e monte o tabernáculo com Bezalel.', refs: 'Êxodo 31:1-11 · Êxodo 35–36', arquivo: 'js/jogos/bezalel.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'serpente-bronze', nome: 'A serpente de bronze', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Lembre os presentes de Deus no deserto, ajude Moisés a moldar o bronze e descubra o que Jesus ensinou com esta história.', refs: 'Números 21:4-9 · João 3:14-15', arquivo: 'js/jogos/serpente-bronze.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
@@ -267,6 +273,9 @@ var CATALOGO = (function () {
     },
     { id: 'josafa', nome: 'O rei Josafá e o coral', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Chame as cidades de Judá para orar, monte a oração do rei e ponha o coral na frente do exército. A batalha era de Deus.', refs: '2 Crônicas 20', arquivo: 'js/jogos/josafa.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'machado', nome: 'O machado que flutuou', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Corte a madeira na beira do rio Jordão, ajude o rapaz que perdeu o ferro emprestado e construa a casa nova com Eliseu.', refs: '2 Reis 6:1-7', arquivo: 'js/jogos/machado.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'carros-fogo', nome: 'Eliseu e os carros de fogo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Avise o rei a tempo, ore com Eliseu e veja o monte cheio de carros de fogo. No fim, sirva um banquete para os soldados.', refs: '2 Reis 6:8-23', arquivo: 'js/jogos/carros-fogo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
@@ -434,7 +443,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 108 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 111 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

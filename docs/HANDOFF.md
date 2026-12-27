@@ -4,10 +4,12 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (26/12/2026)
 
-- **Versão no ar:** 129. Saiu a Parte 1 da **Fase 18** ("Ninguém caminha sozinho", aprovada em 26/12/2026, 4 partes no ROADMAP): Caná, Os quatro amigos, A filha de Jairo, Zaqueu, Lázaro e Emaús redesenhados. Só mudaram os desenhos.
+- **Versão no ar:** 130. Saiu a Parte 2 da **Fase 18** (aprovada em 26/12/2026, 4 partes no ROADMAP): `maos-erguidas.js`, `bezalel.js` e `machado.js`, cada um com cena (`a: 53`), capa e conquista. São 111 cenas e 148 atividades.
+  - Já guardam os personagens `arao` e `bezalel`, que entram no álbum na Parte 4. O lugar `Refidim` ainda não é guardado: ligar em `maos-erguidas.js` quando ele entrar no mapa e no passaporte (Parte 4).
+- Na v129: Saiu a Parte 1 da **Fase 18** ("Ninguém caminha sozinho", aprovada em 26/12/2026, 4 partes no ROADMAP): Caná, Os quatro amigos, A filha de Jairo, Zaqueu, Lázaro e Emaús redesenhados. Só mudaram os desenhos.
   - Peças novas em `js/nucleo/reinos.js`: `oliveira` e `janela` (sem vidro). Os seis jogos pedem `epoca.js` e `reinos.js` (`motores` no catálogo).
   - Recortes (`clipPath`) das capas não podem usar os nomes `ep1`, `rn1`…, que são dos motores: com o nome repetido, o desenho do jogo some.
-  - Próximo: Parte 2, v130 (as mãos erguidas de Moisés, Bezalel, o machado que flutuou).
+  - Próximo: Parte 3, v131 (Barnabé, Áquila/Priscila/Apolo e Timóteo).
 - Na v128 saiu a Parte 4 e **a Fase 17 terminou**.
   - Jornada: 77 capítulos. Álbum: 74 personagens (`ALBUM_AT = 38`). Passaporte: 40 lugares (Colossos é novo; `onesimo.js` já carimba). Trilhas: 17. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - Mefibosete usa o campo `svg` em `FICHAS` (figura pronta, com as muletas), como o centurião.

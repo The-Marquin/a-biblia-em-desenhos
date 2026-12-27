@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 130 — 27/12/2026
+
+Fase 18, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **111 cenas** e **148 atividades**.
+
+- **As mãos erguidas de Moisés** (Êxodo 17:8-16): subir o morro, trazer a pedra, chamar Arão e Hur e ficar com eles até o pôr do sol. A batalha não é desenhada: aparece o cuidado com quem estava cansado.
+- **Bezalel e as mãos que criam** (Êxodo 31; 35–40): receber os presentes do povo, tecer a cortina, dar forma ao candelabro e montar o tabernáculo. O jogo não pede dinheiro e mostra Moisés avisando que já bastava.
+- **O machado que flutuou** (2 Reis 6:1-7): cortar a madeira no Jordão, ajudar o rapaz que perdeu o ferro emprestado e construir a casa nova.
+- Três conquistas novas: Mãos que ajudam, Mãos que criam e O ferro flutuou.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 129 — 26/12/2026
 
 Fase 18, parte 1: seis aventuras antigas redesenhadas com roupas, casas e objetos da época. Os textos e o progresso guardado continuam iguais.
