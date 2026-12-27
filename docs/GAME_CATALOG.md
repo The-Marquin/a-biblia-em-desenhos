@@ -33,7 +33,7 @@ Catálogo completo: o que já existe no site e o que foi proposto. Para cada ite
 | Leituras (7 planos e 20 reflexões) | — (fora do catálogo; fica) | — |
 | Mini EBD de domingo (página inicial) | I15 (parcial) | — |
 | Aulas para professores (página Professores) | I13 (parcial), I09 (parcial) | gerador |
-| Histórias narradas (as 111 cenas com voz) | H08 | — |
+| Histórias narradas (as 114 cenas com voz) | H08 | — |
 
 Nenhuma atividade atual será removida. As que não estão no catálogo proposto (balões, cruzadinha, caça-palavras, leituras) entram nele como estão.
 
@@ -121,6 +121,9 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | A80 | As mãos erguidas de Moisés | ✅ feito (v130) | `js/jogos/maos-erguidas.js`: a subida do morro, a pedra, Arão e Hur seguram as mãos, o altar (sem mostrar violência) | 18 |
 | A81 | Bezalel e as mãos que criam | ✅ feito (v130) | `js/jogos/bezalel.js`: os presentes do povo, o tear, o candelabro de ouro, o tabernáculo montado (sem pedir dinheiro) | 18 |
 | A82 | O machado que flutuou | ✅ feito (v130) | `js/jogos/machado.js`: a madeira no Jordão, o ferro emprestado, o galho na água, a casa nova | 18 |
+| A83 | Barnabé, o amigo que anima | ✅ feito (v131) | `js/jogos/barnabe.js`: repartir, apresentar Saulo, a viagem a Tarso, o barco para Chipre, a segunda chance de João Marcos | 18 |
+| A84 | Áquila, Priscila e Apolo | ✅ feito (v131) | `js/jogos/aquila-priscila.js`: a costura da tenda, o mar Egeu, ensinar com carinho, a carta dos irmãos | 18 |
+| A85 | Timóteo, a mãe e a avó | ✅ feito (v131) | `js/jogos/timoteo.js`: os rolos da avó, a viagem com Paulo, as cinco luzes de 1 Timóteo 4:12 | 18 |
 | A14 | O nascimento de Jesus | ✅ feito (v66) | fase 1 da Aventura (Belém), ampliada com os pastores e os magos; absorve F06 | — |
 | A15 | As parábolas de Jesus | ✅ feito (v65) | coleção de mini-aventuras: semeador (B09), ovelha perdida (B03), moeda perdida (B08), bom samaritano (B11), casa na rocha (B10), dez virgens (B15), tesouro (B19), pérola (B20), semente de mostarda (B17), filho pródigo | 3 |
 
@@ -204,7 +207,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | E12 | Os dez mandamentos | 🔀 → A03 | também sozinho, como `montar` | 3 |
 | E13 | Milagres de Jesus | ✅ feito (v77) | `escolha` com as cenas | 6 |
 | E14 | Parábolas e ensinamentos | ✅ feito (v77) | `pares` (história ↔ mensagem) | 6 |
-| E15 | Linha do tempo bíblica | ✅ feito (v80) | a Ordem da história com todas as 111 cenas e eras | 6 |
+| E15 | Linha do tempo bíblica | ✅ feito (v80) | a Ordem da história com todas as 114 cenas e eras | 6 |
 | E16 | Mapa bíblico interativo | ✅ feito (v72) | `js/nucleo/mapa.js`, em Meu progresso (`atividades#mapa`); é a tela do passaporte | 5 |
 | E17 | Profissões bíblicas | ✅ feito (v80) | | 6 |
 | E18 | Animais da Bíblia | ✅ feito (v80) | absorve H07 (sons da criação) | 6 |
@@ -252,7 +255,7 @@ Nenhuma atividade atual será removida. As que não estão no catálogo proposto
 | H05 | Memória musical | ✅ feito (v82) | absorve C13 e H03 | 6 |
 | H06 | Aprenda melodias | ✅ feito (v82) | 5 melodias: 3 em domínio público (Brilha estrelinha, Hino da alegria, Noite feliz) e 2 originais | 6 |
 | H07 | Sons da criação | 🔀 → E18 | | — |
-| H08 | Histórias narradas | ✅ existe | as 111 cenas com narração e texto na tela | — |
+| H08 | Histórias narradas | ✅ existe | as 114 cenas com narração e texto na tela | — |
 
 ## I. Família, igrejas e EBD
 

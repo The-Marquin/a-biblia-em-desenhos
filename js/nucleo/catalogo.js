@@ -400,6 +400,15 @@ var CATALOGO = (function () {
     { id: 'oferta-viuva', nome: 'A oferta da viúva', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Conheça o pátio do templo, veja as duas moedinhas da viúva e descubra por que, para Deus, o coração vale mais do que o dinheiro.', refs: 'Marcos 12:41-44', arquivo: 'js/jogos/oferta-viuva.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
+    { id: 'barnabe', nome: 'Barnabé, o amigo que anima', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Reparta com quem precisa, apresente Saulo aos apóstolos, vá buscá-lo em Tarso e dê uma segunda chance a João Marcos.', refs: 'Atos 4; 9; 11; 15', arquivo: 'js/jogos/barnabe.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'aquila-priscila', nome: 'Áquila, Priscila e Apolo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Costure a tenda, atravesse o mar até Éfeso e descubra como ensinar um amigo com carinho.', refs: 'Atos 18', arquivo: 'js/jogos/aquila-priscila.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
+    { id: 'timoteo', nome: 'Timóteo, a mãe e a avó', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
+      desc: 'Abra os rolos com a vovó Loide, viaje com Paulo e acenda as cinco luzes de um bom exemplo.', refs: 'Atos 16; 1 e 2 Timóteo', arquivo: 'js/jogos/timoteo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
+    },
     { id: 'onesimo', nome: 'Onésimo volta para casa', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Siga a viagem de Onésimo, prepare a carta de Paulo e acenda as lâmpadas na casa de Filemom, onde todos são irmãos.', refs: 'Filemom', arquivo: 'js/jogos/onesimo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
@@ -443,7 +452,7 @@ var CATALOGO = (function () {
       desc: 'Ouça o som e descubra o instrumento: harpa, flauta, shofar, tamborim, címbalos ou as campainhas de ouro do sacerdote.', refs: 'Gênesis a Salmos', arquivo: 'js/jogos/instrumentos.js', motores: ['js/nucleo/musica.js']
     },
     { id: 'linha-tempo', nome: 'Linha do tempo bíblica', cat: 'conhecimento', idades: 'ct', novo: '2026-12', destaque: true,
-      desc: 'As 111 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
+      desc: 'As 114 cenas da história da Bíblia em 9 épocas, da criação à volta de Jesus. Descubra em que época aconteceu cada cena.', refs: 'Gênesis a Apocalipse', arquivo: 'js/jogos/linha-tempo.js'
     },
     { id: 'animais', nome: 'Animais da Bíblia', cat: 'conhecimento', idades: 'pct', novo: '2026-12',
       desc: 'Em cada história falta um animal: a pomba de Noé, a jumenta de Balaão, os corvos de Elias, o galo de Pedro. Escolha o animal certo.', refs: 'Gênesis a Lucas', arquivo: 'js/jogos/animais.js'

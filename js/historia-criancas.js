@@ -96,9 +96,11 @@ var HISTORIA_PEQUENOS = {
   'O homem na porta do templo': 'Um homem não conseguia andar e ficava na porta do templo. Pedro disse: Em nome de Jesus, levante-se e ande! Ele ficou em pé, pulou e louvou a Deus!',
   'Filipe e o etíope': 'Um homem da Etiópia lia a Bíblia na carruagem, mas não entendia. Filipe subiu e contou para ele sobre Jesus. O homem creu, foi batizado e continuou a viagem muito feliz!',
   'Saulo encontra Jesus': 'Saulo não gostava dos cristãos. No caminho, uma luz forte brilhou e Jesus falou com ele. Saulo mudou de vida e virou o apóstolo Paulo.',
+  'Barnabé, o amigo que anima': 'Barnabé gostava de animar as pessoas. Todos tinham medo de Saulo, mas Barnabé ficou ao lado dele e o apresentou aos amigos. Mais tarde, deu uma segunda chance a João Marcos. Que amigo bom!',
   'Dorcas e Cornélio': 'Dorcas fazia roupas para quem precisava. Ela ficou doente e morreu, mas Pedro orou, e Deus deu vida a ela outra vez! Depois, Pedro foi à casa do soldado Cornélio falar de Jesus. Deus ama gente de todos os lugares!',
   'Pedro e o anjo na prisão': 'Pedro estava preso, e os amigos oravam por ele. De noite, um anjo veio com uma luz bem forte. As correntes caíram e a porta se abriu! Deus cuidou de Pedro.',
   'Paulo leva o evangelho': 'Paulo viajou por muitos lugares, de barco e a pé, contando de Jesus. Ele também escreveu cartas que estão na Bíblia.',
+  'Timóteo, a mãe e a avó': 'Timóteo aprendeu a Palavra de Deus desde pequeno. A mãe, Eunice, e a avó, Loide, amavam muito a Deus. Quando ele cresceu, viajou com Paulo para falar de Jesus.',
   'Jesus vai voltar': 'Jesus prometeu que vai voltar para buscar todos os que o amam. Por isso vivemos com alegria e esperança.',
   'Tudo se fará novo': 'No fim, Deus vai fazer tudo novo. Não vai ter mais choro, nem dor, nem tristeza. Vamos morar com Deus para sempre!',
   'Débora, a juíza': 'Débora era uma mulher sábia que ajudava o povo de Deus. Ela ouviu Deus e disse a Baraque: Vai, que Deus vai na frente! E Deus deu a vitória a Israel.',
@@ -111,5 +113,6 @@ var HISTORIA_PEQUENOS = {
   'O semeador': 'Jesus contou a história de um homem que jogava sementes. Algumas caíram em lugares ruins, mas as que caíram em terra boa cresceram muito! O nosso coração é como a terra boa quando ouvimos e obedecemos a Deus.',
   'Jesus anda sobre as águas': 'Os amigos de Jesus estavam num barco, de noite, com muito vento. Jesus veio andando por cima da água! Pedro tentou andar também, ficou com medo e começou a afundar, mas Jesus segurou a mão dele.',
   'Paulo e Silas na prisão': 'Paulo e Silas estavam presos, mas, em vez de ficar tristes, cantavam louvores a Deus. Então a terra tremeu, as portas se abriram, e o guarda da prisão também passou a crer em Jesus!',
+  'Áquila, Priscila e Apolo': 'Áquila e Priscila faziam tendas com Paulo. Um dia, ouviram Apolo falar de Deus. Ele falava bem, mas faltava aprender uma parte. O casal o chamou para perto e explicou com carinho.',
   'Onésimo volta para casa': 'Onésimo não era livre, e isso era muito triste. Ele conheceu Paulo e aprendeu a amar Jesus. Paulo escreveu uma carta ao amigo Filemom: receba Onésimo como um irmão querido!',
 };

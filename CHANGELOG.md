@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 131 — 27/12/2026
+
+Fase 18, parte 3: três histórias da igreja dos primeiros tempos, cada uma com cena na página inicial e aventura. Agora são **114 cenas** e **151 atividades**.
+
+- **Barnabé, o amigo que anima** (Atos 4, 9, 11, 13 e 15): repartir com quem precisa, apresentar Saulo aos apóstolos, buscá-lo em Tarso, carregar o barco e dar uma segunda chance a João Marcos. O jogo não pede dinheiro, e o desacordo com Paulo é contado sem culpados.
+- **Áquila, Priscila e Apolo** (Atos 18): costurar a tenda, atravessar o mar até Éfeso, ensinar um amigo sem envergonhá-lo e preparar a carta dos irmãos.
+- **Timóteo, a mãe e a avó** (Atos 16; 1 e 2 Timóteo): abrir os rolos com a vovó Loide, viajar com Paulo e acender as cinco luzes de 1 Timóteo 4:12.
+- Três conquistas novas: Amigo que anima, Ponto a ponto e Desde pequeno.
+- As aulas de domingo que já saíram continuam as mesmas.
+
 ## 130 — 27/12/2026
 
 Fase 18, parte 2: três histórias do Antigo Testamento, cada uma com cena na página inicial e aventura. Agora são **111 cenas** e **148 atividades**.
