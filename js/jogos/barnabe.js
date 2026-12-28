@@ -114,7 +114,7 @@ Jogos.registrar('barnabe', (() => {
       erros += await Painel.ligar(el, { arte: ANTIOQUIA() + g(56, 196, 1, BARNABE(1.7, 'abertos')) + g(130, 196, 1, SAULO(1.65, 'baixo')) + g(202, 196, 1, MARCOS(1.6, 'segura', true)) + g(272, 195, 1, POVO(3, 1.55, 'baixo', true)),
         sub: T('Cada um na história'), titulo: T('Quem é quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('barnabe'); Progresso.personagem('paulo'); }
+      if (window.Progresso) { Progresso.personagem('barnabe'); Progresso.personagem('paulo'); Progresso.lugar('Antioquia'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: ANTIOQUIA('gold') + D.raios(160, 80, '#fff', .25) + g(40, 193, 1, POVO(1, 1.4, 'cima')) + g(98, 196, 1, SAULO(1.7, 'cima')) + g(164, 197, 1, BARNABE(1.85, 'cima')) + g(230, 196, 1, MARCOS(1.65, 'cima', true)) + g(286, 193, 1, POVO(0, 1.4, 'cima', true)),
         titulo: T('Seja um amigo que anima'), texto: T('Barnabé viu o que havia de bom em Saulo e em João Marcos, e os dois ajudaram muita gente. Quem você pode animar hoje?'),
         verso: T('Animem uns aos outros e ajudem uns aos outros a crescer.'), ref: '1 Tessalonicenses 5:11', deNovo: () => iniciar(el, c) });

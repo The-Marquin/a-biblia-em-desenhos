@@ -111,7 +111,7 @@ Jogos.registrar('maos-erguidas', (() => {
       erros += await Painel.ligar(el, { arte: ALTO('gold') + NA_PEDRA(160, 190, 1.55, true, true),
         sub: T('Cada um na história'), titulo: T('Quem é quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('moises'); Progresso.personagem('arao'); Progresso.personagem('josue'); }
+      if (window.Progresso) { Progresso.personagem('moises'); Progresso.personagem('arao'); Progresso.personagem('josue'); Progresso.lugar('Refidim'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: ALTO('sunset') + D.raios(160, 90, '#fff', .3) + NA_PEDRA(160, 192, 1.65, true, true),
         titulo: T('Ninguém precisa carregar tudo sozinho'), texto: T('Moisés precisou de Arão e de Hur, e juntos eles confiaram em Deus. Você também pode ajudar e ser ajudado!'),
         verso: T('É melhor serem dois do que um, porque, se um cair, o outro o levanta.'), ref: 'Eclesiastes 4:9-10', deNovo: () => iniciar(el, c) });

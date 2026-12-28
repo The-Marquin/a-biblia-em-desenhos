@@ -75,7 +75,7 @@ var Mapa = (function () {
   var LUGARES_MAPA = [
     { n: 'Belém', p: [35.19, 31.65], s: 1, il: 1, l: 's', ic: '⭐', j: ['aventura', 'rute'], ref: 'Lucas 2:4', t: 'Jesus nasceu em Belém, a cidade de Davi, e foi deitado numa manjedoura.' },
     { n: 'Nazaré', p: [35.3, 32.7], s: 1, il: 1, l: 'n', dx: .33, ic: '🏠', j: ['aventura', 'maria-gabriel'], ref: 'Lucas 2:51', t: 'Jesus cresceu em Nazaré, na Galileia, com Maria e José.' },
-    { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura', 'naama'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
+    { n: 'Rio Jordão', p: [35.57, 32.05], s: 1, il: 1, ic: '🕊️', j: ['aventura', 'naama', 'machado'], ref: 'Mateus 3:13', t: 'João batizou Jesus no rio Jordão, e o Espírito desceu como uma pomba.' },
     { n: 'Mar da Galileia', p: [35.63, 32.83], s: 1, il: 1, ic: '⛵', j: ['aventura', 'acalma-mar', 'pesca', 'parabolas', 'milagres', 'apostolos', 'sobre-aguas', 'tome'], ref: 'Lucas 5:1', t: 'Jesus chamou pescadores para segui-lo e acalmou a tempestade neste mar.' },
     { n: 'O monte', p: [35.42, 32.95], s: 1, il: 1, l: 'n', dx: -.7, ic: '⛰️', j: ['aventura', 'paes-peixes', 'sermao-monte'], ref: 'João 6:3', t: 'Num monte perto do mar da Galileia, Jesus ensinou o povo e alimentou a multidão.' },
     { n: 'Jerusalém', p: [35.23, 31.78], s: 1, il: 1, l: 'l', dy: .6, ic: '🏛️', j: ['aventura', 'simeao-ana', 'ressurreicao', 'salomao', 'jerusalem', 'neemias', 'pentecostes', 'pedro-anjo', 'isaias', 'rei-davi', 'jeremias', 'josias', 'nicodemos', 'josafa', 'zacarias', 'porta-templo', 'joas', 'ezequias', 'betesda', 'cego-nascenca', 'mefibosete', 'oferta-viuva', 'jesus-voltara'], ref: 'Mateus 21:10', t: 'Jesus entrou em Jerusalém aclamado pelo povo. Ali morreu na cruz e ressuscitou ao terceiro dia.' },
@@ -106,24 +106,26 @@ var Mapa = (function () {
     { n: 'Babilônia', p: [44.42, 32.54], s: 1, l: 'n', ic: '🦁', j: ['daniel', 'ezequiel', 'jornada'], ref: 'Daniel 1:1', t: 'Na Babilônia, Daniel orava a Deus, e Deus o livrou da cova dos leões.' },
     { n: 'Babel', p: [44.42, 32.54], m: [42.35, 33.5], s: 1, l: 'o', ic: '🧱', j: ['babel', 'jornada'], ref: 'Gênesis 11:9', t: 'Em Babel, Deus confundiu a língua dos construtores da torre. No mesmo lugar ficou depois a cidade de Babilônia.' },
     { n: 'Egito', p: [31.25, 30.0], s: 1, l: 'o', ic: '🌾', j: ['jose', 'moises'], ref: 'Gênesis 41:41', t: 'José governou o Egito e guardou trigo para os anos de fome. Muito tempo depois, Deus tirou o seu povo de lá com Moisés.' },
-    { n: 'Monte Sinai', p: [33.97, 28.54], s: 1, ic: '📜', j: ['moises'], ref: 'Êxodo 19:2', t: 'No monte Sinai, Deus deu a Moisés os dez mandamentos.' },
+    { n: 'Monte Sinai', p: [33.97, 28.54], s: 1, ic: '📜', j: ['moises', 'bezalel'], ref: 'Êxodo 19:2', t: 'No monte Sinai, Deus deu a Moisés os dez mandamentos.' },
+    { n: 'Refidim', p: [33.66, 28.72], m: [33.05, 29.45], s: 1, l: 'l', ic: '🙌', j: ['maos-erguidas', 'jornada'], ref: 'Êxodo 17:8', t: 'Em Refidim, perto do Sinai, Arão e Hur seguraram as mãos cansadas de Moisés. Ninguém sabe o lugar exato.' },
     { n: 'Atenas', p: [23.73, 37.98], s: 1, l: 's', ic: '🏺', j: ['paulo'], ref: 'Atos 17:22', t: 'Em Atenas, Paulo falou do Deus que fez o mundo e tudo o que nele há.' },
     { n: 'Roma', p: [12.5, 41.9], s: 1, ic: '⛵', j: ['paulo'], ref: 'Atos 28:16', t: 'Paulo chegou a Roma e ali anunciava o reino de Deus a todos que o visitavam.' },
     { n: 'Susã', p: [48.25, 32.19], s: 1, l: 's', dx: -.8, ic: '👑', j: ['ester', 'jornada'], ref: 'Ester 4:16', t: 'Em Susã, a rainha Ester teve coragem de falar com o rei para salvar o seu povo.' },
     { n: 'Ur dos caldeus', p: [46.1, 30.96], l: 'o', ref: 'Gênesis 11:31', t: 'Abraão morava em Ur quando Deus o chamou para uma terra nova.' },
     { n: 'Harã', p: [39.03, 36.87], s: 1, l: 'n', ic: '✨', j: ['abraao', 'isaque-rebeca', 'jaco', 'jornada'], ref: 'Gênesis 12:4', t: 'De Harã, Abraão partiu para Canaã, como o Senhor lhe tinha dito.' },
     { n: 'Damasco', p: [36.3, 33.51], ref: 'Atos 9:3', t: 'No caminho de Damasco, Saulo viu uma luz do céu e ouviu a voz de Jesus.' },
-    { n: 'Antioquia', p: [36.16, 36.2], ref: 'Atos 11:26', t: 'Em Antioquia, os discípulos foram chamados de cristãos pela primeira vez.' },
-    { n: 'Tarso', p: [34.9, 36.92], l: 'n', ref: 'Atos 22:3', t: 'Tarso era a cidade onde Paulo nasceu.' },
-    { n: 'Éfeso', p: [27.34, 37.94], l: 'o', ref: 'Atos 19:10', t: 'Paulo ensinou em Éfeso durante dois anos, e muita gente ouviu a palavra do Senhor.' },
+    { n: 'Antioquia', p: [36.16, 36.2], s: 1, ic: '🤗', j: ['barnabe', 'jornada'], ref: 'Atos 11:26', t: 'Em Antioquia, os discípulos foram chamados de cristãos pela primeira vez.' },
+    { n: 'Tarso', p: [34.9, 36.92], l: 'n', j: ['barnabe'], ref: 'Atos 22:3', t: 'Tarso era a cidade onde Paulo nasceu.' },
+    { n: 'Éfeso', p: [27.34, 37.94], l: 'o', s: 1, ic: '⛺', j: ['aquila-priscila', 'timoteo', 'jornada'], ref: 'Atos 19:10', t: 'Paulo ensinou em Éfeso durante dois anos, e muita gente ouviu a palavra do Senhor.' },
+    { n: 'Listra', p: [32.34, 37.6], s: 1, l: 's', ic: '🌱', j: ['timoteo', 'jornada'], ref: 'Atos 16:1', t: 'Em Listra morava Timóteo, que desde pequeno conhecia as Escrituras. Dali ele saiu para viajar com Paulo.' },
     { n: 'Colossos', p: [29.26, 37.79], s: 1, l: 's', ic: '✉️', j: ['onesimo', 'jornada'], ref: 'Colossenses 1:2', t: 'Em Colossos, a igreja se reunia na casa de Filemom. Paulo pediu que ele recebesse Onésimo como um irmão amado.' },
-    { n: 'Corinto', p: [22.93, 37.91], l: 'o', ref: 'Atos 18:3', t: 'Em Corinto, Paulo fazia tendas para viver e anunciava Jesus.' },
+    { n: 'Corinto', p: [22.93, 37.91], l: 'o', j: ['aquila-priscila'], ref: 'Atos 18:3', t: 'Em Corinto, Paulo fazia tendas para viver e anunciava Jesus.' },
     { n: 'Filipos', p: [24.29, 41.01], s: 1, l: 'l', dy: -.35, ic: '🎶', j: ['filipos', 'paulo', 'jornada'], ref: 'Atos 16:25', t: 'Em Filipos, Paulo e Silas oravam e cantavam louvores a Deus na prisão.' },
     { n: 'Malta', p: [14.42, 35.92], l: 's', ref: 'Atos 28:1', t: 'O navio de Paulo naufragou, e todos chegaram salvos à ilha de Malta.' }
   ];
   /* nomes de regiões, mares e rios (só enfeite) */
   var NOMES = {
-    mundo: [['Mar Grande', 20, 34.3], ['Mar Vermelho', 36.4, 24.6], ['Rio Nilo', 29.6, 27.6], ['Rio Eufrates', 39.3, 34.9], ['Rio Tigre', 45.1, 35.3], ['Mesopotâmia', 41.7, 35.75], ['Ásia Menor', 32.2, 38.9], ['Grécia', 21.4, 39.9], ['Itália', 15.4, 41.25], ['Deserto da Arábia', 41.5, 27]],
+    mundo: [['Mar Grande', 20, 34.3], ['Mar Vermelho', 36.4, 24.6], ['Rio Nilo', 29.6, 27.6], ['Rio Eufrates', 39.3, 34.9], ['Rio Tigre', 45.1, 35.3], ['Mesopotâmia', 43, 34.45], ['Ásia Menor', 32.2, 38.9], ['Grécia', 21.4, 39.9], ['Itália', 15.4, 41.25], ['Deserto da Arábia', 41.5, 27]],
     israel: [['Mar Grande', 34.15, 32.4], ['Mar Morto', 35.92, 31.25], ['Judeia', 34.98, 31.02], ['Galileia', 35.22, 33.2]]
   };
   /* uma terra de Israel só, no mapa inteiro (os lugares ficam muito juntos) */

@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 132 — 27/12/2026
+
+Fase 18, parte 4: as histórias novas em toda parte. **A Fase 18 está completa.**
+
+- **A Grande Jornada Bíblica** agora tem 83 capítulos (eram 77), com as mãos erguidas de Moisés, Bezalel, o machado que flutuou, Barnabé, Timóteo e Áquila e Priscila.
+- **Álbum** com cinco personagens novos: Arão, Bezalel, Barnabé, Timóteo e Áquila e Priscila (79 no total).
+- **Passaporte e mapa** com Refidim, Antioquia, Listra e Éfeso (44 lugares). O machado também carimba o rio Jordão, e Bezalel, o monte Sinai.
+- **Trilha da união** (Eclesiastes 4:9-10), a 18ª trilha, com certificado. O último passo é a mímica, para brincar junto.
+- Revisão geral das 151 atividades nos quatro idiomas e sem internet.
+
 ## 131 — 27/12/2026
 
 Fase 18, parte 3: três histórias da igreja dos primeiros tempos, cada uma com cena na página inicial e aventura. Agora são **114 cenas** e **151 atividades**.

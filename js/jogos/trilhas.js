@@ -154,7 +154,16 @@ Jogos.registrar('trilhas', (() => {
         ['oferta-viuva', 'Para dar, ninguém precisa ter muito. Descubra presentes que não custam dinheiro.'],
         ['dorcas-cornelio', 'Dorcas fazia roupas para as viúvas da cidade. Costure com ela.'],
         ['onesimo', 'Paulo escreveu uma carta para ajudar um amigo. Prepare a carta com ele.'],
-        ['cartoes', 'Faça um cartão com uma palavra boa e entregue a alguém hoje.']] }
+        ['cartoes', 'Faça um cartão com uma palavra boa e entregue a alguém hoje.']] },
+    { id: 'uniao', t: 'Trilha da união', ic: '🪢', ref: 'Eclesiastes 4:9-10', verso: 'Dois são melhores do que um, porque, se um cair, o outro o ajuda a levantar.',
+      x: 'Ninguém caminha sozinho. Conheça gente da Bíblia que se ajudou.',
+      passos: [
+        ['maos-erguidas', 'Moisés cansou, e dois amigos seguraram as mãos dele. Ajude Arão e Hur.'],
+        ['bezalel', 'Cada pessoa deu um pouco do que sabia fazer, e a tenda ficou pronta. Crie com Bezalel.'],
+        ['quatro-amigos', 'Quatro amigos levaram um homem até Jesus. Abra o caminho pelo telhado com eles.'],
+        ['barnabe', 'Todos tinham medo de Saulo, menos Barnabé. Veja como um amigo faz diferença.'],
+        ['aquila-priscila', 'Um casal e um amigo costuravam tendas juntos. Costure com eles.'],
+        ['mimica', 'Agora é com vocês: chame a família ou os amigos e brinquem juntos.']] }
   ];
   const NOME_SITE = 'A Bíblia em Desenhos';
 

@@ -115,7 +115,7 @@ Jogos.registrar('timoteo', (() => {
       erros += await Painel.ligar(el, { arte: LISTRA() + g(50, 196, 1, LOIDE(1.65, 'baixo')) + g(122, 196, 1, EUNICE(1.65, 'segura')) + g(196, 197, 1, TIMO(1.7, 'abertos')) + g(272, 196, 1, PAULO(1.7, 'baixo', true)),
         sub: T('Cada um na história'), titulo: T('Quem é quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('timoteo'); Progresso.personagem('paulo'); }
+      if (window.Progresso) { Progresso.personagem('timoteo'); Progresso.personagem('paulo'); Progresso.lugar('Listra'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: LISTRA('gold') + D.raios(160, 80, '#fff', .25) + g(88, 196, 1, LOIDE(1.7, 'cima')) + g(160, 198, 1, TIMO(1.85, 'cima')) + g(232, 196, 1, EUNICE(1.7, 'cima', true)) + g(288, 194, 1, PAULO(1.5, 'cima', true)),
         titulo: T('A fé que passa de um para o outro'), texto: T('A fé que morava em Loide e em Eunice chegou a Timóteo, e ele ensinou muita gente. Quem ensinou você? Que tal agradecer hoje?'),
         verso: T('Continue firme nas coisas que você aprendeu, porque sabe quem as ensinou.'), ref: '2 Timóteo 3:14', deNovo: () => iniciar(el, c) });

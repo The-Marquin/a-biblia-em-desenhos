@@ -110,7 +110,7 @@ Jogos.registrar('machado', (() => {
       erros += await Painel.ligar(el, { arte: MARGEM() + g(60, 195, 1, ALUNO(0, 1.5, 'baixo')) + g(130, 196, 1, ELISEU(1.75, 'abertos')) + g(208, 196, 1, RAPAZ(1.65, 'segura')) + MACHADO(246, 196, 1.05, 0) + g(286, 195, 1, ALUNO(1, 1.5, 'baixo', true)),
         sub: T('Cada um na história'), titulo: T('Quem é quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('eliseu'); }
+      if (window.Progresso) { Progresso.personagem('eliseu'); Progresso.lugar('Rio Jordão'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: MARGEM('gold') + OBRA(5) + g(46, 194, 1, ALUNO(0, 1.35, 'cima')) + g(94, 197, 1, ELISEU(1.55, 'cima')) + g(230, 197, 1, RAPAZ(1.45, 'cima')) + g(282, 195, 1, ALUNO(1, 1.35, 'cima', true)),
         titulo: T('Deus cuida até das coisas pequenas'), texto: T('O rapaz estava aflito por causa de um machado emprestado, e Deus o ajudou. Você pode contar a ele tudo o que preocupa você!'),
         verso: T('Entreguem a Deus todas as suas preocupações, porque ele cuida de vocês.'), ref: '1 Pedro 5:7', deNovo: () => iniciar(el, c) });

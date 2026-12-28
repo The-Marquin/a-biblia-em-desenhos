@@ -120,7 +120,7 @@ Jogos.registrar('aquila-priscila', (() => {
       erros += await Painel.ligar(el, { arte: EFESO() + g(50, 196, 1, AQUILA(1.65, 'baixo')) + g(114, 196, 1, PRISCILA(1.65, 'abertos')) + g(198, 196, 1, APOLO(1.75, 'segura', true)) + g(272, 196, 1, PAULO(1.65, 'baixo', true)),
         sub: T('Cada um na história'), titulo: T('Quem é quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('aquila-priscila'); Progresso.personagem('paulo'); }
+      if (window.Progresso) { Progresso.personagem('aquila-priscila'); Progresso.personagem('paulo'); Progresso.lugar('Éfeso'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: EFESO('gold') + D.raios(160, 80, '#fff', .25) + g(36, 193, 1, POVO(5, 1.4, 'cima')) + g(94, 196, 1, AQUILA(1.75, 'cima')) + g(160, 197, 1, APOLO(1.85, 'cima')) + g(226, 196, 1, PRISCILA(1.75, 'cima', true)) + g(284, 193, 1, POVO(0, 1.4, 'cima', true)),
         titulo: T('Amigos ajudam a crescer'), texto: T('Áquila e Priscila ensinaram com carinho, e Apolo teve humildade para aprender. Com quem você aprende? E a quem você pode ensinar?'),
         verso: T('O ferro afia o ferro, e um amigo ajuda o outro a ser melhor.'), ref: 'Provérbios 27:17', deNovo: () => iniciar(el, c) });

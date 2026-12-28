@@ -128,7 +128,7 @@ Jogos.registrar('bezalel', (() => {
       erros += await Painel.ligar(el, { arte: OFICINA + CANDELABRO(160, 194, 1.1, 3, true) + g(76, 197, 1, BEZALEL(1.75, 'segura')) + g(246, 197, 1, AOLIABE(1.7, 'segura', true)),
         sub: T('Cada um na história'), titulo: T('Quem é quem?'), pares: pares.slice(0, [3, 4, 4][nv]) });
       if (!c.vivo()) return;
-      if (window.Progresso) { Progresso.personagem('bezalel'); Progresso.personagem('moises'); }
+      if (window.Progresso) { Progresso.personagem('bezalel'); Progresso.personagem('moises'); Progresso.lugar('Monte Sinai'); }
       c.final({ estrelas: erros <= 1 ? 3 : erros <= 4 ? 2 : 1, arte: D.ceu('gold') + E.montanhas(100, '#b8694c') + D.deserto(118) + NUVEM + TENDA_SANTA([0, 1, 2, 3, 4]) + g(206, 197, 1, BEZALEL(1.35, 'cima')) + g(248, 196, 1, AOLIABE(1.3, 'cima', true)) + g(290, 197, 1, POVO(1, 1.25, 'cima', true)),
         titulo: T('As suas mãos também podem criar'), texto: T('Deus deu a Bezalel o dom de criar, e ele usou esse dom para servir e ensinar. Que dom Deus deu a você?'),
         verso: T('Tudo o que vocês fizerem, façam de coração, como para o Senhor.'), ref: 'Colossenses 3:23', deNovo: () => iniciar(el, c) });

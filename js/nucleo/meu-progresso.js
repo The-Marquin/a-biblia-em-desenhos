@@ -14,7 +14,8 @@ var LUGARES = [
   ['Hebrom', 'Números 13:22'], ['Samaria', 'Lucas 17:11'],
   ['Berseba', 'Gênesis 21:14'], ['Suném', '2 Reis 4:8'],
   ['Dotã', '2 Reis 6:13'], ['Naim', 'Lucas 7:11'],
-  ['Colossos', 'Colossenses 1:2']
+  ['Colossos', 'Colossenses 1:2'],
+  ['Refidim', 'Êxodo 17:8'], ['Antioquia', 'Atos 11:26'], ['Listra', 'Atos 16:1'], ['Éfeso', 'Atos 18:24']
 ];
 
 /* fichas do álbum de personagens (a ordem e os nomes estão em ALBUM, no catalogo.js): desenho, resumo, acontecimentos, referências e o que aprendemos */
@@ -240,7 +241,22 @@ var FICHAS = [
     ensino: 'Deus olha para o coração, e não para o tamanho do presente.' },
   { id: 'onesimo', nome: 'Onésimo', p: { c: '#c79a5e', b: '#6a4420', k: 2, h: 0 }, resumo: 'Homem que era escravo na casa de Filemom e passou a crer em Jesus quando conheceu Paulo.',
     fatos: ['O nome dele quer dizer “útil”', 'Paulo o chamava de filho e pediu que fosse recebido como irmão amado', 'Voltou a Colossos com Tíquico'], refs: 'Filemom · Colossenses 4:7-9',
-    ensino: 'Na família de Deus, todos têm o mesmo valor.' }
+    ensino: 'Na família de Deus, todos têm o mesmo valor.' },
+  { id: 'arao', nome: 'Arão', p: { c: '#5e6e86', b: '#c9a46a', k: 1, h: 3, d: true }, resumo: 'Irmão mais velho de Moisés. Ele falava bem e ajudou o irmão a levar as palavras de Deus ao povo.',
+    fatos: ['Foi ao encontro de Moisés e se alegrou ao vê-lo', 'Com Hur, segurou as mãos cansadas do irmão até o pôr do sol', 'Foi o primeiro sumo sacerdote de Israel'], refs: 'Êxodo 4:14-16 · Êxodo 17:8-13 · Êxodo 28:1',
+    ensino: 'Quando alguém se cansa, podemos ficar ao lado e ajudar.' },
+  { id: 'bezalel', nome: 'Bezalel', p: { c: '#3f7f8a', b: '#5a3a1c', k: 1, h: 1, d: true }, resumo: 'Artesão que Deus chamou pelo nome para fazer o tabernáculo no deserto.',
+    fatos: ['Trabalhava com ouro, prata, bronze, pedras e madeira', 'Fez a arca da aliança', 'Deus também lhe deu o dom de ensinar os outros'], refs: 'Êxodo 31:1-11 · Êxodo 35:30-35 · Êxodo 37:1',
+    ensino: 'A habilidade das nossas mãos é presente de Deus para servir.' },
+  { id: 'barnabe', nome: 'Barnabé', p: { c: '#c06a3c', b: '#f0dca8', k: 1, h: 1, d: true, u: '#3f7a9a' }, resumo: 'Homem bom da ilha de Chipre. O nome dele era José, mas os apóstolos o chamavam de filho da consolação.',
+    fatos: ['Vendeu um campo para ajudar quem precisava', 'Apresentou Saulo aos apóstolos quando todos tinham medo dele', 'Deu uma segunda chance a João Marcos'], refs: 'Atos 4:36-37 · Atos 9:26-28 · Atos 11:22-26 · Atos 15:36-39',
+    ensino: 'Uma palavra de ânimo pode mudar o dia de alguém.' },
+  { id: 'timoteo', nome: 'Timóteo', p: { c: '#3f8f8a', b: '#f0dca8', k: 1, h: 0 }, resumo: 'Jovem de Listra que aprendeu as Escrituras desde pequeno e viajou com Paulo.',
+    fatos: ['Aprendeu a confiar em Deus com a avó Loide e a mãe Eunice', 'Era bem falado pelos irmãos de Listra e de Icônio', 'Recebeu duas cartas de Paulo, que estão na Bíblia'], refs: 'Atos 16:1-3 · 1 Timóteo 4:12 · 2 Timóteo 1:5',
+    ensino: 'Mesmo jovem, você pode ser um bom exemplo.' },
+  { id: 'aquila-priscila', nome: 'Áquila e Priscila', p: { c: '#5f8a5a', b: '#e0c48a', k: 1, h: 0, d: true }, p2: { c: '#b0527a', b: '#f0dca8', m: 1, v: '#f3e6c8', k: 1, h: 0, f: true }, resumo: 'Casal que fazia tendas e trabalhou com Paulo em Corinto.',
+    fatos: ['Ensinaram Apolo com carinho, em particular', 'A igreja se reunia na casa deles', 'Arriscaram a própria vida por Paulo'], refs: 'Atos 18:1-3 · Atos 18:24-28 · Romanos 16:3-5',
+    ensino: 'Quem ensina com carinho ajuda o outro a crescer.' }
 ];
 
 var MeuProgresso = (function () {
