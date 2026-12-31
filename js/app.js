@@ -1354,6 +1354,7 @@
     return { ir };
   })();
   window.BD_IR = NAV.ir;
+  window.BD_PAUSAR_LOUVOR = () => PLAYERS.forEach((o) => o.pausar());
 
   /* menus que abrem (ex.: baixar o capítulo): sempre dentro da tela */
   document.addEventListener('toggle', (e) => {

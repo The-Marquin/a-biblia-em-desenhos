@@ -54,12 +54,29 @@
       '</ol>' +
       '<div class="btns"><button class="btn sol mini" type="button" id="dev-ouvir">' + esc(T('Ouvir o devocional')) + '</button>' +
       '<button class="btn whats mini" type="button" id="dev-whats">' + (window.BD_CONTATO ? BD_CONTATO.ICO_WHATS : '') + esc(T('Mandar no WhatsApp')) + '</button>' +
+      '<button class="btn mini" type="button" id="dev-video">🎬 ' + esc(T('Criar vídeo')) + '</button>' +
       '<button class="btn clara mini" type="button" id="dev-outro">' + esc(T('Sortear outro')) + '</button></div>' +
       '</article>';
     dv.dataset.verso = R(ref);
     dv.dataset.i = i;
     dv.dataset.cap = R(cap);
     dv.dataset.sobre = sobre;
+    dv.dataset.refPt = ref;
+  }
+  /* o criador de vídeo só é carregado quando a pessoa pede */
+  function carregar(src) {
+    return new Promise(function (ok, no) {
+      if (document.querySelector('script[src^="' + src + '"]')) return ok();
+      var s = document.createElement('script'); s.src = src + '?v=' + (window.I18N ? I18N.versao : ''); s.onload = function () { ok(); }; s.onerror = function () { s.remove(); no(); }; document.body.appendChild(s);
+    });
+  }
+  function video(bt) {
+    var d = DEVOCIONAL[+dv.dataset.i], v = window.BD_VERSO ? BD_VERSO(dv.dataset.verso) : '';
+    if (!v) { bt.setAttribute('aria-busy', 'true'); bt.disabled = true; var n = 0, e = setInterval(function () { v = window.BD_VERSO ? BD_VERSO(dv.dataset.verso) : ''; if (v || ++n > 60) { clearInterval(e); bt.disabled = false; bt.removeAttribute('aria-busy'); if (v) video(bt); } }, 200); return; }
+    bt.disabled = true;
+    carregar('js/devocional-midia.js').then(function () { return carregar('js/devocional-video.js'); }).then(function () {
+      VideoDevocional.abrir({ i: +dv.dataset.i, ref: dv.dataset.refPt, refTela: dv.dataset.verso, verso: v, titulo: T(d[0]), sobre: dv.dataset.sobre ? T(dv.dataset.sobre) : '', pense: T(d[3]), ore: T(d[4]) });
+    }).catch(function () { alert(T('Não deu para abrir o criador de vídeo. Confira a internet e tente de novo.')); }).then(function () { bt.disabled = false; });
   }
   function textoDevocional() {
     var d = DEVOCIONAL[+dv.dataset.i];
@@ -75,6 +92,7 @@
     });
     dv.addEventListener('click', function (e) {
       if (e.target.closest('#dev-outro')) { extra++; Interacao.parar(); devocional(); return; }
+      var bv = e.target.closest('#dev-video'); if (bv) { video(bv); return; }
       if (e.target.closest('#dev-ouvir')) {
         if (Interacao.falando()) { Interacao.parar(); return; }
         Interacao.narrar(textoDevocional());

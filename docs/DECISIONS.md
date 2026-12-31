@@ -2,6 +2,9 @@
 
 Registro de decisões, com o motivo. Decisão nova entra no topo.
 
+## D-011 · Vídeo do devocional gravado no navegador, narração em arquivos prontos (dez/2026, v134)
+O navegador não deixa gravar a voz do `speechSynthesis`, então as falas são geradas antes (Piper, voz Faber, CC0) e guardadas no site. O vídeo é gravado em tempo real com `MediaRecorder`, sem biblioteca. Libras por tradução automática foi recusada por mudar o sentido de versículos; além disso, o avatar do VLibras roda em outro domínio e o navegador não deixa copiar a imagem dele. Se houver sinais revisados, eles entram como clipes prontos.
+
 ## D-010 · Jogos atuais carregados sob demanda, sem separar os arquivos (dez/2026, v56)
 A Fase 1 previa separar cada jogo atual em `js/jogos/<id>.js` com `Jogos.registrar`. Em vez disso, o catálogo diz quais arquivos cada atividade usa (`arquivos`), e a vitrine os carrega só quando a atividade é aberta; os jogos atuais continuam ouvindo o evento `abaAtividade`. Resultado: a página abre com ~115 KB de JS (antes, ~430 KB) sem reescrever jogos que funcionam. Cada jogo antigo é separado quando for mexido; os jogos novos já nascem com `Jogos.registrar`. O `painel.js` (diálogos e provas tirados da Aventura) também fica para a Fase 2, quando um jogo novo precisar dele.
 

@@ -4,10 +4,14 @@ Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de t
 
 ## Estado atual (31/12/2026)
 
-- **Versão no ar:** 133. Saiu a Parte 1 da **Fase 19** ("Deus cuida de cada um", aprovada em 31/12/2026, 4 partes no ROADMAP): Pentecostes, Pedro e o anjo, A cruz e a ressurreição, Jesus acalma a tempestade, Filipe e A mulher samaritana redesenhados. Só mudaram os desenhos.
+- **Versão atual:** 134. Vídeo do devocional (pedido do dono em 31/12/2026).
+  - `js/devocional-video.js` (carregado só no clique) monta o roteiro de 60 s, desenha no canvas e grava com `MediaRecorder`; a trilha é calculada antes, com `OfflineAudioContext`. O `carregar` está em `js/extras.js`.
+  - Narração: `midia/devocional/voz/*.mp3` (255 falas, 8 MB, baixadas só as do dia), geradas por `ferramentas/devocional/gerar_voz.py`. `js/devocional-midia.js` guarda a duração e a conta de cada texto: se o texto mudar, a fala antiga não toca.
+  - Libras: o vídeo já tem o lugar da janela de sinais, desligado enquanto `DEVOCIONAL_MIDIA.L` estiver vazio. O VLibras foi testado em 142 textos e errou o sentido de muitos (ex.: "obrigado" como "obrigar", "paciente" como "doente"). Só ligar com revisão de quem usa Libras.
+- Na v133: Saiu a Parte 1 da **Fase 19** ("Deus cuida de cada um", aprovada em 31/12/2026, 4 partes no ROADMAP): Pentecostes, Pedro e o anjo, A cruz e a ressurreição, Jesus acalma a tempestade, Filipe e A mulher samaritana redesenhados. Só mudaram os desenhos.
   - Peças novas em `js/nucleo/reinos.js`: `jerusalem(ceu, noite)` (rua com o templo no alto), `temploAlto`, `sala(noite, luz)` (a sala de cima), `anjo`, `pedro` e `tumulo` (px = quanto a pedra rolou). Os seis jogos pedem `epoca.js` e `reinos.js`.
   - Recortes das capas desta parte usam o prefixo `c19`; `c9` é da Fase 18. Na próxima leva, usar outro prefixo.
-  - Próximo: Parte 2, v134 (Jetro, Balaão e a jumenta, as filhas de Zelofeade).
+  - Próximo: Parte 2, v135 (Jetro, Balaão e a jumenta, as filhas de Zelofeade).
 - Na v132: Saiu a Parte 4 e **a Fase 18 terminou**. A próxima fase é decisão do dono.
   - Jornada: 83 capítulos. Álbum: 79 personagens (`ALBUM_AT = 40`). Passaporte: 44 lugares (Refidim, Antioquia, Listra e Éfeso são novos; os seis jogos da fase já carimbam). Trilhas: 18. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - No mapa, Refidim usa `m` (posição do desenho) para não ficar em cima do monte Sinai, como Babel.

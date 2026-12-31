@@ -1218,6 +1218,24 @@ dialog.contato::backdrop { background: rgba(20, 30, 40, .55) }
 .dev-oracao { font-style: italic }
 .dev-cartao .btns { margin: 0 }
 
+/* ---------- vídeo do devocional ---------- */
+dialog.dv-video { width: min(520px, calc(100% - 24px)); max-height: calc(100% - 24px); border: 3px solid var(--line); border-radius: var(--r); padding: 0; background: var(--card); color: var(--ink); box-shadow: 0 10px 0 var(--sombra); scrollbar-width: thin; scrollbar-color: var(--gold) transparent }
+dialog.dv-video::backdrop { background: rgba(15, 27, 38, .6) }
+.dvv-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 0 }
+.dvv-topo h3 { margin: 0; min-width: 0; font-size: clamp(21px, 5vw, 26px) }
+.dvv-topo .fechar { position: static; flex: none; width: 44px; height: 44px; border: 3px solid var(--line); border-radius: 50%; background: var(--gold); color: #22303c; font: 800 24px/1 "Baloo 2", sans-serif; cursor: pointer }
+.dvv-corpo { display: grid; gap: 12px; padding: 12px 18px 20px }
+.dvv-corpo p { margin: 0; overflow-wrap: break-word }
+.dvv-op { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; border: 3px solid var(--line); border-radius: 16px; background: var(--bg); cursor: pointer }
+.dvv-op input { width: 24px; height: 24px; margin: 0; accent-color: #1d7a3c }
+.dvv-op span { display: grid }
+.dvv-op small { color: var(--soft); font-size: 14px }
+.dvv-meio { justify-items: center; text-align: center }
+.dvv-meio canvas, .dvv-meio video { width: auto; height: min(56vh, 520px); max-width: 100%; aspect-ratio: 9 / 16; border: 3px solid var(--line); border-radius: 18px; background: #22303c }
+.dvv-meio progress { width: 100%; height: 16px; accent-color: #1d7a3c }
+.dvv-meio .btns { justify-content: center; margin: 0 }
+.dvv-erro { padding: 10px 14px; border-radius: 12px; background: #ffe1da; color: #7a1d10; font-weight: 700 }
+
 /* ---------- filmes e séries ---------- */
 .filmes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 16px 0 }
 .filme { display: flex; gap: 14px; background: var(--card); border: 3px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: 0 6px 0 var(--sombra); border-top: 10px solid var(--c); transition: box-shadow .3s }

@@ -2,6 +2,16 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 134 — 31/12/2026
+
+Vídeo do devocional: o botão **Criar vídeo** no Devocional de hoje faz um vídeo animado de 1 minuto, em pé, para baixar ou compartilhar.
+
+- Mostra o tema com o desenho da história, o versículo, a explicação, a pergunta e a oração, com o céu da hora e a criança lendo a Bíblia. O texto aparece palavra por palavra.
+- **Narração** em português (voz de computador livre) e **música suave** composta para o site. As duas podem ser desligadas.
+- Em inglês, espanhol e francês, o vídeo sai com texto e música.
+- O vídeo é feito no aparelho da pessoa: nada é enviado para fora. Sai em MP4 no Chrome, Edge e Safari atualizados.
+- **Libras** ainda não entrou: a tradução automática testada (VLibras) mudava o sentido de vários versículos.
+
 ## 133 — 31/12/2026
 
 Fase 19, parte 1: seis aventuras antigas redesenhadas com roupas, casas e objetos da época. Os textos e o progresso guardado continuam iguais.

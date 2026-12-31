@@ -23,7 +23,7 @@ const limpa = (t) => t.replace(/\[([^\]]*)\]/g, '$1').replace(/\s+/g, ' ').trim(
    Na dúvida (texto achado numa página, num arquivo inicial ou em lugar nenhum), fica no <l>.js. */
 const plano = (s) => s.replace(/\\(['"])/g, '$1').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const paginas = fs.readdirSync('.').filter((f) => /\.html$/.test(f)).map((f) => fs.readFileSync(f, 'utf8'));
-const iniciais = new Set(['js/nucleo/conquistas.js', 'js/nucleo/capas.js', 'js/nucleo/explorador.js', 'js/atividades-dados.js', 'js/historia-criancas.js']);
+const iniciais = new Set(['js/nucleo/conquistas.js', 'js/nucleo/capas.js', 'js/nucleo/explorador.js', 'js/atividades-dados.js', 'js/historia-criancas.js', 'js/devocional-video.js']);
 paginas.forEach((h) => (h.match(/src="js\/[^"?]+/g) || []).forEach((x) => iniciais.add(x.slice(5))));
 const listar = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'i18n' ? [] : listar(d + '/' + e.name)) : /\.js$/.test(e.name) && !/^biblia/.test(e.name) ? [d + '/' + e.name] : []);
 const cedo = paginas.concat([...iniciais].map((f) => fs.readFileSync(f, 'utf8'))).map(plano).join('\n');
