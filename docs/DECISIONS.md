@@ -2,6 +2,9 @@
 
 Registro de decisões, com o motivo. Decisão nova entra no topo.
 
+## D-012 · VLibras no site, exceção à regra de não usar serviço externo (dez/2026, v135)
+O dono pediu Libras no site. O VLibras é livre (LGPL), gratuito e do governo federal, e não há como fazer o mesmo sem serviço externo. Condições: só carrega depois do toque da pessoa, com aviso de que é automático e de que o texto tocado sai do site; só em português.
+
 ## D-011 · Vídeo do devocional gravado no navegador, narração em arquivos prontos (dez/2026, v134)
 O navegador não deixa gravar a voz do `speechSynthesis`, então as falas são geradas antes (Piper, voz Faber, CC0) e guardadas no site. O vídeo é gravado em tempo real com `MediaRecorder`, sem biblioteca. Libras por tradução automática foi recusada por mudar o sentido de versículos; além disso, o avatar do VLibras roda em outro domínio e o navegador não deixa copiar a imagem dele. Se houver sinais revisados, eles entram como clipes prontos.
 

@@ -124,7 +124,7 @@ var VideoDevocional = (function () {
     var ritmo = 1;
     if (op.libras) {
       var fixo = 0, sinais = 0; P.forEach(function (p) { if (p.sinal) { sinais += p.sinal; fixo += 1; } else fixo += p.base; });
-      ritmo = limite(sinais / Math.max(1, TOTAL - fixo), 1, 1.3);
+      ritmo = limite(sinais / Math.max(1, TOTAL - fixo), 1, 1.5);
     }
     P.forEach(function (p) { p.dur = Math.max(p.base, p.fala ? p.fala + p.atraso + .7 : (op.voz && p.tipo !== 'titulo' && p.tipo !== 'fim' ? p.leitura : p.base || p.leitura), p.sinal ? p.sinal / ritmo + 1 : 0); });
     var soma = P.reduce(function (a, p) { return a + p.dur; }, 0), peso = P.reduce(function (a, p) { return a + p.peso; }, 0), sobra = TOTAL - soma;
@@ -214,7 +214,7 @@ var VideoDevocional = (function () {
       var v = p.video && u >= .5 && p.video.readyState >= 2 ? p.video : null; if (v) E.ultimo = v; var mostra = v || E.ultimo || E.primeiro;
       if (mostra) try { g.drawImage(mostra, lx, ly, lw, lh); } catch (e) { /* quadro ainda não chegou */ }
       g.restore(); g.strokeStyle = L; g.lineWidth = 6; caixa(g, lx, ly, lw, lh, 26); g.stroke();
-      g.font = '700 19px ' + TEXTO; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText('Libras: tradução automática (VLibras)', lx + lw / 2, ly + lh + 30, lw + 10); g.fillStyle = '#fff'; g.fillText('Libras: tradução automática (VLibras)', lx + lw / 2, ly + lh + 30, lw + 10);
+      g.font = '700 19px ' + TEXTO; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText('Libras: personagem do VLibras', lx + lw / 2, ly + lh + 30, lw + 10); g.fillStyle = '#fff'; g.fillText('Libras: personagem do VLibras', lx + lw / 2, ly + lh + 30, lw + 10);
     }
     g.save(); g.globalAlpha = k === P.length - 1 ? 1 : sai;
     if (p.tipo === 'titulo') {
@@ -301,10 +301,11 @@ var VideoDevocional = (function () {
   function topo() { return '<div class="dvv-topo"><h3 id="dvv-t">' + esc(T('Vídeo do devocional')) + '</h3><button class="fechar" type="button" data-fechar aria-label="' + esc(T('Fechar')) + '">×</button></div>'; }
   function escolha(d) {
     limpar(); var pode = !!tipoDeVideo() && !!(window.AudioContext || window.webkitAudioContext);
-    var temLibras = !!window.DEVOCIONAL_MIDIA && Object.keys(DEVOCIONAL_MIDIA.L).length > 0;
+    /* só com os três sinais do dia já revisados: versículo, pergunta e oração */
+    var temLibras = !!window.DEVOCIONAL_MIDIA && ['v-' + slug(d.ref), 'p-' + d.i, 'o-' + d.i].every(function (k) { return DEVOCIONAL_MIDIA.L[k]; });
     var op = function (id, tx, sub, on) { return '<label class="dvv-op"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><span><b>' + esc(T(tx)) + '</b>' + (sub ? '<small>' + esc(T(sub)) + '</small>' : '') + '</span></label>'; };
     dlg.innerHTML = topo() + '<div class="dvv-corpo">' + (pode ? '<p>' + esc(T('Um vídeo animado de cerca de 1 minuto, em pé, bom para mandar no WhatsApp ou postar. Ele é feito aqui no seu aparelho.')) + '</p>' +
-      (PT ? op('dvv-voz', 'Narração', 'Voz de computador, em português.', true) + (temLibras ? op('dvv-lib', 'Libras', 'Tradução automática do VLibras, do governo federal: pode ter erros.', false) : '') : '') + op('dvv-mus', 'Música suave', '', true) +
+      (PT ? op('dvv-voz', 'Narração', 'Voz de computador, em português.', true) + (temLibras ? op('dvv-lib', 'Libras', 'Com o personagem do VLibras, do governo federal.', false) : '') : '') + op('dvv-mus', 'Música suave', '', true) +
       '<button class="btn" type="button" id="dvv-criar">' + esc(T('Criar o vídeo')) + '</button><p class="pequeno">' + esc(T('Leva cerca de 1 minuto. Deixe esta página aberta até terminar.')) + '</p>'
       : '<p>' + esc(T('Este navegador não consegue gravar vídeo. Tente pelo Chrome, Edge ou Safari atualizados.')) + '</p>') + '</div>';
     if (pode) dlg.querySelector('#dvv-criar').onclick = function () {

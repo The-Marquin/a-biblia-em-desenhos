@@ -133,7 +133,7 @@
     var fav = P.eFavorito(j.id);
     sec.querySelector('.in').insertAdjacentHTML('afterbegin', '<div class="vt-barra-jogo"><a class="btn clara" href="#">← ' + esc(T('Todas as atividades')) + '</a>' +
       '<button class="chip" type="button" data-fav="' + j.id + '" aria-pressed="' + fav + '">' + (fav ? '★' : '☆') + ' ' + esc(T('Favorita')) + '</button>' +
-      '<button class="chip" type="button" data-apresentar>📺 ' + esc(T('Modo apresentação')) + '</button></div>' +
+      '<button class="chip" type="button" data-apresentar>📺 ' + esc(T('Modo apresentação')) + '</button>' + (document.getElementById('libras-abrir') ? '<button class="chip" type="button" data-libras>👐 ' + esc(T('Libras')) + '</button>' : '') + '</div>' +
       (j.carregar.every(function (f) { return prontos[f]; }) ? '' : '<p class="vt-carregando" role="status">' + esc(T('Carregando...')) + '</p>'));
   }
   /* os jogos novos (js/jogos/<id>.js) não têm seção no HTML: ela é criada aqui */

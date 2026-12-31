@@ -2,6 +2,17 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 135 — 31/12/2026
+
+Libras no site: botão **Libras** no lado direito das páginas (em português), que abre o VLibras, do governo federal.
+
+- A pessoa toca num texto e o personagem mostra os sinais. Links e botões continuam funcionando pelo **Acessar** ou **Interagir** do VLibras.
+- Nada do VLibras é baixado antes de a pessoa escolher. Uma janela explica que a tradução é automática, pode ter erros e que o texto tocado é enviado ao serviço do governo.
+- Quem deixa o VLibras aberto continua com ele ao mudar de página. Créditos e privacidade atualizados.
+- Dentro dos jogos, o botão fica ao lado de Favorita e Modo apresentação, para não cobrir cartas e respostas.
+- Vídeo do devocional: 142 sinais escolhidos um a um e gravados, esperando a revisão de quem usa Libras. Só depois a opção Libras aparece no vídeo.
+- Corrigido: no Quiz, a barra com **← Todas as atividades** sumia na primeira vez que ele abria.
+
 ## 134 — 31/12/2026
 
 Vídeo do devocional: o botão **Criar vídeo** no Devocional de hoje faz um vídeo animado de 1 minuto, em pé, para baixar ou compartilhar.

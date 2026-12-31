@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revisão dos sinais em Libras · A Bíblia em Desenhos</title>
+<link rel="icon" href="../../favicon/favicon.svg">
+<style>
+:root { --azul: #1f78b8; --ouro: #ffc83a; --linha: #22303c; --papel: #fffaf0 }
+* { box-sizing: border-box }
+body { margin: 0; font: 400 17px/1.55 Nunito, system-ui, sans-serif; color: var(--linha); background: #dcecf6 }
+.in { width: min(1080px, 100% - 32px); margin: 0 auto }
+header { background: var(--azul); color: #fff; padding: 22px 0 }
+h1 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 34px); line-height: 1.2 }
+header p { margin: 0; max-width: 62ch }
+.barra { position: sticky; top: 0; z-index: 5; background: #22303c; color: #fff; padding: 10px 0 }
+.barra .in { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center }
+.barra b { margin-right: auto }
+button, select { font: 700 16px/1.2 inherit; font-family: inherit; border: 2px solid var(--linha); border-radius: 999px; padding: 10px 16px; min-height: 44px; background: #fff; color: var(--linha); cursor: pointer }
+button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px }
+.ouro { background: var(--ouro) }
+#lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 18px; padding: 22px 0 40px }
+.item { background: var(--papel); border: 3px solid var(--linha); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.item h2 { margin: 0; font-size: 19px; line-height: 1.25 }
+.item small { font-weight: 700; color: #1a5f92 }
+.item video { width: 100%; aspect-ratio: 288 / 272; background: #f7f7f7; border: 2px solid var(--linha); border-radius: 12px; display: block }
+.item p { margin: 0; overflow-wrap: anywhere }
+.glosa { font-weight: 700; font-size: 15px; background: #e9f3fa; border-radius: 10px; padding: 8px 10px }
+.op { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto }
+.op button { flex: 1 1 120px }
+.op [aria-pressed="true"].sim { background: #1f7a3f; color: #fff }
+.op [aria-pressed="true"].nao { background: #c23a25; color: #fff }
+textarea { width: 100%; min-height: 84px; font: inherit; border: 2px solid var(--linha); border-radius: 12px; padding: 10px; background: #fff; color: inherit }
+#aviso { font-weight: 700; margin: 0 }
+[hidden] { display: none !important }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Revisão dos sinais em Libras</h1>
+  <p>Estes sinais vão para o vídeo do devocional. Veja cada vídeo e marque: está certo ou precisa mudar. Pode parar e continuar depois: as respostas ficam neste aparelho. No fim, toque em Mandar respostas.</p>
+</div></header>
+<div class="barra"><div class="in">
+  <b id="conta" aria-live="polite">Carregando...</b>
+  <select id="filtro" aria-label="Mostrar"><option value="">Todos</option><option value="v">Versículos</option><option value="p">Perguntas</option><option value="o">Orações</option><option value="falta">Falta ver</option><option value="nao">Precisa mudar</option></select>
+  <button type="button" class="ouro" id="mandar">Mandar respostas</button>
+  <button type="button" id="copiar">Copiar</button>
+  <p id="aviso" role="status"></p>
+</div></div>
+<main class="in" id="lista"></main>
+<script>
+(function () {
+  'use strict';
+  var CHAVE = 'bd_revisao_libras', R = {}, D = {}, lista = document.getElementById('lista'), filtro = document.getElementById('filtro');
+  try { R = JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { R = {}; }
+  var TIPO = { v: 'Versículo', p: 'Pergunta', o: 'Oração' };
+  function guarda() { try { localStorage.setItem(CHAVE, JSON.stringify(R)); } catch (e) { /* sem memória no navegador */ } conta(); }
+  function conta() { var k = Object.keys(D), f = k.filter(function (x) { return R[x] && R[x].r; }).length; document.getElementById('conta').textContent = f + ' de ' + k.length + ' vistos'; }
+  function limpa(g) { return g.replace(/&[^\s]+/g, '').replace(/\s*\[PONTO\]/g, '.').replace(/\s*\[INTERROGAÇÃO\]/g, '?').replace(/\s*\[EXCLAMAÇÃO\]/g, '!').replace(/_/g, ' '); }
+  function ver(k) { var f = filtro.value, r = (R[k] || {}).r; return !f || (f === 'falta' ? !r : f === 'nao' ? r === 'nao' : k[0] === f); }
+  var olho = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.preload = 'metadata'; olho.unobserve(e.target); } }); }, { rootMargin: '300px' }) : null;
+  function monta() {
+    lista.textContent = '';
+    Object.keys(D).filter(ver).forEach(function (k) {
+      var d = D[k], r = R[k] || {}, a = document.createElement('article'); a.className = 'item';
+      a.innerHTML = '<small></small><h2></h2><video controls muted playsinline preload="none"></video><p class="glosa"></p><p class="tx"></p><div class="op"><button type="button" class="sim">✅ Está certo</button><button type="button" class="nao">✏️ Precisa mudar</button></div><textarea aria-label="O que precisa mudar?" placeholder="O que precisa mudar?"></textarea>';
+      a.querySelector('small').textContent = TIPO[k[0]]; a.querySelector('h2').textContent = d.nome; a.querySelector('.glosa').textContent = limpa(d.glosa); a.querySelector('.tx').textContent = d.texto;
+      var v = a.querySelector('video'), t = a.querySelector('textarea'), s = a.querySelector('.sim'), n = a.querySelector('.nao');
+      v.src = '../../midia/devocional/libras/' + k + '.mp4'; v.setAttribute('aria-label', 'Sinais: ' + d.nome); if (olho) olho.observe(v); t.value = r.t || '';
+      function pinta() { var x = (R[k] || {}).r; s.setAttribute('aria-pressed', x === 'sim'); n.setAttribute('aria-pressed', x === 'nao'); t.hidden = x !== 'nao'; }
+      s.onclick = function () { R[k] = { r: 'sim', t: t.value }; pinta(); guarda(); };
+      n.onclick = function () { R[k] = { r: 'nao', t: t.value }; pinta(); guarda(); t.focus(); };
+      t.oninput = function () { R[k] = { r: 'nao', t: t.value }; guarda(); };
+      pinta(); lista.appendChild(a);
+    });
+    if (!lista.children.length) lista.innerHTML = '<p>Nada para mostrar aqui.</p>';
+  }
+  function resposta() {
+    var sim = [], nao = []; Object.keys(D).forEach(function (k) { var r = R[k]; if (!r || !r.r) return; if (r.r === 'sim') sim.push(k); else nao.push(k + ' (' + D[k].nome + '): ' + (r.t || 'precisa mudar').trim()); });
+    return 'Revisão dos sinais em Libras\n\nCertos (' + sim.length + '): ' + (sim.join(', ') || 'nenhum') + '\n\nPrecisam mudar (' + nao.length + '):\n' + (nao.join('\n') || 'nenhum');
+  }
+  function aviso(t) { document.getElementById('aviso').textContent = t; setTimeout(function () { document.getElementById('aviso').textContent = ''; }, 5000); }
+  function copiar() { return navigator.clipboard.writeText(resposta()).then(function () { aviso('Copiado.'); }, function () { aviso('Não deu para copiar.'); }); }
+  document.getElementById('copiar').onclick = copiar;
+  document.getElementById('mandar').onclick = function () { if (navigator.share) navigator.share({ text: resposta() }).catch(function () { /* a pessoa desistiu */ }); else copiar(); };
+  filtro.onchange = monta;
+  fetch('glosas.json').then(function (r) { return r.json(); }).then(function (j) { D = j; conta(); monta(); }, function () { document.getElementById('conta').textContent = 'Não carregou. Confira a internet.'; });
+})();
+</script>
+</body>
+</html>
