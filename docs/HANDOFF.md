@@ -2,9 +2,13 @@
 
 Onde o trabalho parou e o que vem a seguir. Atualize ao fim de cada sessão de trabalho.
 
-## Estado atual (26/12/2026)
+## Estado atual (31/12/2026)
 
-- **Versão no ar:** 132. Saiu a Parte 4 e **a Fase 18 terminou**. A próxima fase é decisão do dono.
+- **Versão no ar:** 133. Saiu a Parte 1 da **Fase 19** ("Deus cuida de cada um", aprovada em 31/12/2026, 4 partes no ROADMAP): Pentecostes, Pedro e o anjo, A cruz e a ressurreição, Jesus acalma a tempestade, Filipe e A mulher samaritana redesenhados. Só mudaram os desenhos.
+  - Peças novas em `js/nucleo/reinos.js`: `jerusalem(ceu, noite)` (rua com o templo no alto), `temploAlto`, `sala(noite, luz)` (a sala de cima), `anjo`, `pedro` e `tumulo` (px = quanto a pedra rolou). Os seis jogos pedem `epoca.js` e `reinos.js`.
+  - Recortes das capas desta parte usam o prefixo `c19`; `c9` é da Fase 18. Na próxima leva, usar outro prefixo.
+  - Próximo: Parte 2, v134 (Jetro, Balaão e a jumenta, as filhas de Zelofeade).
+- Na v132: Saiu a Parte 4 e **a Fase 18 terminou**. A próxima fase é decisão do dono.
   - Jornada: 83 capítulos. Álbum: 79 personagens (`ALBUM_AT = 40`). Passaporte: 44 lugares (Refidim, Antioquia, Listra e Éfeso são novos; os seis jogos da fase já carimbam). Trilhas: 18. Ao mudar esses números, acertar também `js/nucleo/conquistas.js`.
   - No mapa, Refidim usa `m` (posição do desenho) para não ficar em cima do monte Sinai, como Babel.
   - O último passo da Trilha da união é a `mimica`, que conclui pelo pódio do `sorteio.js`.

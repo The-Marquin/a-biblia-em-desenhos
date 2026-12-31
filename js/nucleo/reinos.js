@@ -1,4 +1,4 @@
-/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16), de Isaque, Jó, Débora, Davi e Naamã (Fase 17), e do tempo de Jesus (Fases 16 e 18).
+/* Desenhos de época das aventuras de Abraão, Jericó, Rute, Daniel, Ester e Neemias (Fase 15) e de Jacó, Gideão, Sansão, Samuel, Salomão e Elias (Fase 16), de Isaque, Jó, Débora, Davi e Naamã (Fase 17), e do tempo de Jesus (Fases 16, 18 e 19).
    Quadro de 320 × 200; x, y = pés ou base. Precisa do js/nucleo/epoca.js. O que cada peça segue:
    Canaã: muralha de tijolo de barro sobre uma base de pedra, em cima de um monte; altares de pedra bruta (Êxodo 20:25).
    Babilônia: a porta azul de tijolos esmaltados com touros e leões, o zigurate em degraus, o rei de chapéu alto em ponta.
@@ -289,8 +289,41 @@ var REINOS = (function () {
   function janela(x, y, w, h, fundo, dentro) {
     return '<path d="M' + x + ' ' + (y + h) + ' V' + (y + w / 2) + ' a' + (w / 2) + ' ' + (w / 2) + ' 0 0 1 ' + w + ' 0 V' + (y + h) + 'Z" fill="' + (fundo || '#a9dcf2') + '" ' + K + '/>' + (dentro || '') + '<path d="M' + (x + w) + ' ' + (y + w * .42) + ' l' + (w * .42) + ' -5 v' + (h - w * .42 + 9) + ' l' + (-w * .42) + ' -4Z" fill="#8a5a32" ' + F + '/><path d="M' + (x + w * 1.21) + ' ' + (y + w * .42 - 1) + ' v' + (h - w * .42 + 1) + '" stroke="#5e3b1d" stroke-width="1.400"/><path d="M' + (x - 5) + ' ' + (y + h) + ' h' + (w + 10) + ' v5 h' + (-w - 10) + 'Z" fill="#c9a66a" ' + F + '/>'; }
 
+  /* ---------- Jerusalém no tempo de Jesus e dos apóstolos (Fase 19) ---------- */
+  /* o templo no alto, visto da cidade */
+  function temploAlto(x, y, s) {
+    return g(x, y, s, '<path d="M-58 0 V-20 H58 V0Z" fill="#ead9ae" ' + K + '/><path d="M-48 -2 V-14 M-36 -2 V-14 M-24 -2 V-14 M24 -2 V-14 M36 -2 V-14 M48 -2 V-14" stroke="#c4ab78" stroke-width="3"/><path d="M-21 -14 V-52 H21 V-14Z" fill="#fdf7e6" ' + K + '/><path d="M8 -51 H20 V-15 H8Z" opacity=".07"/><path d="M-24 -52 V-58 H24 V-52Z" fill="#e8b23a" ' + F + '/><path d="M-7 -14 V-40 H7 V-14Z" fill="#b5793a" ' + F + '/><path d="M-15 -14 V-48 M15 -14 V-48" stroke="#e0cfa4" stroke-width="4"/>');
+  }
+  /* rua de Jerusalém: o templo ao fundo, casas de pedra com terraço e o chão de lajes. noite escurece tudo menos as pessoas */
+  function jerusalem(ceu, noite) {
+    var luzes = noite ? '<rect width="320" height="200" fill="#0c1430" opacity=".5"/>' + [[37.5, 111], [95.2, 123], [248.6, 120], [311, 109.5]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="#ffcf6a" opacity=".25"/><rect x="' + (p[0] - 3.5) + '" y="' + (p[1] - 5) + '" width="7" height="10" rx="3" fill="#ffd98a" ' + F + '/>'; }).join('') : '';
+    return D.ceu(ceu || 'day') + '<path d="M0 112 Q70 88 160 92 T320 104 V150 H0Z" fill="#cfc08c" ' + K + '/>' + temploAlto(166, 104, .92) + oliveira(92, 112, .42) + oliveira(236, 110, .44) + muro(0, 136, 320, 24, '#e2cfa0', true) +
+      E.casa(-10, 152, 64, 66, '#ead5a6', '#a8584a') + E.casa(56, 150, 52, 46, '#dcc08c') + E.casa(212, 150, 48, 50, '#e6cd9c', '#5a7a8a') + E.casa(262, 152, 66, 68, '#efe0bc') +
+      '<path d="M0 150 Q160 144 320 150 V200 H0Z" fill="#d9c79c"/><path d="M0 150 Q160 144 320 150" fill="none" ' + K + ' stroke-width="1.800"/><path d="M0 164 Q160 158 320 164 M0 181 Q160 176 320 181 M46 150 L30 164 M108 148 L100 161 M168 147 V160 M228 148 L236 161 M284 149 L298 164 M70 162 L58 179 M136 160 L130 177 M200 160 L206 177 M262 162 L274 179 M24 181 L12 200 M98 178 L88 200 M168 177 V200 M238 178 L248 200 M304 180 L318 200" stroke="#b9a577" stroke-width="1.500" fill="none"/>' + luzes;
+  }
+  /* a sala de cima: paredes de pedra rebocada, vigas de madeira, janelas estreitas e chão com esteiras */
+  function sala(noite, luz) {
+    var f = noite ? '#2c3562' : '#a9dcf2', est = noite ? '<circle cx="52" cy="62" r="1.400" fill="#fff"/><circle cx="60" cy="72" r="1.100" fill="#fff"/>' : '';
+    var est2 = noite ? '<circle cx="262" cy="66" r="1.400" fill="#fff"/><circle cx="270" cy="56" r="1.100" fill="#fff"/>' : '';
+    return '<rect width="320" height="200" fill="' + (luz ? '#f3dfae' : noite ? '#c4a274' : '#e6d1a2') + '"/><path d="M0 46 H320 M0 74 H320 M0 102 H320 M0 128 H320 M30 26 V46 M104 26 V46 M190 26 V46 M286 26 V46 M84 46 V74 M150 46 V74 M226 46 V74 M20 74 V102 M118 74 V102 M202 74 V102 M300 74 V102 M76 102 V128 M160 102 V128 M240 102 V128" stroke="' + (noite ? '#a98a5c' : '#cdb581') + '" stroke-width="1.500"/>' +
+      janela(42, 44, 26, 42, f, est) + janela(252, 44, 26, 42, f, est2) +
+      '<path d="M0 13 H320" stroke="' + L + '" stroke-width="15"/><path d="M0 13 H320" stroke="#7a5230" stroke-width="10.500"/>' + [20, 76, 132, 188, 244, 300].map(function (x) { return '<circle cx="' + x + '" cy="25" r="6" fill="#8a6640" ' + K + ' stroke-width="1.800"/>'; }).join('') +
+      '<rect y="146" width="320" height="54" fill="' + (noite ? '#8f6f48' : '#b58d5c') + '"/><path d="M0 146 H320" ' + K + '/><path d="M0 164 H320 M0 183 H320 M58 146 L46 164 M146 146 L142 164 M236 146 L244 164 M96 164 L86 183 M194 164 L198 183 M286 164 L300 183" stroke="' + (noite ? '#765835' : '#94703f') + '" stroke-width="1.500"/>';
+  }
+  /* anjo: veste branca com barra dourada e luz */
+  function anjo(s, a, f) { return veste(D.P(0, 0, { c: '#fffaf0', b: '#e8b23a', k: 0, h: 2, l: 1, w: 1, a: a || 'baixo', s: s || 1, f: f }), barra('#f3e0a4', '#c99a2e')); }
+  /* Pedro: túnica azul de barra escura, cabelo e barba grisalhos */
+  function pedro(s, a, f, o) { return veste(D.P(0, 0, Object.assign({ c: '#6c8fb3', b: '#a0703f', k: 1, h: 3, d: true, a: a || 'baixo', s: s || 1, f: f }, o || {})), barra('#3f5f86', '#efe0bc')); }
+  /* túmulo cavado na rocha (x = meio da porta, y = chão); px = quanto a pedra redonda já rolou: 0 fechado, 58 aberto */
+  function tumulo(x, y, px, luz) {
+    return g(x, y, 1, '<path d="M-98 0 C-106 -66 -64 -112 6 -114 C78 -114 122 -82 118 0Z" fill="#c4b595" ' + K + '/><path d="M-58 -70 Q-32 -94 -2 -96 M48 -90 Q78 -78 88 -52 M-76 -28 q8 -10 6 -22" stroke="#8f8064" stroke-width="2.400" fill="none" stroke-linecap="round"/><path d="M-90 -18 q22 -7 40 -2 M-84 -44 q18 -10 32 -6 M-58 -82 q12 -4 22 2 M46 -60 q22 -8 42 0 M54 -30 q26 -8 56 0 M28 -100 q12 0 20 8" stroke="#a89873" stroke-width="1.800" fill="none" stroke-linecap="round"/><path d="M-66 -78 q-4 -10 2 -13 q3 5 0 13 M78 -92 q-2 -11 5 -12 q2 6 -2 12 M-48 -90 q-1 -8 5 -9 q1 5 -3 9" fill="#7f9a5a" ' + F + '/><path d="M-34 0 V-44 Q-30 -72 0 -72 Q30 -72 34 -44 V0Z" fill="#b3a37f" ' + F + '/><path d="M-26 0 V-38 Q-24 -64 0 -64 Q24 -64 26 -38 V0Z" fill="#241c16" ' + K + '/>' +
+      (luz ? '<g class="an-pulsa"><path d="M-21 0 V-36 Q-18 -59 0 -59 Q18 -59 21 -36 V0Z" fill="#ffe9a8" opacity=".6"/></g>' : '') + (px >= 40 ? '<path d="M-20 -8 H20 V0 H-20Z" fill="#8f8064" ' + F + '/><path d="M-13 -9 q8 -5 15 -1 q7 -3 9 2Z" fill="#fbf7ea" ' + F + '/>' : '') +
+      '<path d="M-40 1 H104" stroke="#7d705a" stroke-width="5" stroke-linecap="round"/><g transform="translate(' + px + ' -29) rotate(' + (px * 2) + ')"><circle r="29" fill="#a89a80" ' + K + '/><path d="M-16 -12 q6 -7 14 -6 M9 12 q7 -2 9 -9 M-9 13 l7 5 M6 -16 l6 5" stroke="#6d6250" stroke-width="2.400" fill="none" stroke-linecap="round"/></g>');
+  }
+
   return { g: g, veste: veste, barra: barra, xale: xale, LISTRAS: LISTRAS, bebe: bebe, noTrono: noTrono, reiPersa: reiPersa, reiBabilonia: reiBabilonia, rainha: rainha, guarda: guarda, ceifeiro: ceifeiro,
     carvalho: carvalho, altar: altar, carneiro: carneiro, jumento: jumento, montado: montado, cevada: cevada, FEIXE: FEIXE, muro: muro, jerico: jerico, raabe: raabe, jericoCaida: jericoCaida, babilonia: babilonia, eufrates: eufrates, zigurate: zigurate,
     salaBabilonia: salaBabilonia, cama: cama, leao: leao, coluna: coluna, salaPersa: salaPersa, trono: trono, cetro: cetro, taca: taca, lampada: lampada, raposa: raposa, anda: anda, dorme: dorme, braco: braco, semBraco: semBraco, abraco: abraco,
-    templo: templo, cavalo: cavalo, carro: carro, sirio: sirio, colunata: colunata, portico: portico, romano: romano, galileu: galileu, oliveira: oliveira, janela: janela };
+    templo: templo, cavalo: cavalo, carro: carro, sirio: sirio, colunata: colunata, portico: portico, romano: romano, galileu: galileu, oliveira: oliveira, janela: janela,
+    temploAlto: temploAlto, jerusalem: jerusalem, sala: sala, anjo: anjo, pedro: pedro, tumulo: tumulo };
 })();

@@ -216,6 +216,15 @@ Plano aprovado pelo dono em 26/12/2026, em 4 partes. A história vai de 108 para
 - ✅ Parte 3, v131: Novo Testamento, cada um com cena e aventura: Barnabé, o amigo que anima (Atos 4, 9, 11 e 15), Áquila, Priscila e Apolo (Atos 18) e Timóteo, a mãe e a avó (Atos 16:1-3; 2 Timóteo 1:5; 3:15).
 - ✅ Parte 4, v132 (Fase 18 concluída): as seis histórias na Jornada (83 capítulos), álbum (79 personagens: Arão, Bezalel, Barnabé, Áquila e Priscila, Timóteo), mapa e passaporte (Refidim, Antioquia, Éfeso e Listra, 44 lugares); "Trilha da união" (18ª, Eclesiastes 4:9-10) com certificado; revisão geral.
 
+## Fase 19 — Deus cuida de cada um
+
+Plano aprovado pelo dono em 31/12/2026, em 4 partes. A história vai de 114 para 120 cenas, e o site de 151 para 157 atividades:
+
+- ✅ Parte 1, v133: rever Pentecostes, Pedro e o anjo, A cruz e a ressurreição (sóbria), Jesus acalma a tempestade, Filipe e o etíope e A mulher samaritana (roupas, casas e objetos da época, movimento mais natural), sem mudar textos nem perder o progresso guardado.
+- ⬜ Parte 2, v134: Antigo Testamento, cada um com cena e aventura: Jetro, o bom conselho (Êxodo 18), Balaão e a jumenta (Números 22–24, mostrando que bater no animal foi errado) e as cinco filhas de Zelofeade (Números 27:1-11).
+- ⬜ Parte 3, v135: Novo Testamento, cada um com cena e aventura: a mulher que tocou no manto (Marcos 5:25-34, a doença contada com delicadeza), Êutico, o jovem da janela (Atos 20:7-12, sem desenhar a queda) e João na ilha de Patmos (Apocalipse 1–3, em tom de esperança).
+- ⬜ Parte 4, v136: as seis histórias na Jornada (89 capítulos), álbum (84 personagens: Jetro, as filhas de Zelofeade, a mulher que tocou no manto, Êutico e o apóstolo João; Balaão fica de fora), mapa e passaporte (Campos de Moabe, Trôade e Patmos, 47 lugares); "Trilha do cuidado" (19ª, 1 Pedro 5:7) com certificado; revisão geral.
+
 ## Fora do plano (decidido)
 
 - Multiplayer online, chat, contas, sincronização entre aparelhos, publicidade, compras.

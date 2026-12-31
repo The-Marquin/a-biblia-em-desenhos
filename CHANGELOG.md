@@ -2,6 +2,19 @@
 
 As versões são o número em `?v=` (também `var V` em `js/idioma.js` e `VERSAO` em `sw.js`). O histórico completo está no `git log`. Daqui em diante, cada versão publicada ganha uma entrada aqui.
 
+## 133 — 31/12/2026
+
+Fase 19, parte 1: seis aventuras antigas redesenhadas com roupas, casas e objetos da época. Os textos e o progresso guardado continuam iguais.
+
+- **O dia de Pentecostes:** a sala de cima, o vento e as línguas como de fogo, a cidade com o templo no alto, visitantes com a roupa de cada terra e o tanque do batismo.
+- **Pedro e o anjo:** a cela de blocos de pedra, as correntes, os soldados romanos, o portão de ferro e a casa de Maria.
+- **A cruz e a ressurreição:** a porta de Jerusalém, a ceia com os doze, o jardim das oliveiras e o túmulo na rocha, com o anjo sentado sobre a pedra. A cruz continua sóbria.
+- **Jesus acalma a tempestade:** o barco de tábuas como o achado no lago em 1986, ondas com espuma e a noite calma.
+- **Filipe e o etíope:** a carruagem de viagem com toldo de franjas, os cavalos arreados e o tesoureiro da rainha.
+- **A mulher samaritana:** o vale entre os montes Gerizim e Ebal, o poço de pedra e as casas de Sicar.
+- As seis capas da vitrine também são novas.
+- Corrigido: na lista de livros da Bíblia, "1 Tessalonicenses" podia passar da borda do botão quando a fonte do site não carregava.
+
 ## 132 — 27/12/2026
 
 Fase 18, parte 4: as histórias novas em toda parte. **A Fase 18 está completa.**

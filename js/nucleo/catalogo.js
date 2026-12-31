@@ -356,16 +356,16 @@ var CATALOGO = (function () {
       desc: 'Suba ao templo com Pedro e João, monte as palavras de Pedro e pule de alegria com o homem que Jesus curou.', refs: 'Atos 3', arquivo: 'js/jogos/porta-templo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'pentecostes', nome: 'O dia de Pentecostes', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Espere com os discípulos em Jerusalém, veja o vento e as línguas como de fogo, descubra de onde vinha a multidão e ouça Pedro anunciar Jesus.', refs: 'Atos 1–2', arquivo: 'js/jogos/pentecostes.js'
+      desc: 'Espere com os discípulos em Jerusalém, veja o vento e as línguas como de fogo, descubra de onde vinha a multidão e ouça Pedro anunciar Jesus.', refs: 'Atos 1–2', arquivo: 'js/jogos/pentecostes.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'filho-prodigo', nome: 'O filho pródigo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Acompanhe o filho que saiu de casa e gastou tudo. Faça o pai correr ao encontro dele, entregue a melhor roupa, o anel e as sandálias e descubra o que Jesus ensinou.', refs: 'Lucas 15:11-32', arquivo: 'js/jogos/filho-prodigo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'acalma-mar', nome: 'Jesus acalma a tempestade', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Tire a água do barco com os discípulos, acorde Jesus no meio da tempestade e veja o vento e o mar obedecerem à sua palavra.', refs: 'Marcos 4:35-41', arquivo: 'js/jogos/acalma-mar.js'
+      desc: 'Tire a água do barco com os discípulos, acorde Jesus no meio da tempestade e veja o vento e o mar obedecerem à sua palavra.', refs: 'Marcos 4:35-41', arquivo: 'js/jogos/acalma-mar.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'filipe', nome: 'Filipe e o etíope', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Encontre a carruagem na estrada de Gaza, leia o rolo de Isaías com Filipe e descubra como o profeta já falava de Jesus.', refs: 'Atos 8:26-40', arquivo: 'js/jogos/filipe.js', motores: ['js/nucleo/cena-busca.js']
+      desc: 'Encontre a carruagem na estrada de Gaza, leia o rolo de Isaías com Filipe e descubra como o profeta já falava de Jesus.', refs: 'Atos 8:26-40', arquivo: 'js/jogos/filipe.js', motores: ['js/nucleo/cena-busca.js', 'js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'cana', nome: 'O casamento em Caná', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'O vinho da festa acabou! Encha as seis talhas de pedra até a borda, leve um pouco ao mestre do banquete e descubra o primeiro sinal de Jesus.', refs: 'João 2', arquivo: 'js/jogos/cana.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
@@ -374,7 +374,7 @@ var CATALOGO = (function () {
       desc: 'A casa está cheia e a porta, fechada pela multidão. Abra o telhado, baixe a maca com as cordas e veja o que Jesus faz pelo homem que não podia andar.', refs: 'Marcos 2', arquivo: 'js/jogos/quatro-amigos.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'samaritana', nome: 'A mulher samaritana', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'Ao meio-dia, junto ao poço de Jacó, Jesus pede água a uma mulher. Puxe o balde, descubra o que é a água viva e chame a cidade inteira para conhecer Jesus.', refs: 'João 4', arquivo: 'js/jogos/samaritana.js'
+      desc: 'Ao meio-dia, junto ao poço de Jacó, Jesus pede água a uma mulher. Puxe o balde, descubra o que é a água viva e chame a cidade inteira para conhecer Jesus.', refs: 'João 4', arquivo: 'js/jogos/samaritana.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'lazaro', nome: 'Lázaro, venha para fora!', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
       desc: 'Marta e Maria estão tristes, e Jesus chora com elas. Ajude a rolar a pedra, ouça Jesus chamar Lázaro e solte as faixas do amigo que voltou a viver.', refs: 'João 11', arquivo: 'js/jogos/lazaro.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
@@ -383,10 +383,10 @@ var CATALOGO = (function () {
       desc: 'Dois amigos tristes andam pela estrada, e um viajante se junta a eles. Caminhe com os três, ligue as profecias e descubra quem ele é quando o pão é partido.', refs: 'Lucas 24:13-35', arquivo: 'js/jogos/emaus.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'ressurreicao', nome: 'A cruz e a ressurreição', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'A última semana de Jesus: prepare o caminho com ramos, descubra o que a ceia ensina, ore no Getsêmani, fique junto à cruz e veja o túmulo vazio na manhã de domingo.', refs: 'Mateus 21–28 · João 13–20', arquivo: 'js/jogos/ressurreicao.js'
+      desc: 'A última semana de Jesus: prepare o caminho com ramos, descubra o que a ceia ensina, ore no Getsêmani, fique junto à cruz e veja o túmulo vazio na manhã de domingo.', refs: 'Mateus 21–28 · João 13–20', arquivo: 'js/jogos/ressurreicao.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'pedro-anjo', nome: 'Pedro e o anjo', cat: 'aventuras', idades: 'pct', novo: '2026-12', destaque: true,
-      desc: 'A igreja ora, as correntes caem e o portão de ferro se abre sozinho. Siga o anjo para fora da prisão e bata à porta da casa de Maria.', refs: 'Atos 12', arquivo: 'js/jogos/pedro-anjo.js'
+      desc: 'A igreja ora, as correntes caem e o portão de ferro se abre sozinho. Siga o anjo para fora da prisão e bata à porta da casa de Maria.', refs: 'Atos 12', arquivo: 'js/jogos/pedro-anjo.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/reinos.js']
     },
     { id: 'jose', nome: 'José do Egito', cat: 'aventuras', idades: 'pct', novo: '2027-01', destaque: true,
       desc: 'Do poço ao palácio: descubra os sonhos, encha os celeiros do Egito nos anos de fartura e veja José perdoar os irmãos.', refs: 'Gênesis 37–50', arquivo: 'js/jogos/jose.js', motores: ['js/nucleo/epoca.js', 'js/nucleo/mundo.js', 'js/nucleo/cena-busca.js']
